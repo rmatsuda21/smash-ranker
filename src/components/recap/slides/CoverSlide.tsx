@@ -83,9 +83,11 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           }),
         ),
         caption:
-          cities > 0
-            ? _(msg`tournaments, ${cities} cities.`)
-            : _(msg`tournaments.`),
+          tournaments === 1
+            ? _(msg`tournament.`)
+            : cities > 1
+              ? _(msg`tournaments, ${cities} cities.`)
+              : _(msg`tournaments.`),
       },
       top8 > 0
         ? {
@@ -95,7 +97,8 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
                 comment: "Cover headline: the number of top 8 finishes",
               }),
             ),
-            caption: _(msg`top 8 finishes.`),
+            caption:
+              top8 === 1 ? _(msg`top 8 finish.`) : _(msg`top 8 finishes.`),
           }
         : {
             value: _(

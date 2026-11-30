@@ -1,6 +1,7 @@
 import type {
   Recap,
   RecapCity,
+  RecapCityEvent,
   RecapEvent,
   RecapOpponent,
   RecapPlayer,
@@ -21,6 +22,8 @@ const TRIP_KM = 800;
 // Labelled cities are at least this far apart while the whole globe shows.
 const LABEL_SPACING_KM = 1500;
 const EARTH_RADIUS_KM = 6371;
+// Tournaments listed on a city's card on the globe.
+const MAX_CITY_EVENTS = 3;
 
 // Where double-elimination placement tiers start: 5th–6th, 7th–8th, 9th–12th…
 const TIERS = [
@@ -196,23 +199,38 @@ export const computeRecap = (
   const deciders = { wins: 0, losses: 0 };
   let games = 0;
   let winStreak = 0;
+  let winStreakStart = 0;
+  const gameRecord = { wins: 0, losses: 0 };
+  const vsHigherSeeds = { wins: 0, losses: 0 };
+  const vsLowerSeeds = { wins: 0, losses: 0 };
   run = 0;
   const monthly = Array.from({ length: 12 }, () => ({ wins: 0, losses: 0 }));
-  for (const set of sets) {
+  sets.forEach((set, index) => {
     if (set.score) {
       const { mine, theirs } = set.score;
       games += mine + theirs;
+      gameRecord.wins += mine;
+      gameRecord.losses += theirs;
       if (Math.abs(mine - theirs) === 1 && Math.min(mine, theirs) >= 1) {
         if (set.won) deciders.wins++;
         else deciders.losses++;
       }
     }
     run = set.won ? run + 1 : 0;
-    winStreak = Math.max(winStreak, run);
+    if (run > winStreak) {
+      winStreak = run;
+      winStreakStart = index - run + 1;
+    }
+    if (set.seed && set.opponent.seed && set.seed !== set.opponent.seed) {
+      const record =
+        set.opponent.seed < set.seed ? vsHigherSeeds : vsLowerSeeds;
+      if (set.won) record.wins++;
+      else record.losses++;
+    }
     const tally = monthly[new Date(set.completedAt).getMonth()];
     if (set.won) tally.wins++;
     else tally.losses++;
-  }
+  });
   let bestMonth: Recap["bestMonth"] = null;
   monthly.forEach((tally, index) => {
     const played = tally.wins + tally.losses;
@@ -330,6 +348,11 @@ export const computeRecap = (
       avatarUrl: set.opponent.avatarUrl,
       score: set.score,
       tournament: event.tournament.name,
+      iconUrl: event.tournament.iconUrl,
+      city: event.tournament.city,
+      countryCode: event.tournament.countryCode,
+      isOnline: event.isOnline,
+      playedAt: set.completedAt,
     });
   }
   upsets.sort((a, b) => b.factor - a.factor || a.opponentSeed - b.opponentSeed);
@@ -347,7 +370,13 @@ export const computeRecap = (
   );
   const cityMap = new Map<
     string,
-    { name: string; countryCode: string; points: Point[]; best: number | null }
+    {
+      name: string;
+      countryCode: string;
+      points: Point[];
+      best: number | null;
+      events: RecapCityEvent[];
+    }
   >();
   for (const tournament of located) {
     const { city, countryCode, lat, lng } = tournament.info;
@@ -357,6 +386,7 @@ export const computeRecap = (
       countryCode: countryCode ?? "?",
       points: [],
       best: null,
+      events: [],
     };
     entry.points.push({ lon: lng!, lat: lat! });
     for (const event of tournament.events) {
@@ -365,6 +395,21 @@ export const computeRecap = (
         entry.best = event.placement;
       }
     }
+    // A tournament is shown by its main bracket: the biggest one entered.
+    const main = tournament.events
+      .filter((event) => !event.isSide)
+      .reduce<RecapEvent | null>(
+        (top, event) =>
+          !top || event.numEntrants > top.numEntrants ? event : top,
+        null,
+      );
+    entry.events.push({
+      name: tournament.info.name,
+      placement: main?.placement ?? null,
+      entrants:
+        main?.numEntrants ??
+        Math.max(...tournament.events.map((event) => event.numEntrants)),
+    });
     cityMap.set(key, entry);
   }
   const ranked = [...cityMap.values()]
@@ -373,6 +418,9 @@ export const computeRecap = (
       countryCode: entry.countryCode,
       count: entry.points.length,
       best: entry.best,
+      events: entry.events
+        .sort((a, b) => b.entrants - a.entrants)
+        .slice(0, MAX_CITY_EVENTS),
       lon: entry.points.reduce((s, p) => s + p.lon, 0) / entry.points.length,
       lat: entry.points.reduce((s, p) => s + p.lat, 0) / entry.points.length,
     }))
@@ -432,6 +480,11 @@ export const computeRecap = (
     ),
     deciders,
     winStreak,
+    winStreakStart,
+    setResults: sets.map((set) => set.won),
+    gameRecord,
+    vsHigherSeeds,
+    vsLowerSeeds,
     monthRates: monthly.map((tally) =>
       tally.wins + tally.losses
         ? percent(tally.wins, tally.wins + tally.losses)
@@ -458,6 +511,16 @@ export const computeRecap = (
               avatarUrl: set.opponent.avatarUrl,
               score: set.score,
               won: set.won,
+              characterId:
+                mostCommon(
+                  set.characterIds.filter(isKnownCharacter),
+                  (id) => id,
+                )?.key ?? null,
+              opponentSeed: set.opponent.seed,
+              upsetFactor:
+                set.won && set.seed && set.opponent.seed
+                  ? Math.max(0, upsetFactor(set.seed, set.opponent.seed))
+                  : 0,
             })),
         }
       : null,
@@ -471,7 +534,13 @@ export const computeRecap = (
     rivalSets: rivalEntry
       ? sets
           .filter((set) => set.opponent.playerId === rivalEntry[0])
-          .map((set) => ({ won: set.won, score: set.score }))
+          .map((set) => ({
+            won: set.won,
+            score: set.score,
+            tournament: eventById.get(set.eventId)?.tournament.name ?? "",
+            round: set.round,
+            completedAt: set.completedAt,
+          }))
       : [],
     nemesis: nemesis?.[1] ?? null,
     favorite: favorite?.[1] ?? null,

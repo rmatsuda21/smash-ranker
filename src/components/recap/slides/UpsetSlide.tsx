@@ -1,23 +1,40 @@
 import type { CSSProperties } from "react";
 import cn from "classnames";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 
 import { RecapAvatar } from "@/components/recap/RecapAvatar";
+import { TournamentIcon } from "@/components/recap/TournamentIcon";
 import type { Recap } from "@/types/recap/Recap";
-import { formatScore } from "@/utils/recap/recapText";
+import { countryName, fitSize, formatScore } from "@/utils/recap/recapText";
 
 import styles from "../recap.module.scss";
 
 // More dots than this stop reading as a count.
 const MAX_DOTS = 80;
 
+// A seed in the hundreds or thousands is set smaller, to stay on its card
+// and clear of the upset factor badge that sits over the card's corner.
+const seedSize = (seed: number) =>
+  ({ "--fs": `${fitSize(String(seed), 34, 42)}cqw` }) as CSSProperties;
+
 export const UpsetSlide = ({ recap }: { recap: Recap }) => {
+  const { _, i18n } = useLingui();
   const [top, ...rest] = recap.upsets;
   const { player, upsetCount, aboveSeed } = recap;
   const opponent = top.opponent;
   const factor = top.factor;
   const score = formatScore(top.score);
-  const tournament = top.tournament;
+  const place = top.isOnline
+    ? _(msg`Online`)
+    : [top.city, top.countryCode && countryName(top.countryCode, i18n.locale)]
+        .filter(Boolean)
+        .join(", ");
+  const date = new Intl.DateTimeFormat(i18n.locale, {
+    month: "long",
+    day: "numeric",
+  }).format(new Date(top.playedAt));
   const { beaten, seeded } = aboveSeed;
   const dots = Math.min(seeded, MAX_DOTS);
 
@@ -30,7 +47,9 @@ export const UpsetSlide = ({ recap }: { recap: Recap }) => {
           <Trans>{opponent} · seed</Trans>
         </span>
       </p>
-      <p className={styles.disp}>{top.opponentSeed}</p>
+      <p className={styles.disp} style={seedSize(top.opponentSeed)}>
+        {top.opponentSeed}
+      </p>
     </>
   );
 
@@ -56,7 +75,9 @@ export const UpsetSlide = ({ recap }: { recap: Recap }) => {
               <Trans>You · seed</Trans>
             </span>
           </p>
-          <p className={styles.disp}>{top.seed}</p>
+          <p className={styles.disp} style={seedSize(top.seed)}>
+            {top.seed}
+          </p>
         </div>
         <p className={cn(styles.disp, styles.stamp)}>
           <Trans>Slayed</Trans>
@@ -66,22 +87,28 @@ export const UpsetSlide = ({ recap }: { recap: Recap }) => {
         </span>
       </div>
 
-      <p
-        className={styles.rise}
-        style={{ "--i": 24, marginTop: "3cqw" } as CSSProperties}
+      {/* Where it happened: the tournament, its place and the day. */}
+      <div
+        className={cn(styles.upEvent, styles.rise)}
+        style={{ "--i": 24 } as CSSProperties}
       >
-        {score ? (
-          <Trans>
-            <b>
-              {score} at {tournament}.
-            </b>{" "}
-            Nobody had that on their bracket.
-          </Trans>
-        ) : (
-          <Trans>
-            <b>At {tournament}.</b> Nobody had that on their bracket.
-          </Trans>
-        )}
+        <TournamentIcon label={top.tournament} url={top.iconUrl} />
+        <div>
+          <b>{top.tournament}</b>
+          <span>
+            {/* The date first: a long place name is what gets cut. */}
+            {date}
+            {place && " · "}
+            {place}
+          </span>
+        </div>
+        {score && <p className={styles.disp}>{score}</p>}
+      </div>
+      <p
+        className={cn(styles.upLine, styles.rise)}
+        style={{ "--i": 25 } as CSSProperties}
+      >
+        <Trans>Nobody had that on their bracket.</Trans>
       </p>
       {rest.length > 0 && (
         <>

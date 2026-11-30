@@ -6,6 +6,7 @@ import { useLocation } from "wouter";
 import "@fontsource/big-shoulders-display/latin-800";
 import "@fontsource/big-shoulders-display/latin-900";
 
+import { RecapSheet } from "@/components/recap/RecapSheet";
 import {
   RecapStory,
   type RecapSlideDefinition,
@@ -20,16 +21,19 @@ import { RivalSlide } from "@/components/recap/slides/RivalSlide";
 import { RoadSlide } from "@/components/recap/slides/RoadSlide";
 import { TypeSlide } from "@/components/recap/slides/TypeSlide";
 import { UpsetSlide } from "@/components/recap/slides/UpsetSlide";
-import { DEFAULT_GAME } from "@/consts/games";
+import { DEFAULT_GAME, GAMES } from "@/consts/games";
 import { RECAP_YEAR } from "@/consts/recap/recap";
 import { useRecap } from "@/hooks/recap/useRecap";
 import { useRecapCatalog } from "@/hooks/recap/useRecapCatalog";
 import { useUserGameCounts } from "@/hooks/user/useUserGameCounts";
 import { useAuthUser } from "@/store/authStore";
+import type { GameId } from "@/types/Game";
 import type { Recap, RecapPlayer } from "@/types/recap/Recap";
 import { logEvent, logWarning } from "@/utils/observability/log";
+import { buildRecapFixture } from "@/utils/recap/devFixtures";
 import { fetchRecapPlayer } from "@/utils/recap/fetchRecapPlayer";
 import { loadRecapGlobe } from "@/utils/recap/loadGlobe";
+import { getCharactersForGame } from "@/utils/top8/characterCatalog";
 import { pickProfileGame } from "@/utils/user/profileGame";
 
 import styles from "../recap.module.scss";
@@ -110,11 +114,79 @@ const devSlug = (): string | null => {
   return discriminator ? `user/${discriminator}` : null;
 };
 
+// In development, `?g=<game id>` with `?u=` shows that player's year in
+// another game of the registry (`?g=melee`).
+const devGame = (): GameId | null => {
+  if (!import.meta.env.DEV) return null;
+  const id = new URLSearchParams(window.location.search).get("g");
+  return id && id in GAMES ? (id as GameId) : null;
+};
+
 // In development, `?s=<slide id>` opens on one slide and holds it there.
 const devSlide = (): string | null =>
   import.meta.env.DEV
     ? new URLSearchParams(window.location.search).get("s")
     : null;
+
+// In development, `?n=<tag>` shows the recap under another name and
+// `?c=<character id>` with another main, to check how slides hold a long
+// name or a character of another shape.
+const devOverrides = (recap: Recap): Recap => {
+  if (!import.meta.env.DEV) return recap;
+  const params = new URLSearchParams(window.location.search);
+  const tag = params.get("n");
+  const characterId = params.get("c");
+  if (!tag && !characterId) return recap;
+  return {
+    ...recap,
+    player: tag ? { ...recap.player, tag } : recap.player,
+    characters:
+      characterId && recap.characters.length > 0
+        ? [
+            { ...recap.characters[0], id: characterId },
+            ...recap.characters.slice(1),
+          ]
+        : recap.characters,
+  };
+};
+
+// In development, `?fx=<name>` plays a made-up year from
+// `src/utils/recap/devFixtures.ts` (nothing is fetched), and
+// `?sheet=<height over width>` lays every slide out at once.
+const devFixture = (): Recap | null => {
+  if (!import.meta.env.DEV) return null;
+  const name = new URLSearchParams(window.location.search).get("fx");
+  return name ? buildRecapFixture(name, RECAP_YEAR) : null;
+};
+// In development, `?mains=<game id>` with `?sheet=` shows the most-played
+// slide once for every character of that game, to check the art of all of
+// them against the slide's text.
+const devMainSlides = (recap: Recap): RecapSlideDefinition[] | null => {
+  if (!import.meta.env.DEV || recap.characters.length === 0) return null;
+  const game = new URLSearchParams(window.location.search).get("mains");
+  if (!game || !(game in GAMES)) return null;
+  const [main, ...others] = recap.characters;
+  return getCharactersForGame(game as GameId).map((character) => ({
+    id: `main-${character.id}`,
+    ground: "yellow",
+    wipe: "iris",
+    render: () => (
+      <MainSlide
+        recap={{
+          ...recap,
+          characters: [{ ...main, id: character.id }, ...others],
+        }}
+      />
+    ),
+  }));
+};
+const devSheet = (): number | null => {
+  if (!import.meta.env.DEV) return null;
+  const ratio = Number(
+    new URLSearchParams(window.location.search).get("sheet"),
+  );
+  return ratio > 0 ? ratio : null;
+};
 
 const useLookedUpPlayer = (slug: string | null) => {
   const [result, setResult] = useState<{
@@ -155,12 +227,14 @@ const Status = ({ children }: { children: React.ReactNode }) => (
 export const RecapApp = () => {
   const [, navigate] = useLocation();
   const user = useAuthUser();
+  const [fixture] = useState(devFixture);
   const [otherSlug] = useState(devSlug);
   const lookedUp = useLookedUpPlayer(otherSlug);
   const gameCounts = useUserGameCounts();
   const catalogReady = useRecapCatalog();
 
   const player = useMemo((): RecapPlayer | null => {
+    if (fixture) return null;
     if (otherSlug) return lookedUp?.player ?? null;
     if (!user?.playerId) return null;
     return {
@@ -170,17 +244,26 @@ export const RecapApp = () => {
       tag: user.gamerTag,
       avatarUrl: user.avatarUrl,
     };
-  }, [otherSlug, lookedUp, user]);
+  }, [fixture, otherSlug, lookedUp, user]);
   // The recap is about one game: the one the profile opens on.
-  const game = otherSlug ? DEFAULT_GAME : pickProfileGame(gameCounts);
+  const game = otherSlug
+    ? (devGame() ?? DEFAULT_GAME)
+    : pickProfileGame(gameCounts);
   const gameKnown = otherSlug !== null || gameCounts !== null;
 
-  const { status, progress, recap } = useRecap(
-    gameKnown ? player : null,
-    game,
-    RECAP_YEAR,
+  const {
+    status,
+    progress,
+    recap: loaded,
+  } = useRecap(gameKnown ? player : null, game, RECAP_YEAR);
+  const recap = useMemo(() => {
+    const source = fixture ?? loaded;
+    return source ? devOverrides(source) : null;
+  }, [fixture, loaded]);
+  const slides = useMemo(
+    () => (recap ? (devMainSlides(recap) ?? slidesFor(recap)) : []),
+    [recap],
   );
-  const slides = useMemo(() => (recap ? slidesFor(recap) : []), [recap]);
   const close = () => navigate(user ? "/me" : "/");
 
   // Fetched while the year loads, so the globe slide never waits for them.
@@ -198,7 +281,10 @@ export const RecapApp = () => {
   }, [recap]);
 
   let body: React.ReactNode;
-  if (!otherSlug && !user) {
+  const sheet = devSheet();
+  if (recap && sheet) {
+    body = <RecapSheet slides={slides} ratio={sheet} />;
+  } else if (!fixture && !otherSlug && !user) {
     body = (
       <Status>
         <h1>

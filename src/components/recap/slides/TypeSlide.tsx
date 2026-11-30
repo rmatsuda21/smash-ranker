@@ -1,14 +1,15 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import cn from "classnames";
 import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 
+import { useRecapStory } from "@/components/recap/RecapStory/RecapStoryContext";
 import { TypeEmblem } from "@/components/recap/TypeEmblem";
 import {
   PLAYER_TYPES,
   type PlayerTypeDefinition,
 } from "@/consts/recap/playerTypes";
-import type { Recap } from "@/types/recap/Recap";
+import type { Recap, RecapTypeId } from "@/types/recap/Recap";
 import { fitSize } from "@/utils/recap/recapText";
 import { getCharacter } from "@/utils/top8/characterCatalog";
 
@@ -93,32 +94,84 @@ const Reason = ({ recap }: { recap: Recap }) => {
   }
 };
 
+// What earns a type, for the cards that are not the player's own. The
+// numbers are the rules of `pickType`.
+const About = ({ type }: { type: RecapTypeId }) => {
+  switch (type) {
+    case "loyal":
+      return <Trans>One character for nine games in ten, or more.</Trans>;
+    case "lab":
+      return (
+        <Trans>Five or more characters, each in at least 5% of games.</Trans>
+      );
+    case "closer":
+      return (
+        <Trans>Wins 70% or more of the sets that go to the last game.</Trans>
+      );
+    case "local":
+      return (
+        <Trans>Four tournaments in five are played in one home city.</Trans>
+      );
+    case "road":
+      return <Trans>Three countries or ten cities in one year.</Trans>;
+    case "iron":
+      return <Trans>Twelve weeks or more in a row without missing one.</Trans>;
+    case "slayer":
+      return <Trans>Ten or more upsets in one year.</Trans>;
+    case "rookie":
+      return <Trans>The first year of brackets.</Trans>;
+    default:
+      return (
+        <Trans>
+          Beats the players they are seeded to beat, and holds there.
+        </Trans>
+      );
+  }
+};
+
 export const TypeSlide = ({ recap }: { recap: Recap }) => {
   const { _ } = useLingui();
+  const story = useRecapStory();
 
   const index = Math.max(
     0,
     PLAYER_TYPES.findIndex((type) => type.id === recap.type),
   );
-  const type = PLAYER_TYPES[index];
+  // The card on show: the player's own until they tap another.
+  const [shown, setShown] = useState(index);
+  const [browsed, setBrowsed] = useState(false);
+  const isOwn = shown === index;
+  const type = PLAYER_TYPES[shown];
   const name = _(type.name);
   const lines = name.split(" ");
   const year = recap.year;
+
+  const show = (to: number) => {
+    if (to === shown) return;
+    setShown(to);
+    setBrowsed(true);
+    // Reading the other cards takes longer than a slide lasts.
+    story.setPaused(true);
+  };
 
   return (
     <section className={cn(styles.slide, styles.gBlue, styles.type)}>
       <p className={cn(styles.kicker, styles.rise)}>
         <Trans>Your {year} player type</Trans>
       </p>
-      <div className={styles.card}>
+      {/* Keyed by the type, so a tap turns a fresh card over. */}
+      <div
+        key={type.id}
+        className={cn(styles.card, browsed && styles.cardSwap)}
+      >
         <div className={cn(styles.face, styles.faceBack)} />
         <div className={cn(styles.face, styles.faceFront)} style={colors(type)}>
           <p className={styles.typeNo}>
-            <span>
-              <Trans>Player type</Trans>
+            <span className={cn(isOwn && styles.typeMine)}>
+              {isOwn ? <Trans>Your type</Trans> : <Trans>Player type</Trans>}
             </span>
             <span>
-              {index + 1} / {PLAYER_TYPES.length}
+              {shown + 1} / {PLAYER_TYPES.length}
             </span>
           </p>
           <div
@@ -145,22 +198,37 @@ export const TypeSlide = ({ recap }: { recap: Recap }) => {
             ))}
           </p>
           <p className={styles.why}>
-            <Reason recap={recap} />
+            {isOwn ? <Reason recap={recap} /> : <About type={type.id} />}
           </p>
           <div className={styles.foil} />
         </div>
       </div>
-      <div className={styles.minis} aria-hidden="true">
+      <div className={styles.minis}>
         {PLAYER_TYPES.map((other, i) => (
-          <i
+          <button
             key={other.id}
-            className={cn(i === index && styles.miniMe)}
+            type="button"
+            className={cn(
+              i === index && styles.miniMe,
+              i === shown && styles.miniOn,
+            )}
             style={{ ...colors(other), "--w": i } as CSSProperties}
+            aria-label={_(other.name)}
+            aria-pressed={i === shown}
+            onClick={() => show(i)}
           >
             <TypeEmblem type={other.id} />
-          </i>
+          </button>
         ))}
       </div>
+      <p
+        className={cn(styles.typeHint, styles.rise)}
+        style={{ "--i": 26 } as CSSProperties}
+      >
+        <Trans>
+          Tap a card to see the other types. The ringed one is yours.
+        </Trans>
+      </p>
     </section>
   );
 };

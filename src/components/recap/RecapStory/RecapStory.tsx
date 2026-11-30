@@ -79,6 +79,7 @@ export const RecapStory = ({ slides, onClose, onSlide, holdOn }: Props) => {
   const busyRef = useRef(false);
   const heldRef = useRef(false);
   const lockedRef = useRef(false);
+  const pausedRef = useRef(false);
   const downAtRef = useRef(0);
   const timersRef = useRef<number[]>([]);
 
@@ -86,6 +87,7 @@ export const RecapStory = ({ slides, onClose, onSlide, holdOn }: Props) => {
     indexRef.current = to;
     elapsedRef.current = 0;
     lockedRef.current = false;
+    pausedRef.current = false;
     setIndex(to);
   }, []);
 
@@ -139,6 +141,7 @@ export const RecapStory = ({ slides, onClose, onSlide, holdOn }: Props) => {
         !busyRef.current &&
         !heldRef.current &&
         !lockedRef.current &&
+        !pausedRef.current &&
         // A tab coming back from the background reports one huge frame.
         delta < 500;
       if (running) {
@@ -184,6 +187,9 @@ export const RecapStory = ({ slides, onClose, onSlide, holdOn }: Props) => {
       setLocked: (locked: boolean) => {
         lockedRef.current = locked;
         heldRef.current = false;
+      },
+      setPaused: (paused: boolean) => {
+        pausedRef.current = paused;
       },
       replay: () => go(0),
     }),

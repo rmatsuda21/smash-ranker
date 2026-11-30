@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef } from "react";
 
 import type { RecapCity } from "@/types/recap/Recap";
 import { logWarning } from "@/utils/observability/log";
-import { loadRecapGlobe, type RecapGlobeGeo } from "@/utils/recap/loadGlobe";
+import {
+  loadRecapGlobe,
+  loadRecapGlobeDetail,
+  type RecapGlobeDetail,
+  type RecapGlobeGeo,
+} from "@/utils/recap/loadGlobe";
 
 import styles from "./recap.module.scss";
 
@@ -26,8 +31,11 @@ const ROUTE = "#ffd60a";
 const HOME = "#e93d82";
 // How close the globe opens on home before it pulls back.
 const INTRO_ZOOM = 4.2;
-// Far enough in to tell apart venues in one metro area.
-const MAX_ZOOM = 40;
+// Far enough in to tell apart neighbouring wards of one city: a pixel is
+// under 100 metres.
+const MAX_ZOOM = 400;
+// From this zoom the finer coastline is fetched and drawn.
+const DETAIL_ZOOM = 5;
 // A second tap this soon and this close to the first is a double tap.
 const DOUBLE_TAP_MS = 320;
 const DOUBLE_TAP_RADIUS = 32;
@@ -62,6 +70,7 @@ export const RecapGlobe = ({
 }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const geoRef = useRef<RecapGlobeGeo | null>(null);
+  const detailRef = useRef<RecapGlobeDetail | null>(null);
   const view = useRef({
     rotation: [...restView] as [number, number],
     zoom: 1,
@@ -91,20 +100,33 @@ export const RecapGlobe = ({
     }
 
     const { rotation, zoom, routes, pins, moving } = view.current;
+    const globeRadius = (Math.min(width, height) / 2) * 0.92 * zoom;
     const projection = geo.d3
       .geoOrthographic()
       .translate([width / 2, height / 2])
-      .scale((Math.min(width, height) / 2) * 0.92 * zoom)
+      .scale(globeRadius)
       .rotate(rotation)
       .clipAngle(90)
+      // Zoomed in, nearly all of the globe is off the canvas: nothing out
+      // there is handed to it.
+      .clipExtent([
+        [-8, -8],
+        [width + 8, height + 8],
+      ])
       .precision(0);
     const path = geo.d3.geoPath(projection, ctx);
     const home = cities[0];
+    const shapes =
+      zoom >= DETAIL_ZOOM && detailRef.current ? detailRef.current : geo;
+    // The globe's outline is a circle; drawn as one, the canvas clips it.
+    const sphere = () => {
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, globeRadius, 0, Math.PI * 2);
+    };
 
     ctx.clearRect(0, 0, width, height);
     ctx.setLineDash([]);
-    ctx.beginPath();
-    path({ type: "Sphere" });
+    sphere();
     ctx.fillStyle = SEA;
     ctx.fill();
     // The grid and the borders are faint and cost about as much as the land
@@ -118,18 +140,17 @@ export const RecapGlobe = ({
       ctx.stroke();
     }
     ctx.beginPath();
-    path(geo.land);
+    path(shapes.land);
     ctx.fillStyle = LAND;
     ctx.fill();
     if (!moving) {
       ctx.beginPath();
-      path(geo.borders);
+      path(shapes.borders);
       ctx.strokeStyle = SEA;
       ctx.lineWidth = density * 0.8;
       ctx.stroke();
     }
-    ctx.beginPath();
-    path({ type: "Sphere" });
+    sphere();
     ctx.strokeStyle = RIM;
     ctx.lineWidth = 2 * density;
     ctx.stroke();
@@ -354,6 +375,8 @@ export const RecapGlobe = ({
     // Degrees a millisecond the globe keeps turning at once it is let go.
     let spin: [number, number] = [0, 0];
     let zoomTarget = state.zoom;
+    let detailAsked = false;
+    let stopped = false;
     // The rotation a double tap is taking the view to.
     let glide: [number, number] | null = null;
     let dirty = true;
@@ -372,6 +395,41 @@ export const RecapGlobe = ({
       ];
       dirty = true;
     };
+    const projectionNow = () => {
+      const rect = canvas.getBoundingClientRect();
+      return geoRef.current?.d3
+        .geoOrthographic()
+        .translate([rect.width / 2, rect.height / 2])
+        .scale(radius())
+        .rotate(state.rotation)
+        .clipAngle(90);
+    };
+    // Zooms with the place under (x, y) staying under it, so a pinch or the
+    // wheel goes in on what the viewer is pointing at, not on the middle of
+    // the globe. Off the globe's disc there is no such place: it zooms on
+    // the middle.
+    const zoomAbout = (x: number, y: number, zoom: number) => {
+      const spot = projectionNow()?.invert?.([x, y]);
+      state.zoom = zoom;
+      dirty = true;
+      if (!spot || !Number.isFinite(spot[0]) || !Number.isFinite(spot[1])) {
+        return;
+      }
+      // A pixel is not the same turn everywhere on the globe (least of all
+      // near its edge), so one step only gets close: repeating it brings
+      // the place back under the pointer.
+      const degrees = degreesPerPixel();
+      for (let pass = 0; pass < 16; pass++) {
+        const moved = projectionNow()?.(spot);
+        if (!moved) return;
+        const dx = x - moved[0];
+        const dy = y - moved[1];
+        if (Math.abs(dx) + Math.abs(dy) < 0.3) return;
+        turn(dx * degrees, -dy * degrees);
+      }
+    };
+    // Where the wheel is zooming in on, in the canvas's own pixels.
+    let zoomAnchor: { x: number; y: number } | null = null;
 
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
@@ -394,8 +452,22 @@ export const RecapGlobe = ({
           spin = [spin[0] * friction, spin[1] * friction];
         }
       }
+      if (!detailAsked && zoomTarget >= DETAIL_ZOOM) {
+        detailAsked = true;
+        // Without it the coarse outline stays: still a map, only blockier.
+        loadRecapGlobeDetail()
+          .then((detail) => {
+            detailRef.current = detail;
+            if (!stopped) dirty = true;
+          })
+          .catch(() => {});
+      }
       if (Math.abs(zoomTarget - state.zoom) > state.zoom * 0.002) {
-        state.zoom += (zoomTarget - state.zoom) * (1 - Math.exp(-elapsed / 80));
+        const next =
+          state.zoom +
+          (zoomTarget - state.zoom) * (1 - Math.exp(-elapsed / 80));
+        if (zoomAnchor) zoomAbout(zoomAnchor.x, zoomAnchor.y, next);
+        else state.zoom = next;
         dirty = true;
       }
       if (dirty) {
@@ -437,7 +509,12 @@ export const RecapGlobe = ({
         const spread = Math.hypot(a.x - b.x, a.y - b.y);
         const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
         if (lastSpread) {
-          state.zoom = clampZoom((state.zoom * spread) / lastSpread);
+          const rect = canvas.getBoundingClientRect();
+          zoomAbout(
+            middle.x - rect.left,
+            middle.y - rect.top,
+            clampZoom((state.zoom * spread) / lastSpread),
+          );
           zoomTarget = state.zoom;
         }
         if (lastMiddle) {
@@ -494,6 +571,7 @@ export const RecapGlobe = ({
           .clipAngle(90)
           .invert?.([x, y]);
         if (spot) glide = [-spot[0], Math.max(-85, Math.min(85, -spot[1]))];
+        zoomAnchor = null;
         zoomTarget = clampZoom(state.zoom * DOUBLE_TAP_ZOOM);
         lastTap = { at: 0, x, y };
         return;
@@ -514,6 +592,11 @@ export const RecapGlobe = ({
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
       glide = null;
+      const rect = canvas.getBoundingClientRect();
+      zoomAnchor = {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+      };
       zoomTarget = clampZoom(zoomTarget * Math.exp(-event.deltaY * 0.002));
     };
 
@@ -523,6 +606,7 @@ export const RecapGlobe = ({
     canvas.addEventListener("pointercancel", up);
     canvas.addEventListener("wheel", wheel, { passive: false });
     return () => {
+      stopped = true;
       cancelAnimationFrame(frame);
       state.moving = false;
       canvas.removeEventListener("pointerdown", down);

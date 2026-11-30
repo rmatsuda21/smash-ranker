@@ -40,8 +40,11 @@ export const RoadSlide = ({ recap }: { recap: Recap }) => {
   const city = recap.cities[selected];
   const cityCount = city?.count ?? 0;
   const cityBest = city?.best ? formatOrdinal(city.best, i18n.locale) : "";
-  const citiesLine = _(msg`${cities} cities`);
-  const countriesLine = _(msg`${countries} countries`);
+  const citiesLine = cities === 1 ? _(msg`1 city`) : _(msg`${cities} cities`);
+  const countriesLine =
+    countries === 1 ? _(msg`1 country`) : _(msg`${countries} countries`);
+  // Under this, "laps of the planet" rounds to none.
+  const showLaps = recap.distanceKm >= EARTH_KM / 20;
 
   return (
     <section
@@ -81,10 +84,18 @@ export const RoadSlide = ({ recap }: { recap: Recap }) => {
 
       <div className={styles.roadFoot}>
         <p className={styles.rise} style={{ "--i": 20 } as CSSProperties}>
-          <Trans>
-            <b>About {distance} km travelled.</b> That is {laps} laps of the
-            planet.
-          </Trans>{" "}
+          {showLaps ? (
+            <Trans>
+              <b>About {distance} km travelled.</b> That is {laps} laps of the
+              planet.
+            </Trans>
+          ) : (
+            recap.distanceKm > 0 && (
+              <Trans>
+                <b>About {distance} km travelled.</b>
+              </Trans>
+            )
+          )}{" "}
           {weekday && (
             <Trans>
               {home} is home turf; {weekday} is your day.
@@ -129,17 +140,49 @@ export const RoadSlide = ({ recap }: { recap: Recap }) => {
           <div className={styles.cityCard}>
             {city ? (
               <>
-                <b>
-                  {city.name} · {countryName(city.countryCode, i18n.locale)}
-                </b>
-                <br />
-                {cityBest ? (
-                  <Trans>
-                    {cityCount} tournaments · best finish {cityBest}
-                  </Trans>
-                ) : (
-                  <Trans>{cityCount} tournaments</Trans>
-                )}
+                <p className={styles.cityHead}>
+                  <b>
+                    {city.name} · {countryName(city.countryCode, i18n.locale)}
+                  </b>
+                  <span>
+                    {cityCount === 1 ? (
+                      cityBest ? (
+                        <Trans>1 tournament · finished {cityBest}</Trans>
+                      ) : (
+                        <Trans>1 tournament</Trans>
+                      )
+                    ) : cityBest ? (
+                      <Trans>
+                        {cityCount} tournaments · best finish {cityBest}
+                      </Trans>
+                    ) : (
+                      <Trans>{cityCount} tournaments</Trans>
+                    )}
+                  </span>
+                </p>
+                {/* The biggest ones played there, one line each. */}
+                <ul className={styles.cityEvents}>
+                  {city.events.map((event, index) => {
+                    const place = event.placement
+                      ? formatOrdinal(event.placement, i18n.locale)
+                      : "";
+                    const entrants = event.entrants.toLocaleString(i18n.locale);
+                    return (
+                      <li key={index}>
+                        <span>{event.name}</span>
+                        <b>
+                          {place ? (
+                            <Trans>
+                              {place} of {entrants}
+                            </Trans>
+                          ) : (
+                            <Trans>{entrants} entrants</Trans>
+                          )}
+                        </b>
+                      </li>
+                    );
+                  })}
+                </ul>
               </>
             ) : (
               <Trans>Tap a pin to see what you did in that city.</Trans>

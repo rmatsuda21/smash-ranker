@@ -4,36 +4,11 @@ import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 
 import { CountUp } from "@/components/recap/CountUp";
+import { TournamentIcon } from "@/components/recap/TournamentIcon";
 import type { Recap } from "@/types/recap/Recap";
 import { fitSize, monthName } from "@/utils/recap/recapText";
 
 import styles from "../recap.module.scss";
-
-const initials = (label: string) =>
-  (label.match(/[\p{L}\p{N}]+/gu) ?? [])
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join("")
-    .toUpperCase();
-
-const Icon = ({
-  label,
-  url,
-  index,
-}: {
-  label: string;
-  url: string | null;
-  index?: number;
-}) => (
-  <span
-    className={styles.ti}
-    style={
-      { "--h": ((index ?? 0) * 47 + 265) % 360, "--w": index } as CSSProperties
-    }
-  >
-    {url ? <img src={url} alt="" /> : <b>{initials(label)}</b>}
-  </span>
-);
 
 export const GrindSlide = ({ recap }: { recap: Recap }) => {
   const { i18n } = useLingui();
@@ -98,10 +73,16 @@ export const GrindSlide = ({ recap }: { recap: Recap }) => {
       </div>
       {busiestMonth && (
         <p className={styles.rise} style={{ "--i": 14 } as CSSProperties}>
-          <Trans>
-            Yellow is your longest run: <b>{streakWeeks} weeks</b> without
-            missing one. {busiest} was the busiest, with {busiestCount}.
-          </Trans>
+          {streakWeeks > 1 ? (
+            <Trans>
+              Yellow is your longest run: <b>{streakWeeks} weeks</b> without
+              missing one. {busiest} was the busiest, with {busiestCount}.
+            </Trans>
+          ) : (
+            <Trans>
+              {busiest} was your busiest month, with {busiestCount}.
+            </Trans>
+          )}
         </p>
       )}
 
@@ -110,7 +91,7 @@ export const GrindSlide = ({ recap }: { recap: Recap }) => {
           className={cn(styles.series, styles.rise)}
           style={{ "--i": 15 } as CSSProperties}
         >
-          <Icon label={series.name} url={series.iconUrl} />
+          <TournamentIcon label={series.name} url={series.iconUrl} />
           <p>
             <Trans>
               <b>{seriesTitle}</b>, {seriesCount} times. The series you entered
@@ -121,9 +102,23 @@ export const GrindSlide = ({ recap }: { recap: Recap }) => {
       )}
       <div className={styles.icons} aria-hidden="true">
         {recap.icons.map((icon, index) => (
-          <Icon key={index} label={icon.label} url={icon.url} index={index} />
+          <TournamentIcon
+            key={index}
+            label={icon.label}
+            url={icon.url}
+            index={index}
+          />
         ))}
-        {more > 0 && <span className={styles.more}>+{more}</span>}
+        {more > 0 && (
+          // Comes in after the last icon: the count is of what the grid left
+          // out.
+          <span
+            className={styles.more}
+            style={{ "--w": recap.icons.length } as CSSProperties}
+          >
+            +{more}
+          </span>
+        )}
       </div>
 
       <div className={styles.grow} />

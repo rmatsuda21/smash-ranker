@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 
 import { CountUp } from "@/components/recap/CountUp";
+import { useArtFigure } from "@/hooks/recap/useArtFigure";
 import type { Recap, RecapCharacter } from "@/types/recap/Recap";
 import { fitSize, monthName } from "@/utils/recap/recapText";
 import {
@@ -76,7 +77,10 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
   };
 
   const [main, second, third] = recap.characters;
+  const artSrc = getCharImgUrl({ characterId: main.id });
+  const figure = useArtFigure(artSrc);
   const name = nameOf(main.id);
+  const nameSize = fitSize(name, 27, 86);
   const winRate = rate(main);
   const share = recap.recordedGames
     ? Math.round((main.games / recap.recordedGames) * 100)
@@ -104,11 +108,6 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
       <p className={cn(styles.disp, styles.ghost)} aria-hidden="true">
         {name}
       </p>
-      <img
-        className={styles.art}
-        src={getCharImgUrl({ characterId: main.id })}
-        alt=""
-      />
       <p
         className={cn(styles.kicker, styles.rise)}
         style={{ "--i": 14 } as CSSProperties}
@@ -117,57 +116,86 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
       </p>
       <p
         className={cn(styles.disp, styles.name, styles.rise)}
-        style={
-          { "--i": 15, "--fs": `${fitSize(name, 27, 86)}cqw` } as CSSProperties
-        }
+        style={{ "--i": 15, "--fs": `${nameSize}cqw` } as CSSProperties}
       >
         {name}
       </p>
+      {/* Everything between the name and the bottom block: the record on
+          the left, the character filling the rest. */}
       <div
-        className={cn(styles.mRec, styles.rise)}
-        style={{ "--i": 17 } as CSSProperties}
+        className={styles.mStage}
+        style={{ "--nfs": `${nameSize}cqw` } as CSSProperties}
       >
-        <p className={styles.mRecLabel}>
-          <Trans>Your sets on {name}</Trans>
-        </p>
-        <p
-          className={cn(styles.disp, styles.mRecValue)}
-          style={
-            {
-              // Sized so the longer of the two numbers fits the column.
-              "--fs": `${fitSize(`${Math.max(main.wins, main.losses)}W`, 15, 23)}cqw`,
-            } as CSSProperties
-          }
-        >
-          <span>
-            <CountUp value={main.wins} delay={1700} />
-            <small>
-              <Trans context="recap" comment="Wins, one letter after a number">
-                W
-              </Trans>
-            </small>
-          </span>
-          <span>
-            <CountUp value={main.losses} delay={1700} />
-            <small>
-              <Trans
-                context="recap"
-                comment="Losses, one letter after a number"
-              >
-                L
-              </Trans>
-            </small>
-          </span>
-        </p>
-        <div className={styles.mBar}>
-          <b style={{ width: `${winRate}%` }} />
+        {/* The figure, not the file, is fitted to the space beside the
+            record. The box is part of the stage, so it ends above the text
+            under it however many lines that runs to: ink text over a dark
+            character could not be read. */}
+        <div className={styles.artBox}>
+          {figure && (
+            <img
+              className={styles.art}
+              src={artSrc}
+              crossOrigin="anonymous"
+              alt=""
+              style={
+                {
+                  "--fx": figure.x,
+                  "--fy": figure.y,
+                  "--fw": figure.w,
+                  "--fh": figure.h,
+                  "--ar": figure.ratio,
+                } as CSSProperties
+              }
+            />
+          )}
         </div>
-        <p className={styles.mRecDetail}>
-          <Trans>{winRate}% of those sets won</Trans>
-        </p>
+        <div
+          className={cn(styles.mRec, styles.rise)}
+          style={{ "--i": 17 } as CSSProperties}
+        >
+          <p className={styles.mRecLabel}>
+            <Trans>Your sets on {name}</Trans>
+          </p>
+          <p
+            className={cn(styles.disp, styles.mRecValue)}
+            style={
+              {
+                // Sized so the longer of the two numbers fits the column.
+                "--fs": `${fitSize(`${Math.max(main.wins, main.losses)}W`, 15, 23)}cqw`,
+              } as CSSProperties
+            }
+          >
+            <span>
+              <CountUp value={main.wins} delay={1700} />
+              <small>
+                <Trans
+                  context="recap"
+                  comment="Wins, one letter after a number"
+                >
+                  W
+                </Trans>
+              </small>
+            </span>
+            <span>
+              <CountUp value={main.losses} delay={1700} />
+              <small>
+                <Trans
+                  context="recap"
+                  comment="Losses, one letter after a number"
+                >
+                  L
+                </Trans>
+              </small>
+            </span>
+          </p>
+          <div className={styles.mBar}>
+            <b style={{ width: `${winRate}%` }} />
+          </div>
+          <p className={styles.mRecDetail}>
+            <Trans>{winRate}% of those sets won</Trans>
+          </p>
+        </div>
       </div>
-
-      <div className={styles.grow} />
       <p
         className={cn(styles.mSub, styles.rise)}
         style={{ "--i": 22 } as CSSProperties}

@@ -150,7 +150,12 @@ const EMBLEMS: Record<RecapTypeId, React.ReactNode> = {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M32 64 H68 L78 84 H22Z" fill={INK} />
+      {/* The liquid: the flask's own outline below the fill line, so it
+          meets the glass with no gap. */}
+      <path
+        d="M28.8 64 H71.2 L80 80 a6 6 0 0 1 -5 9 H25 a6 6 0 0 1 -5 -9 Z"
+        fill={INK}
+      />
       <circle cx="46" cy="52" r="4" fill={ACCENT} />
       <circle cx="56" cy="42" r="3" fill={ACCENT} />
       <circle cx="50" cy="28" r="3" fill={ACCENT} />
@@ -165,11 +170,15 @@ const EMBLEMS: Record<RecapTypeId, React.ReactNode> = {
         strokeWidth="8"
         strokeLinecap="round"
       />
+      {/* The bars run up into the arch (its curve is at y 16.3 over the
+          outer two) and end on the ground with the posts' rounded feet. */}
       <path
-        d="M34 90 V26 M50 90 V16 M66 90 V26 M18 58 H82"
+        d="M34 91.5 V16.3 M50 91.5 V12 M66 91.5 V16.3"
         stroke={INK}
         strokeWidth="5"
+        strokeLinecap="round"
       />
+      <path d="M18 58 H82" stroke={INK} strokeWidth="5" />
       <circle
         cx="50"
         cy="58"

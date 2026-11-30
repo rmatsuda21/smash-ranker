@@ -64,7 +64,32 @@ export type RecapRunSet = {
   avatarUrl: string | null;
   score: { mine: number; theirs: number } | null;
   won: boolean;
+  // The character the player used most in the set, when picks were recorded.
+  characterId: string | null;
+  opponentSeed: number | null;
+  // Placement tiers between the seeds when the player won as the lower seed;
+  // 0 otherwise.
+  upsetFactor: number;
 };
+
+// One set against the rival, oldest first.
+export type RecapRivalSet = {
+  won: boolean;
+  score: RecapRunSet["score"];
+  tournament: string;
+  round: string;
+  // Milliseconds since epoch.
+  completedAt: number;
+};
+
+// A tournament played in a city, for the globe's city card.
+export type RecapCityEvent = {
+  name: string;
+  placement: number | null;
+  entrants: number;
+};
+
+export type RecapRecord = { wins: number; losses: number };
 
 export type RecapUpset = {
   factor: number;
@@ -74,6 +99,13 @@ export type RecapUpset = {
   avatarUrl: string | null;
   score: { mine: number; theirs: number } | null;
   tournament: string;
+  // Where and when it happened, for the biggest one's card.
+  iconUrl: string | null;
+  city: string | null;
+  countryCode: string | null;
+  isOnline: boolean;
+  // Milliseconds since epoch.
+  playedAt: number;
 };
 
 export type RecapCity = {
@@ -88,6 +120,8 @@ export type RecapCity = {
   isFar: boolean;
   // One labelled city per region while the whole globe is in view.
   showLabel: boolean;
+  // The biggest tournaments played there, largest first.
+  events: RecapCityEvent[];
 };
 
 export type RecapCharacter = {
@@ -129,6 +163,14 @@ export type Recap = {
   entrantsFaced: number;
   deciders: { wins: number; losses: number };
   winStreak: number;
+  // Index into `setResults` of the first set of that streak.
+  winStreakStart: number;
+  // Every set of the year in the order it was played: won or lost.
+  setResults: boolean[];
+  gameRecord: RecapRecord;
+  // Sets against players seeded above and below the player.
+  vsHigherSeeds: RecapRecord;
+  vsLowerSeeds: RecapRecord;
   // Set win rate per month, null for a month with no sets.
   monthRates: (number | null)[];
   bestMonth: { month: number; wins: number; losses: number } | null;
@@ -157,7 +199,7 @@ export type Recap = {
   aboveSeed: { beaten: number; seeded: number };
 
   rival: RecapOpponent | null;
-  rivalSets: { won: boolean; score: RecapRunSet["score"] }[];
+  rivalSets: RecapRivalSet[];
   nemesis: RecapOpponent | null;
   favorite: RecapOpponent | null;
 

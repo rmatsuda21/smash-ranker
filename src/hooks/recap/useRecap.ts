@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 
 import type { GameId } from "@/types/Game";
-import type { Recap, RecapPlayer } from "@/types/recap/Recap";
+import type {
+  Recap,
+  RecapEvent,
+  RecapPlayer,
+  RecapSet,
+} from "@/types/recap/Recap";
 import { logWarning } from "@/utils/observability/log";
 import { computeRecap } from "@/utils/recap/computeRecap";
 import { fetchRecapEvents } from "@/utils/recap/fetchRecapEvents";
@@ -18,6 +23,29 @@ export type RecapState = {
 const IDLE: RecapState = { status: "idle", progress: 0, recap: null };
 // Events are one or two requests; the sets are the long part.
 const EVENTS_SHARE = 0.15;
+
+// In development the year that was fetched is kept for the tab's lifetime, so
+// reloading a slide over and over does not spend the app token's requests.
+const devCacheKey = (key: string) => `recap-dev:${key}`;
+const readDevCache = (
+  key: string,
+): { events: RecapEvent[]; sets: RecapSet[] } | null => {
+  if (!import.meta.env.DEV) return null;
+  try {
+    const stored = sessionStorage.getItem(devCacheKey(key));
+    return stored ? JSON.parse(stored) : null;
+  } catch {
+    return null;
+  }
+};
+const writeDevCache = (key: string, events: RecapEvent[], sets: RecapSet[]) => {
+  if (!import.meta.env.DEV) return;
+  try {
+    sessionStorage.setItem(devCacheKey(key), JSON.stringify({ events, sets }));
+  } catch {
+    // Too big to keep: the next reload fetches it again.
+  }
+};
 
 // Finished recaps, so leaving and coming back does not fetch a year again.
 const finished = new Map<string, Recap>();
@@ -42,15 +70,20 @@ export const useRecap = (
     (async () => {
       update({ status: "loading", progress: 0, recap: null });
       try {
-        const events = await fetchRecapEvents(player, game, year);
+        const cached = readDevCache(key);
+        const events =
+          cached?.events ?? (await fetchRecapEvents(player, game, year));
         update({ status: "loading", progress: EVENTS_SHARE, recap: null });
-        const sets = await fetchRecapSets(player.playerId, events, (done) =>
-          update({
-            status: "loading",
-            progress: EVENTS_SHARE + done * (1 - EVENTS_SHARE),
-            recap: null,
-          }),
-        );
+        const sets =
+          cached?.sets ??
+          (await fetchRecapSets(player.playerId, events, (done) =>
+            update({
+              status: "loading",
+              progress: EVENTS_SHARE + done * (1 - EVENTS_SHARE),
+              recap: null,
+            }),
+          ));
+        if (!cached) writeDevCache(key, events, sets);
         const recap = computeRecap(
           player,
           year,

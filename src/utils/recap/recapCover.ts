@@ -1,3 +1,4 @@
+import { getArtBounds } from "@/utils/artBounds";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 
 // What the cover says. Built by the slide, so every string is translated.
@@ -34,6 +35,12 @@ const PINK = "#e93d82";
 // The layout is in hundredths of the story's width, of which the cover takes
 // 88: one unit here is one `cqw` on screen.
 const U = COVER_WIDTH / 88;
+// Where the cover star's figure goes, in the same units: the top of its
+// head, the most it may measure each way, and the line it is centred on.
+const ART_TOP = 24;
+const ART_HEIGHT = 128;
+const ART_WIDTH = 112;
+const ART_CENTRE = 58;
 // When the last layer has landed, in seconds.
 export const COVER_INTRO_SECONDS = 2.6;
 
@@ -121,6 +128,121 @@ const wrap = (
   return lines;
 };
 
+// Text set vertically keeps most characters upright, but not all of them.
+// Long vowel marks, dashes and brackets are turned to run down the line;
+// small kana and Japanese commas and full stops sit in the top right of
+// their square.
+const TURNED = /[ー〜～…‥―—–\-−ｰ「」『』（）()［］[\]【】〈〉《》：:；;＝=]/;
+const SMALL_KANA = /[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ]/;
+const STOPS = /[、。，．]/;
+
+// One square of a vertical line (a character, or a short number), centred on
+// (x, y).
+const drawVerticalChar = (
+  ctx: CanvasRenderingContext2D,
+  char: string,
+  x: number,
+  y: number,
+  size: number,
+) => {
+  if (TURNED.test(char)) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.PI / 2);
+    ctx.fillText(char, 0, 0);
+    ctx.restore();
+  } else if (SMALL_KANA.test(char)) {
+    ctx.fillText(char, x + size * 0.1, y - size * 0.1);
+  } else if (STOPS.test(char)) {
+    ctx.fillText(char, x + size * 0.6, y - size * 0.55);
+  } else {
+    // Squeezed to the square's width when it is more than one digit.
+    ctx.fillText(char, x, y, size * 1.25);
+  }
+};
+
+// The tag is one line at up to this size. A name too long for that at
+// `TAG_MIN` is given the cover's whole width, above the barcode, and then
+// a second line.
+const TAG_MAX = 27;
+const TAG_MIN = 13;
+const TAG_TWO_LINE_MAX = 18;
+// Below this even two lines of a name with no space in it are cut in half.
+const TAG_BREAK_BELOW = 9;
+
+// A long name as two lines: at the space nearest its middle, or, with no
+// space to break at, down the middle.
+const splitTag = (tag: string, anywhere: boolean): string[] | null => {
+  const chars = [...tag];
+  const middle = chars.length / 2;
+  let best = -1;
+  chars.forEach((char, index) => {
+    if (char !== " ") return;
+    if (best < 0 || Math.abs(index - middle) < Math.abs(best - middle)) {
+      best = index;
+    }
+  });
+  if (best > 0) {
+    return [chars.slice(0, best).join(""), chars.slice(best + 1).join("")];
+  }
+  if (!anywhere || chars.length < 8) return null;
+  const half = Math.ceil(middle);
+  return [chars.slice(0, half).join(""), chars.slice(half).join("")];
+};
+
+// Where the name block goes: the tag's lines and size, the caption bars under
+// it, the y its bottom edge starts from and the y its strap sits at.
+type NameLayout = {
+  lines: string[];
+  size: number;
+  barLines: string[];
+  // Moved up clear of the barcode, across the cover's width.
+  wide: boolean;
+  bottom: number;
+  top: number;
+};
+
+const TAG_LEADING = 0.84;
+
+const layoutName = (
+  ctx: CanvasRenderingContext2D,
+  text: RecapCoverText,
+  barcodeTop: number,
+): NameLayout => {
+  const tag = text.tag.toUpperCase();
+  ctx.font = display(10);
+  const fit = (lines: string[], width: number, max: number) =>
+    Math.min(
+      max,
+      ...lines.map((line) => (10 * width) / ctx.measureText(line).width),
+    );
+  // Beside the barcode there is room for 56 units of name.
+  let lines = [tag];
+  let size = fit(lines, 56 * U, TAG_MAX);
+  // A long name moves up clear of the barcode and takes the cover's width
+  // (short of the vertical coverline, where there is one).
+  const wide = size < TAG_MIN;
+  if (wide) {
+    const width = (text.vertical ? 72 : 80) * U;
+    size = fit(lines, width, TAG_MAX);
+    if (size < TAG_MIN) {
+      const split = splitTag(tag, size < TAG_BREAK_BELOW);
+      if (split) {
+        lines = split;
+        size = fit(lines, width, TAG_TWO_LINE_MAX);
+      }
+    }
+  }
+  ctx.font = body(3.2);
+  const barLines = text.bars.flatMap((bar) => wrap(ctx, bar, 52 * U));
+  const bottom = wide ? barcodeTop - 2 * U : COVER_HEIGHT - 4 * U;
+  const tagBaseline = bottom - barLines.length * 6 * U - 2.4 * U;
+  // Where the top line's capitals end, then the strap above them.
+  const tagTop =
+    tagBaseline - (lines.length - 1) * size * TAG_LEADING * U - size * 0.74 * U;
+  return { lines, size, barLines, wide, bottom, top: tagTop - 7.4 * U };
+};
+
 // Draws the cover at COVER_WIDTH × COVER_HEIGHT. `time` (seconds since the
 // slide appeared) plays the layers in one after another; left out, the cover
 // is drawn finished, which is what the shared image is.
@@ -160,26 +282,40 @@ export const drawRecapCover = (
   ctx.fillText(text.masthead, 3 * U, 8 * U + mastSize * 0.74 * U);
   ctx.restore();
 
-  // The cover star stands over the masthead.
+  // The cover star stands over the masthead. The figure, not the file, is
+  // what is placed: renders come framed very differently from game to game,
+  // and a file set by its own edges can leave the character half off the
+  // cover. It is as tall as the space under the issue line allows, or as
+  // wide as the cover and a little more for a broad pose, centred right of
+  // the middle so the coverlines keep the left.
   if (assets.art) {
     const rise = entrance(time, 0.4, 0.7);
-    const height = 140 * U;
-    const width = (assets.art.width / assets.art.height) * height;
+    const figure = getArtBounds(assets.art);
+    const scale = Math.min(
+      (ART_HEIGHT * U) / figure.h,
+      (ART_WIDTH * U) / figure.w,
+    );
+    const left = ART_CENTRE * U - (figure.x + figure.w / 2) * scale;
+    const top = ART_TOP * U - figure.y * scale + (1 - rise) * 40 * U;
     ctx.save();
     ctx.globalAlpha = rise;
     ctx.drawImage(
       assets.art,
-      COVER_WIDTH - width + 35 * U,
-      22 * U + (1 - rise) * 40 * U,
-      width,
-      height,
+      left,
+      top,
+      assets.art.width * scale,
+      assets.art.height * scale,
     );
     ctx.restore();
   }
 
-  // Coverlines.
+  const barcodeTop = COVER_HEIGHT - 17 * U;
+  const name = layoutName(ctx, text, barcodeTop);
+
+  // Coverlines. One that a long name's block would cover is left out.
   let y = 39 * U;
   text.lines.forEach((line, index) => {
+    if (y + 18.5 * U > name.top) return;
     const slide = entrance(time, 0.9 + index * 0.13, 0.45);
     ctx.save();
     ctx.globalAlpha = slide;
@@ -199,29 +335,35 @@ export const drawRecapCover = (
     y += 21.5 * U;
   });
 
-  // Vertical coverline.
+  // Vertical coverline. A long one is set smaller, so it ends above the
+  // barcode.
   if (text.vertical) {
     const rise = entrance(time, 1.5, 0.5);
-    const size = 3.6 * U;
-    const step = size * 1.12;
-    const chars = [...text.vertical];
+    // A number of up to three digits shares one square, set across it.
+    const chars = text.vertical.match(/\d{1,3}|./gu) ?? [];
+    const restTop = 80 * U;
+    const room = barcodeTop - 2 * U - restTop - 5 * U;
+    const size = Math.min(3.6, room / (chars.length * 1.12 * U));
+    const step = size * 1.12 * U;
     const barWidth = 6.4 * U;
     const barHeight = chars.length * step + 5 * U;
     const x = COVER_WIDTH - 3 * U - barWidth;
-    const top = 80 * U + (1 - rise) * 7 * U;
+    const top = restTop + (1 - rise) * 7 * U;
     ctx.save();
     ctx.globalAlpha = rise;
     ctx.fillStyle = INK;
     ctx.fillRect(x, top, barWidth, barHeight);
-    ctx.font = body(3.6);
+    ctx.font = body(size);
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     chars.forEach((char, index) => {
-      ctx.fillText(
+      drawVerticalChar(
+        ctx,
         char,
         x + barWidth / 2,
         top + 2.5 * U + step * (index + 0.5),
+        size * U,
       );
     });
     ctx.restore();
@@ -232,32 +374,24 @@ export const drawRecapCover = (
   ctx.save();
   ctx.globalAlpha = nameIn;
   ctx.translate(0, (1 - nameIn) * 7 * U);
-  ctx.font = body(3.2);
-  const barLines = text.bars.flatMap((bar) => wrap(ctx, bar, 52 * U));
-  let bottom = COVER_HEIGHT - 4 * U;
-  [...barLines].reverse().forEach((line) => {
+  let bottom = name.bottom;
+  [...name.barLines].reverse().forEach((line) => {
     bottom -= 5.4 * U;
     drawBar(ctx, line, 4 * U, bottom);
     bottom -= 0.6 * U;
   });
-  ctx.font = display(10);
-  const tag = text.tag.toUpperCase();
-  const tagSize = Math.min(27, (10 * 56 * U) / ctx.measureText(tag).width);
-  ctx.font = display(tagSize);
+  ctx.font = display(name.size);
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  const tagBaseline = bottom - 2.4 * U;
-  ctx.fillStyle = INK;
-  ctx.fillText(tag, 4.9 * U, tagBaseline + 0.9 * U);
-  ctx.fillStyle = "#fff";
-  ctx.fillText(tag, 4 * U, tagBaseline);
-  drawBar(
-    ctx,
-    text.strap,
-    4 * U,
-    tagBaseline - tagSize * 0.74 * U - 7.4 * U,
-    YELLOW,
-  );
+  let tagBaseline = bottom - 2.4 * U;
+  [...name.lines].reverse().forEach((line) => {
+    ctx.fillStyle = INK;
+    ctx.fillText(line, 4.9 * U, tagBaseline + 0.9 * U);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(line, 4 * U, tagBaseline);
+    tagBaseline -= name.size * TAG_LEADING * U;
+  });
+  drawBar(ctx, text.strap, 4 * U, name.top, YELLOW);
   ctx.restore();
 
   // Player type sticker.
@@ -265,9 +399,12 @@ export const drawRecapCover = (
   if (stamp > 0) {
     const radius = 17 * U;
     ctx.save();
+    // A name across the whole cover pushes the sticker up above it.
     ctx.translate(
       COVER_WIDTH - (text.vertical ? 30 : 23) * U,
-      COVER_HEIGHT - 53 * U,
+      name.wide
+        ? Math.min(COVER_HEIGHT - 53 * U, name.top - 2 * U - radius)
+        : COVER_HEIGHT - 53 * U,
     );
     ctx.rotate((10 * Math.PI) / 180);
     ctx.scale(2.6 - 1.6 * stamp, 2.6 - 1.6 * stamp);
@@ -305,7 +442,7 @@ export const drawRecapCover = (
     const width = 23 * U;
     const height = 13 * U;
     const x = COVER_WIDTH - 4 * U - width;
-    const top = COVER_HEIGHT - 4 * U - height;
+    const top = barcodeTop;
     ctx.save();
     ctx.globalAlpha = code;
     ctx.fillStyle = "#fff";

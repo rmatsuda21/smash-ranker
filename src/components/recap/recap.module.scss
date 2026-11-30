@@ -648,6 +648,8 @@ $land: cubic-bezier(0.2, 1.3, 0.4, 1);
   place-items: center;
   font-weight: 800;
   font-size: 3cqw;
+  animation: pop 0.3s $spring both;
+  animation-delay: calc(1.75s + var(--w) * 30ms);
 }
 .trio {
   display: grid;
@@ -668,7 +670,7 @@ $land: cubic-bezier(0.2, 1.3, 0.4, 1);
 // ----- most played -----
 
 .main > p,
-.main > .mRec,
+.main .mRec,
 .main > .mMix,
 .main > .mDuo {
   position: relative;
@@ -704,20 +706,49 @@ $land: cubic-bezier(0.2, 1.3, 0.4, 1);
   white-space: nowrap;
   -webkit-text-stroke: 0.5cqw rgba(14, 13, 19, 0.16);
 }
-.art {
+// Between the name and the bottom block: the record, and the space the
+// main's figure is fitted to.
+.mStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+// From behind the name (`--nfs` is its size) down to just above the text
+// under the stage, with room for the art's shadow: the figure never reaches
+// that text, whatever its length.
+.artBox {
   position: absolute;
   z-index: 1;
-  right: -28cqw;
-  top: 29cqw;
-  height: 92cqw;
-  max-width: none;
+  left: 30cqw;
+  right: -9cqw;
+  top: calc(var(--nfs, 20cqw) * -0.6);
+  bottom: 4cqw;
+  container-type: size;
   pointer-events: none;
+}
+// Sized from where the figure is in the file (`--fx` to `--fh`, shares of
+// the file; `--ar`, its width over its height): as tall as the box, or as
+// wide as it and a fifth more for a broad pose, standing on the box's bottom
+// right corner. Units here are the box's own.
+.art {
+  --art-h: min(
+    calc(100cqh / var(--fh)),
+    calc(120cqw / (var(--fw) * var(--ar)))
+  );
+  position: absolute;
+  right: calc((var(--fx) + var(--fw) - 1) * var(--art-h) * var(--ar));
+  bottom: calc((var(--fy) + var(--fh) - 1) * var(--art-h));
+  height: var(--art-h);
+  width: calc(var(--art-h) * var(--ar));
+  max-width: none;
   animation: mArt 1s $settle both 1.2s;
 }
 // Every step lists the same two filters. With a different list at each end
 // (brightness on the way in, drop-shadow at rest) WebKit, which is every
 // browser on an iPhone, leaves the art at the flash's brightness.
-$art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
+// The shadow is white: the text under the art is ink, and an ink shadow
+// behind it made it hard to read.
+$art-shadow: drop-shadow(3.4cqw 3.4cqw 0 #fff);
 
 @keyframes mArt {
   0% {
@@ -745,7 +776,6 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
 // A narrow column down the left, so the character keeps the rest of the
 // slide to itself.
 .mRec {
-  align-self: flex-start;
   width: 31cqw;
   margin-top: 2cqw;
   padding: 3cqw 3.5cqw;
@@ -917,17 +947,38 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
 
 // ----- record -----
 
+// The win rate leads; the count it comes from sits beside it.
+.recTop {
+  display: flex;
+  align-items: flex-end;
+  gap: 4cqw;
+  margin: 3cqw 0 0 -1cqw;
+}
+.recPct {
+  flex: none;
+  font-size: 34cqw;
+
+  small {
+    font-size: 0.5em;
+  }
+}
+.recPctLabel {
+  font-weight: 800;
+  font-size: 4.4cqw;
+  line-height: 1.2;
+}
 .score {
   display: flex;
   align-items: baseline;
-  gap: 2cqw;
-  margin: 4cqw 0 0 -1cqw;
-  font-size: 24cqw;
+  gap: 1cqw;
+  margin: 1.6cqw 0 1cqw;
+  font-size: var(--fs, 11cqw);
+  white-space: nowrap;
 
   small {
     align-self: flex-end;
-    margin: 0 0 0.25em -0.1em;
-    font-size: 0.3em;
+    margin: 0 0 0.12em -0.05em;
+    font-size: 0.42em;
   }
 }
 .scoreWin {
@@ -935,11 +986,12 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
 }
 .scoreDash {
   color: $mute;
-  font-size: 0.5em;
+  font-size: 0.6em;
 }
 .tug {
-  height: 5cqw;
-  margin-top: 4cqw;
+  flex: none;
+  height: 3.4cqw;
+  margin-top: 3cqw;
   border-radius: 9px;
   background: $ink3;
   overflow: hidden;
@@ -952,42 +1004,118 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
     animation: grow 1.1s $settle both 0.5s;
   }
 }
-.pct {
-  display: flex;
-  align-items: baseline;
-  gap: 3cqw;
-  margin-top: 3cqw;
+.recLabel {
+  margin-top: 4.5cqw !important;
+  color: $mute;
+  font-weight: 800;
+  font-size: 3.3cqw;
+}
+.recNote {
+  margin-top: 1.6cqw !important;
+  font-size: 3.5cqw;
+  line-height: 1.35;
+}
+// One tick a set, filled in the order they were played.
+.mosaic {
+  --cell: calc(88cqw / var(--cols));
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: calc(var(--cell) * 0.16);
+  margin-top: 1.8cqw;
 
-  .disp {
-    display: inline-block;
-    font-size: 22cqw;
-
-    small {
-      font-size: 0.5em;
-    }
+  i {
+    aspect-ratio: 1;
+    border-radius: calc(var(--cell) * 0.2);
+    background: $ink3;
+    animation: tick 0.25s $spring both;
+    animation-delay: calc(0.8s + var(--d) * 1.5s);
   }
 }
+.tickWin {
+  background: $pink !important;
+}
+.tickRun {
+  background: $yellow !important;
+  // Once the block is full, the streak is picked out.
+  animation:
+    tick 0.25s $spring both calc(0.8s + var(--d) * 1.5s),
+    tickRun 0.7s ease-out 2.5s !important;
+}
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes tickRun {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.9);
+  }
+  40% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 1.6cqw rgba(255, 214, 10, 0);
+  }
+}
+// Takes whatever height the screen has left, so a tall phone gets a taller
+// chart and not a gap.
 .months {
+  flex: 6 1 14cqw;
+  min-height: 12cqw;
+  max-height: 46cqw;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: end;
   gap: 1.4cqw;
-  height: 22cqw;
-  margin: 6cqw 0 1.5cqw;
+  margin: 5cqw 0 1.2cqw;
+  // The halfway line.
+  background: linear-gradient(rgba(255, 255, 255, 0.16) 0 0) 0 50% / 100% 0.3cqw
+    no-repeat;
 
   i {
+    position: relative;
     height: var(--h);
+    min-height: 0.8cqw;
     border-radius: 1.2cqw 1.2cqw 0 0;
     background: $ink3;
     transform-origin: bottom;
     animation: growY 0.5s $settle both;
     animation-delay: calc(1.3s + var(--w) * 45ms);
   }
+  em {
+    position: absolute;
+    left: -1cqw;
+    right: -1cqw;
+    bottom: 100%;
+    padding-bottom: 0.5cqw;
+    color: $mute;
+    font-style: normal;
+    font-weight: 800;
+    font-size: 2.7cqw;
+    line-height: 1;
+    text-align: center;
+  }
 }
 .monthTop {
   background: $yellow !important;
+
+  em {
+    color: $yellow;
+  }
+}
+.monthNone {
+  opacity: 0.5;
 }
 .mlab {
+  flex: none;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 1.4cqw;
@@ -996,39 +1124,40 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   text-align: center;
 }
 .tiles {
+  flex: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3cqw;
+  grid-template-columns: repeat(var(--n, 2), 1fr);
+  gap: 2.4cqw;
+  margin-top: 4cqw;
 }
 .tile {
-  padding: 4cqw;
-  border-radius: 4cqw;
+  padding: 3.4cqw 3.4cqw 3cqw;
+  border-radius: 3.4cqw;
   background: $ink2;
 
   .disp {
-    font-size: var(--fs, 13cqw);
+    font-size: var(--fs, 11cqw);
     white-space: nowrap;
   }
   p:not(.disp) {
-    margin-top: 1cqw;
     color: $mute;
-    font-size: 3.5cqw;
+    font-size: 3.1cqw;
     line-height: 1.3;
   }
 }
-.pips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1cqw;
-  margin-top: 2.4cqw;
+.tileBar {
+  height: 1.4cqw;
+  margin: 2cqw 0 1.8cqw;
+  border-radius: 9px;
+  background: $ink3;
+  overflow: hidden;
 
-  i {
-    width: 2.6cqw;
-    height: 2.6cqw;
-    border-radius: 50%;
-    background: $yellow;
-    animation: pop 0.3s $spring both;
-    animation-delay: calc(1s + var(--w) * 40ms);
+  b {
+    display: block;
+    height: 100%;
+    background: $pink;
+    transform-origin: left;
+    animation: grow 0.8s $settle both 3s;
   }
 }
 
@@ -1046,7 +1175,7 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   display: flex;
   align-items: flex-start;
   margin: 0 0 0 -2cqw;
-  font-size: 54cqw;
+  font-size: 44cqw;
   animation: slam 0.5s $land both 0.25s;
 
   sup {
@@ -1056,10 +1185,19 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   }
 }
 .where {
+  min-width: 0;
   padding-bottom: 3cqw;
   font-weight: 800;
   font-size: 4.4cqw;
   line-height: 1.25;
+}
+.whereName {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 .shards {
   position: absolute;
@@ -1087,58 +1225,346 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
     transform: rotate(var(--a)) translateY(calc(var(--r) * -1cqw)) scaleY(0.3);
   }
 }
-.runList {
-  flex: none;
-  display: grid;
-  gap: 1cqw;
-  margin-top: 4cqw;
-}
-.rw {
-  display: grid;
-  grid-template-columns: 5cqw 1fr auto 8cqw;
-  align-items: center;
-  gap: 2cqw;
-  padding: 1.3cqw 2.4cqw 1.3cqw 1.3cqw;
-  border-radius: 1.6cqw;
-  background: rgba(255, 255, 255, 0.2);
-  font-weight: 700;
-  font-size: 3.3cqw;
-  animation: inL 0.35s $settle both;
-  animation-delay: calc(1s + var(--w) * 80ms);
+// The run itself, drawn like the tournament recap's path: a line down a
+// winners and a losers lane, a marker per set, the set beside it. The line
+// is wiped in a step at a time (`--at` is when it reaches each set), and an
+// upset goes off as it gets there.
+$rail-w: 14cqw;
+$run-row: 8.6cqw;
 
-  .av {
-    font-size: 4.6cqw;
-  }
-}
-.rwLoss {
+.runCard {
+  position: relative;
+  // As tall as its rows want, a little more where the screen has room, and
+  // squeezed where it does not: the rows share whatever height it gets.
+  flex: 100 1 calc(var(--n) * #{$run-row} + 8cqw);
+  max-height: calc(var(--n) * 11cqw + 8cqw);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 3cqw;
+  padding: 1.6cqw 3cqw 2.4cqw 0;
+  border-radius: 4cqw;
   background: $ink;
+  color: $paper;
+  overflow: hidden;
+  animation: rise 0.5s $settle both 0.9s;
+}
+.runShake {
+  animation:
+    rise 0.5s $settle both 0.9s,
+    shake 0.38s linear var(--at);
+}
+.runFlash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: $yellow;
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 0.4s ease-out forwards var(--at);
+}
+.runLanes {
+  position: relative;
+  flex: none;
+  height: 4cqw;
 
-  .res {
-    background: $pink;
-    color: #fff;
+  span {
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+    color: $mute;
+    font: 900 3cqw/4cqw var(--rc-display);
   }
 }
-.res {
+.runPath {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.runRail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: $rail-w;
+}
+.runSeg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: $pink;
+  clip-path: inset(0 0 100% 0);
+  animation: runDraw 0.36s linear forwards var(--at);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.8cqw;
+    vector-effect: non-scaling-stroke;
+  }
+}
+.runSegL {
+  color: $mute;
+}
+@keyframes runDraw {
+  to {
+    clip-path: inset(0);
+  }
+}
+.runCap {
+  position: absolute;
+  width: 0.8cqw;
+  background: $mute;
+  translate: -50% 0;
+  transform-origin: top;
+  animation: growY 0.2s linear both var(--at);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 3.6cqw;
+    height: 0.8cqw;
+    background: $mute;
+    translate: -50% 0;
+  }
+}
+.runNode {
+  position: absolute;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 5cqw;
-  height: 5cqw;
-  border-radius: 1.2cqw;
-  background: #fff;
-  color: $pink;
-  font-weight: 800;
-  font-size: 3cqw;
+  width: 6.4cqw;
+  height: 6.4cqw;
+  margin: -3.2cqw 0 0 -3.2cqw;
+  border: 0.6cqw solid $pink;
+  border-radius: 50%;
+  background: $ink;
+  animation: pop 0.3s $spring both var(--at);
+
+  img {
+    width: 4.2cqw;
+    height: 4.2cqw;
+    object-fit: contain;
+  }
+  // The burst of an upset: a ring and a ring of sparks.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.6cqw;
+    border: 0.6cqw solid $yellow;
+    border-radius: 50%;
+    opacity: 0;
+  }
+  i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.8cqw;
+    height: 2.4cqw;
+    margin: -1.2cqw 0 0 -0.4cqw;
+    border-radius: 9px;
+    background: $yellow;
+    opacity: 0;
+    animation: runSpark 0.6s cubic-bezier(0.1, 0.7, 0.3, 1) forwards var(--at);
+  }
 }
-.who {
+.runNodeLoss {
+  border-color: $mute;
+
+  img {
+    filter: grayscale(0.85);
+    opacity: 0.7;
+  }
+}
+.runNodeLit {
+  border-color: $yellow;
+
+  &::after {
+    animation: runRing 0.7s ease-out forwards var(--at);
+  }
+}
+@keyframes runRing {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+@keyframes runSpark {
+  from {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(-3cqw) scaleY(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-9cqw) scaleY(0.3);
+  }
+}
+.runRow {
+  position: absolute;
+  left: $rail-w;
+  right: 0;
   display: flex;
   align-items: center;
-  gap: 1.6cqw;
-  font-weight: 800;
+  gap: 2cqw;
+  border-top: 0.25cqw solid rgba(255, 255, 255, 0.09);
+  font-size: 3.5cqw;
+  animation: runRow 0.3s $settle both var(--at);
+
+  .av {
+    font-size: 5cqw;
+  }
 }
-.sc {
-  font-weight: 800;
+@keyframes runRow {
+  from {
+    opacity: 0;
+    transform: translateX(-3cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.runRowLoss {
+  color: $mute;
+}
+// An upset's row is lit from the right, as the tournament recap does it.
+.runRowUpset::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3cqw 0 0;
+  background: linear-gradient(90deg, transparent 20%, var(--lit, $pink));
+  opacity: 0.22;
+  transform-origin: right;
+  animation: grow 0.45s $settle both var(--at);
+}
+.runRow_major,
+.runRow_legendary {
+  --lit: #{$yellow};
+}
+.runRound {
+  flex: none;
+  width: 8.4cqw;
+  color: $mute;
+  font: 900 3.6cqw/1 var(--rc-display);
+  letter-spacing: 0.03em;
+}
+.runWho {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+
+  b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.runScore {
+  position: relative;
+  flex: none;
+  display: grid;
+  // A two-digit count (the early rounds' row) widens its own cell.
+  grid-template-columns: minmax(3.4cqw, auto) 2.6cqw minmax(3.4cqw, auto);
+  justify-items: center;
+  font: 900 5.4cqw/1 var(--rc-display);
   font-variant-numeric: tabular-nums;
-  text-align: right;
+
+  i {
+    font-style: normal;
+  }
+}
+// "UF" and the number in two cells. It fills in as the upset grows: outline,
+// half filled, solid, then gold.
+.ufBadge {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 4.6cqw;
+  overflow: hidden;
+  border: 0.3cqw solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.8cqw;
+  font-family: var(--rc-display);
+  font-weight: 900;
+  line-height: 1;
+  transform: skewX(-10deg);
+  animation: ufSlam 0.4s $land both var(--at);
+
+  i,
+  b {
+    display: grid;
+    place-items: center;
+    font-style: normal;
+  }
+  i {
+    padding: 0 0.9cqw;
+    color: $mute;
+    font-size: 2.4cqw;
+    letter-spacing: 0.06em;
+  }
+  b {
+    min-width: 3.6cqw;
+    padding: 0 0.9cqw 0 0.6cqw;
+    font-size: 3.8cqw;
+  }
+}
+.uf_notable {
+  border-color: $pink;
+
+  i {
+    background: $pink;
+    color: $ink;
+  }
+  b {
+    color: $pink;
+  }
+}
+.uf_major {
+  border-color: $pink;
+  background: $pink;
+  color: $ink;
+
+  i {
+    color: $ink;
+  }
+}
+.uf_legendary {
+  border-color: $yellow;
+  background: $yellow;
+  color: $ink;
+  box-shadow: 0 0 2.4cqw rgba(255, 214, 10, 0.6);
+
+  i {
+    color: $ink;
+  }
+}
+@keyframes ufSlam {
+  0% {
+    opacity: 0;
+    transform: skewX(-10deg) scale(3) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: skewX(-10deg) scale(1) rotate(0);
+  }
 }
 .tally {
   display: grid;
@@ -1177,9 +1603,17 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
     gap: 2cqw;
     font-weight: 800;
     font-size: 3.8cqw;
+
+    // A long name is cut, not wrapped over the number under it.
+    span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
   .disp {
-    font-size: 34cqw;
+    font-size: var(--fs, 34cqw);
   }
   .av {
     font-size: 7cqw;
@@ -1281,6 +1715,59 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   transform: rotate(-6deg);
   animation: pop 0.4s $spring both 2.1s;
 }
+// The tournament the biggest upset happened at: its icon, its name over
+// where and when, and the score.
+.upEvent {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin-top: 3cqw;
+  padding: 2.6cqw 4cqw 2.6cqw 2.6cqw;
+  border-radius: 3.4cqw;
+  background: $ink;
+  color: $paper;
+
+  .ti {
+    font-size: 13cqw;
+    box-shadow: none;
+  }
+  div {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.6cqw;
+    line-height: 1.25;
+  }
+  // Two lines for a long name, then it is cut.
+  b {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 4cqw;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  span {
+    overflow: hidden;
+    color: $green;
+    font-weight: 700;
+    font-size: 3.2cqw;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .disp {
+    flex: none;
+    font-size: 11cqw;
+    white-space: nowrap;
+  }
+}
+.upLine {
+  margin-top: 2cqw !important;
+  font-weight: 700;
+  font-size: 3.6cqw;
+}
 .sub {
   margin-top: 4cqw !important;
   font-weight: 800;
@@ -1289,6 +1776,7 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
 .ups {
   flex: none;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.4cqw;
   margin-top: 2cqw;
 }
@@ -1308,7 +1796,17 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   }
   div {
     flex: 1;
+    min-width: 0;
     line-height: 1.3;
+  }
+  b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  br {
+    display: none;
   }
 }
 .upBadge {
@@ -1323,16 +1821,18 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   gap: 1cqw;
   margin: 3cqw 0;
 
+  // Every dot comes in in order, so the empty ones follow the filled ones
+  // and are not sitting there from the start.
   i {
     aspect-ratio: 1;
     border: 0.5cqw solid $ink;
     border-radius: 50%;
+    animation: pop 0.25s both;
+    animation-delay: calc(1.6s + var(--w) * 30ms);
   }
 }
 .beatFull {
   background: $ink;
-  animation: pop 0.25s both;
-  animation-delay: calc(1.6s + var(--w) * 30ms);
 }
 
 // ----- rival -----
@@ -1395,9 +1895,19 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
     justify-content: flex-end;
   }
 }
+// Two lines at most: a name that is still too long is cut at the second.
 .rvTag {
+  display: -webkit-box;
+  overflow: hidden;
+  // Room under the last line: the clip would otherwise shave the bottom of
+  // Japanese glyphs, which sit lower than the display face's capitals.
+  padding-bottom: 0.12em;
   font-size: var(--fs, 12cqw);
   line-height: 0.95;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 .rvWins {
   display: flex;
@@ -1455,12 +1965,14 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
 }
 .others {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2cqw;
 
   > div {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 3cqw;
     padding: 2.6cqw 4cqw;
     border-radius: 3cqw;
     background: rgba(14, 13, 19, 0.9);
@@ -1470,6 +1982,586 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   .who {
     font-size: 3.5cqw;
   }
+  // The record keeps its width; a long name gives way.
+  > div > span:last-child {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+// A picture and a name on one line.
+.who {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  min-width: 0;
+  font-weight: 800;
+
+  b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+// The other opponents' lines, on an ink ground.
+.othersInk > div {
+  background: $ink2;
+}
+
+// ----- rival: tale of the tape -----
+
+.tpHead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2cqw;
+  margin-top: 4cqw;
+}
+.tpSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
+  min-width: 0;
+  text-align: center;
+
+  .av {
+    font-size: 25cqw;
+    box-shadow: 0 0 0 1.2cqw var(--c);
+  }
+  .rvTag {
+    max-width: 100%;
+  }
+}
+.tpYou {
+  --c: #{$blue};
+  animation: tpInL 0.5s $settle both 0.15s;
+}
+.tpThem {
+  --c: #{$pink};
+  animation: tpInR 0.5s $settle both 0.15s;
+}
+@keyframes tpInL {
+  from {
+    opacity: 0;
+    transform: translateX(-40cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tpInR {
+  from {
+    opacity: 0;
+    transform: translateX(40cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tpVs {
+  padding: 0 1cqw;
+  color: $yellow;
+  font-size: 14cqw;
+  rotate: -7deg;
+  animation: slam 0.45s $land both 0.55s;
+}
+.tpScore {
+  display: grid;
+  grid-template-columns: 1fr 24cqw 1fr;
+  align-items: stretch;
+  margin-top: 4cqw;
+  animation: rise 0.5s $settle both 0.8s;
+
+  .disp {
+    padding: 2cqw 0 3cqw;
+    font-size: 26cqw;
+    text-align: center;
+  }
+}
+.tpNumYou {
+  border-radius: 3cqw 0 0 3cqw;
+  background: $blue;
+}
+.tpNumThem {
+  border-radius: 0 3cqw 3cqw 0;
+  background: $pink;
+}
+.tpScoreLabel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1cqw;
+  padding: 0 1.6cqw;
+  background: $ink2;
+  text-align: center;
+  line-height: 1.2;
+
+  b {
+    font-size: 3.6cqw;
+  }
+  span {
+    color: $yellow;
+    font-weight: 800;
+    font-size: 2.9cqw;
+  }
+}
+.tpRows {
+  display: grid;
+  gap: 2.2cqw;
+  margin-top: 4cqw;
+}
+.tpRow {
+  display: grid;
+  grid-template-columns: 11cqw 1fr 11cqw;
+  align-items: center;
+  gap: 1cqw;
+  animation: rise 0.4s $settle both;
+  animation-delay: calc(1.2s + var(--w) * 120ms);
+
+  > b {
+    font: 900 8cqw/0.9 var(--rc-display);
+    text-align: center;
+  }
+  span {
+    display: block;
+    margin-bottom: 1cqw;
+    color: $mute;
+    font-weight: 800;
+    font-size: 3.1cqw;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+.tpAhead {
+  color: $yellow;
+}
+// Two bars back to back, growing out from the middle.
+.tpBars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6cqw;
+  height: 2.6cqw;
+
+  i {
+    width: calc(var(--s) * 100%);
+    min-width: 0.8cqw;
+    animation: grow 0.7s $settle both;
+    animation-delay: calc(1.4s + var(--w) * 120ms);
+  }
+  i:first-child {
+    justify-self: end;
+    border-radius: 9px 0 0 9px;
+    background: $blue;
+    transform-origin: right;
+  }
+  i:last-child {
+    border-radius: 0 9px 9px 0;
+    background: $pink;
+    transform-origin: left;
+  }
+}
+// The latest sets, newest first. It takes the height the screen has left, up
+// to all of its rows; a row that does not fit wraps into a second column,
+// which is cut off, so no row is ever shown in part.
+.tpBouts {
+  flex: 1000 1 0;
+  min-height: 5.8cqw;
+  max-height: calc(var(--n) * 5.8cqw);
+  display: flex;
+  flex-flow: column wrap;
+  column-gap: 20cqw;
+  margin-top: 1.6cqw;
+  overflow: hidden;
+}
+.tpBout {
+  width: 100%;
+  height: 5.8cqw;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font-size: 3.3cqw;
+  animation: rise 0.4s $settle both;
+  animation-delay: calc(2s + var(--w) * 90ms);
+
+  // Two cells of fixed width, each centred both ways.
+  b {
+    flex: none;
+    display: grid;
+    grid-template-columns: 5cqw 8.4cqw;
+    align-items: center;
+    justify-items: center;
+    width: 14.6cqw;
+    height: 4.8cqw;
+    padding: 0 0.6cqw;
+    border-radius: 1.2cqw;
+    background: $pink;
+    font: 900 4cqw/1 var(--rc-display);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  i,
+  em {
+    display: block;
+    font-style: normal;
+    line-height: 1;
+  }
+  > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  small {
+    flex: none;
+    color: $mute;
+    font-size: 2.8cqw;
+  }
+}
+.tpBoutWon b {
+  background: $blue;
+}
+
+// ----- rival: momentum -----
+
+.moBoard {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4cqw;
+  overflow: hidden;
+  border-radius: 4cqw;
+
+  // The tag across the top, then the picture and the count.
+  > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.6cqw 2cqw;
+    min-width: 0;
+    padding: 3cqw 3.4cqw;
+  }
+  .av {
+    font-size: 12cqw;
+  }
+  .rvTag {
+    display: block;
+    grid-column: 1 / -1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .disp:not(.rvTag) {
+    font-size: 21cqw;
+    text-align: right;
+  }
+}
+.moYou {
+  background: $blue;
+  animation: fromL 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both 0.1s;
+}
+.moThem {
+  background: $pink;
+  grid-template-columns: 1fr auto !important;
+  text-align: right;
+
+  .disp:not(.rvTag) {
+    text-align: left;
+  }
+  animation: fromR 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both 0.1s;
+}
+// Its proportions are the drawing's (100 by 62), so nothing is stretched.
+.moChart {
+  position: relative;
+  flex: none;
+  aspect-ratio: 100 / 62;
+  margin: 2cqw 0 6cqw;
+  border-radius: 3cqw;
+  background: linear-gradient(
+    rgba(39, 64, 255, 0.34) 0 50%,
+    rgba(233, 61, 130, 0.26) 50% 100%
+  );
+  animation: rise 0.5s $settle both 0.6s;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+.moAxis {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 0.4;
+  stroke-dasharray: 1.4 1.4;
+}
+.moLine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: moDraw var(--draw) linear forwards 1s;
+}
+@keyframes moDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.moUp,
+.moDown {
+  position: absolute;
+  left: 2.4cqw;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 800;
+  font-size: 2.8cqw;
+}
+.moUp {
+  top: 1.6cqw;
+}
+.moDown {
+  bottom: 1.6cqw;
+}
+.moDot {
+  position: absolute;
+  z-index: 1;
+  width: 4cqw;
+  height: 4cqw;
+  margin: -2cqw 0 0 -2cqw;
+  border: 0.7cqw solid #fff;
+  border-radius: 50%;
+  background: $pink;
+  animation: pop 0.3s $spring both var(--at);
+
+  b {
+    position: absolute;
+    left: 50%;
+    top: 135%;
+    translate: -50% 0;
+    font-size: 2.7cqw;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+.moDotWon {
+  background: $blue;
+
+  b {
+    top: auto;
+    bottom: 135%;
+  }
+}
+.moMonths {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+
+  span {
+    position: absolute;
+    top: 1.2cqw;
+    translate: -50% 0;
+    color: $mute;
+    font-size: 2.7cqw;
+    white-space: nowrap;
+  }
+}
+.moVerdict {
+  color: $yellow;
+  font-size: 13cqw;
+  line-height: 0.9;
+  text-wrap: balance;
+  transform-origin: left center;
+  animation: slam 0.45s $land both var(--at);
+}
+
+// ----- rival: fight card -----
+
+.fc {
+  background: $ink;
+  color: $paper;
+}
+// The bill itself: paper, printed a little off square.
+.fcSheet {
+  position: relative;
+  flex: none;
+  margin: 3cqw -1cqw 14cqw;
+  padding: 3.4cqw 4cqw 7cqw;
+  border-radius: 1cqw;
+  background:
+    radial-gradient(rgba(14, 13, 19, 0.08) 0.26cqw, transparent 0.32cqw) 0 0 /
+      1.7cqw 1.7cqw,
+    $paper;
+  box-shadow: 1.6cqw 1.6cqw 0 $pink;
+  color: $ink;
+  rotate: -1.2deg;
+  animation: fcDrop 0.5s $land both 0.1s;
+}
+@keyframes fcDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-30cqw) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fcTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding-bottom: 1.6cqw;
+  border-bottom: 0.6cqw solid $ink;
+  font-weight: 800;
+  font-size: 2.9cqw;
+  line-height: 1.3;
+  text-align: center;
+}
+.fcName {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+
+  .av {
+    font-size: 15cqw;
+    box-shadow: 0 0 0 0.8cqw currentColor;
+  }
+  .rvTag {
+    min-width: 0;
+    line-height: 0.86;
+  }
+}
+.fcYou {
+  margin-top: 3cqw;
+  color: $blue;
+  animation: inL 0.45s $settle both 0.5s;
+}
+.fcThem {
+  color: $pink;
+  text-align: right;
+  animation: fcInR 0.45s $settle both 0.8s;
+}
+@keyframes fcInR {
+  from {
+    opacity: 0;
+    transform: translateX(30%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fcBand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6cqw;
+  margin: 2.4cqw -4cqw;
+  padding: 0.6cqw 0 1.8cqw;
+  background: $ink;
+  color: $paper;
+  animation: grow 0.4s $settle both 0.65s;
+
+  span {
+    font-size: 16cqw;
+  }
+  b {
+    color: $yellow;
+    font-size: 9cqw;
+  }
+}
+.fcRule {
+  margin-top: 3.4cqw !important;
+  padding: 0.8cqw 0;
+  border-top: 0.4cqw solid $ink;
+  border-bottom: 0.4cqw solid $ink;
+  font-weight: 800;
+  font-size: 3cqw;
+  text-align: center;
+}
+.fcBouts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5cqw;
+  margin-top: 2cqw;
+}
+.fcBout {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 1.6cqw;
+  font-size: 3.3cqw;
+  animation: inL 0.3s $settle both;
+  animation-delay: calc(1.3s + var(--w) * 110ms);
+
+  // The dotted leader between a bout and its result.
+  i {
+    flex: 1;
+    min-width: 3cqw;
+    border-bottom: 0.5cqw dotted rgba(14, 13, 19, 0.4);
+    translate: 0 -0.7cqw;
+  }
+}
+.fcNo {
+  flex: none;
+  width: 4.4cqw;
+  color: rgba(14, 13, 19, 0.45);
+  font: 900 4.4cqw/1 var(--rc-display);
+}
+.fcWhere {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 1.4cqw;
+
+  b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  small {
+    flex: none;
+    font-size: 2.7cqw;
+    opacity: 0.65;
+  }
+}
+.fcResult {
+  flex: none;
+  color: $pink;
+  font: 900 4.8cqw/1 var(--rc-display);
+  white-space: nowrap;
+}
+.fcBoutWon .fcResult {
+  color: $blue;
+}
+// Hangs off the bill's bottom edge, clear of the card.
+.fcStamp {
+  position: absolute;
+  right: 2cqw;
+  bottom: -11cqw;
+  max-width: 76cqw;
+  padding: 0.8cqw 3cqw 1.6cqw;
+  border: 1cqw solid currentColor;
+  border-radius: 1.6cqw;
+  background: $paper;
+  color: $blue;
+  font-size: 8cqw;
+  line-height: 0.9;
+  rotate: -7deg;
+  animation: slam 0.4s $land both 2.3s;
+}
+.fcStampThem {
+  color: $pink;
 }
 
 // ----- on the road -----
@@ -1503,8 +2595,10 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   .roadFoot {
     display: none;
   }
+  // Room for the tallest city card, so picking a city never resizes the
+  // globe.
   .globeWrap {
-    margin: 8cqw -6cqw 22cqw;
+    margin: 8cqw -6cqw 31cqw;
   }
 }
 .split {
@@ -1569,15 +2663,50 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
   left: 6cqw;
   right: 6cqw;
   bottom: 6cqw;
-  min-height: 16cqw;
-  padding: 3.5cqw 4cqw;
+  padding: 3cqw 4cqw;
   border-radius: 4cqw;
   background: $ink2;
   font-size: 3.6cqw;
-  line-height: 1.5;
-
+  line-height: 1.4;
+}
+.cityHead {
   b {
-    font-size: 4.8cqw;
+    display: block;
+    overflow: hidden;
+    font-size: 4.6cqw;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  span {
+    color: $mute;
+    font-size: 3.2cqw;
+  }
+}
+.cityEvents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6cqw;
+  margin: 1.6cqw 0 0;
+  padding: 1.6cqw 0 0;
+  border-top: 0.3cqw solid $ink3;
+  list-style: none;
+  font-size: 3.2cqw;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 3cqw;
+  }
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  b {
+    flex: none;
+    color: $yellow;
   }
 }
 .exploreBtn:focus-visible,
@@ -1712,28 +2841,66 @@ $art-shadow: drop-shadow(2.4cqw 2.4cqw 0 #0e0d13);
     background-position: 85% 70%;
   }
 }
+// Every type as a small card: tap one to turn the big card over to it.
 .minis {
   flex: none;
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   gap: 1.2cqw;
   width: 100%;
-  margin-top: 4cqw;
+  margin-top: 3cqw;
 
-  i {
+  button {
+    position: relative;
     aspect-ratio: 1;
     padding: 0.8cqw;
+    border: 0;
     border-radius: 1.6cqw;
     background: var(--bg);
     box-shadow: 0 0 0 0.3cqw rgba(255, 255, 255, 0.35);
-    opacity: 0.5;
+    opacity: 0.6;
+    cursor: pointer;
+    transition:
+      opacity 0.2s,
+      translate 0.2s;
     animation: popS 0.3s $spring both;
     animation-delay: calc(1.9s + var(--w) * 50ms);
+
+    // A taller target than the card itself.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -2.4cqw -0.6cqw;
+    }
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
   }
 }
 .miniMe {
   box-shadow: 0 0 0 0.7cqw #fff !important;
   opacity: 1 !important;
+}
+.miniOn {
+  opacity: 1 !important;
+  translate: 0 -1.4cqw;
+}
+.typeHint {
+  margin-top: 2.6cqw !important;
+  font-weight: 700;
+  font-size: 3.2cqw;
+  opacity: 0.85;
+}
+.typeMine {
+  padding: 0 2cqw;
+  border-radius: 9cqw;
+  background: var(--fg);
+  color: var(--bg);
+}
+// A card the viewer turned to: over at once, with no wait.
+.cardSwap {
+  animation: flip 0.6s cubic-bezier(0.3, 0.9, 0.3, 1) both;
 }
 
 // ----- share cover -----

@@ -10,7 +10,23 @@ export type RecapGlobeGeo = {
   graticule: GeoPermissibleObjects;
 };
 
+// The coastline and borders in finer detail, for a globe zoomed in on a city.
+export type RecapGlobeDetail = Pick<RecapGlobeGeo, "land" | "borders">;
+
+const shapesOf = (
+  topojson: typeof import("topojson-client"),
+  world: Topology,
+): RecapGlobeDetail => ({
+  land: topojson.feature(world, world.objects.land),
+  borders: topojson.mesh(
+    world,
+    world.objects.countries as GeometryCollection,
+    (a, b) => a !== b,
+  ),
+});
+
 let pending: Promise<RecapGlobeGeo> | null = null;
+let pendingDetail: Promise<RecapGlobeDetail> | null = null;
 
 // The map libraries and the world's outline are three chunks of their own
 // (about 150 KB), fetched the first time this is called and never before: the
@@ -23,16 +39,10 @@ export const loadRecapGlobe = (): Promise<RecapGlobeGeo> => {
     import("world-atlas/countries-110m.json"),
   ])
     .then(([d3, topojson, atlas]) => {
-      const world = atlas.default as unknown as Topology;
       return {
         d3,
         graticule: d3.geoGraticule10(),
-        land: topojson.feature(world, world.objects.land),
-        borders: topojson.mesh(
-          world,
-          world.objects.countries as GeometryCollection,
-          (a, b) => a !== b,
-        ),
+        ...shapesOf(topojson, atlas.default as unknown as Topology),
       };
     })
     .catch((err: unknown) => {
@@ -41,4 +51,22 @@ export const loadRecapGlobe = (): Promise<RecapGlobeGeo> => {
       throw err;
     });
   return pending;
+};
+
+// The same world at five times the detail (about 240 KB more), fetched only
+// when someone exploring the globe zooms in far enough for the coarse
+// outline to show its corners.
+export const loadRecapGlobeDetail = (): Promise<RecapGlobeDetail> => {
+  pendingDetail ??= Promise.all([
+    import("topojson-client"),
+    import("world-atlas/countries-50m.json"),
+  ])
+    .then(([topojson, atlas]) =>
+      shapesOf(topojson, atlas.default as unknown as Topology),
+    )
+    .catch((err: unknown) => {
+      pendingDetail = null;
+      throw err;
+    });
+  return pendingDetail;
 };
