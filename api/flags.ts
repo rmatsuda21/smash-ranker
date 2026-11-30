@@ -5,6 +5,7 @@ import { Reason, createClient } from "@vercel/flags-core";
 
 import { respondClientError } from "./_lib/errors.js";
 import { assertSameOrigin } from "./_lib/origin.js";
+import { bearerToken, fetchStartggUserId } from "./_lib/startggUser.js";
 import { captureFnException, withLogging } from "./_lib/withLogging.js";
 
 // Catalogue of flags exposed to the client. Add new keys here.
@@ -85,11 +86,33 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
     throw err;
   }
 
-  // Cache briefly at the edge so every page nav doesn't hammer the function,
-  // but stay responsive to dashboard toggles.
+  // Someone logged in with start.gg sends their access token, and the flags
+  // are evaluated for them: the dashboard can then turn a flag on for chosen
+  // start.gg user ids (its "Users" row matches `user.id`). The id is the one
+  // start.gg gives for the token, never one the browser names.
+  const token = bearerToken(req.headers.authorization);
+  let userId: string | null = null;
+  if (token) {
+    try {
+      userId = await fetchStartggUserId(token);
+    } catch (err) {
+      // start.gg could not be asked: they get what everyone gets, and the
+      // answer is not kept, so the next request asks again.
+      console.warn("[flags] could not verify the start.gg token", err);
+      reportFallback("user_lookup", err);
+    }
+  }
+  const entities = userId ? { user: { id: userId } } : undefined;
+
+  // Cache briefly so every page nav doesn't hammer the function, but stay
+  // responsive to dashboard toggles. An answer for one person stays in their
+  // own browser: at the edge it would be served to everyone.
+  res.setHeader("Vary", "Authorization");
   res.setHeader(
     "Cache-Control",
-    "public, max-age=60, stale-while-revalidate=300",
+    token
+      ? "private, max-age=60"
+      : "public, max-age=60, stale-while-revalidate=300",
   );
 
   const debug = req.query.debug === "1";
@@ -128,7 +151,7 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
         // from embedded snapshot, etc.). The returned object always carries
         // `reason` and optionally `errorMessage` for diagnostics.
         const result = await withTimeout(
-          client.evaluate<boolean>(key, DEFAULTS[key]),
+          client.evaluate<boolean>(key, DEFAULTS[key], entities),
           EVALUATE_TIMEOUT_MS,
         );
         out[key] = Boolean(result.value);
@@ -181,7 +204,7 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
   }
 
   if (debug) {
-    return res.json({ values: out, debug: debugInfo });
+    return res.json({ values: out, debug: debugInfo, identified: !!userId });
   }
   return res.json(out);
 };

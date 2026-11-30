@@ -7,6 +7,7 @@ import {
   type FeatureFlags,
 } from "@/hooks/useFeatureFlags";
 import { PREF_KEYS } from "@/consts/prefKeys";
+import { useAuthStore } from "@/store/authStore";
 import { logWarning } from "@/utils/observability/log";
 import { requestIdOf } from "@/utils/observability/requestId";
 import { getPref, setPref } from "@/utils/prefs";
@@ -29,22 +30,43 @@ const pickFlags = (data: unknown): Partial<FeatureFlags> => {
   return out;
 };
 
+// Flags can be turned on for chosen start.gg users, so what is remembered is
+// remembered per account: one person's flags must not carry over to the next
+// one to log in on this browser, or to nobody.
+const rememberKey = (userId: string | null) =>
+  userId ? `${PREF_KEYS.FEATURE_FLAGS}:${userId}` : PREF_KEYS.FEATURE_FLAGS;
+
 // What the server said last time. Without this, a slow or failed request
 // would switch every flagged tool off for the visit.
-const readRememberedFlags = (): Partial<FeatureFlags> => {
+const readRememberedFlags = (userId: string | null): Partial<FeatureFlags> => {
   try {
-    return pickFlags(JSON.parse(getPref(PREF_KEYS.FEATURE_FLAGS) ?? "null"));
+    return pickFlags(JSON.parse(getPref(rememberKey(userId)) ?? "null"));
   } catch {
     return {};
   }
 };
 
+const startingFlags = (userId: string | null): FeatureFlags => ({
+  ...DEFAULT_FLAGS,
+  ...(shouldFetchFlags ? readRememberedFlags(userId) : {}),
+});
+
 export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
-  const [flags, setFlags] = useState<FeatureFlags>(() => ({
-    ...DEFAULT_FLAGS,
-    ...(shouldFetchFlags ? readRememberedFlags() : {}),
-  }));
+  // The flags are asked for again whenever who is logged in changes: the
+  // server evaluates them for that start.gg user.
+  const accessToken = useAuthStore((s) => s.accessToken);
+  const userId = useAuthStore((s) => s.user?.id ?? null);
+  const [flags, setFlags] = useState<FeatureFlags>(() => startingFlags(userId));
   const [loading, setLoading] = useState<boolean>(shouldFetchFlags);
+  // Which account the flags on screen were last started from.
+  const [flagsFor, setFlagsFor] = useState(userId);
+  if (flagsFor !== userId) {
+    // Someone logged in or out: drop the last account's flags at once, and
+    // have gated pages wait for the new answer rather than flash "not found".
+    setFlagsFor(userId);
+    setFlags(startingFlags(userId));
+    if (shouldFetchFlags) setLoading(true);
+  }
 
   useEffect(() => {
     if (!shouldFetchFlags) return;
@@ -74,6 +96,9 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
     fetch(FLAGS_ENDPOINT, {
       credentials: "same-origin",
       signal: controller.signal,
+      // The server asks start.gg whose token this is; it is not taken on
+      // trust, and it goes nowhere but our own function.
+      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
     })
       .then(async (r) => {
         if (!r.ok) {
@@ -95,7 +120,7 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
         const received = pickFlags(data);
         if (Object.keys(received).length > 0) {
           setFlags((prev) => ({ ...prev, ...received }));
-          setPref(PREF_KEYS.FEATURE_FLAGS, JSON.stringify(received));
+          setPref(rememberKey(userId), JSON.stringify(received));
         }
         finalize();
       })
@@ -114,7 +139,7 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
       window.clearTimeout(timeoutId);
       controller.abort();
     };
-  }, []);
+  }, [accessToken, userId]);
 
   const flagsValue = useMemo(() => flags, [flags]);
 
