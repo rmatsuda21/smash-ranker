@@ -73,7 +73,7 @@ msgstr "記録のある{recorded}ゲームのうち{mainGames}ゲームが{mainN
 msgid "{offline}% offline"
 msgstr "オフ大会 {offline}%"
 
-#: src/components/recap/slides/UpsetSlide.tsx:51
+#: src/components/recap/slides/UpsetSlide.tsx:47
 msgid "{opponent} · seed"
 msgstr "{opponent} · シード"
 
@@ -136,7 +136,7 @@ msgstr "{winStreak}連勝"
 msgid "{year} type"
 msgstr "{year}年のタイプ"
 
-#: src/components/recap/slides/UpsetSlide.tsx:154
+#: src/components/recap/slides/UpsetSlide.tsx:151
 msgid "<0>{beaten} of {seeded}</0> brackets finished above your seed."
 msgstr "{seeded}大会中<0>{beaten}大会</0>でシード超え。"
 
@@ -216,7 +216,7 @@ msgstr "ベストラン"
 msgid "Best streak"
 msgstr "最長連勝"
 
-#: src/components/recap/slides/UpsetSlide.tsx:65
+#: src/components/recap/slides/UpsetSlide.tsx:61
 msgid "Biggest upset"
 msgstr "最大のアップセット"
 
@@ -376,7 +376,7 @@ msgstr "start.ggでログインすると、今年の戦績をふり返れます�
 msgid "Loyalist"
 msgstr "一途"
 
-#: src/components/recap/slides/UpsetSlide.tsx:122
+#: src/components/recap/slides/UpsetSlide.tsx:119
 msgid "More upsets ({upsetCount} in all)"
 msgstr "ほかのアップセット（全{upsetCount}回）"
 
@@ -388,7 +388,7 @@ msgstr "ほかのアップセット（全{upsetCount}回）"
 msgid "No tournaments on start.gg for {year}. Enter one and your recap starts here."
 msgstr "{year}年の大会記録がstart.ggにまだありません。大会に出たら、ここに振り返りができます。"
 
-#: src/components/recap/slides/UpsetSlide.tsx:114
+#: src/components/recap/slides/UpsetSlide.tsx:111
 msgid "Nobody had that on their bracket."
 msgstr "誰も予想していなかった一戦。"
 
@@ -420,7 +420,7 @@ msgstr "試合の9割以上を1体のキャラで戦う。"
 msgid "online"
 msgstr "オンライン"
 
-#: src/components/recap/slides/UpsetSlide.tsx:34
+#: src/components/recap/slides/UpsetSlide.tsx:30
 msgid "Online"
 msgstr "オンライン"
 
@@ -468,7 +468,7 @@ msgstr "新星"
 msgid "Save"
 msgstr "保存"
 
-#: src/components/recap/slides/UpsetSlide.tsx:138
+#: src/components/recap/slides/UpsetSlide.tsx:135
 msgid "seed {seed} beat seed {opponentSeed}"
 msgstr "シード{seed}でシード{opponentSeed}に勝利"
 
@@ -504,7 +504,7 @@ msgstr "セット戦績。勝率{winPercent}%。"
 msgid "Share"
 msgstr "シェア"
 
-#: src/components/recap/slides/UpsetSlide.tsx:87
+#: src/components/recap/slides/UpsetSlide.tsx:83
 msgid "Slayed"
 msgstr "撃破"
 
@@ -612,7 +612,7 @@ msgstr "もう一度試す"
 msgid "Twelve weeks or more in a row without missing one."
 msgstr "12週以上続けて、毎週どこかの大会に出る。"
 
-#: src/components/recap/slides/UpsetSlide.tsx:90
+#: src/components/recap/slides/UpsetSlide.tsx:86
 msgid "Upset factor {factor}"
 msgstr "UF {factor}"
 
@@ -666,7 +666,7 @@ msgstr "黄色は最長連勝：<0>{winStreak}セット連勝。</0>"
 msgid "Yellow is your longest run: <0>{streakWeeks} weeks</0> without missing one. {busiest} was the busiest, with {busiestCount}."
 msgstr "黄色は最長記録。<0>{streakWeeks}週連続</0>で出場しました。いちばん多かったのは{busiest}の{busiestCount}大会。"
 
-#: src/components/recap/slides/UpsetSlide.tsx:79
+#: src/components/recap/slides/UpsetSlide.tsx:75
 msgid "You · seed"
 msgstr "自分 · シード"
 

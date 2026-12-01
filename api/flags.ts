@@ -5,7 +5,7 @@ import { Reason, createClient } from "@vercel/flags-core";
 
 import { respondClientError } from "./_lib/errors.js";
 import { assertSameOrigin } from "./_lib/origin.js";
-import { bearerToken, fetchStartggUserId } from "./_lib/startggUser.js";
+import { bearerToken, fetchStartggDiscriminator } from "./_lib/startggUser.js";
 import { captureFnException, withLogging } from "./_lib/withLogging.js";
 
 // Catalogue of flags exposed to the client. Add new keys here.
@@ -88,13 +88,15 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
 
   // Someone logged in with start.gg sends their access token, and the flags
   // are evaluated for them: the dashboard can then turn a flag on for chosen
-  // start.gg user ids (its "Users" row matches `user.id`). The id is the one
-  // start.gg gives for the token, never one the browser names.
+  // start.gg users (its "Users" row matches `user.id`). What identifies them
+  // is their discriminator, the code beside their name on their start.gg
+  // profile, and it is the one start.gg gives for the token, never one the
+  // browser names.
   const token = bearerToken(req.headers.authorization);
   let userId: string | null = null;
   if (token) {
     try {
-      userId = await fetchStartggUserId(token);
+      userId = await fetchStartggDiscriminator(token);
     } catch (err) {
       // start.gg could not be asked: they get what everyone gets, and the
       // answer is not kept, so the next request asks again.
@@ -108,6 +110,9 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
   // responsive to dashboard toggles. An answer for one person stays in their
   // own browser: at the edge it would be served to everyone.
   res.setHeader("Vary", "Authorization");
+  // Whether the token was accepted, for the app's developer panel: it says
+  // if targeting a flag at this person can work at all.
+  if (token) res.setHeader("X-Flags-Identified", userId ? "1" : "0");
   res.setHeader(
     "Cache-Control",
     token

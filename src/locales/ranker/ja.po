@@ -528,6 +528,10 @@ msgstr "選手をリセットしますか？"
 msgid "Clear Predictions?"
 msgstr "予想をクリアしますか？"
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:105
+msgid "Client ID"
+msgstr "クライアントID"
+
 #: src/components/Layout/SettingsModal/SettingsModal.tsx:54
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:208
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:287
@@ -568,7 +572,7 @@ msgstr "カラー"
 msgid "Comic Book"
 msgstr "コミック"
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:60
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:83
 msgid "Commit"
 msgstr "コミット"
 
@@ -819,6 +823,10 @@ msgstr "日程"
 msgid "Deciding which loss was \"actually close\"..."
 msgstr "どの負けが「実は惜しかった」か判定中..."
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:46
+msgid "default"
+msgstr "既定値"
+
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:54
 msgid "Default"
 msgstr "デフォルト"
@@ -879,7 +887,7 @@ msgstr "詳細（下）"
 msgid "Details (Top)"
 msgstr "詳細（上）"
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:37
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:60
 msgid "Developer"
 msgstr "開発者モード"
 
@@ -1105,9 +1113,9 @@ msgstr "Tonamelの大会を取得できませんでした"
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchResult.ts:836
-#: src/hooks/top8/useFetchResult.ts:929
-#: src/hooks/top8/useFetchResult.ts:931
+#: src/hooks/top8/useFetchResult.ts:832
+#: src/hooks/top8/useFetchResult.ts:925
+#: src/hooks/top8/useFetchResult.ts:927
 msgid "Failed to fetch tournament data"
 msgstr "大会データを取得できませんでした"
 
@@ -1179,6 +1187,14 @@ msgstr "シード通り"
 #: src/components/top8/Canvas/Canvas.tsx:228
 msgid "Fit to window"
 msgstr "画面に合わせる"
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:124
+msgid "Flag {number}"
+msgstr "フラグ{number}"
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:141
+msgid "Flags for you"
+msgstr "あなた向けの判定"
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:108
 msgid "Flip"
@@ -1639,7 +1655,7 @@ msgstr "ミント"
 msgid "Missing image"
 msgstr "画像が見つかりません"
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:54
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:77
 msgid "Mode"
 msgstr "モード"
 
@@ -1785,6 +1801,10 @@ msgstr "「{query}」に一致する大会はありません。"
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr "start.ggにまだ大会の記録がありません。出場するとここに出てきます。"
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:149
+msgid "no, token not accepted"
+msgstr "いいえ（トークン無効）"
+
 #: src/components/top8/CharacterEditor/CharacterSelect/CharacterSelect.tsx:43
 #: src/components/top8/PlayersEditor/CountryDropDown.tsx:38
 msgid "None"
@@ -1810,6 +1830,14 @@ msgstr "参加者全体のうち"
 #: src/components/user/StatsBoard/StatsBoard.tsx:278
 msgid "of the bracket finishes behind you, on average"
 msgstr "の参加者より上の順位（平均）"
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:129
+msgid "off"
+msgstr "オフ"
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:129
+msgid "on"
+msgstr "オン"
 
 #: src/components/thumbnail/SetList/SetList.tsx:73
 msgid "On stream"
@@ -2235,6 +2263,10 @@ msgstr "ページを再読み込み"
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
 msgstr "ページを再読み込みしてもう一度お試しください。繰り返し起こる場合は、この端末のアプリデータをリセットすると直ることがあります。"
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:45
+msgid "remembered"
+msgstr "保存済み"
+
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:119
 msgid "Remove"
 msgstr "削除"
@@ -2280,8 +2312,8 @@ msgstr "リセット"
 msgid "Reset app data"
 msgstr "アプリデータをリセット"
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:47
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:75
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:70
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:159
 msgid "Reset application state"
 msgstr "アプリ初期化"
 
@@ -2465,6 +2497,10 @@ msgstr "国選択"
 msgid "Selected"
 msgstr "選択済み"
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:44
+msgid "server"
+msgstr "サーバー"
+
 #: src/components/results/SetList/SetList.tsx:72
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:120
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:372
@@ -2640,15 +2676,19 @@ msgstr "start.gg・Hivee に対応"
 #~ msgid "start.gg has no tournament with this id. It may have been deleted or made private."
 #~ msgstr "このIDの大会はstart.ggにありません。削除されたか、非公開になっているかもしれません。"
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:96
+msgid "start.gg ID"
+msgstr "start.gg ID"
+
 #: src/utils/startgg/describeError.ts:47
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr "start.ggで現在問題が発生しています。しばらくしてからもう一度お試しください。"
 
-#: src/hooks/top8/useFetchResult.ts:884
+#: src/hooks/top8/useFetchResult.ts:880
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直すか、start.ggでログインしてください。"
 
-#: src/hooks/top8/useFetchResult.ts:885
+#: src/hooks/top8/useFetchResult.ts:881
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直してください。"
 
@@ -2953,7 +2993,7 @@ msgstr "このテンプレは完全に削除されます。"
 msgid "This tournament has multiple groups without a final bracket, so it doesn't produce a unified Top 8 ranking."
 msgstr "この大会は複数グループ制で決勝トナメがないため、TOP8の順位を出せません。"
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:77
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:161
 msgid "This will permanently delete all saved templates, custom fonts, uploaded assets, and design settings. The page will reload."
 msgstr "保存したテンプレ、カスタムフォント、素材、デザイン設定がすべて消えます。ページは再読み込みされます。"
 
@@ -3144,7 +3184,7 @@ msgstr "大会名"
 #: src/hooks/predict/useFetchPredictionEntrants.ts:118
 #: src/hooks/results/useFetchResultsEntrantPool.ts:74
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:62
-#: src/hooks/top8/useFetchResult.ts:796
+#: src/hooks/top8/useFetchResult.ts:792
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -3291,7 +3331,7 @@ msgstr "大会アイコンを使用中です。"
 msgid "Venue"
 msgstr "会場"
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:66
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:89
 msgid "Version"
 msgstr "バージョン"
 
@@ -3383,6 +3423,10 @@ msgstr "X"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:340
 msgid "X Handle"
 msgstr "X ID"
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:147
+msgid "yes"
+msgstr "はい"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:273
 msgid "Your current design will be overwritten!"

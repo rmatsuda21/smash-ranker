@@ -36,3 +36,23 @@
     user-select: text;
   }
 }
+
+// One click selects the whole value, to copy it.
+.copyable {
+  user-select: all !important;
+}
+
+// A flag's key is shown as it is written in code.
+.flagKey {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.flagOn {
+  color: var(--accent-9);
+  font-weight: 700;
+}
+
+.flagOff {
+  color: var(--fg-3);
+}

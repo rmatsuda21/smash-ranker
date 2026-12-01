@@ -3,8 +3,11 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   DEFAULT_FLAGS,
   FlagsContext,
+  FlagsDebugContext,
   FlagsLoadingContext,
+  type FeatureFlagKey,
   type FeatureFlags,
+  type FlagSource,
 } from "@/hooks/useFeatureFlags";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { useAuthStore } from "@/store/authStore";
@@ -51,6 +54,19 @@ const startingFlags = (userId: string | null): FeatureFlags => ({
   ...(shouldFetchFlags ? readRememberedFlags(userId) : {}),
 });
 
+type FlagSources = Record<FeatureFlagKey, FlagSource>;
+
+// Where each starting value came from, for the developer panel.
+const startingSources = (userId: string | null): FlagSources => {
+  const remembered = shouldFetchFlags ? readRememberedFlags(userId) : {};
+  return Object.fromEntries(
+    Object.keys(DEFAULT_FLAGS).map((key) => [
+      key,
+      key in remembered ? "remembered" : "default",
+    ]),
+  ) as FlagSources;
+};
+
 export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
   // The flags are asked for again whenever who is logged in changes: the
   // server evaluates them for that start.gg user.
@@ -58,6 +74,10 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const [flags, setFlags] = useState<FeatureFlags>(() => startingFlags(userId));
   const [loading, setLoading] = useState<boolean>(shouldFetchFlags);
+  const [sources, setSources] = useState<FlagSources>(() =>
+    startingSources(userId),
+  );
+  const [identified, setIdentified] = useState<boolean | null>(null);
   // Which account the flags on screen were last started from.
   const [flagsFor, setFlagsFor] = useState(userId);
   if (flagsFor !== userId) {
@@ -65,6 +85,8 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
     // have gated pages wait for the new answer rather than flash "not found".
     setFlagsFor(userId);
     setFlags(startingFlags(userId));
+    setSources(startingSources(userId));
+    setIdentified(null);
     if (shouldFetchFlags) setLoading(true);
   }
 
@@ -113,13 +135,24 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
         // (everything off): what this browser remembers is the better guess.
         // The function reports this itself, once per instance.
         if (r.headers.get("x-flags-fallback")) return null;
-        return r.json();
+        const accepted = r.headers.get("x-flags-identified");
+        return {
+          data: (await r.json()) as unknown,
+          identified: accepted === null ? null : accepted === "1",
+        };
       })
-      .then((data: unknown) => {
+      .then((answer) => {
         if (unmounted) return;
-        const received = pickFlags(data);
+        const received = pickFlags(answer?.data);
+        if (answer) setIdentified(answer.identified);
         if (Object.keys(received).length > 0) {
           setFlags((prev) => ({ ...prev, ...received }));
+          setSources((prev) => ({
+            ...prev,
+            ...Object.fromEntries(
+              Object.keys(received).map((key) => [key, "server"]),
+            ),
+          }));
           setPref(rememberKey(userId), JSON.stringify(received));
         }
         finalize();
@@ -142,10 +175,16 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
   }, [accessToken, userId]);
 
   const flagsValue = useMemo(() => flags, [flags]);
+  const debugValue = useMemo(
+    () => ({ sources, identified }),
+    [sources, identified],
+  );
 
   return (
     <FlagsContext value={flagsValue}>
-      <FlagsLoadingContext value={loading}>{children}</FlagsLoadingContext>
+      <FlagsLoadingContext value={loading}>
+        <FlagsDebugContext value={debugValue}>{children}</FlagsDebugContext>
+      </FlagsLoadingContext>
     </FlagsContext>
   );
 };

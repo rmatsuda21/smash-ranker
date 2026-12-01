@@ -528,6 +528,10 @@ msgstr ""
 msgid "Clear Predictions?"
 msgstr ""
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:105
+msgid "Client ID"
+msgstr ""
+
 #: src/components/Layout/SettingsModal/SettingsModal.tsx:54
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:208
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:287
@@ -568,7 +572,7 @@ msgstr ""
 msgid "Comic Book"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:60
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:83
 msgid "Commit"
 msgstr ""
 
@@ -819,6 +823,10 @@ msgstr ""
 msgid "Deciding which loss was \"actually close\"..."
 msgstr ""
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:46
+msgid "default"
+msgstr ""
+
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:54
 msgid "Default"
 msgstr ""
@@ -879,7 +887,7 @@ msgstr ""
 msgid "Details (Top)"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:37
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:60
 msgid "Developer"
 msgstr ""
 
@@ -1105,9 +1113,9 @@ msgstr ""
 msgid "Failed to fetch tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:836
-#: src/hooks/top8/useFetchResult.ts:929
-#: src/hooks/top8/useFetchResult.ts:931
+#: src/hooks/top8/useFetchResult.ts:832
+#: src/hooks/top8/useFetchResult.ts:925
+#: src/hooks/top8/useFetchResult.ts:927
 msgid "Failed to fetch tournament data"
 msgstr ""
 
@@ -1178,6 +1186,14 @@ msgstr ""
 
 #: src/components/top8/Canvas/Canvas.tsx:228
 msgid "Fit to window"
+msgstr ""
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:124
+msgid "Flag {number}"
+msgstr ""
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:141
+msgid "Flags for you"
 msgstr ""
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:108
@@ -1639,7 +1655,7 @@ msgstr ""
 msgid "Missing image"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:54
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:77
 msgid "Mode"
 msgstr ""
 
@@ -1785,6 +1801,10 @@ msgstr ""
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr ""
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:149
+msgid "no, token not accepted"
+msgstr ""
+
 #: src/components/top8/CharacterEditor/CharacterSelect/CharacterSelect.tsx:43
 #: src/components/top8/PlayersEditor/CountryDropDown.tsx:38
 msgid "None"
@@ -1809,6 +1829,14 @@ msgstr ""
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:278
 msgid "of the bracket finishes behind you, on average"
+msgstr ""
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:129
+msgid "off"
+msgstr ""
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:129
+msgid "on"
 msgstr ""
 
 #: src/components/thumbnail/SetList/SetList.tsx:73
@@ -2235,6 +2263,10 @@ msgstr ""
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
 msgstr ""
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:45
+msgid "remembered"
+msgstr ""
+
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:119
 msgid "Remove"
 msgstr ""
@@ -2280,8 +2312,8 @@ msgstr ""
 msgid "Reset app data"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:47
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:75
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:70
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:159
 msgid "Reset application state"
 msgstr ""
 
@@ -2465,6 +2497,10 @@ msgstr ""
 msgid "Selected"
 msgstr ""
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:44
+msgid "server"
+msgstr ""
+
 #: src/components/results/SetList/SetList.tsx:72
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:120
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:372
@@ -2640,15 +2676,19 @@ msgstr ""
 #~ msgid "start.gg has no tournament with this id. It may have been deleted or made private."
 #~ msgstr ""
 
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:96
+msgid "start.gg ID"
+msgstr ""
+
 #: src/utils/startgg/describeError.ts:47
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:884
+#: src/hooks/top8/useFetchResult.ts:880
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:885
+#: src/hooks/top8/useFetchResult.ts:881
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr ""
 
@@ -2953,7 +2993,7 @@ msgstr ""
 msgid "This tournament has multiple groups without a final bracket, so it doesn't produce a unified Top 8 ranking."
 msgstr ""
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:77
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:161
 msgid "This will permanently delete all saved templates, custom fonts, uploaded assets, and design settings. The page will reload."
 msgstr ""
 
@@ -3144,7 +3184,7 @@ msgstr ""
 #: src/hooks/predict/useFetchPredictionEntrants.ts:118
 #: src/hooks/results/useFetchResultsEntrantPool.ts:74
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:62
-#: src/hooks/top8/useFetchResult.ts:796
+#: src/hooks/top8/useFetchResult.ts:792
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -3291,7 +3331,7 @@ msgstr ""
 msgid "Venue"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:66
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:89
 msgid "Version"
 msgstr ""
 
@@ -3382,6 +3422,10 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:340
 msgid "X Handle"
+msgstr ""
+
+#: src/components/top8/SettingsPanel/DeveloperSettings.tsx:147
+msgid "yes"
 msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:273
