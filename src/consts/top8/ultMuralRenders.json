@@ -101,28 +101,28 @@
       },
       "altOverrides": {
         "0": {
-          "cropScale": 2.0,
+          "cropScale": 2,
           "cropOffset": {
             "x": 0.01,
             "y": 0.18
           }
         },
         "2": {
-          "cropScale": 2.0,
+          "cropScale": 2,
           "cropOffset": {
             "x": 0.01,
             "y": 0.18
           }
         },
         "4": {
-          "cropScale": 2.0,
+          "cropScale": 2,
           "cropOffset": {
             "x": 0.01,
             "y": 0.18
           }
         },
         "6": {
-          "cropScale": 2.0,
+          "cropScale": 2,
           "cropOffset": {
             "x": 0.01,
             "y": 0.18
@@ -301,7 +301,7 @@
     },
     "1295": {
       "alts": [0, 1, 2, 3, 4, 5, 6, 7],
-      "cropScale": 1.0,
+      "cropScale": 1,
       "cropOffset": {
         "x": -0.02,
         "y": 0.02
@@ -581,7 +581,7 @@
       "alts": [0, 1, 2, 3, 4, 5, 6, 7],
       "cropScale": 1.66,
       "cropOffset": {
-        "x": 0.0,
+        "x": 0,
         "y": 0.21
       }
     },
@@ -619,7 +619,7 @@
     },
     "1330": {
       "alts": [0, 1, 2, 3, 4],
-      "cropScale": 2.0,
+      "cropScale": 2,
       "cropOffset": {
         "x": 0.11,
         "y": 0.1
@@ -768,7 +768,7 @@
     },
     "1340": {
       "alts": [0, 1, 2, 3, 4, 5, 6, 7],
-      "cropScale": 2.0,
+      "cropScale": 2,
       "cropOffset": {
         "x": -0.12,
         "y": 0.32
@@ -776,7 +776,7 @@
     },
     "1341": {
       "alts": [0, 1, 2, 3, 4, 5, 6, 7],
-      "cropScale": 2.0,
+      "cropScale": 2,
       "cropOffset": {
         "x": -0.29,
         "y": 0.25
