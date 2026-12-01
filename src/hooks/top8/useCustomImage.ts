@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Image as KonvaImage } from "konva/lib/shapes/Image";
 
+import { getArtCentre, getArtFill } from "@/utils/artBounds";
 import { isIdbImageSrc } from "@/utils/assetSrc";
 import { LRUCache } from "@/utils/LRUCache";
 import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
@@ -159,6 +160,11 @@ const loadSource = (imageSrc: string): Promise<HTMLImageElement> => {
   return promise;
 };
 
+// The most of its box a fitted figure may cover. Renders cover 36% of the
+// Tape template's winner box on average, in every art set, and a round body
+// that fills its file (Jigglypuff, Kirby, King Dedede) up to 68%.
+const MAX_FIGURE_COVER = 0.45;
+
 export const useCustomImage = ({
   imageSrc,
   width,
@@ -169,6 +175,8 @@ export const useCustomImage = ({
   cropOffset: { x: cropOffsetX, y: cropOffsetY } = { x: 0, y: 0 },
   cropScale = 1,
   flipX = false,
+  fitFigure = false,
+  centreFigure = false,
   tone,
   bakeScale,
   onReady,
@@ -183,6 +191,12 @@ export const useCustomImage = ({
   cropOffset?: { x: number; y: number };
   cropScale?: number;
   flipX?: boolean;
+  /** Sizes the figure, not the file: it is made smaller when it would cover
+   *  more than `MAX_FIGURE_COVER` of the box. */
+  fitFigure?: boolean;
+  /** Centres the figure sideways on the weight of what is drawn
+   *  (`getArtCentre`), not on the file. */
+  centreFigure?: boolean;
   /** Colour treatment baked into the canvas. */
   tone?: ImageTone;
   /** Backing pixels per design pixel for the baked canvas. Defaults to the
@@ -252,12 +266,37 @@ export const useCustomImage = ({
           }
         }
 
-        const scaledWidth = imgWidth * cropScale;
-        const scaledHeight = imgHeight * cropScale;
+        // A fitted figure that would cover more of the box than this is drawn
+        // smaller, so a round body is not far bigger than a standing one.
+        let figureScale = 1;
+        if (fitFigure) {
+          const cover =
+            (imgWidth * imgHeight * getArtFill(sourceImage)) / (width * height);
+          figureScale = Math.min(1, Math.sqrt(MAX_FIGURE_COVER / cover));
+        }
+        const scaledWidth = imgWidth * cropScale * figureScale;
+        const scaledHeight = imgHeight * cropScale * figureScale;
+        const figureShift = centreFigure
+          ? (0.5 - getArtCentre(sourceImage).x) * scaledWidth
+          : 0;
+        // A figure made smaller stays on the edge it was aligned to.
+        const shrunkBy = imgHeight * cropScale - scaledHeight;
+        const alignShift =
+          align === "bottom"
+            ? shrunkBy / 2
+            : align === "top"
+              ? -shrunkBy / 2
+              : 0;
         const cropX =
-          imgX - (scaledWidth - imgWidth) / 2 + cropOffsetX * scaledWidth;
+          imgX -
+          (scaledWidth - imgWidth) / 2 +
+          cropOffsetX * scaledWidth +
+          figureShift;
         const cropY =
-          imgY - (scaledHeight - imgHeight) / 2 + cropOffsetY * scaledHeight;
+          imgY -
+          (scaledHeight - imgHeight) / 2 +
+          cropOffsetY * scaledHeight +
+          alignShift;
 
         ctx.drawImage(
           sourceImage,
@@ -332,6 +371,8 @@ export const useCustomImage = ({
     fillMode,
     align,
     flipX,
+    fitFigure,
+    centreFigure,
     scale,
     toneGrayscale,
     toneContrast,

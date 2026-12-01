@@ -26,6 +26,8 @@ type Props = Omit<ComponentProps<typeof Image>, "image"> & {
   fillMode?: "contain" | "cover";
   align?: "center" | "left" | "right" | "top" | "bottom";
   tone?: ImageTone;
+  fitFigure?: boolean;
+  centreFigure?: boolean;
 };
 
 const CustomImageComponent = ({
@@ -47,6 +49,8 @@ const CustomImageComponent = ({
   fillMode = "contain",
   align = "center",
   tone,
+  fitFigure,
+  centreFigure,
   ...rest
 }: Props) => {
   const shadowOpacity = hasShadow ? (_shadowOpacity ?? 1) : 0;
@@ -87,6 +91,8 @@ const CustomImageComponent = ({
     cropOffset,
     cropScale,
     tone,
+    fitFigure,
+    centreFigure,
     bakeScale,
     onReady: handleReady,
     onError: handleError,
@@ -154,6 +160,8 @@ export const CustomImage = memo(
       prevProps.cropScale === nextProps.cropScale &&
       prevProps.fillMode === nextProps.fillMode &&
       prevProps.align === nextProps.align &&
+      prevProps.fitFigure === nextProps.fitFigure &&
+      prevProps.centreFigure === nextProps.centreFigure &&
       prevProps.tone?.grayscale === nextProps.tone?.grayscale &&
       prevProps.tone?.contrast === nextProps.tone?.contrast &&
       prevProps.tone?.brightness === nextProps.tone?.brightness &&

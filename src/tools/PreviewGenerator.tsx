@@ -635,6 +635,22 @@ const GOLDEN_MODE = PARAMS.get("mode") === "golden";
 // `&only=<id>,<id>` renders just those templates, for looking at one design
 // while working on it.
 const ONLY = PARAMS.get("only")?.split(",");
+// `&cast=<character id>:<alt>,…` gives the players those characters, first
+// place first (the list repeats when it is shorter than the lineup), and
+// `&style=<render style>` draws everyone in that style: for checking how a
+// design frames a particular render.
+const CAST = PARAMS.get("cast")
+  ?.split(",")
+  .map((entry) => entry.split(":"))
+  .map(([id, alt]) => ({ id, alt: Number(alt ?? 0) as CharacerData["alt"] }));
+const STYLE = PARAMS.get("style") as RenderStyleId | null;
+const withCast = (players: PlayerInfo[]): PlayerInfo[] =>
+  CAST
+    ? players.map((player, index) => ({
+        ...player,
+        characters: [CAST[index % CAST.length]],
+      }))
+    : players;
 const TEMPLATES = (
   GOLDEN_MODE
     ? [...BUILT_IN_TEMPLATES, ...GOLDEN_ONLY_TEMPLATES]
@@ -652,9 +668,10 @@ const TemplateRenderer = ({
   onCaptured: (id: string, dataUrl: string) => void;
 }) => {
   const stageRef = useRef<KonvaStage>(null);
-  const basePlayers = template.players ?? lineupFor(template.id);
-  const players = template.renderStyle
-    ? applyRenderStyle(basePlayers, template.renderStyle)
+  const basePlayers = withCast(template.players ?? lineupFor(template.id));
+  const renderStyle = STYLE ?? template.renderStyle;
+  const players = renderStyle
+    ? applyRenderStyle(basePlayers, renderStyle)
     : basePlayers;
   const tournament = template.tournament ?? sampleTournament;
   const stageSize = getEffectiveCanvasSize(

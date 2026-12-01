@@ -16,8 +16,10 @@ import { CustomImage } from "@/components/top8/Canvas/CustomImage";
 import {
   getCanvasCharacterSrc,
   getCharacters,
+  isNoCharacter,
 } from "@/utils/top8/playerCharacters";
 import { getCharacterCrop } from "@/utils/top8/getCharacterCrop";
+import { getRenderSet } from "@/utils/top8/characterCatalog";
 import { resolveColor } from "@/utils/top8/resolveColor";
 import { getTeamMember } from "@/utils/top8/teamMember";
 import { createFlexGridElement } from "./layout";
@@ -55,11 +57,23 @@ export const createCharacterImageElement: ElementCreator<
   let cropScale =
     (uncropped ? 1 : characterCrop.scale) * (element.cropScaleMultiplier ?? 1);
 
+  // A whole figure that fills its file (Jigglypuff, Kirby, King Dedede) is
+  // drawn a little smaller, so a round body is not far bigger than a
+  // standing one. The "no character" art is a sign, not a figure.
+  let fitFigure = !!element.uncropped && !isStock && !isNoCharacter(character);
+  // It is centred on its file, which suits the standard renders: they stand
+  // upright in the middle of theirs. The other styles' poses lean and reach
+  // (the mural's Joker is a dive with a knife held out behind), so those are
+  // centred on the figure's weight instead.
+  let centreFigure = fitFigure && !!getRenderSet(character.id, character.style);
+
   if (player?.avatarImgSrc) {
     // A custom avatar replaces the character art and is shown uncropped.
     imageSrc = player.avatarImgSrc;
     cropOffset = { x: 0, y: 0 };
     cropScale = 1;
+    fitFigure = false;
+    centreFigure = false;
   }
 
   return (
@@ -80,6 +94,8 @@ export const createCharacterImageElement: ElementCreator<
       shadowOpacity={element.shadowOpacity}
       fillMode={element.fillMode ?? "contain"}
       align={element.align}
+      fitFigure={fitFigure}
+      centreFigure={centreFigure}
       opacity={element.opacity}
       tone={element.tone}
       perfectDrawEnabled={context.perfectDraw}
