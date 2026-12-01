@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from "react";
+import cn from "classnames";
 import { FaGear } from "react-icons/fa6";
 import { Link } from "wouter";
 import { useLingui } from "@lingui/react/macro";
@@ -22,6 +23,8 @@ const LOGO_EFFECTS = [
   "smashBallGlow",
   "spinBounce",
   "screenKO",
+  "rollDodge",
+  "shield",
 ] as const;
 
 const BURST_WINDOW_MS = 3000;
@@ -75,9 +78,18 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
     }
   }, [triggerConfetti]);
 
-  const handleAnimationEnd = useCallback(() => {
-    setLogoEffect(null);
-  }, []);
+  const handleAnimationEnd = useCallback(
+    (event: React.AnimationEvent<HTMLSpanElement>) => {
+      // The ring and the shield are a pseudo-element with an animation of
+      // its own; the effect is over when the logo's ends.
+      if (event.target !== event.currentTarget || event.pseudoElement) return;
+      // An effect that was replaced mid-way can still report its end.
+      const running = getComputedStyle(event.currentTarget).animationName;
+      if (running !== event.animationName) return;
+      setLogoEffect(null);
+    },
+    [],
+  );
 
   const closeNav = useCallback(() => setIsNavOpen(false), []);
   const closeSettings = useCallback(() => setIsSettingsOpen(false), []);
@@ -97,16 +109,19 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className={styles.root}>
       <nav className={styles.nav}>
-        <div className={styles.brand}>
-          <img
-            src="/favicon.svg"
-            alt={t`Smash Ranker`}
-            className={logoEffect ? styles[logoEffect] : undefined}
-            onMouseEnter={handleLogoHover}
+        <Link
+          href="/"
+          className={styles.logo}
+          onClick={closeNav}
+          onMouseEnter={handleLogoHover}
+        >
+          <span
+            className={cn(styles.mark, logoEffect && styles[logoEffect])}
             onAnimationEnd={handleAnimationEnd}
-          />
-          <span className={styles.betaTag}>beta</span>
-        </div>
+          >
+            <img src="/favicon.svg" alt={t`Smash Ranker`} />
+          </span>
+        </Link>
         <div className={styles.actions}>
           {user && (
             <Link

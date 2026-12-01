@@ -45,23 +45,32 @@
   }
 }
 
-.brand {
+.logo {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  border-radius: var(--radius);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-9);
+    outline-offset: 2px;
+  }
 }
 
-.betaTag {
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-9);
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid color-mix(in srgb, var(--accent-9) 40%, transparent);
-  border-radius: var(--radius-sm);
-  user-select: none;
+// The effects animate the mark, not the link: the link's box stays where it
+// is, so a logo that flies off and comes back does not count as a new hover,
+// and the theme's invert can stay on the image.
+.mark {
+  position: relative;
+  display: flex;
+  pointer-events: none;
+
+  // Shockwave ring and shield bubble; drawn only while an effect uses it.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    opacity: 0;
+  }
 }
 
 .actions {
@@ -119,171 +128,303 @@
 // Logo hover effects
 // ==========================================
 
+// A hit: frozen for a moment squashed (hitstop), then a shake that dies down.
 @keyframes smash-hit {
   0%,
   100% {
-    transform: translate(0, 0) rotate(0deg);
+    transform: none;
   }
-  10% {
-    transform: translate(-2px, -1px) rotate(-3deg);
+  8%,
+  24% {
+    transform: scale(1.3, 0.72);
   }
-  20% {
-    transform: translate(2px, 1px) rotate(2deg);
+  34% {
+    transform: translate(-4px, 1px) rotate(-10deg) scale(0.94, 1.06);
   }
-  30% {
-    transform: translate(-1px, 2px) rotate(-2deg);
+  46% {
+    transform: translate(3px, -1px) rotate(7deg);
   }
-  40% {
-    transform: translate(1px, -1px) rotate(3deg);
+  58% {
+    transform: translate(-2px, 1px) rotate(-4deg);
   }
-  50% {
-    transform: translate(-1px, 1px) rotate(-1deg);
+  70% {
+    transform: translate(2px, 0) rotate(2deg);
   }
-  60% {
-    transform: translate(1px, 0) rotate(1deg);
-  }
-  80% {
-    transform: translate(0, 0) rotate(0deg);
+  84% {
+    transform: translate(-1px, 0) rotate(-1deg);
   }
 }
 
+@keyframes logo-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+// Held frames (the animation steps), so it jumps like a broken signal.
 @keyframes rgb-glitch {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 transparent);
-    transform: translate(0);
+    filter: none;
+    transform: none;
+    clip-path: inset(0 -8px);
   }
-  20% {
-    filter: drop-shadow(-2px 0 0 #ff0040) drop-shadow(2px 0 0 #00d0ff);
-    transform: translate(1px, 0);
+  10% {
+    filter: drop-shadow(-3px 0 0 #ff0040) drop-shadow(3px 0 0 #00d0ff);
+    transform: translate(2px, 0) skewX(-14deg);
+    clip-path: inset(0 -8px);
   }
-  40% {
+  22% {
+    filter: drop-shadow(-3px 0 0 #ff0040) drop-shadow(3px 0 0 #00d0ff);
+    transform: translate(-3px, 0);
+    clip-path: inset(8% -8px 56% -8px);
+  }
+  34% {
+    filter: drop-shadow(3px 0 0 #ff0040) drop-shadow(-3px 0 0 #00d0ff);
+    transform: translate(-1px, 0) skewX(10deg);
+    clip-path: inset(0 -8px);
+  }
+  46% {
     filter: drop-shadow(2px 0 0 #ff0040) drop-shadow(-2px 0 0 #00d0ff);
-    transform: translate(-1px, 0);
+    transform: translate(3px, 0);
+    clip-path: inset(52% -8px 6% -8px);
   }
-  60% {
-    filter: drop-shadow(-1px 0 0 #ff0040) drop-shadow(1px 0 0 #00d0ff);
-    transform: translate(0);
+  58% {
+    filter: drop-shadow(-2px 0 0 #ff0040) drop-shadow(2px 0 0 #00d0ff);
+    transform: translate(0, 1px);
+    clip-path: inset(0 -8px);
   }
-  80% {
+  70% {
+    filter: none;
+    transform: none;
+    clip-path: inset(0 -8px);
+  }
+  82% {
     filter: drop-shadow(1px 0 0 #ff0040) drop-shadow(-1px 0 0 #00d0ff);
-    transform: translate(-1px, 0);
+    transform: translate(-1px, 0) skewX(-5deg);
+    clip-path: inset(0 -8px);
   }
 }
 
+// Drifts like a Smash Ball while its glow runs through the colours.
 @keyframes smash-ball-glow {
   0%,
   100% {
-    filter: drop-shadow(0 0 4px #ff3030);
+    filter: drop-shadow(0 0 0 transparent);
+    transform: none;
   }
-  25% {
-    filter: drop-shadow(0 0 6px #30ff30);
+  15% {
+    filter: drop-shadow(0 0 5px #ff3030) drop-shadow(0 0 2px #ff9030);
+    transform: translate(1px, -2px) rotate(4deg);
   }
-  50% {
-    filter: drop-shadow(0 0 4px #3080ff);
-  }
-  75% {
-    filter: drop-shadow(0 0 6px #ffff30);
-  }
-}
-
-@keyframes spin-bounce {
-  0% {
-    transform: rotateY(0deg) scale(1);
-  }
-  50% {
-    transform: rotateY(180deg) scale(1.15);
-  }
-  100% {
-    transform: rotateY(360deg) scale(1);
-  }
-}
-
-@keyframes screen-ko {
-  0% {
-    transform: translate(0, 0) scale(1) rotate(0deg);
-  }
-  25% {
-    transform: translate(36px, -22px) scale(1.25) rotate(20deg);
+  35% {
+    filter: drop-shadow(0 0 7px #ffe030) drop-shadow(0 0 2px #30ff60);
+    transform: translate(-1px, 1px) rotate(-3deg);
   }
   55% {
-    transform: translate(8px, -38px) scale(0.45) rotate(420deg);
+    filter: drop-shadow(0 0 5px #30ff90) drop-shadow(0 0 2px #30c0ff);
+    transform: translate(2px, 1px) rotate(3deg);
+  }
+  75% {
+    filter: drop-shadow(0 0 7px #3080ff) drop-shadow(0 0 2px #c040ff);
+    transform: translate(-1px, -2px) rotate(-4deg);
+  }
+  90% {
+    filter: drop-shadow(0 0 4px #ff40c0);
+    transform: translate(0, -1px) rotate(1deg);
+  }
+}
+
+// A coin flip: the perspective is what makes the turn read as depth.
+@keyframes spin-bounce {
+  0% {
+    transform: perspective(120px) translateY(0) rotateY(0deg);
+  }
+  15% {
+    transform: perspective(120px) translateY(2px) rotateY(0deg) scale(1.1, 0.85);
+  }
+  50% {
+    transform: perspective(120px) translateY(-5px) rotateY(360deg) scale(1.1);
+  }
+  80% {
+    transform: perspective(120px) translateY(0) rotateY(720deg)
+      scale(1.12, 0.88);
   }
   100% {
-    transform: translate(0, 0) scale(1) rotate(720deg);
+    transform: perspective(120px) translateY(0) rotateY(720deg);
+  }
+}
+
+// Launched off towards the corner until it is gone, then dropped back in.
+@keyframes screen-ko {
+  0% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1.25, 0.8);
+    animation-timing-function: ease-in;
+  }
+  40% {
+    opacity: 1;
+    transform: translate(70px, -26px) scale(0.35) rotate(600deg);
+  }
+  48% {
+    opacity: 0;
+    transform: translate(84px, -32px) scale(0) rotate(720deg);
+  }
+  49% {
+    opacity: 0;
+    transform: translate(0, -36px);
+    animation-timing-function: ease-in;
+  }
+  72% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.2, 0.8);
+    animation-timing-function: ease-out;
+  }
+  86% {
+    opacity: 1;
+    transform: translate(0, -4px) scale(0.96, 1.04);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// A roll dodge: rolls aside see-through (untouchable), then rolls back.
+@keyframes roll-dodge {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(-3px) scale(1.1, 0.85);
+  }
+  20% {
+    opacity: 0.35;
+    transform: translateX(6px) rotate(60deg) scale(0.85);
+  }
+  45% {
+    opacity: 0.35;
+    transform: translateX(44px) rotate(360deg) scale(0.85);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(44px) rotate(360deg) scale(1.1, 0.9);
+  }
+  65% {
+    opacity: 0.35;
+    transform: translateX(38px) rotate(300deg) scale(0.85);
+  }
+  90% {
+    opacity: 0.35;
+    transform: translateX(2px) rotate(0deg) scale(0.85);
+  }
+}
+
+// Ducks inside a shield that wears down and gives out.
+@keyframes shield-duck {
+  0%,
+  100% {
+    transform: none;
+  }
+  12%,
+  78% {
+    transform: scale(0.78);
+  }
+  88% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes shield-bubble {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  76% {
+    opacity: 0.85;
+    transform: scale(0.72);
+  }
+  86% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
   }
 }
 
 .smashHit {
-  animation: smash-hit 0.4s ease;
+  animation: smash-hit 0.5s ease-out;
+
+  &::after {
+    border: 2px solid var(--accent-9);
+    animation: logo-ring 0.5s ease-out;
+  }
 }
 
 .rgbGlitch {
-  animation: rgb-glitch 0.5s ease;
-
-  [data-theme="light"] & {
-    animation: rgb-glitch-light 0.5s ease;
-
-    @keyframes rgb-glitch-light {
-      0%,
-      100% {
-        filter: invert(1) drop-shadow(0 0 0 transparent);
-        transform: translate(0);
-      }
-      20% {
-        filter: invert(1) drop-shadow(-2px 0 0 #ff0040)
-          drop-shadow(2px 0 0 #00d0ff);
-        transform: translate(1px, 0);
-      }
-      40% {
-        filter: invert(1) drop-shadow(2px 0 0 #ff0040)
-          drop-shadow(-2px 0 0 #00d0ff);
-        transform: translate(-1px, 0);
-      }
-      60% {
-        filter: invert(1) drop-shadow(-1px 0 0 #ff0040)
-          drop-shadow(1px 0 0 #00d0ff);
-        transform: translate(0);
-      }
-      80% {
-        filter: invert(1) drop-shadow(1px 0 0 #ff0040)
-          drop-shadow(-1px 0 0 #00d0ff);
-        transform: translate(-1px, 0);
-      }
-    }
-  }
+  animation: rgb-glitch 0.5s steps(1, end);
 }
 
 .smashBallGlow {
-  animation: smash-ball-glow 1.5s linear;
-
-  [data-theme="light"] & {
-    animation: smash-ball-glow-light 1.5s linear;
-
-    @keyframes smash-ball-glow-light {
-      0%,
-      100% {
-        filter: invert(1) drop-shadow(0 0 4px #ff3030);
-      }
-      25% {
-        filter: invert(1) drop-shadow(0 0 6px #30ff30);
-      }
-      50% {
-        filter: invert(1) drop-shadow(0 0 4px #3080ff);
-      }
-      75% {
-        filter: invert(1) drop-shadow(0 0 6px #ffff30);
-      }
-    }
-  }
+  animation: smash-ball-glow 1.6s ease-in-out;
 }
 
 .spinBounce {
-  animation: spin-bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: spin-bounce 0.8s cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 
 .screenKO {
-  animation: screen-ko 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: screen-ko 1s linear;
+}
+
+.rollDodge {
+  animation: roll-dodge 1s ease-in-out;
+}
+
+.shield {
+  animation: shield-duck 1.2s ease-out;
+
+  &::after {
+    background: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--accent-9) 25%, transparent),
+      color-mix(in srgb, var(--accent-9) 60%, transparent)
+    );
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--accent-9) 80%, transparent);
+    animation: shield-bubble 1.2s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .mark::after {
+    animation: none;
+  }
 }
 
 // ==========================================
@@ -308,15 +449,6 @@
       width: 24px;
       height: 24px;
     }
-  }
-
-  .brand {
-    gap: var(--space-2);
-  }
-
-  .betaTag {
-    font-size: var(--font-size-2xs);
-    padding: var(--space-1) var(--space-1);
   }
 
   .gearButton {
