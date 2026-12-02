@@ -61,9 +61,11 @@ const loadImage = (src: string): Promise<HTMLImageElement | null> =>
     image.src = src;
   });
 
+// `alt` is the costume the cover star is drawn in.
 export const loadRecapCoverAssets = async (
   characterId: string | null,
   text: RecapCoverText,
+  alt = 0,
 ): Promise<RecapCoverAssets> => {
   const sample = [
     text.masthead,
@@ -76,7 +78,7 @@ export const loadRecapCoverAssets = async (
     "H国",
   ].join("");
   const [art] = await Promise.all([
-    characterId ? loadImage(getCharImgUrl({ characterId })) : null,
+    characterId ? loadImage(getCharImgUrl({ characterId, alt })) : null,
     // The canvas falls back silently to another face if these are not in.
     document.fonts.load(`900 100px ${DISPLAY_FONT}`, sample).catch(() => null),
     document.fonts.load(`800 40px ${TEXT_FONT}`, sample).catch(() => null),

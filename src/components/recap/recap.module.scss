@@ -2946,6 +2946,48 @@ $run-row: 8.6cqw;
     }
   }
 }
+// The cover star's costumes, one head icon each, in a row under the cover.
+.alts {
+  display: flex;
+  justify-content: center;
+  gap: 1.6cqw;
+
+  button {
+    flex: 0 1 9cqw;
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 0.8cqw;
+    border: 0;
+    border-radius: 50%;
+    background: $ink3;
+    box-shadow: inset 0 0 0 0.5cqw transparent;
+    cursor: pointer;
+    transition:
+      box-shadow 0.15s,
+      transform 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-0.4cqw);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+}
+.altOn {
+  background: $yellow !important;
+  box-shadow: inset 0 0 0 0.5cqw $ink !important;
+}
 .btnPrimary {
   background: $yellow !important;
   color: $ink !important;

@@ -11,6 +11,7 @@ import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 
 import { useRecapStory } from "@/components/recap/RecapStory/RecapStoryContext";
+import { PREF_KEYS } from "@/consts/prefKeys";
 import { PLAYER_TYPES } from "@/consts/recap/playerTypes";
 import type { Recap } from "@/types/recap/Recap";
 import type { ShareMethod } from "@/utils/analytics/events";
@@ -32,6 +33,9 @@ import {
 } from "@/utils/social/clipboardImage";
 import { downloadBlob, shareMethodFor } from "@/utils/top8/downloadBlob";
 import { formatOrdinal } from "@/utils/user/ordinal";
+import { getPref, setPref } from "@/utils/prefs";
+import { getRenderAlts } from "@/utils/top8/characterCatalog";
+import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 
 import styles from "../recap.module.scss";
 
@@ -42,6 +46,13 @@ const filenameFor = (tag: string, year: number) =>
       .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-+|-+$/g, "") || "player"
   }-recap-${year}.png`;
+
+// The costume last picked for this character's cover, or the first.
+const savedAlt = (characterId: string | null, alts: number[]): number => {
+  const [id, alt] = (getPref(PREF_KEYS.RECAP_COVER_ALT) ?? "").split(":");
+  const saved = Number(alt);
+  return id === characterId && alts.includes(saved) ? saved : (alts[0] ?? 0);
+};
 
 // The slide people share: a magazine cover with the player as cover star.
 // One painter draws it for the screen and for the shared image.
@@ -59,6 +70,19 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
   const [attempt, setAttempt] = useState(0);
 
   const mainId = recap.characters[0]?.id ?? null;
+  // The cover star's costumes; the viewer picks one under the cover.
+  const alts = useMemo(
+    () => (mainId ? getRenderAlts(mainId, undefined) : []),
+    [mainId],
+  );
+  const [alt, setAlt] = useState(() => savedAlt(mainId, alts));
+  const pickAlt = (next: number) => {
+    if (next === alt) return;
+    setAlt(next);
+    setPref(PREF_KEYS.RECAP_COVER_ALT, `${mainId}:${next}`);
+  };
+  // The layers play in once; a costume picked after that is drawn at once.
+  const introPlayed = useRef(false);
   const locale = i18n.locale;
 
   const text = useMemo((): RecapCoverText => {
@@ -145,7 +169,9 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
   useEffect(() => {
     let cancelled = false;
     setFailed(false);
-    loadRecapCoverAssets(mainId, text)
+    // The image made for the last costume must not be saved for this one.
+    setBlob(null);
+    loadRecapCoverAssets(mainId, text, alt)
       .then((loaded) => {
         if (!cancelled) setAssets(loaded);
       })
@@ -160,16 +186,20 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     return () => {
       cancelled = true;
     };
-  }, [mainId, text, attempt]);
+  }, [mainId, text, alt, attempt]);
 
   // The layers play in on screen.
   useEffect(() => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx || !assets) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      introPlayed.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       drawRecapCover(ctx, text, assets);
       return;
     }
+    introPlayed.current = true;
     const start = performance.now();
     let frame = requestAnimationFrame(function step(now) {
       const time = (now - start) / 1000;
@@ -288,6 +318,38 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           aria-label={_(msg`Your recap as a magazine cover`)}
         />
       </div>
+      {alts.length > 1 && mainId && (
+        <div
+          className={cn(styles.alts, styles.rise)}
+          style={{ "--i": 2 } as CSSProperties}
+          role="group"
+          aria-label={_(msg`Costume`)}
+        >
+          {alts.map((option) => {
+            const number = option + 1;
+            return (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={option === alt}
+                aria-label={_(msg`Costume ${number}`)}
+                className={cn(option === alt && styles.altOn)}
+                onClick={() => pickAlt(option)}
+              >
+                <img
+                  src={getCharImgUrl({
+                    characterId: mainId,
+                    alt: option,
+                    type: "stock",
+                  })}
+                  alt=""
+                  draggable={false}
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div
         className={cn(styles.btns, styles.rise)}
         style={{ "--i": 3 } as CSSProperties}

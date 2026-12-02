@@ -14,4 +14,6 @@ export const PREF_KEYS = {
   // How tall the home page's tournaments were last time, and at which window
   // width (JSON), so their placeholder can be as tall.
   HOME_TOURNAMENTS_HEIGHT: "home-tournaments-height",
+  // The costume picked for the recap cover, as "<character id>:<alt>".
+  RECAP_COVER_ALT: "recap-cover-alt",
 };
