@@ -41,6 +41,13 @@ const ART_TOP = 24;
 const ART_HEIGHT = 128;
 const ART_WIDTH = 112;
 const ART_CENTRE = 58;
+// The barcode's width, in the same units. It holds the site's address as
+// Code 128, which wants every module (the narrowest bar) about 1.5 pixels
+// wide at the cover's size to scan from a screen.
+const BARCODE_WIDTH = 28;
+// What the name block has beside the barcode: the cover's width less its
+// margins, the barcode and a unit's gap.
+const BESIDE_BARCODE = 88 - 8 - BARCODE_WIDTH - 1;
 // When the last layer has landed, in seconds.
 export const COVER_INTRO_SECONDS = 2.6;
 
@@ -65,6 +72,8 @@ export const loadRecapCoverAssets = async (
     ...text.lines.map((line) => line.value + line.caption),
     ...text.bars,
     text.vertical ?? "",
+    // Measured to size Japanese in display text (`displayRuns`).
+    "H国",
   ].join("");
   const [art] = await Promise.all([
     characterId ? loadImage(getCharImgUrl({ characterId })) : null,
@@ -83,6 +92,116 @@ const entrance = (time: number, start: number, duration: number): number => {
 
 const display = (size: number) => `900 ${size * U}px ${DISPLAY_FONT}`;
 const body = (size: number) => `800 ${size * U}px ${TEXT_FONT}`;
+
+// Big Shoulders Display covers Latin only. Anything else in display text
+// (the 大会 of "30大会", a Japanese tag) is set in the text face, sized so a
+// full-height kanji is exactly as tall as the display face's capitals and
+// stood on the same baseline: left to the font stack, it comes out taller
+// than the digits beside it, above and below them.
+const NOT_DISPLAY = /[^\u0020-\u024f\u1e00-\u1eff\u2000-\u206f\u20a0-\u20cf]/u;
+
+type DisplayRun = { text: string; font: string; width: number; dy: number };
+
+// `text` as runs of one face each, with the line's advance width and how far
+// its first glyph's ink sits from the pen position (right of it is negative).
+const displayRuns = (
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  size: number,
+): { runs: DisplayRun[]; width: number; inkLeft: number } => {
+  // Measured as drawn: the ink offsets depend on both.
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  const latin = display(size);
+  ctx.font = latin;
+  const capHeight = ctx.measureText("H").actualBoundingBoxAscent;
+  ctx.font = `900 ${size * U}px ${TEXT_FONT}`;
+  const kanji = ctx.measureText("国");
+  const scale =
+    capHeight /
+    (kanji.actualBoundingBoxAscent + kanji.actualBoundingBoxDescent);
+  const other = `900 ${size * scale * U}px ${TEXT_FONT}`;
+  const otherDy = -kanji.actualBoundingBoxDescent * scale;
+
+  const runs: DisplayRun[] = [];
+  for (const char of text) {
+    const font = NOT_DISPLAY.test(char) ? other : latin;
+    const last = runs[runs.length - 1];
+    if (last?.font === font) last.text += char;
+    else
+      runs.push({
+        text: char,
+        font,
+        width: 0,
+        dy: font === latin ? 0 : otherDy,
+      });
+  }
+  let width = 0;
+  let inkLeft = 0;
+  runs.forEach((run, index) => {
+    ctx.font = run.font;
+    const metrics = ctx.measureText(run.text);
+    run.width = metrics.width;
+    width += metrics.width;
+    if (index === 0) inkLeft = metrics.actualBoundingBoxLeft;
+  });
+  return { runs, width, inkLeft };
+};
+
+// Draws display text with its ink starting at `x` (not its pen position, which
+// sits left of the ink by a glyph's side bearing), so it lines up with the
+// edge of the bars around it. `paint` draws one run (fill, stroke or shadow).
+const drawDisplay = (
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  baseline: number,
+  size: number,
+  paint: (run: string, x: number, y: number) => void,
+) => {
+  const { runs, inkLeft } = displayRuns(ctx, text, size);
+  let penX = x + inkLeft;
+  for (const run of runs) {
+    ctx.font = run.font;
+    paint(run.text, penX, baseline + run.dy);
+    penX += run.width;
+  }
+};
+
+// Code 128: the widths of each symbol's bars and spaces, in modules, by value.
+const CODE128 = (
+  "212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 " +
+  "221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 " +
+  "221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 " +
+  "212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 " +
+  "231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 " +
+  "231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 " +
+  "314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 " +
+  "112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 " +
+  "111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 " +
+  "214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 " +
+  "114131 311141 411131 211412 211214 211232 2331112"
+).split(" ");
+const CODE128_START_B = 104;
+const CODE128_STOP = 106;
+// The clear space a scanner needs either side of the bars, in modules.
+const CODE128_QUIET = 10;
+
+// `text` (printable ASCII) as Code 128 set B: the widths of its bars and
+// spaces in turn, a bar first.
+const encodeCode128 = (text: string): number[] => {
+  const values = [...text]
+    .map((char) => char.charCodeAt(0) - 32)
+    .filter((value) => value >= 0 && value < 95);
+  const check =
+    values.reduce(
+      (sum, value, index) => sum + value * (index + 1),
+      CODE128_START_B,
+    ) % 103;
+  return [CODE128_START_B, ...values, check, CODE128_STOP].flatMap((value) =>
+    [...CODE128[value]].map(Number),
+  );
+};
 
 // White text on an ink bar that hugs it; returns the bar's height.
 const drawBar = (
@@ -200,6 +319,9 @@ type NameLayout = {
   wide: boolean;
   bottom: number;
   top: number;
+  // Where the tag's capitals start, and its right edge, shadow included.
+  tagTop: number;
+  right: number;
 };
 
 const TAG_LEADING = 0.84;
@@ -210,15 +332,13 @@ const layoutName = (
   barcodeTop: number,
 ): NameLayout => {
   const tag = text.tag.toUpperCase();
-  ctx.font = display(10);
   const fit = (lines: string[], width: number, max: number) =>
     Math.min(
       max,
-      ...lines.map((line) => (10 * width) / ctx.measureText(line).width),
+      ...lines.map((line) => (10 * width) / displayRuns(ctx, line, 10).width),
     );
-  // Beside the barcode there is room for 56 units of name.
   let lines = [tag];
-  let size = fit(lines, 56 * U, TAG_MAX);
+  let size = fit(lines, BESIDE_BARCODE * U, TAG_MAX);
   // A long name moves up clear of the barcode and takes the cover's width
   // (short of the vertical coverline, where there is one).
   const wide = size < TAG_MIN;
@@ -234,13 +354,28 @@ const layoutName = (
     }
   }
   ctx.font = body(3.2);
-  const barLines = text.bars.flatMap((bar) => wrap(ctx, bar, 52 * U));
+  // A caption bar is its text and 2 units either side. Beside the barcode it
+  // must end short of it; above it (a long name), it has more room.
+  const barText = (wide ? 52 : BESIDE_BARCODE - 4) * U;
+  const barLines = text.bars.flatMap((bar) => wrap(ctx, bar, barText));
   const bottom = wide ? barcodeTop - 2 * U : COVER_HEIGHT - 4 * U;
   const tagBaseline = bottom - barLines.length * 6 * U - 2.4 * U;
   // Where the top line's capitals end, then the strap above them.
   const tagTop =
     tagBaseline - (lines.length - 1) * size * TAG_LEADING * U - size * 0.74 * U;
-  return { lines, size, barLines, wide, bottom, top: tagTop - 7.4 * U };
+  const right =
+    4.9 * U +
+    Math.max(...lines.map((line) => displayRuns(ctx, line, size).width));
+  return {
+    lines,
+    size,
+    barLines,
+    wide,
+    bottom,
+    top: tagTop - 7.4 * U,
+    tagTop,
+    right,
+  };
 };
 
 // Draws the cover at COVER_WIDTH × COVER_HEIGHT. `time` (seconds since the
@@ -265,8 +400,18 @@ export const drawRecapCover = (
   ctx.fillText(text.issue, 4 * U, 3.4 * U);
   ctx.textAlign = "right";
   ctx.fillText(text.number, COVER_WIDTH - 4 * U, 3.4 * U);
+  // Where the issue line's ink ends, measured with a descender and a kanji
+  // too, so the masthead sits at the same height in every language.
+  const issueBottom =
+    3.4 * U +
+    Math.max(
+      ...[text.issue, text.number, "gy国"].map(
+        (line) => ctx.measureText(line).actualBoundingBoxDescent,
+      ),
+    );
 
-  // Masthead, sized to span the cover.
+  // Masthead, sized to span the cover, its capitals a little under the
+  // issue line.
   const mast = entrance(time, 0.15, 0.5);
   ctx.save();
   ctx.translate(0, -(1 - mast) * 40 * U);
@@ -279,7 +424,8 @@ export const drawRecapCover = (
   ctx.fillStyle = YELLOW;
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(text.masthead, 3 * U, 8 * U + mastSize * 0.74 * U);
+  const mastAscent = ctx.measureText(text.masthead).actualBoundingBoxAscent;
+  ctx.fillText(text.masthead, 3 * U, issueBottom + 1.4 * U + mastAscent);
   ctx.restore();
 
   // The cover star stands over the masthead. The figure, not the file, is
@@ -320,16 +466,20 @@ export const drawRecapCover = (
     ctx.save();
     ctx.globalAlpha = slide;
     ctx.translate(-(1 - slide) * 14 * U, 0);
-    ctx.font = display(13);
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
     const baseline = y + 10.4 * U;
     ctx.lineJoin = "round";
     ctx.lineWidth = 1.3 * U;
     ctx.strokeStyle = INK;
-    ctx.strokeText(line.value, 4 * U, baseline);
     ctx.fillStyle = YELLOW;
-    ctx.fillText(line.value, 4 * U, baseline);
+    // The outline's outer edge lines up with the caption bar's. Every run is
+    // outlined before any is filled, so no outline cuts into a neighbour.
+    const inkX = 4 * U + ctx.lineWidth / 2;
+    drawDisplay(ctx, line.value, inkX, baseline, 13, (run, x, runY) =>
+      ctx.strokeText(run, x, runY),
+    );
+    drawDisplay(ctx, line.value, inkX, baseline, 13, (run, x, runY) =>
+      ctx.fillText(run, x, runY),
+    );
     drawBar(ctx, line.caption, 4 * U, y + 12.4 * U);
     ctx.restore();
     y += 21.5 * U;
@@ -380,15 +530,22 @@ export const drawRecapCover = (
     drawBar(ctx, line, 4 * U, bottom);
     bottom -= 0.6 * U;
   });
-  ctx.font = display(name.size);
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
   let tagBaseline = bottom - 2.4 * U;
   [...name.lines].reverse().forEach((line) => {
+    // The shadow first, then the face, whose ink lines up with the bars.
     ctx.fillStyle = INK;
-    ctx.fillText(line, 4.9 * U, tagBaseline + 0.9 * U);
+    drawDisplay(
+      ctx,
+      line,
+      4.9 * U,
+      tagBaseline + 0.9 * U,
+      name.size,
+      (run, x, runY) => ctx.fillText(run, x, runY),
+    );
     ctx.fillStyle = "#fff";
-    ctx.fillText(line, 4 * U, tagBaseline);
+    drawDisplay(ctx, line, 4 * U, tagBaseline, name.size, (run, x, runY) =>
+      ctx.fillText(run, x, runY),
+    );
     tagBaseline -= name.size * TAG_LEADING * U;
   });
   drawBar(ctx, text.strap, 4 * U, name.top, YELLOW);
@@ -398,13 +555,19 @@ export const drawRecapCover = (
   const stamp = entrance(time, 1.8, 0.45);
   if (stamp > 0) {
     const radius = 17 * U;
+    const centreX = COVER_WIDTH - (text.vertical ? 30 : 23) * U;
     ctx.save();
-    // A name across the whole cover pushes the sticker up above it.
+    // A name across the whole cover pushes the sticker up above it, and so
+    // does one beside the barcode that reaches under it (a wide name, or one
+    // that captions running to several lines have lifted).
+    const rest = COVER_HEIGHT - 53 * U;
     ctx.translate(
-      COVER_WIDTH - (text.vertical ? 30 : 23) * U,
+      centreX,
       name.wide
-        ? Math.min(COVER_HEIGHT - 53 * U, name.top - 2 * U - radius)
-        : COVER_HEIGHT - 53 * U,
+        ? Math.min(rest, name.top - 2 * U - radius)
+        : name.right > centreX - radius
+          ? Math.min(rest, name.tagTop - 2 * U - radius)
+          : rest,
     );
     ctx.rotate((10 * Math.PI) / 180);
     ctx.scale(2.6 - 1.6 * stamp, 2.6 - 1.6 * stamp);
@@ -436,10 +599,11 @@ export const drawRecapCover = (
     ctx.restore();
   }
 
-  // Barcode.
+  // Barcode: the site's address as Code 128, which a scanner reads. The
+  // white box is the clear space it needs either side of the bars.
   const code = entrance(time, 2.1, 0.3);
   if (code > 0) {
-    const width = 23 * U;
+    const width = BARCODE_WIDTH * U;
     const height = 13 * U;
     const x = COVER_WIDTH - 4 * U - width;
     const top = barcodeTop;
@@ -448,13 +612,16 @@ export const drawRecapCover = (
     ctx.fillStyle = "#fff";
     ctx.fillRect(x, top, width, height);
     ctx.fillStyle = INK;
-    const widths = [0.5, 0.9, 0.3, 0.5, 0.9, 0.4, 0.3, 0.7];
-    let barX = x + 1.6 * U;
-    for (let i = 0; barX < x + width - 2 * U; i++) {
-      const w = widths[i % widths.length] * U;
-      if (i % 2 === 0) ctx.fillRect(barX, top + 1.6 * U, w, 8 * U);
-      barX += w;
-    }
+    const widths = encodeCode128(text.site);
+    const modules = widths.reduce((sum, w) => sum + w, 0);
+    const moduleWidth = width / (modules + 2 * CODE128_QUIET);
+    let barX = x + CODE128_QUIET * moduleWidth;
+    widths.forEach((w, index) => {
+      if (index % 2 === 0) {
+        ctx.fillRect(barX, top + 1.6 * U, w * moduleWidth, 8 * U);
+      }
+      barX += w * moduleWidth;
+    });
     ctx.font = body(2.1);
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";

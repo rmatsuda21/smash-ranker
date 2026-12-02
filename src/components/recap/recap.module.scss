@@ -746,9 +746,9 @@ $land: cubic-bezier(0.2, 1.3, 0.4, 1);
 // Every step lists the same two filters. With a different list at each end
 // (brightness on the way in, drop-shadow at rest) WebKit, which is every
 // browser on an iPhone, leaves the art at the flash's brightness.
-// The shadow is white: the text under the art is ink, and an ink shadow
-// behind it made it hard to read.
-$art-shadow: drop-shadow(3.4cqw 3.4cqw 0 #fff);
+// The shadow is ink. `.artBox` keeps the figure, shadow included, clear of
+// the ink text under the stage, so it never darkens what has to be read.
+$art-shadow: drop-shadow(3.4cqw 3.4cqw 0 $ink);
 
 @keyframes mArt {
   0% {
