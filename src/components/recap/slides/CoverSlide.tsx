@@ -9,6 +9,14 @@ import cn from "classnames";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
+import {
+  FaArrowRotateLeft,
+  FaArrowUpFromBracket,
+  FaCheck,
+  FaDownload,
+  FaRegCopy,
+  FaXmark,
+} from "react-icons/fa6";
 
 import { useRecapStory } from "@/components/recap/RecapStory/RecapStoryContext";
 import { PREF_KEYS } from "@/consts/prefKeys";
@@ -306,6 +314,15 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     window.setTimeout(() => setCopyState("idle"), 1600);
   };
 
+  const saveLabel = _(msg`Save`);
+  const replayLabel = _(msg`Replay`);
+  const copyLabel =
+    copyState === "copied"
+      ? _(msg`Copied!`)
+      : copyState === "failed"
+        ? _(msg`Couldn't copy`)
+        : _(msg`Copy`);
+
   return (
     <section className={cn(styles.slide, styles.gInk, styles.sum)}>
       <div className={styles.coverWrap}>
@@ -354,15 +371,9 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
         className={cn(styles.btns, styles.rise)}
         style={{ "--i": 3 } as CSSProperties}
       >
-        {canShare && (
-          <button
-            type="button"
-            className={styles.btnPrimary}
-            onClick={handleShare}
-          >
-            <Trans>Share</Trans>
-          </button>
-        )}
+        {/* One action in words (share, or save where the browser cannot
+            share), the rest as round icons: four worded buttons in a row
+            wrap onto two lines on a phone. */}
         {failed && !blob ? (
           // The image could not be made: the one thing to do is try again.
           <button
@@ -374,27 +385,64 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           </button>
         ) : (
           <>
+            {canShare ? (
+              <button
+                type="button"
+                className={styles.btnPrimary}
+                onClick={handleShare}
+              >
+                <FaArrowUpFromBracket aria-hidden />
+                <Trans>Share</Trans>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={styles.btnPrimary}
+                disabled={!blob}
+                onClick={handleDownload}
+              >
+                <FaDownload aria-hidden />
+                <Trans>Save</Trans>
+              </button>
+            )}
+            {canShare && (
+              <button
+                type="button"
+                className={styles.btnIcon}
+                disabled={!blob}
+                onClick={handleDownload}
+                aria-label={saveLabel}
+                title={saveLabel}
+              >
+                <FaDownload aria-hidden />
+              </button>
+            )}
             <button
               type="button"
-              className={cn(!canShare && styles.btnPrimary)}
+              className={styles.btnIcon}
               disabled={!blob}
-              onClick={handleDownload}
+              onClick={handleCopy}
+              aria-label={copyLabel}
+              title={copyLabel}
             >
-              <Trans>Save</Trans>
-            </button>
-            <button type="button" disabled={!blob} onClick={handleCopy}>
               {copyState === "copied" ? (
-                <Trans>Copied!</Trans>
+                <FaCheck aria-hidden />
               ) : copyState === "failed" ? (
-                <Trans>Couldn't copy</Trans>
+                <FaXmark aria-hidden />
               ) : (
-                <Trans>Copy</Trans>
+                <FaRegCopy aria-hidden />
               )}
             </button>
           </>
         )}
-        <button type="button" onClick={story.replay}>
-          <Trans>Replay</Trans>
+        <button
+          type="button"
+          className={styles.btnIcon}
+          onClick={story.replay}
+          aria-label={replayLabel}
+          title={replayLabel}
+        >
+          <FaArrowRotateLeft aria-hidden />
         </button>
       </div>
     </section>
