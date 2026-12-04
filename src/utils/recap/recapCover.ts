@@ -70,7 +70,7 @@ export const loadRecapCoverAssets = async (
   const sample = [
     text.masthead,
     text.tag,
-    text.typeName,
+    text.typeLine,
     text.feature ? Object.values(text.feature).join("") : "",
     ...text.lines.map((line) => line.figure + line.label + (line.note ?? "")),
     text.alsoLabel,

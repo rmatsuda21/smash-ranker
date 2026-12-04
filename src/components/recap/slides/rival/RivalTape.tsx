@@ -10,7 +10,7 @@ import { formatScore, monthName } from "@/utils/recap/recapText";
 import { computeRivalStats } from "@/utils/recap/rivalStats";
 import { abbreviateRound } from "@/utils/results/abbreviateRound";
 
-import { RivalOthers, RivalTag, RivalVerdict } from "./rivalParts";
+import { RivalOthers, RivalTag } from "./rivalParts";
 import styles from "../../recap.module.scss";
 
 // The latest sets listed under the tape, at most; a short screen shows fewer.
@@ -61,9 +61,6 @@ export const RivalTape = ({ recap }: { recap: Recap }) => {
           <b>
             <Trans>Sets won</Trans>
           </b>
-          <span>
-            <RivalVerdict recap={recap} />
-          </span>
         </p>
         <p className={cn(styles.disp, styles.tpNumThem)}>
           <CountUp value={rival.losses} delay={900} duration={700} />

@@ -6,7 +6,7 @@ import { useLingui } from "@lingui/react";
 import { CountUp } from "@/components/recap/CountUp";
 import { useArtFigure } from "@/hooks/recap/useArtFigure";
 import type { Recap, RecapCharacter } from "@/types/recap/Recap";
-import { fitSize, monthName } from "@/utils/recap/recapText";
+import { fitSize } from "@/utils/recap/recapText";
 import {
   getCharacter,
   getCharacterGame,
@@ -19,8 +19,6 @@ import styles from "../recap.module.scss";
 
 // How many icons the roulette shows before it lands.
 const ROULETTE_STEPS = 12;
-// A month needs this many recorded picks to count as a character's peak.
-const MIN_PEAK_PICKS = 10;
 
 const rate = (character: RecapCharacter) => {
   const sets = character.wins + character.losses;
@@ -83,25 +81,18 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
   const name = nameOf(main.id);
   const nameSize = fitSize(name, 27, 86);
   const winRate = rate(main);
-  const share = recap.recordedGames
-    ? Math.round((main.games / recap.recordedGames) * 100)
-    : 0;
-  const games = main.games;
+  const games = recap.recordedGames;
 
-  // The month the second character was picked most.
-  const peakMonth = second
-    ? recap.mix.reduce(
-        (best, month, index) =>
-          month.total >= MIN_PEAK_PICKS &&
-          month.shares[1] > (recap.mix[best]?.shares[1] ?? -1)
-            ? index
-            : best,
-        -1,
-      )
-    : -1;
-  const secondName = second ? nameOf(second.id) : "";
-  const peak = peakMonth >= 0 ? recap.mix[peakMonth].shares[1] : 0;
-  const peakName = peakMonth >= 0 ? monthName(peakMonth, i18n.locale) : "";
+  // Each top character's share of the year's recorded picks, for the key
+  // over the monthly chart.
+  const picked = [main, second, third]
+    .filter((character): character is RecapCharacter => Boolean(character))
+    .map((character) => ({
+      id: character.id,
+      share: recap.recordedGames
+        ? Math.round((character.games / recap.recordedGames) * 100)
+        : 0,
+    }));
 
   return (
     <section className={cn(styles.slide, styles.gYellow, styles.main)}>
@@ -197,21 +188,37 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
           </p>
         </div>
       </div>
-      <p
+      {/* The chart's title and its key: a swatch in each bar's colour with
+          the character's head and share of the year's picks. */}
+      <div
         className={cn(styles.mSub, styles.rise)}
         style={{ "--i": 22 } as CSSProperties}
       >
-        <Trans>
-          Picked in {share}% of your recorded games ({games}).
-        </Trans>{" "}
-        {peak > 0 ? (
-          <Trans>
-            Picks by month. {secondName} peaked in {peakName} ({peak}%).
-          </Trans>
-        ) : (
-          <Trans>Picks by month.</Trans>
-        )}
-      </p>
+        <p>
+          <b>
+            <Trans>Picks by month</Trans>
+          </b>
+          <span>
+            <Trans>{games} games</Trans>
+          </span>
+        </p>
+        <ul>
+          {picked.map((character) => (
+            <li key={character.id}>
+              <i>
+                <img
+                  src={getCharImgUrl({
+                    characterId: character.id,
+                    type: "stock",
+                  })}
+                  alt={nameOf(character.id)}
+                />
+              </i>
+              {character.share}%
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className={styles.mMix} aria-hidden="true">
         {recap.mix.map((month, index) => (
           <i

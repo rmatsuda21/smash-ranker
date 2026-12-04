@@ -265,11 +265,7 @@ export const drawFrameCover = (
   ctx.font = body(2.7);
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  const typeLine = ellipsize(
-    ctx,
-    `${text.typeLabel} — ${text.typeName}`.toUpperCase(),
-    74 * U,
-  );
+  const typeLine = ellipsize(ctx, text.typeLine.toUpperCase(), 74 * U);
   const typeWidth = ctx.measureText(typeLine).width;
   ctx.fillStyle = RED;
   ctx.fillRect(

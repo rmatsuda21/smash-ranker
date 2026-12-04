@@ -156,6 +156,8 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
         ? _(msg`Seed ${seed} beat seed ${opponentSeed}`)
         : null;
 
+    const typeName = _(type.name);
+
     return {
       feature,
       alsoLabel: _(msg`Also starring`),
@@ -164,8 +166,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
       masthead: "RECAP",
       lines,
       vertical,
-      typeLabel: _(msg`${year} type`),
-      typeName: _(type.name),
+      typeLine: _(msg`${year} type — ${typeName}`),
       strap: _(msg`Cover star`),
       tag: recap.player.tag,
       site: "smash-ranker.app",

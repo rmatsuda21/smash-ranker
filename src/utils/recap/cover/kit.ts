@@ -23,8 +23,8 @@ export type RecapCoverText = {
   } | null;
   // The label over the other characters played.
   alsoLabel: string;
-  typeLabel: string;
-  typeName: string;
+  // The player type, as one line ("2026 type — Loyalist").
+  typeLine: string;
   strap: string;
   tag: string;
   site: string;

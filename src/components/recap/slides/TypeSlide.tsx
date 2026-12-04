@@ -225,9 +225,7 @@ export const TypeSlide = ({ recap }: { recap: Recap }) => {
         className={cn(styles.typeHint, styles.rise)}
         style={{ "--i": 26 } as CSSProperties}
       >
-        <Trans>
-          Tap a card to see the other types. The ringed one is yours.
-        </Trans>
+        <Trans>Tap a card to see the other types.</Trans>
       </p>
     </section>
   );

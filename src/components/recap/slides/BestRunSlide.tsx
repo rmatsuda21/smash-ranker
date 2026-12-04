@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 
 import { RecapAvatar } from "@/components/recap/RecapAvatar";
+import { TournamentIcon } from "@/components/recap/TournamentIcon";
 import type { Recap, RecapRunSet } from "@/types/recap/Recap";
 import { abbreviateRound } from "@/utils/results/abbreviateRound";
 import { upsetTier } from "@/utils/results/upsetFactor";
@@ -121,6 +122,26 @@ export const BestRunSlide = ({ recap }: { recap: Recap }) => {
       ? nodes.findIndex((n) => n.set?.upsetFactor === topFactor)
       : -1;
   const champion = run.placement === 1 && last?.won;
+  // The run in two numbers, over the card: sets and games won and lost.
+  const setWins = run.sets.filter((set) => set.won).length;
+  const setLosses = run.sets.length - setWins;
+  const gameWins = run.sets.reduce(
+    (sum, set) => sum + (set.score?.mine ?? 0),
+    0,
+  );
+  const gameLosses = run.sets.reduce(
+    (sum, set) => sum + (set.score?.theirs ?? 0),
+    0,
+  );
+  const when = new Date(run.startAt).toLocaleDateString(i18n.locale, {
+    month: "short",
+    day: "numeric",
+  });
+  // The year's finishes as a ladder: each rung a bar as long as its share of
+  // the tournaments entered, on top of a length every label fits in.
+  const tournaments = recap.tournaments;
+  const rungWidth = (value: number) =>
+    `${46 + 54 * Math.min(1, value / Math.max(1, tournaments))}%`;
   const rowTop = (index: number) => `${(index / count) * 100}%`;
   const rowMiddle = (index: number) => `${((index + 0.5) / count) * 100}%`;
   const rowHeight = `${100 / count}%`;
@@ -157,6 +178,7 @@ export const BestRunSlide = ({ recap }: { recap: Recap }) => {
         >
           {/* A long tournament name is cut at three lines, so the line
               under it always shows. */}
+          <TournamentIcon label={name} url={run.iconUrl} />
           <span className={styles.whereName}>{name}</span>
           {seed ? (
             <Trans>
@@ -165,6 +187,9 @@ export const BestRunSlide = ({ recap }: { recap: Recap }) => {
           ) : (
             <Trans>of {entrants}</Trans>
           )}
+          <span className={styles.whereWhen}>
+            {run.city ? `${when} · ${run.city}` : when}
+          </span>
         </p>
       </div>
 
@@ -181,6 +206,11 @@ export const BestRunSlide = ({ recap }: { recap: Recap }) => {
           <div className={styles.runLanes} aria-hidden="true">
             <span style={{ left: `${LANE_X.w}cqw` }}>W</span>
             <span style={{ left: `${LANE_X.l}cqw` }}>L</span>
+            <em>
+              <Trans>
+                Sets {setWins}–{setLosses} · Games {gameWins}–{gameLosses}
+              </Trans>
+            </em>
           </div>
           <div className={styles.runPath}>
             {/* The line, one piece per step, each wiped in from the top as
@@ -347,27 +377,45 @@ export const BestRunSlide = ({ recap }: { recap: Recap }) => {
       )}
 
       <div className={styles.grow} />
-      <div
-        className={cn(styles.tally, styles.rise)}
-        style={{ "--i": 18 } as CSSProperties}
-      >
-        <div>
-          <p className={styles.disp}>{recap.bracketWins}</p>
-          <p>
-            <Trans>brackets won</Trans>
-          </p>
+      {/* The year's finishes, as a ladder that narrows to the wins. */}
+      <div className={styles.ladder}>
+        <div
+          className={styles.rungAll}
+          style={{ "--w": "100%", "--i": 0 } as CSSProperties}
+        >
+          <span>
+            <Trans>tournaments entered</Trans>
+          </span>
+          <b className={styles.disp}>{tournaments}</b>
         </div>
-        <div>
-          <p className={styles.disp}>{recap.top3}</p>
-          <p>
-            <Trans>top 3</Trans>
-          </p>
-        </div>
-        <div>
-          <p className={styles.disp}>{recap.top8}</p>
-          <p>
+        <div
+          className={styles.rungTop8}
+          style={{ "--w": rungWidth(recap.top8), "--i": 1 } as CSSProperties}
+        >
+          <span>
             <Trans>top 8</Trans>
-          </p>
+          </span>
+          <b className={styles.disp}>{recap.top8}</b>
+        </div>
+        <div
+          className={styles.rungTop3}
+          style={{ "--w": rungWidth(recap.top3), "--i": 2 } as CSSProperties}
+        >
+          <span>
+            <Trans>top 3</Trans>
+          </span>
+          <b className={styles.disp}>{recap.top3}</b>
+        </div>
+        <div
+          className={styles.rungWon}
+          style={
+            { "--w": rungWidth(recap.bracketWins), "--i": 3 } as CSSProperties
+          }
+        >
+          <span>
+            <Trans>brackets won</Trans>
+          </span>
+          <b className={styles.disp}>{recap.bracketWins}</b>
         </div>
       </div>
     </section>

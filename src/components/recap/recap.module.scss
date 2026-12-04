@@ -820,9 +820,63 @@ $art-shadow: drop-shadow(3.4cqw 3.4cqw 0 $ink);
   font-size: 3.3cqw;
   line-height: 1.45;
 }
+// The monthly chart's title on the left and its key on the right: a swatch
+// in each bar's colour holding the character's head, then their share.
 .mSub {
-  font-weight: 800;
-  font-size: 3.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+
+  p {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+  }
+  b {
+    font-weight: 900;
+    font-size: 3.8cqw;
+  }
+  span {
+    font-weight: 800;
+    font-size: 3cqw;
+    opacity: 0.7;
+  }
+  ul {
+    flex: none;
+    display: flex;
+    gap: 2.4cqw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+    font-weight: 900;
+    font-size: 3.8cqw;
+  }
+  i {
+    display: grid;
+    place-items: center;
+    width: 6.4cqw;
+    height: 6.4cqw;
+    border-radius: 50%;
+    background: $ink;
+  }
+  li:nth-child(2) i {
+    background: $pink;
+  }
+  li:nth-child(3) i {
+    background: $blue;
+  }
+  img {
+    width: 4.6cqw;
+    height: 4.6cqw;
+    object-fit: contain;
+  }
 }
 .mMix {
   flex: none;
@@ -1204,8 +1258,26 @@ $art-shadow: drop-shadow(3.4cqw 3.4cqw 0 $ink);
   overflow: hidden;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+// The tournament's icon over its name, tipped like a sticker.
+.where .ti {
+  display: grid;
+  margin-bottom: 2.4cqw;
+  font-size: 17cqw;
+  rotate: 4deg;
+  box-shadow:
+    0 0 0 0.05em #fff,
+    0.06em 0.08em 0 0.05em $ink;
+}
+.whereWhen {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 3.4cqw;
+  opacity: 0.8;
 }
 .shards {
   position: absolute;
@@ -1245,7 +1317,7 @@ $run-row: 8.6cqw;
   // As tall as its rows want, a little more where the screen has room, and
   // squeezed where it does not: the rows share whatever height it gets.
   flex: 100 1 calc(var(--n) * #{$run-row} + 8cqw);
-  max-height: calc(var(--n) * 11cqw + 8cqw);
+  max-height: calc(var(--n) * 12.5cqw + 8cqw);
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1282,6 +1354,15 @@ $run-row: 8.6cqw;
     translate: -50% 0;
     color: $mute;
     font: 900 3cqw/4cqw var(--rc-display);
+  }
+  // The run's totals, at the right of the lane letters.
+  em {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: $mute;
+    font: 800 2.8cqw/4cqw inherit;
+    font-style: normal;
   }
 }
 .runPath {
@@ -1574,18 +1655,65 @@ $run-row: 8.6cqw;
     transform: skewX(-10deg) scale(1) rotate(0);
   }
 }
-.tally {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3cqw;
+// The year's finishes as a ladder: four bars, each as long as its share of
+// the tournaments entered (`--w`), narrowing to the wins. Each grows in from
+// the left, one after the other.
+.ladder {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
   padding-top: 4cqw;
   border-top: 0.5cqw solid rgba(255, 255, 255, 0.4);
 
-  .disp {
-    font-size: 14cqw;
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqw;
+    width: var(--w);
+    height: 9cqw;
+    padding: 0 3cqw;
+    border-radius: 2cqw;
+    transform-origin: left;
+    animation: growX 0.5s $settle both;
+    animation-delay: calc(2s + var(--i) * 110ms);
   }
-  p:not(.disp) {
+  span {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 800;
     font-size: 3.4cqw;
+  }
+  b {
+    flex: none;
+    font-size: 7cqw;
+    line-height: 1;
+  }
+}
+.rungAll {
+  background: rgba(255, 255, 255, 0.24);
+}
+.rungTop8 {
+  background: $paper;
+  color: $ink;
+}
+.rungTop3 {
+  background: $ink;
+  color: $paper;
+}
+.rungWon {
+  background: $yellow;
+  color: $ink;
+}
+@keyframes growX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -2101,7 +2229,6 @@ $run-row: 8.6cqw;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1cqw;
   padding: 0 1.6cqw;
   background: $ink2;
   text-align: center;
@@ -2109,11 +2236,6 @@ $run-row: 8.6cqw;
 
   b {
     font-size: 3.6cqw;
-  }
-  span {
-    color: $yellow;
-    font-weight: 800;
-    font-size: 2.9cqw;
   }
 }
 .tpRows {
