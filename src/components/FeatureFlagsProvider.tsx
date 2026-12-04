@@ -11,15 +11,15 @@ import {
 } from "@/hooks/useFeatureFlags";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { useAuthStore } from "@/store/authStore";
+import {
+  doneWithFlagsRequest,
+  flagsRequestFor,
+  shouldFetchFlags,
+} from "@/utils/flags/flagsRequest";
 import { logWarning } from "@/utils/observability/log";
-import { requestIdOf } from "@/utils/observability/requestId";
 import { getPref, setPref } from "@/utils/prefs";
 
-const FLAGS_ENDPOINT = "/api/flags";
 const FLAGS_FETCH_TIMEOUT_MS = 2500;
-
-const FORCE_LOADING_IN_DEV = true;
-const shouldFetchFlags = !import.meta.env.DEV || FORCE_LOADING_IN_DEV;
 
 // Only known keys with boolean values are taken from a response or from
 // storage, so neither can put anything else into the flags.
@@ -94,55 +94,50 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
     if (!shouldFetchFlags) return;
 
     let settled = false;
+    let timedOut = false;
     let unmounted = false;
     const controller = new AbortController();
+    const request = flagsRequestFor(accessToken, controller.signal);
     const finalize = () => {
       if (settled) return;
       settled = true;
       window.clearTimeout(timeoutId);
       setLoading(false);
     };
-
-    // The app stops waiting here and opens with the remembered flags; the
-    // request carries on, and its answer is applied and remembered when it
-    // comes.
-    const timeoutId = window.setTimeout(() => {
-      if (settled) return;
-      logWarning("feature flags fetch timed out", {
+    // Said once the request has finished, so a slow answer is reported with
+    // how long it took rather than as a failure the moment the app stops
+    // waiting for it.
+    const reportLate = (outcome: "answered" | "failed", error?: string) => {
+      if (!timedOut) return;
+      logWarning(`feature flags ${outcome} after the app stopped waiting`, {
         area: "flags",
-        timeoutMs: FLAGS_FETCH_TIMEOUT_MS,
+        duration_ms: Math.round(performance.now() - request.startedAt),
+        timeout_ms: FLAGS_FETCH_TIMEOUT_MS,
+        has_token: Boolean(accessToken),
+        ...(error ? { error } : {}),
       });
-      finalize();
-    }, FLAGS_FETCH_TIMEOUT_MS);
+    };
 
-    fetch(FLAGS_ENDPOINT, {
-      credentials: "same-origin",
-      signal: controller.signal,
-      // The server asks start.gg whose token this is; it is not taken on
-      // trust, and it goes nowhere but our own function.
-      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
-    })
-      .then(async (r) => {
-        if (!r.ok) {
-          logWarning("feature flags endpoint returned non-OK", {
-            area: "flags",
-            status: r.status,
-            request_id: requestIdOf(r),
-          });
-          return null;
-        }
-        // The function could not read the dashboard and sent its defaults
-        // (everything off): what this browser remembers is the better guess.
-        // The function reports this itself, once per instance.
-        if (r.headers.get("x-flags-fallback")) return null;
-        const accepted = r.headers.get("x-flags-identified");
-        return {
-          data: (await r.json()) as unknown,
-          identified: accepted === null ? null : accepted === "1",
-        };
-      })
+    // Pages behind a flag stop waiting here and open with the remembered
+    // flags; the request carries on, and its answer is applied and
+    // remembered when it comes. Counted from when the request was sent,
+    // which for the first one is as the app starts.
+    const timeoutId = window.setTimeout(
+      () => {
+        if (settled) return;
+        timedOut = true;
+        finalize();
+      },
+      Math.max(
+        0,
+        FLAGS_FETCH_TIMEOUT_MS - (performance.now() - request.startedAt),
+      ),
+    );
+
+    request.answer
       .then((answer) => {
         if (unmounted) return;
+        doneWithFlagsRequest(request);
         const received = pickFlags(answer?.data);
         if (answer) setIdentified(answer.identified);
         if (Object.keys(received).length > 0) {
@@ -155,13 +150,21 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
           }));
           setPref(rememberKey(userId), JSON.stringify(received));
         }
+        reportLate("answered");
         finalize();
       })
       .catch((error) => {
-        if (unmounted || settled) return;
+        // Settled without a timeout: the answer was already applied.
+        if (unmounted || (settled && !timedOut)) return;
+        doneWithFlagsRequest(request);
+        const message = error instanceof Error ? error.message : String(error);
+        if (timedOut) {
+          reportLate("failed", message);
+          return;
+        }
         logWarning("feature flags endpoint unreachable", {
           area: "flags",
-          error: error instanceof Error ? error.message : String(error),
+          error: message,
         });
         finalize();
       });

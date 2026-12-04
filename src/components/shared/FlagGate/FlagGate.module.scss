@@ -1,0 +1,8 @@
+.waiting {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60dvh;
+  padding: var(--space-5);
+}

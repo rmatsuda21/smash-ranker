@@ -2,10 +2,10 @@ import { lazy, Suspense } from "react";
 import { Route, Switch, useLocation } from "wouter";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { FlagGate } from "@/components/shared/FlagGate/FlagGate";
 import { LoginGate } from "@/components/shared/LoginGate/LoginGate";
 import { Home } from "@/pages/home";
 import { NotFoundPage } from "@/pages/notFound";
-import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 
 const RankerPage = lazy(() =>
   import("@/pages/ranker").then((m) => ({ default: m.RankerPage })),
@@ -21,16 +21,13 @@ const TournamentPage = lazy(() => import("@/pages/tournament"));
 const OAuthCallbackPage = lazy(() => import("@/pages/oauthCallback"));
 
 export const PageRouter = () => {
-  const thumbnailEnabled = useFeatureFlag("thumbnail-enabled");
-  const resultsEnabled = useFeatureFlag("results-enabled");
-  const recapEnabled = useFeatureFlag("recap-enabled");
-
   const [location] = useLocation();
 
   // A page that fails to render or load is contained here, under the header,
   // and cleared when the user navigates somewhere else. The tools and
   // the tournament page sit behind `LoginGate`; the profile and the recap ask
-  // for a login themselves.
+  // for a login themselves. Pages behind a feature flag sit behind
+  // `FlagGate`, the only place that waits for the flags.
   return (
     <ErrorBoundary variant="page" resetKey={location}>
       <Switch>
@@ -56,31 +53,31 @@ export const PageRouter = () => {
             </Suspense>
           </LoginGate>
         </Route>
-        {resultsEnabled && (
-          <Route path="/results">
+        <Route path="/results">
+          <FlagGate flag="results-enabled">
             <LoginGate>
               <Suspense>
                 <ResultsPage />
               </Suspense>
             </LoginGate>
-          </Route>
-        )}
-        {thumbnailEnabled && (
-          <Route path="/thumbnail">
+          </FlagGate>
+        </Route>
+        <Route path="/thumbnail">
+          <FlagGate flag="thumbnail-enabled">
             <LoginGate>
               <Suspense>
                 <ThumbnailPage />
               </Suspense>
             </LoginGate>
-          </Route>
-        )}
-        {recapEnabled && (
-          <Route path="/recap">
+          </FlagGate>
+        </Route>
+        <Route path="/recap">
+          <FlagGate flag="recap-enabled">
             <Suspense>
               <RecapPage />
             </Suspense>
-          </Route>
-        )}
+          </FlagGate>
+        </Route>
         <Route path="/me">
           <Suspense>
             <MePage />

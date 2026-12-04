@@ -332,6 +332,56 @@
   animation: fadeSlideUp 0.5s ease-out backwards;
 }
 
+// Stands in for a tool card while the flags load: the same box, art and two
+// lines of text, shimmering.
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.cardSkeleton {
+  animation: none;
+}
+
+.skeletonArt,
+.skeletonLine {
+  background: linear-gradient(
+    90deg,
+    var(--bg-raised) 30%,
+    color-mix(in srgb, var(--fg-1) 8%, var(--bg-raised)) 50%,
+    var(--bg-raised) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.skeletonArt {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+}
+
+// Inside the title and caption, so each line is as tall as the text it
+// stands in for.
+.skeletonLine {
+  display: inline-block;
+  width: 70%;
+  height: 0.8em;
+  border-radius: var(--radius-sm);
+  vertical-align: middle;
+
+  &.short {
+    width: 50%;
+  }
+}
+
 .cardText {
   display: flex;
   flex-direction: column;

@@ -1477,6 +1477,10 @@ msgstr ""
 msgid "Load Tournament?"
 msgstr ""
 
+#: src/components/shared/FlagGate/FlagGate.tsx:29
+msgid "Loading"
+msgstr ""
+
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:331
 msgid "Loading a template replaces your current design."
 msgstr ""

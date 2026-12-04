@@ -1477,6 +1477,10 @@ msgstr "テンプレを読み込みますか？"
 msgid "Load Tournament?"
 msgstr "大会を読み込みますか？"
 
+#: src/components/shared/FlagGate/FlagGate.tsx:29
+msgid "Loading"
+msgstr "読み込み中"
+
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:331
 msgid "Loading a template replaces your current design."
 msgstr "テンプレを読み込むと、今のデザインは上書きされます。"
