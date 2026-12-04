@@ -188,6 +188,11 @@ export type Recap = {
     entrants: number;
     seed: number | null;
     name: string;
+    // Where and when it was, for the cover's feature box.
+    iconUrl: string | null;
+    city: string | null;
+    // Milliseconds since epoch.
+    startAt: number;
     sets: RecapRunSet[];
   } | null;
   bracketWins: number;

@@ -78,6 +78,12 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
   const [attempt, setAttempt] = useState(0);
 
   const mainId = recap.characters[0]?.id ?? null;
+  // The other characters played, pictured down the side of the cover.
+  const otherIds = useMemo(
+    () => recap.characters.slice(1, 3).map((character) => character.id),
+    [recap.characters],
+  );
+  const bestIconUrl = recap.bestRun?.iconUrl ?? null;
   // The cover star's costumes; the viewer picks one under the cover.
   const alts = useMemo(
     () => (mainId ? getRenderAlts(mainId, undefined) : []),
@@ -104,70 +110,62 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
 
     const lines = [
       {
-        value: `${wins}–${losses}`,
-        caption: _(msg`sets. ${winPercent}% of them won.`),
+        figure: `${wins}–${losses}`,
+        label: _(msg`Sets`),
+        note: _(msg`${winPercent}% won`),
       },
       {
-        value: _(
-          msg({
-            message: `${tournaments}`,
-            comment: "Cover headline: the number of tournaments entered",
-          }),
-        ),
-        caption:
-          tournaments === 1
-            ? _(msg`tournament.`)
-            : cities > 1
-              ? _(msg`tournaments, ${cities} cities.`)
-              : _(msg`tournaments.`),
+        figure: String(tournaments),
+        label: tournaments === 1 ? _(msg`Tournament`) : _(msg`Tournaments`),
+        note: cities > 1 ? _(msg`${cities} cities`) : null,
       },
       top8 > 0
         ? {
-            value: _(
-              msg({
-                message: `${top8}`,
-                comment: "Cover headline: the number of top 8 finishes",
-              }),
-            ),
-            caption:
-              top8 === 1 ? _(msg`top 8 finish.`) : _(msg`top 8 finishes.`),
+            figure: String(top8),
+            label: top8 === 1 ? _(msg`Top 8 finish`) : _(msg`Top 8 finishes`),
+            note: null,
           }
         : {
-            value: _(
-              msg({
-                message: `${winStreak}`,
-                comment: "Cover headline: the longest set win streak",
-              }),
-            ),
-            caption: _(msg`set wins in a row.`),
+            figure: String(winStreak),
+            label: _(msg`Set win streak`),
+            note: null,
           },
     ];
 
-    const bars: string[] = [];
+    // The best tournament has a box of its own, with its icon.
+    let feature: RecapCoverText["feature"] = null;
     if (best) {
       const place = formatOrdinal(best.placement, locale);
       const entrants = best.entrants;
-      const name = best.name;
-      bars.push(_(msg`${place} of ${entrants} at ${name}`));
+      const date = new Date(best.startAt).toLocaleDateString(locale, {
+        month: "short",
+        day: "numeric",
+      });
+      feature = {
+        kicker: _(msg`Best run`),
+        result: _(msg`${place} of ${entrants}`),
+        name: best.name,
+        detail: best.city ? `${date} · ${best.city}` : date,
+      };
     }
+    // A Japanese cover sets the biggest upset down the right edge.
     const seed = upset?.seed;
     const opponentSeed = upset?.opponentSeed;
-    const upsetLine = upset
-      ? _(msg`Seed ${seed} beat seed ${opponentSeed}`)
-      : null;
-    // A Japanese cover sets this one down the right edge.
-    const vertical = locale.startsWith("ja") ? upsetLine : null;
-    if (upsetLine && !vertical) bars.push(upsetLine);
+    const vertical =
+      upset && locale.startsWith("ja")
+        ? _(msg`Seed ${seed} beat seed ${opponentSeed}`)
+        : null;
 
     return {
+      feature,
+      alsoLabel: _(msg`Also starring`),
       issue: _(msg`The year-end issue · ${year}`),
       number: `No. ${recap.player.userId}`,
       masthead: "RECAP",
       lines,
-      bars,
       vertical,
-      stickerLabel: _(msg`${year} type`),
-      stickerName: _(type.name),
+      typeLabel: _(msg`${year} type`),
+      typeName: _(type.name),
       strap: _(msg`Cover star`),
       tag: recap.player.tag,
       site: "smash-ranker.app",
@@ -179,7 +177,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     setFailed(false);
     // The image made for the last costume must not be saved for this one.
     setBlob(null);
-    loadRecapCoverAssets(mainId, text, alt)
+    loadRecapCoverAssets(mainId, text, alt, bestIconUrl, otherIds)
       .then((loaded) => {
         if (!cancelled) setAssets(loaded);
       })
@@ -194,7 +192,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     return () => {
       cancelled = true;
     };
-  }, [mainId, text, alt, attempt]);
+  }, [mainId, text, alt, bestIconUrl, otherIds, attempt]);
 
   // The layers play in on screen.
   useEffect(() => {

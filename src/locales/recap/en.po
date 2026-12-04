@@ -21,6 +21,7 @@ msgstr ""
 msgid "{characters} different characters each took at least 5% of your games."
 msgstr ""
 
+#: src/components/recap/slides/CoverSlide.tsx:120
 #: src/components/recap/slides/RoadSlide.tsx:43
 msgid "{cities} cities"
 msgstr ""
@@ -77,12 +78,9 @@ msgstr ""
 msgid "{opponent} · seed"
 msgstr ""
 
+#: src/components/recap/slides/CoverSlide.tsx:146
 #: src/components/recap/slides/RoadSlide.tsx:175
 msgid "{place} of {entrants}"
-msgstr ""
-
-#: src/components/recap/slides/CoverSlide.tsx:151
-msgid "{place} of {entrants} at {name}"
 msgstr ""
 
 #: src/components/recap/slides/rival/RivalMomentum.tsx:104
@@ -101,16 +99,6 @@ msgstr ""
 msgid "{tag}, your year in bracket is ready."
 msgstr ""
 
-#. Cover headline: the number of top 8 finishes
-#: src/components/recap/slides/CoverSlide.tsx:127
-msgid "{top8}"
-msgstr ""
-
-#. Cover headline: the number of tournaments entered
-#: src/components/recap/slides/CoverSlide.tsx:112
-msgid "{tournaments}"
-msgstr ""
-
 #: src/components/recap/slides/TypeSlide.tsx:84
 msgid "{upsets} upsets this year. Seeds mean nothing to you."
 msgstr ""
@@ -119,7 +107,11 @@ msgstr ""
 msgid "{weeks} weeks in a row without missing a tournament."
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:195
+#: src/components/recap/slides/CoverSlide.tsx:115
+msgid "{winPercent}% won"
+msgstr ""
+
+#: src/components/recap/slides/MainSlide.tsx:196
 msgid "{winRate}% of those sets won"
 msgstr ""
 
@@ -127,12 +119,7 @@ msgstr ""
 #~ msgid "{winRate}% of those sets won<0/>Picked in {share}% of your recorded games ({games})"
 #~ msgstr ""
 
-#. Cover headline: the longest set win streak
-#: src/components/recap/slides/CoverSlide.tsx:137
-msgid "{winStreak}"
-msgstr ""
-
-#: src/components/recap/slides/CoverSlide.tsx:169
+#: src/components/recap/slides/CoverSlide.tsx:167
 msgid "{year} type"
 msgstr ""
 
@@ -200,6 +187,10 @@ msgstr ""
 msgid "All square"
 msgstr ""
 
+#: src/components/recap/slides/CoverSlide.tsx:161
+msgid "Also starring"
+msgstr ""
+
 #: src/components/recap/RecapApp/RecapApp.tsx:346
 msgid "Back"
 msgstr ""
@@ -209,6 +200,7 @@ msgid "Beats the players they are seeded to beat, and holds there."
 msgstr ""
 
 #: src/components/recap/slides/BestRunSlide.tsx:147
+#: src/components/recap/slides/CoverSlide.tsx:145
 msgid "Best run"
 msgstr ""
 
@@ -236,27 +228,27 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:321
+#: src/components/recap/slides/CoverSlide.tsx:319
 msgid "Copied!"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:324
+#: src/components/recap/slides/CoverSlide.tsx:322
 msgid "Copy"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:343
+#: src/components/recap/slides/CoverSlide.tsx:341
 msgid "Costume"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:352
+#: src/components/recap/slides/CoverSlide.tsx:350
 msgid "Costume {number}"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:323
+#: src/components/recap/slides/CoverSlide.tsx:321
 msgid "Couldn't copy"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:384
+#: src/components/recap/slides/CoverSlide.tsx:382
 msgid "Couldn't make the image. Try again"
 msgstr ""
 
@@ -264,7 +256,7 @@ msgstr ""
 msgid "Counting your sets"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:171
+#: src/components/recap/slides/CoverSlide.tsx:169
 msgid "Cover star"
 msgstr ""
 
@@ -348,7 +340,7 @@ msgstr ""
 #. Losses, one letter after a number
 #. Losses, one letter after a number
 #. Losses, one letter after a number
-#: src/components/recap/slides/MainSlide.tsx:182
+#: src/components/recap/slides/MainSlide.tsx:183
 #: src/components/recap/slides/RecordSlide.tsx:91
 #: src/components/recap/slides/rival/RivalFightCard.tsx:94
 #: src/components/recap/slides/rival/RivalTape.tsx:138
@@ -432,15 +424,15 @@ msgstr ""
 msgid "Online"
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:203
+#: src/components/recap/slides/MainSlide.tsx:204
 msgid "Picked in {share}% of your recorded games ({games})."
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:211
+#: src/components/recap/slides/MainSlide.tsx:212
 msgid "Picks by month."
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:207
+#: src/components/recap/slides/MainSlide.tsx:208
 msgid "Picks by month. {secondName} peaked in {peakName} ({peak}%)."
 msgstr ""
 
@@ -460,7 +452,7 @@ msgstr ""
 msgid "Recap {year}"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:318
+#: src/components/recap/slides/CoverSlide.tsx:316
 msgid "Replay"
 msgstr ""
 
@@ -472,8 +464,8 @@ msgstr ""
 msgid "Rookie"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:317
-#: src/components/recap/slides/CoverSlide.tsx:405
+#: src/components/recap/slides/CoverSlide.tsx:315
+#: src/components/recap/slides/CoverSlide.tsx:403
 msgid "Save"
 msgstr ""
 
@@ -485,11 +477,15 @@ msgstr ""
 msgid "Seed {seed} beat seed {opponentSeed}"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:142
-msgid "set wins in a row."
+#: src/components/recap/slides/CoverSlide.tsx:130
+msgid "Set win streak"
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:249
+#: src/components/recap/slides/CoverSlide.tsx:114
+msgid "Sets"
+msgstr ""
+
+#: src/components/recap/slides/MainSlide.tsx:261
 msgid "Sets {wins}–{losses}<0/>{won}% won"
 msgstr ""
 
@@ -505,11 +501,7 @@ msgstr ""
 #~ msgid "sets won in a row, your best streak"
 #~ msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:108
-msgid "sets. {winPercent}% of them won."
-msgstr ""
-
-#: src/components/recap/slides/CoverSlide.tsx:395
+#: src/components/recap/slides/CoverSlide.tsx:393
 msgid "Share"
 msgstr ""
 
@@ -569,7 +561,7 @@ msgstr ""
 msgid "The first year of brackets."
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:163
+#: src/components/recap/slides/CoverSlide.tsx:162
 msgid "The year-end issue · {year}"
 msgstr ""
 
@@ -589,24 +581,20 @@ msgstr ""
 msgid "top 8"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:133
-msgid "top 8 finish."
+#: src/components/recap/slides/CoverSlide.tsx:125
+msgid "Top 8 finish"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:133
-msgid "top 8 finishes."
+#: src/components/recap/slides/CoverSlide.tsx:125
+msgid "Top 8 finishes"
 msgstr ""
 
 #: src/components/recap/slides/CoverSlide.tsx:119
-msgid "tournament."
+msgid "Tournament"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:121
-msgid "tournaments, {cities} cities."
-msgstr ""
-
-#: src/components/recap/slides/CoverSlide.tsx:122
-msgid "tournaments."
+#: src/components/recap/slides/CoverSlide.tsx:119
+msgid "Tournaments"
 msgstr ""
 
 #: src/components/recap/slides/GrindSlide.tsx:50
@@ -629,7 +617,7 @@ msgstr ""
 #. Wins, one letter after a number
 #. Wins, one letter after a number
 #. Wins, one letter after a number
-#: src/components/recap/slides/MainSlide.tsx:171
+#: src/components/recap/slides/MainSlide.tsx:172
 #: src/components/recap/slides/RecordSlide.tsx:82
 #: src/components/recap/slides/rival/RivalFightCard.tsx:87
 #: src/components/recap/slides/rival/RivalTape.tsx:131
@@ -707,11 +695,11 @@ msgstr ""
 msgid "Your first year of brackets, and you showed up."
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:115
+#: src/components/recap/slides/MainSlide.tsx:116
 msgid "Your most played"
 msgstr ""
 
-#: src/components/recap/slides/CoverSlide.tsx:335
+#: src/components/recap/slides/CoverSlide.tsx:333
 msgid "Your recap as a magazine cover"
 msgstr ""
 
@@ -725,7 +713,7 @@ msgstr ""
 msgid "Your set record"
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:157
+#: src/components/recap/slides/MainSlide.tsx:158
 msgid "Your sets on {name}"
 msgstr ""
 

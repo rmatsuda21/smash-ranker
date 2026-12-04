@@ -874,13 +874,21 @@ $art-shadow: drop-shadow(3.4cqw 3.4cqw 0 $ink);
     animation-delay: 2.65s;
   }
 
+  // The square the Top 8 player cards show (`--ox`, `--oy`, `--s`, the
+  // catalog crop), as wide as the panel. Its middle, (0.5 − offset) of the
+  // file, is the head or just under it, so it goes high in the strip the
+  // name block leaves open (15cqw of 26). The file is fitted inside a square
+  // of $pan-square × the crop scale, as the canvas fits it ("contain").
+  $pan-square: 43cqw;
   img {
     position: absolute;
     left: 50%;
-    top: -3cqw;
-    height: 84cqw;
-    max-width: none;
-    translate: -50% 0;
+    top: 15cqw;
+    width: auto;
+    height: auto;
+    max-width: calc(#{$pan-square} * var(--s, 1));
+    max-height: calc(#{$pan-square} * var(--s, 1));
+    translate: calc(var(--ox, 0) * 100% - 50%) calc(var(--oy, 0) * 100% - 50%);
   }
 }
 .mRk {

@@ -503,6 +503,9 @@ export const computeRecap = (
           entrants: bestEvent.numEntrants,
           seed: bestEvent.seed,
           name: bestEvent.tournament.name,
+          iconUrl: bestEvent.tournament.iconUrl,
+          city: bestEvent.tournament.city,
+          startAt: bestEvent.startAt,
           sets: sets
             .filter((set) => set.eventId === bestEvent.id)
             .map((set) => ({

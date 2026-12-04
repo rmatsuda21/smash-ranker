@@ -12,6 +12,7 @@ import {
   getCharacterGame,
   getCharactersForGame,
 } from "@/utils/top8/characterCatalog";
+import { getCharacterCrop } from "@/utils/top8/getCharacterCrop";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 
 import styles from "../recap.module.scss";
@@ -236,11 +237,22 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
             const wins = character.wins;
             const losses = character.losses;
             const won = rate(character);
+            // The player cards' head crop: renders are framed differently
+            // from character to character, so the middle of the file can
+            // be a shoulder (Bowser's head is well to the right of his).
+            const crop = getCharacterCrop(character.id, 0);
             return (
               <div key={character.id} className={styles.mPan}>
                 <img
                   src={getCharImgUrl({ characterId: character.id })}
                   alt=""
+                  style={
+                    {
+                      "--ox": crop.offset.x,
+                      "--oy": crop.offset.y,
+                      "--s": crop.scale,
+                    } as CSSProperties
+                  }
                 />
                 <p className={cn(styles.disp, styles.mRk)}>{index + 2}</p>
                 <p className={styles.mPn}>
