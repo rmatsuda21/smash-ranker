@@ -332,6 +332,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     window.setTimeout(() => setCopyState("idle"), 1600);
   };
 
+  const onPhone = isIOS() || isAndroid();
   // A post on X, already written.
   const xPost = () => {
     const { year, wins, losses, tournaments } = recap;
@@ -351,7 +352,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
   // the first thing the tap does, or the browser refuses it.
   const handlePostToX = async () => {
     const text = xPost();
-    if (file && (isIOS() || isAndroid()) && canSharePost(file, text)) {
+    if (file && onPhone && canSharePost(file, text)) {
       try {
         await navigator.share({ files: [file], text });
         logExport("share_sheet");
@@ -535,22 +536,26 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
             >
               <FaXTwitter aria-hidden />
             </button>
-            <button
-              type="button"
-              className={styles.btnIcon}
-              disabled={!blob}
-              onClick={handleCopy}
-              aria-label={copyLabel}
-              title={copyLabel}
-            >
-              {copyState === "copied" ? (
-                <FaCheck aria-hidden />
-              ) : copyState === "failed" ? (
-                <FaXmark aria-hidden />
-              ) : (
-                <FaRegCopy aria-hidden />
-              )}
-            </button>
+            {/* A phone copies through its share sheet, and the row has no
+                room for a fifth button. */}
+            {!onPhone && (
+              <button
+                type="button"
+                className={styles.btnIcon}
+                disabled={!blob}
+                onClick={handleCopy}
+                aria-label={copyLabel}
+                title={copyLabel}
+              >
+                {copyState === "copied" ? (
+                  <FaCheck aria-hidden />
+                ) : copyState === "failed" ? (
+                  <FaXmark aria-hidden />
+                ) : (
+                  <FaRegCopy aria-hidden />
+                )}
+              </button>
+            )}
           </>
         )}
         {!xPrompt && (
