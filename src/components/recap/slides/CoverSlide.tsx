@@ -16,6 +16,7 @@ import {
   FaDownload,
   FaRegCopy,
   FaXmark,
+  FaXTwitter,
 } from "react-icons/fa6";
 
 import { useRecapStory } from "@/components/recap/RecapStory/RecapStoryContext";
@@ -35,12 +36,15 @@ import {
   type RecapCoverAssets,
   type RecapCoverText,
 } from "@/utils/recap/recapCover";
+import { buildXIntent } from "@/utils/social/buildIntentUrl";
 import {
   canShareImage,
   copyImageToClipboard,
 } from "@/utils/social/clipboardImage";
 import { downloadBlob, shareMethodFor } from "@/utils/top8/downloadBlob";
 import { formatOrdinal } from "@/utils/user/ordinal";
+import { isAndroid } from "@/utils/isAndroid";
+import { isIOS } from "@/utils/isIOS";
 import { getPref, setPref } from "@/utils/prefs";
 import { getRenderAlts } from "@/utils/top8/characterCatalog";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
@@ -54,6 +58,19 @@ const filenameFor = (tag: string, year: number) =>
       .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-+|-+$/g, "") || "player"
   }-recap-${year}.png`;
+
+// Where a shared post sends people.
+const RECAP_URL = "https://www.smash-ranker.app/recap";
+
+// Whether the browser can hand an image and a text to the share sheet at once.
+const canSharePost = (file: File, text: string): boolean => {
+  if (typeof navigator.canShare !== "function") return false;
+  try {
+    return navigator.canShare({ files: [file], text });
+  } catch {
+    return false;
+  }
+};
 
 // The costume last picked for this character's cover, or the first.
 const savedAlt = (characterId: string | null, alts: number[]): number => {
@@ -74,6 +91,8 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     "idle",
   );
   const [failed, setFailed] = useState(false);
+  // Set once the X button is tapped: whether the cover reached the clipboard.
+  const [xPrompt, setXPrompt] = useState<{ copied: boolean } | null>(null);
   // Counts the tries, so "Try again" loads and draws once more.
   const [attempt, setAttempt] = useState(0);
 
@@ -313,6 +332,54 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     window.setTimeout(() => setCopyState("idle"), 1600);
   };
 
+  // A post on X, already written.
+  const xPost = () => {
+    const { year, wins, losses, tournaments } = recap;
+    const typeName = _(
+      (PLAYER_TYPES.find((entry) => entry.id === recap.type) ?? PLAYER_TYPES[0])
+        .name,
+    );
+    const post = _(
+      msg`My ${year} Smash recap: ${wins}–${losses} in sets across ${tournaments} tournaments. Player type: ${typeName}.`,
+    );
+    return `${post}\n\n${RECAP_URL} #SmashRanker`;
+  };
+  // On a phone the cover and the post go to the share sheet together: picked
+  // there, X opens its composer with the image attached and the text written.
+  // X's own composer link takes text only, and pasting an image into the X
+  // app is not something every Android keyboard can do. The share has to be
+  // the first thing the tap does, or the browser refuses it.
+  const handlePostToX = async () => {
+    const text = xPost();
+    if (file && (isIOS() || isAndroid()) && canSharePost(file, text)) {
+      try {
+        await navigator.share({ files: [file], text });
+        logExport("share_sheet");
+        return;
+      } catch (err) {
+        // Closing the share sheet is not an error.
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        logWarning("recap cover share to x failed", {
+          area: "recap",
+          error: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+    // Elsewhere (a computer, or a phone browser that cannot share files), in
+    // two steps: the cover is copied and the page says what to do with it,
+    // then a second tap opens X. In one step, X opened over the instruction
+    // before anyone could read it.
+    const result = blob ? await copyImageToClipboard(blob) : { ok: false };
+    setXPrompt({ copied: result.ok });
+  };
+  const openX = () => {
+    window.open(buildXIntent(xPost()), "_blank", "noopener,noreferrer");
+    logEvent("graphic_share", { export_surface: "recap", share_method: "url" });
+    setXPrompt(null);
+  };
+
+  const postLabel = _(msg`Post on X`);
+  const backLabel = _(msg`Back`);
   const saveLabel = _(msg`Save`);
   const replayLabel = _(msg`Replay`);
   const copyLabel =
@@ -334,7 +401,9 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           aria-label={_(msg`Your recap as a magazine cover`)}
         />
       </div>
-      {alts.length > 1 && mainId && (
+      {/* The instruction for X takes the costume row's place: the cover
+          does not give up height for a row added under it. */}
+      {!xPrompt && alts.length > 1 && mainId && (
         <div
           className={cn(styles.alts, styles.rise)}
           style={{ "--i": 2 } as CSSProperties}
@@ -366,6 +435,19 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           })}
         </div>
       )}
+      {xPrompt && (
+        <p className={styles.xNote} role="status">
+          {xPrompt.copied ? (
+            <Trans>
+              <b>Cover copied.</b> Open X and paste it into your post.
+            </Trans>
+          ) : (
+            <Trans>
+              <b>Couldn't copy the cover.</b> Save it, then add it to your post.
+            </Trans>
+          )}
+        </p>
+      )}
       <div
         className={cn(styles.btns, styles.rise)}
         style={{ "--i": 3 } as CSSProperties}
@@ -373,7 +455,35 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
         {/* One action in words (share, or save where the browser cannot
             share), the rest as round icons: four worded buttons in a row
             wrap onto two lines on a phone. */}
-        {failed && !blob ? (
+        {xPrompt ? (
+          <>
+            <button type="button" className={styles.btnPrimary} onClick={openX}>
+              <FaXTwitter aria-hidden />
+              <Trans>Open X</Trans>
+            </button>
+            {!xPrompt.copied && (
+              <button
+                type="button"
+                className={styles.btnIcon}
+                disabled={!blob}
+                onClick={handleDownload}
+                aria-label={saveLabel}
+                title={saveLabel}
+              >
+                <FaDownload aria-hidden />
+              </button>
+            )}
+            <button
+              type="button"
+              className={styles.btnIcon}
+              onClick={() => setXPrompt(null)}
+              aria-label={backLabel}
+              title={backLabel}
+            >
+              <FaXmark aria-hidden />
+            </button>
+          </>
+        ) : failed && !blob ? (
           // The image could not be made: the one thing to do is try again.
           <button
             type="button"
@@ -419,6 +529,15 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
             <button
               type="button"
               className={styles.btnIcon}
+              onClick={handlePostToX}
+              aria-label={postLabel}
+              title={postLabel}
+            >
+              <FaXTwitter aria-hidden />
+            </button>
+            <button
+              type="button"
+              className={styles.btnIcon}
               disabled={!blob}
               onClick={handleCopy}
               aria-label={copyLabel}
@@ -434,15 +553,17 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
             </button>
           </>
         )}
-        <button
-          type="button"
-          className={styles.btnIcon}
-          onClick={story.replay}
-          aria-label={replayLabel}
-          title={replayLabel}
-        >
-          <FaArrowRotateLeft aria-hidden />
-        </button>
+        {!xPrompt && (
+          <button
+            type="button"
+            className={styles.btnIcon}
+            onClick={story.replay}
+            aria-label={replayLabel}
+            title={replayLabel}
+          >
+            <FaArrowRotateLeft aria-hidden />
+          </button>
+        )}
       </div>
     </section>
   );

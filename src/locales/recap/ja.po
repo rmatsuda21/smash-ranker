@@ -21,7 +21,7 @@ msgstr "いちばん多かったのは{busiest}の{busiestCount}大会。"
 msgid "{characters} different characters each took at least 5% of your games."
 msgstr "{characters}キャラがそれぞれ全ゲームの5%以上。引き出しの多さが武器。"
 
-#: src/components/recap/slides/CoverSlide.tsx:120
+#: src/components/recap/slides/CoverSlide.tsx:127
 #: src/components/recap/slides/RoadSlide.tsx:43
 msgid "{cities} cities"
 msgstr "{cities}都市"
@@ -82,7 +82,7 @@ msgstr "オフ大会 {offline}%"
 msgid "{opponent} · seed"
 msgstr "{opponent} · シード"
 
-#: src/components/recap/slides/CoverSlide.tsx:146
+#: src/components/recap/slides/CoverSlide.tsx:153
 #: src/components/recap/slides/RoadSlide.tsx:175
 msgid "{place} of {entrants}"
 msgstr "{entrants}人中{place}"
@@ -111,7 +111,7 @@ msgstr "今年のアップセットは{upsets}回。シードは関係なし。"
 msgid "{weeks} weeks in a row without missing a tournament."
 msgstr "{weeks}週連続で大会に出場。"
 
-#: src/components/recap/slides/CoverSlide.tsx:115
+#: src/components/recap/slides/CoverSlide.tsx:122
 msgid "{winPercent}% won"
 msgstr "勝率{winPercent}%"
 
@@ -123,7 +123,7 @@ msgstr "勝率{winRate}%"
 #~ msgid "{winRate}% of those sets won<0/>Picked in {share}% of your recorded games ({games})"
 #~ msgstr "勝率{winRate}%<0/>記録のある全ゲームの{share}%で使用（{games}ゲーム）"
 
-#: src/components/recap/slides/CoverSlide.tsx:169
+#: src/components/recap/slides/CoverSlide.tsx:176
 msgid "{year} type — {typeName}"
 msgstr "{year}年のタイプ「{typeName}」"
 
@@ -163,6 +163,14 @@ msgstr "<0>移動距離 約{distance}km。</0>地球{laps}周分。"
 #~ msgid "<0>At {tournament}.</0> Nobody had that on their bracket."
 #~ msgstr "<0>{tournament}にて。</0>誰も予想していなかった一戦。"
 
+#: src/components/recap/slides/CoverSlide.tsx:412
+msgid "<0>Couldn't copy the cover.</0> Save it, then add it to your post."
+msgstr "<0>表紙をコピーできませんでした。</0>保存してからポストに添付してください。"
+
+#: src/components/recap/slides/CoverSlide.tsx:408
+msgid "<0>Cover copied.</0> Open X and paste it into your post."
+msgstr "<0>表紙をコピーしました。</0>Xを開いてポストに貼り付けてください。"
+
 #: src/components/recap/slides/RoadSlide.tsx:43
 msgid "1 city"
 msgstr "1都市"
@@ -191,11 +199,12 @@ msgstr "自分よりシードが下の相手"
 msgid "All square"
 msgstr "五分"
 
-#: src/components/recap/slides/CoverSlide.tsx:163
+#: src/components/recap/slides/CoverSlide.tsx:170
 msgid "Also starring"
 msgstr "共演"
 
 #: src/components/recap/RecapApp/RecapApp.tsx:346
+#: src/components/recap/slides/CoverSlide.tsx:351
 msgid "Back"
 msgstr "戻る"
 
@@ -204,7 +213,7 @@ msgid "Beats the players they are seeded to beat, and holds there."
 msgstr "シード通りに勝ち、格下にはほとんど負けない。"
 
 #: src/components/recap/slides/BestRunSlide.tsx:168
-#: src/components/recap/slides/CoverSlide.tsx:145
+#: src/components/recap/slides/CoverSlide.tsx:152
 msgid "Best run"
 msgstr "ベストラン"
 
@@ -232,27 +241,27 @@ msgstr "優勝"
 msgid "Close"
 msgstr "閉じる"
 
-#: src/components/recap/slides/CoverSlide.tsx:320
+#: src/components/recap/slides/CoverSlide.tsx:356
 msgid "Copied!"
 msgstr "コピー完了"
 
-#: src/components/recap/slides/CoverSlide.tsx:323
+#: src/components/recap/slides/CoverSlide.tsx:359
 msgid "Copy"
 msgstr "コピー"
 
-#: src/components/recap/slides/CoverSlide.tsx:342
+#: src/components/recap/slides/CoverSlide.tsx:378
 msgid "Costume"
 msgstr "カラー"
 
-#: src/components/recap/slides/CoverSlide.tsx:351
+#: src/components/recap/slides/CoverSlide.tsx:387
 msgid "Costume {number}"
 msgstr "カラー{number}"
 
-#: src/components/recap/slides/CoverSlide.tsx:322
+#: src/components/recap/slides/CoverSlide.tsx:358
 msgid "Couldn't copy"
 msgstr "コピーできませんでした"
 
-#: src/components/recap/slides/CoverSlide.tsx:383
+#: src/components/recap/slides/CoverSlide.tsx:460
 msgid "Couldn't make the image. Try again"
 msgstr "画像を作成できませんでした。もう一度お試しください"
 
@@ -260,7 +269,7 @@ msgstr "画像を作成できませんでした。もう一度お試しくださ
 msgid "Counting your sets"
 msgstr "集計中"
 
-#: src/components/recap/slides/CoverSlide.tsx:170
+#: src/components/recap/slides/CoverSlide.tsx:177
 msgid "Cover star"
 msgstr "表紙の人"
 
@@ -388,6 +397,10 @@ msgstr "ほかのアップセット（全{upsetCount}回）"
 #~ msgid "Move your mouse over the card to catch the foil."
 #~ msgstr "カードの上でマウスを動かすとホロが光ります。"
 
+#: src/components/recap/slides/CoverSlide.tsx:339
+msgid "My {year} Smash recap: {wins}–{losses} in sets across {tournaments} tournaments. Player type: {typeName}."
+msgstr "{year}年のスマブラまとめ：{tournaments}大会で{wins}勝{losses}敗。タイプは「{typeName}」。"
+
 #: src/components/recap/RecapApp/RecapApp.tsx:340
 msgid "No tournaments on start.gg for {year}. Enter one and your recap starts here."
 msgstr "{year}年の大会記録がstart.ggにまだありません。大会に出たら、ここに振り返りができます。"
@@ -428,6 +441,10 @@ msgstr "オンライン"
 msgid "Online"
 msgstr "オンライン"
 
+#: src/components/recap/slides/CoverSlide.tsx:429
+msgid "Open X"
+msgstr "Xを開く"
+
 #: src/components/recap/slides/MainSlide.tsx:199
 msgid "Picks by month"
 msgstr "月ごとの使用キャラ"
@@ -440,6 +457,10 @@ msgstr "プレイヤータイプ"
 msgid "players in your brackets"
 msgstr "同じ大会の参加者"
 
+#: src/components/recap/slides/CoverSlide.tsx:350
+msgid "Post on X"
+msgstr "Xにポスト"
+
 #: src/components/recap/RecapApp/RecapApp.tsx:329
 msgid "Reading every bracket you entered in {year}."
 msgstr "{year}年に出た大会をぜんぶ読み込み中。"
@@ -448,7 +469,7 @@ msgstr "{year}年に出た大会をぜんぶ読み込み中。"
 msgid "Recap {year}"
 msgstr "{year}年の振り返り"
 
-#: src/components/recap/slides/CoverSlide.tsx:317
+#: src/components/recap/slides/CoverSlide.tsx:353
 msgid "Replay"
 msgstr "もう一度"
 
@@ -460,8 +481,8 @@ msgstr "遠征勢"
 msgid "Rookie"
 msgstr "新星"
 
-#: src/components/recap/slides/CoverSlide.tsx:316
-#: src/components/recap/slides/CoverSlide.tsx:404
+#: src/components/recap/slides/CoverSlide.tsx:352
+#: src/components/recap/slides/CoverSlide.tsx:481
 msgid "Save"
 msgstr "保存"
 
@@ -469,15 +490,15 @@ msgstr "保存"
 msgid "seed {seed} beat seed {opponentSeed}"
 msgstr "シード{seed}でシード{opponentSeed}に勝利"
 
-#: src/components/recap/slides/CoverSlide.tsx:156
+#: src/components/recap/slides/CoverSlide.tsx:163
 msgid "Seed {seed} beat seed {opponentSeed}"
 msgstr "シード{seed}がシード{opponentSeed}を倒した日"
 
-#: src/components/recap/slides/CoverSlide.tsx:130
+#: src/components/recap/slides/CoverSlide.tsx:137
 msgid "Set win streak"
 msgstr "連勝"
 
-#: src/components/recap/slides/CoverSlide.tsx:114
+#: src/components/recap/slides/CoverSlide.tsx:121
 msgid "Sets"
 msgstr "セット"
 
@@ -501,7 +522,7 @@ msgstr "勝利数"
 #~ msgid "sets won in a row, your best streak"
 #~ msgstr "連勝。今年の最長記録"
 
-#: src/components/recap/slides/CoverSlide.tsx:394
+#: src/components/recap/slides/CoverSlide.tsx:471
 msgid "Share"
 msgstr "シェア"
 
@@ -561,7 +582,7 @@ msgstr "勝負師"
 msgid "The first year of brackets."
 msgstr "大会に出はじめて1年目。"
 
-#: src/components/recap/slides/CoverSlide.tsx:164
+#: src/components/recap/slides/CoverSlide.tsx:171
 msgid "The year-end issue · {year}"
 msgstr "年間総集編 · {year}"
 
@@ -581,19 +602,19 @@ msgstr "TOP3"
 msgid "top 8"
 msgstr "TOP8"
 
-#: src/components/recap/slides/CoverSlide.tsx:125
+#: src/components/recap/slides/CoverSlide.tsx:132
 msgid "Top 8 finish"
 msgstr "トップ8"
 
-#: src/components/recap/slides/CoverSlide.tsx:125
+#: src/components/recap/slides/CoverSlide.tsx:132
 msgid "Top 8 finishes"
 msgstr "トップ8"
 
-#: src/components/recap/slides/CoverSlide.tsx:119
+#: src/components/recap/slides/CoverSlide.tsx:126
 msgid "Tournament"
 msgstr "大会"
 
-#: src/components/recap/slides/CoverSlide.tsx:119
+#: src/components/recap/slides/CoverSlide.tsx:126
 msgid "Tournaments"
 msgstr "大会"
 
@@ -703,7 +724,7 @@ msgstr "大会デビューの一年。まずは出場したことが大きい。
 msgid "Your most played"
 msgstr "いちばん使ったキャラ"
 
-#: src/components/recap/slides/CoverSlide.tsx:334
+#: src/components/recap/slides/CoverSlide.tsx:370
 msgid "Your recap as a magazine cover"
 msgstr "雑誌の表紙風の振り返り"
 

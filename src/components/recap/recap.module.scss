@@ -3053,6 +3053,24 @@ $run-row: 8.6cqw;
 }
 // The cover's actions: the main one in words takes the row, the others are
 // round icons of the same height.
+// What to do with the cover once it is copied, over the button that opens X,
+// in the costume row's place.
+.xNote {
+  margin: 0;
+  // As tall as the costume row it stands in for, at two lines.
+  display: grid;
+  place-content: center;
+  min-height: 9cqw;
+  text-align: center;
+  font-weight: 800;
+  font-size: 3.3cqw;
+  line-height: 1.35;
+
+  b {
+    color: $yellow;
+  }
+}
+
 .btns {
   --btn-h: 13cqw;
   display: flex;
