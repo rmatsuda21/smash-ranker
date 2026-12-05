@@ -13,7 +13,11 @@ import { loadCatalog } from "@/i18n";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { getPref } from "@/utils/prefs";
 import { applyTheme } from "@/utils/theme";
-import { initSentry, reactErrorHandler } from "@/utils/observability/sentry";
+import {
+  initSentry,
+  reactErrorHandler,
+  setSentryAccount,
+} from "@/utils/observability/sentry";
 import { initAnalytics } from "@/utils/observability/analytics";
 import { logError } from "@/utils/observability/log";
 import { isChunkLoadError, reloadForStaleChunk } from "@/utils/staleChunk";
@@ -24,6 +28,13 @@ import App from "@/App";
 
 initSentry();
 initAnalytics();
+// Error reports name the logged-in start.gg account, from the first one on.
+setSentryAccount(useAuthStore.getState().user?.slug ?? null);
+useAuthStore.subscribe((state, previous) => {
+  if (state.user?.slug !== previous.user?.slug) {
+    setSentryAccount(state.user?.slug ?? null);
+  }
+});
 tolerateTranslatedDom();
 
 // The flags are asked for now, alongside the text catalog and the service

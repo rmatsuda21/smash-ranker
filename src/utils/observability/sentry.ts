@@ -113,6 +113,17 @@ export const initSentry = () => {
   initialized = true;
 };
 
+// The logged-in start.gg account, as the code in its profile address
+// (`start.gg/user/97bc50e1` → `97bc50e1`), sent as the tag `startgg_user` on
+// every event while someone is logged in. A failure that depends on the
+// account (a year too big to load, an odd event) can then be reproduced:
+// `/recap?u=<code>` in a dev build. It is a tag and not the Sentry user, so
+// the people an issue affects are still counted by browser. The terms page
+// says this is recorded: keep the two in step.
+export const setSentryAccount = (slug: string | null) => {
+  Sentry.setTag("startgg_user", slug?.replace(/^user\//, "") || undefined);
+};
+
 // Context keys sent as tags, which Sentry can search, filter and alert on
 // ("area:export", "failure_kind:rate_limited"). Everything else stays extra
 // data, readable on the event only. Keep to keys with few distinct values,

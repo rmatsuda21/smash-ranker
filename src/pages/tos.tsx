@@ -323,7 +323,10 @@ const TosPage = () => {
               If you log in with start.gg, the site receives your public
               start.gg profile and an access token, which is kept in your
               browser and used to load your tournaments from start.gg. A cookie
-              keeps you logged in. Logging out removes both.
+              keeps you logged in. Logging out removes both. While you are
+              logged in, error reports also carry the code from your start.gg
+              profile address, so a problem with your account can be looked
+              into.
             </Trans>
           </p>
           <p>
