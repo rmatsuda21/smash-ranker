@@ -29,6 +29,7 @@ import { useUserGameCounts } from "@/hooks/user/useUserGameCounts";
 import { useAuthUser } from "@/store/authStore";
 import type { GameId } from "@/types/Game";
 import type { Recap, RecapPlayer } from "@/types/recap/Recap";
+import { isLoginAvailable, startLogin } from "@/utils/auth/oauth";
 import { logEvent, logWarning } from "@/utils/observability/log";
 import { buildRecapFixture } from "@/utils/recap/devFixtures";
 import { fetchRecapPlayer } from "@/utils/recap/fetchRecapPlayer";
@@ -293,7 +294,24 @@ export const RecapApp = () => {
         <p>
           <Trans>Log in with start.gg to see your year in bracket.</Trans>
         </p>
-        <button type="button" className={styles.action} onClick={close}>
+        {isLoginAvailable() && (
+          <button
+            type="button"
+            className={styles.action}
+            onClick={() => {
+              logEvent("user_login_start", { source: "recap" });
+              // Back to the recap itself once start.gg hands the user over.
+              startLogin(window.location.pathname + window.location.search);
+            }}
+          >
+            <Trans>Log in with start.gg</Trans>
+          </button>
+        )}
+        <button
+          type="button"
+          className={isLoginAvailable() ? styles.actionQuiet : styles.action}
+          onClick={close}
+        >
           <Trans>Go to the home page</Trans>
         </button>
       </Status>
