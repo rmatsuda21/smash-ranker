@@ -9,6 +9,12 @@ import type {
 } from "@/types/recap/Recap";
 import { reportLoadFailure } from "@/utils/loadError";
 import { computeRecap } from "@/utils/recap/computeRecap";
+import {
+  fetchRecapAvatars,
+  markAvatars,
+  shownAvatarIds,
+  withAvatars,
+} from "@/utils/recap/fetchRecapAvatars";
 import { fetchRecapEvents } from "@/utils/recap/fetchRecapEvents";
 import { fetchRecapSets } from "@/utils/recap/fetchRecapSets";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
@@ -74,23 +80,26 @@ export const useRecap = (
         const events =
           cached?.events ?? (await fetchRecapEvents(player, game, year));
         update({ status: "loading", progress: EVENTS_SHARE, recap: null });
-        const sets =
-          cached?.sets ??
-          (await fetchRecapSets(player.playerId, events, (done) =>
-            update({
-              status: "loading",
-              progress: EVENTS_SHARE + done * (1 - EVENTS_SHARE),
-              recap: null,
-            }),
-          ));
-        if (!cached) writeDevCache(key, events, sets);
-        const recap = computeRecap(
-          player,
-          year,
-          events,
-          sets,
-          isKnownCharacter,
-        );
+        const compute = (sets: RecapSet[]) =>
+          computeRecap(player, year, events, sets, isKnownCharacter);
+        let sets = cached?.sets;
+        if (!sets) {
+          const fetched = await fetchRecapSets(
+            player.playerId,
+            events,
+            (done) =>
+              update({
+                status: "loading",
+                progress: EVENTS_SHARE + done * (1 - EVENTS_SHARE),
+                recap: null,
+              }),
+          );
+          // Pictures only for the opponents the story turns out to show.
+          const shown = shownAvatarIds(compute(markAvatars(fetched)));
+          sets = withAvatars(fetched, await fetchRecapAvatars(shown));
+          writeDevCache(key, events, sets);
+        }
+        const recap = compute(sets);
         finished.set(key, recap);
         update({ status: "done", progress: 1, recap });
       } catch (err) {
