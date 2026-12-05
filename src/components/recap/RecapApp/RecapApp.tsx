@@ -25,6 +25,7 @@ import { DEFAULT_GAME, GAMES } from "@/consts/games";
 import { RECAP_YEAR } from "@/consts/recap/recap";
 import { useRecap } from "@/hooks/recap/useRecap";
 import { useRecapCatalog } from "@/hooks/recap/useRecapCatalog";
+import { useStartggWaiting } from "@/hooks/useStartggWaiting";
 import { useUserGameCounts } from "@/hooks/user/useUserGameCounts";
 import { useAuthUser } from "@/store/authStore";
 import type { GameId } from "@/types/Game";
@@ -233,6 +234,8 @@ export const RecapApp = () => {
   const lookedUp = useLookedUpPlayer(otherSlug);
   const gameCounts = useUserGameCounts();
   const catalogReady = useRecapCatalog();
+  // A big year is more requests than start.gg takes in a minute.
+  const paced = useStartggWaiting();
 
   const player = useMemo((): RecapPlayer | null => {
     if (fixture) return null;
@@ -344,7 +347,14 @@ export const RecapApp = () => {
           <b style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>
         <p>
-          <Trans>Reading every bracket you entered in {year}.</Trans>
+          {paced ? (
+            <Trans>
+              That's a big year. start.gg only lets us read so fast, so this
+              takes a minute or two.
+            </Trans>
+          ) : (
+            <Trans>Reading every bracket you entered in {year}.</Trans>
+          )}
         </p>
       </Status>
     );

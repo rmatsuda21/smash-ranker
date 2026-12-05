@@ -409,6 +409,7 @@ What start.gg returns for an unfinished event, and the one place that handles ea
 
 - A request may return at most 1000 objects, counted from what actually comes back, so a query that works for a quiet player can be refused for an active one. Size pages for the heaviest case and prefer `selectionValue` (with `selectionType`) over `character { id }`.
 - start.gg takes longer over a page the bigger it is, and answers parallel requests independently: when the page count is known or can be guessed, request the pages together rather than one after another. The limit is 80 requests a minute.
+- **Every request through the shared client waits its turn** (`takeStartggSlot`, `src/utils/startgg/rateLimit.ts`): at most 70 a minute from one browser, counted in `localStorage` so a reload or a second tab does not start a new minute. Past that, requests wait (a recap of a very big year takes over a minute; its loading screen says so through `useStartggWaiting`). A 429 that comes anyway is waited out (10, 20, 30 seconds) before the caller hears of it, and a request that got no answer is sent once more. Fetchers need no retry of their own for either.
 - Looking sets up from `entrant(id)` is lighter than `event.sets` filtered by entrant. Fetching several players' sets in one `event.sets` request was measured slower than one request per player.
 
 Tournament data can be loaded from **start.gg**, **Challonge**, **Tonamel**, or **Hivee**. Platform is auto-detected from the pasted URL.

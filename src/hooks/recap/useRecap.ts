@@ -7,7 +7,7 @@ import type {
   RecapPlayer,
   RecapSet,
 } from "@/types/recap/Recap";
-import { logWarning } from "@/utils/observability/log";
+import { reportLoadFailure } from "@/utils/loadError";
 import { computeRecap } from "@/utils/recap/computeRecap";
 import { fetchRecapEvents } from "@/utils/recap/fetchRecapEvents";
 import { fetchRecapSets } from "@/utils/recap/fetchRecapSets";
@@ -94,10 +94,9 @@ export const useRecap = (
         finished.set(key, recap);
         update({ status: "done", progress: 1, recap });
       } catch (err) {
-        logWarning("recap fetch failed", {
-          area: "recap",
-          error: err instanceof Error ? err.message : String(err),
-        });
+        // With start.gg's own words and the kind of failure: the message
+        // the user would read is translated, and the same for every cause.
+        reportLoadFailure("recap fetch failed", err, { area: "recap" });
         update({ status: "error", progress: 0, recap: null });
       }
     })();
