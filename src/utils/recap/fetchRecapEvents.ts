@@ -50,6 +50,7 @@ const RecapEventsQueryDoc = graphql(`
             countryCode
             lat
             lng
+            endAt
             images(type: "profile") {
               url
             }
@@ -96,14 +97,26 @@ const toRecapEvent = (node: EventNode): RecapEvent | null => {
   };
 };
 
-// 40 events is under 300 of start.gg's 1000-object budget.
-const PER_PAGE = 40;
-// 800 events in a year is more than anyone enters.
+// 60 events is about 450 of start.gg's 1000-object budget.
+const PER_PAGE = 60;
+// 1,200 events: the year's own and the older ones start.gg lists among them.
 const MAX_PAGES = 20;
 
-// Every event the player entered in `year` in one game, up to now. start.gg
-// returns events newest first with no date filter, so pages are read until
-// one holds nothing from the year.
+// Whether nothing after this page can be from `from` on. start.gg has no date
+// filter and orders a player's events by when their tournament ends, latest
+// first, not by when the event was played: a tournament left open for years
+// (a weekly run as one tournament) puts its old events at the top of the
+// list. So the walk ends on the tournaments' end dates. Going by the events'
+// own dates ended it on the first page for such a player.
+const endsBefore = (nodes: EventNode[], from: number): boolean =>
+  nodes.length > 0 &&
+  nodes.every((node) => {
+    const end = node.tournament?.endAt ?? node.startAt;
+    return end != null && end * 1000 < from;
+  });
+
+// Every event the player entered in `year` in one game, up to now, read page
+// by page until one holds only tournaments that ended before the year.
 export const fetchRecapEvents = async (
   player: Pick<RecapPlayer, "slug" | "userId">,
   game: GameId,
@@ -129,18 +142,22 @@ export const fetchRecapEvents = async (
       throw startggLoadError(result.error, "Could not load tournaments");
     }
 
-    const all = (connection.nodes ?? [])
-      .map((node) => (node ? toRecapEvent(node) : null))
-      .filter((event): event is RecapEvent => event !== null);
+    const nodes = (connection.nodes ?? []).filter(
+      (node): node is EventNode => node !== null,
+    );
     events.push(
-      ...all.filter((event) => event.startAt >= from && event.startAt < until),
+      ...nodes
+        .map(toRecapEvent)
+        .filter((event): event is RecapEvent => event !== null)
+        .filter((event) => event.startAt >= from && event.startAt < until),
     );
 
-    // The order is roughly newest first, so only a page entirely before the
-    // year ends the walk.
-    const reachedEarlier =
-      all.length > 0 && all.every((event) => event.startAt < from);
-    if (reachedEarlier || page >= (connection.pageInfo?.totalPages ?? 1)) break;
+    if (
+      endsBefore(nodes, from) ||
+      page >= (connection.pageInfo?.totalPages ?? 1)
+    ) {
+      break;
+    }
   }
 
   return events.sort((a, b) => a.startAt - b.startAt);
