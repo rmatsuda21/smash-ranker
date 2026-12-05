@@ -15,14 +15,59 @@ const IGNORED_ERRORS = [
   /^AbortError: Share canceled/,
   /^AbortError: The user aborted a request/,
   /^AbortError: Abort due to cancellation of share/,
+  // A start.gg request dropped because its page was left (urql's teardown).
+  /^AbortError: signal is aborted without reason/,
 ];
 
-// Scripts injected by browser extensions.
+// Scripts injected by browser extensions, and Vercel's own analytics scripts,
+// which fail on browsers too old for them.
 const DENIED_URLS = [
   /^chrome-extension:\/\//,
   /^moz-extension:\/\//,
   /^safari-(web-)?extension:\/\//,
+  /\/_vercel\/(speed-)?insights\//,
 ];
+
+type Frame = { filename?: string; abs_path?: string };
+
+const framesOf = (event: Sentry.ErrorEvent): Frame[][] =>
+  (event.exception?.values ?? []).map(
+    (value) => value.stacktrace?.frames ?? [],
+  );
+
+// Whether the error was thrown by a script written into the page itself. The
+// page has no inline script of ours (everything ships as a file), so that is
+// code an in-app browser put there: the X and Google apps on iOS and Chrome
+// on iOS all inject some, and its failures say nothing about the app.
+const isInjectedScriptError = (event: Sentry.ErrorEvent): boolean => {
+  // The first exception is the one thrown; its last frame is where.
+  const frames = framesOf(event)[0] ?? [];
+  const thrownAt = frames
+    .map((frame) => frame.filename ?? frame.abs_path)
+    .filter((file): file is string => !!file && /^https?:\/\//.test(file))
+    .pop();
+  if (!thrownAt) return false;
+  try {
+    const url = new URL(thrownAt);
+    return (
+      url.origin === window.location.origin &&
+      !/\.(m?js|ts|tsx)$/.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+};
+
+// A frame of an inline script is named after the page's address, query
+// included: start.gg's login code must not leave with it.
+const scrubFrames = (event: Sentry.ErrorEvent) => {
+  for (const frames of framesOf(event)) {
+    for (const frame of frames) {
+      frame.filename = scrubUrl(frame.filename);
+      frame.abs_path = scrubUrl(frame.abs_path);
+    }
+  }
+};
 
 export const initSentry = () => {
   if (initialized) return;
@@ -43,6 +88,8 @@ export const initSentry = () => {
       // A page chunk gone after a deploy is handled by reloading the page
       // (utils/staleChunk.ts); it is not a bug to triage.
       if (isChunkLoadError(hint.originalException)) return null;
+      if (isInjectedScriptError(event)) return null;
+      scrubFrames(event);
       if (event.request?.url) event.request.url = scrubUrl(event.request.url);
       return event;
     },

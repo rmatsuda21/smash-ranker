@@ -24,9 +24,14 @@ export const isChunkLoadError = (error: unknown): boolean => {
   return CHUNK_ERROR_PATTERNS.some((pattern) => pattern.test(message));
 };
 
+// Set once a reload has been asked for: the page lives on for a moment, and
+// everyone else who meets the same missing chunk should hear "on its way".
+let reloading = false;
+
 // Reloads the page unless it already did so a moment ago. Returns whether a
 // reload is on its way, so the caller can skip drawing an error.
 export const reloadForStaleChunk = (): boolean => {
+  if (reloading) return true;
   try {
     const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
     if (Date.now() - last < RELOAD_COOLDOWN_MS) return false;
@@ -36,6 +41,7 @@ export const reloadForStaleChunk = (): boolean => {
     // a first one: show the error instead of risking a loop.
     return false;
   }
+  reloading = true;
   window.location.reload();
   return true;
 };

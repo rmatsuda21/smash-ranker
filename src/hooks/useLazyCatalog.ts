@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLingui } from "@lingui/react";
 
 import { logWarning } from "@/utils/observability/log";
+import { isChunkLoadError, reloadForStaleChunk } from "@/utils/staleChunk";
 
 // Loads a catalog that is not part of the startup one (the recap's, the terms
 // of service's) for the current language and says whether it is in. Nothing
@@ -18,6 +19,8 @@ export const useLazyCatalog = (
     let cancelled = false;
     load(locale)
       .catch((err: unknown) => {
+        // A catalog chunk gone after a deploy: the reload brings the new one.
+        if (isChunkLoadError(err) && reloadForStaleChunk()) return;
         logWarning(`${area} catalog failed to load`, {
           area,
           error: err instanceof Error ? err.message : String(err),

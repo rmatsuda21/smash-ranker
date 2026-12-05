@@ -18,20 +18,24 @@ import { initAnalytics } from "@/utils/observability/analytics";
 import { logError } from "@/utils/observability/log";
 import { isChunkLoadError, reloadForStaleChunk } from "@/utils/staleChunk";
 import { startEarlyFlagsRequest } from "@/utils/flags/flagsRequest";
+import { tolerateTranslatedDom } from "@/utils/translatedDom";
 import { useAuthStore } from "@/store/authStore";
 import App from "@/App";
 
 initSentry();
 initAnalytics();
+tolerateTranslatedDom();
 
 // The flags are asked for now, alongside the text catalog and the service
 // worker, so a page behind a flag rarely has anything left to wait for.
 startEarlyFlagsRequest(useAuthStore.getState().accessToken);
 
-// A chunk that is gone after a deploy: reload once to get the new build. If
-// that was already tried, the error goes on to the page's error boundary.
-window.addEventListener("vite:preloadError", (event) => {
-  if (reloadForStaleChunk()) event.preventDefault();
+// A chunk that is gone after a deploy: reload once to get the new build. The
+// event is not cancelled: Vite would then resolve the import with nothing,
+// and its caller would fail on `undefined` in place of a chunk error that
+// everything downstream (the error boundary, startup, Sentry) knows to skip.
+window.addEventListener("vite:preloadError", () => {
+  reloadForStaleChunk();
 });
 
 // Shown when the app cannot start at all, before React or the translations

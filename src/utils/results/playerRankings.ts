@@ -45,9 +45,10 @@ const SHORTENER_SUBS: Array<{ rx: RegExp; replacement: string }> =
   Object.entries(RANKINGS_CONFIG.shortener.substitutions)
     .sort(([a], [b]) => b.length - a.length)
     .map(([key, replacement]) => ({
-      // (?:^|\b) handles keys that start with non-word chars; lookbehind
-      // would be cleaner but breaks older Safari.
-      rx: new RegExp(`(?<![\\w-])${escapeRegex(key)}(?![\\w-])`, "gi"),
+      // What comes before the key is checked in `applyShortenerSubs`: a
+      // lookbehind is a syntax error in Safari before 16.4, and this runs as
+      // the module loads, so it would take the whole page down with it.
+      rx: new RegExp(`${escapeRegex(key)}(?![\\w-])`, "gi"),
       replacement,
     }));
 
@@ -176,7 +177,9 @@ const collapseWs = (s: string) => s.replace(/\s+/g, " ").trim();
 const applyShortenerSubs = (s: string): string => {
   let out = s;
   for (const { rx, replacement } of SHORTENER_SUBS) {
-    out = out.replace(rx, replacement);
+    out = out.replace(rx, (match, offset: number, whole: string) =>
+      offset > 0 && /[\w-]/.test(whole[offset - 1]) ? match : replacement,
+    );
   }
   return collapseWs(out);
 };

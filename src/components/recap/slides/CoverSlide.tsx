@@ -297,10 +297,14 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     } catch (err) {
       // Closing the share sheet is not an error.
       if (err instanceof DOMException && err.name === "AbortError") return;
-      logWarning("recap cover share failed", {
-        area: "recap",
-        error: err instanceof Error ? err.message : String(err),
-      });
+      // A browser that will not open the sheet here (an in-app browser, an
+      // old Safari) says NotAllowedError; anything else is worth hearing of.
+      if (!(err instanceof DOMException && err.name === "NotAllowedError")) {
+        logWarning("recap cover share failed", {
+          area: "recap",
+          error: err instanceof Error ? err.message : String(err),
+        });
+      }
       // The sheet did not open: save the image the other way.
       const outcome = await downloadBlob({
         blob,
@@ -455,10 +459,18 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
       >
         {/* One action in words (share, or save where the browser cannot
             share), the rest as round icons: four worded buttons in a row
-            wrap onto two lines on a phone. */}
+            wrap onto two lines on a phone. Each worded button has its own
+            key, so one replaces another whole: on a page a browser has
+            translated, changing a button's label in place leaves the old
+            word behind. */}
         {xPrompt ? (
           <>
-            <button type="button" className={styles.btnPrimary} onClick={openX}>
+            <button
+              key="open-x"
+              type="button"
+              className={styles.btnPrimary}
+              onClick={openX}
+            >
               <FaXTwitter aria-hidden />
               <Trans>Open X</Trans>
             </button>
@@ -487,6 +499,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
         ) : failed && !blob ? (
           // The image could not be made: the one thing to do is try again.
           <button
+            key="retry"
             type="button"
             className={styles.btnPrimary}
             onClick={() => setAttempt((n) => n + 1)}
@@ -497,6 +510,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           <>
             {canShare ? (
               <button
+                key="share"
                 type="button"
                 className={styles.btnPrimary}
                 onClick={handleShare}
@@ -506,6 +520,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
               </button>
             ) : (
               <button
+                key="save"
                 type="button"
                 className={styles.btnPrimary}
                 disabled={!blob}

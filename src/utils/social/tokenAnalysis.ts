@@ -83,13 +83,18 @@ export const getMatchers = (ctx: AnalysisContext): Matcher[] => {
 
 const isWordChar = (ch: string) => /\w/.test(ch);
 
+// Whether a match starting at `index` would be the tail of a longer word or
+// handle. Checked by hand because a lookbehind is a syntax error in Safari
+// before 16.4.
+const startsMidWord = (text: string, index: number, value: string): boolean =>
+  (isWordChar(value[0]) || value[0] === "@") &&
+  index > 0 &&
+  /[\w@]/.test(text[index - 1]);
+
 const buildMatcherRegex = (value: string): RegExp => {
-  const startsWord = isWordChar(value[0]);
   const endsWord = isWordChar(value[value.length - 1]);
-  const startsAt = value[0] === "@";
-  const prefix = startsWord ? "(?<![\\w@])" : startsAt ? "(?<![\\w@])" : "";
   const suffix = endsWord ? "(?![\\w])" : "";
-  return new RegExp(`${prefix}${escapeRegex(value)}${suffix}`, "g");
+  return new RegExp(`${escapeRegex(value)}${suffix}`, "g");
 };
 
 const matcherRegexCache = new WeakMap<Matcher[], Map<string, RegExp>>();
@@ -128,6 +133,11 @@ export const findMatchesInRange = (
     const regex = getCachedRegex(matchers, matcher.value);
     let m: RegExpExecArray | null;
     while ((m = regex.exec(slice)) !== null) {
+      if (startsMidWord(slice, m.index, matcher.value)) {
+        // Look again from the next character, as a lookbehind would.
+        regex.lastIndex = m.index + 1;
+        continue;
+      }
       const localStart = m.index;
       const localEnd = m.index + m[0].length;
       let overlap = false;

@@ -35,12 +35,15 @@ type LinkMatch = {
  *  - one or more `word.` segments
  *  - a 2–24 letter TLD (rules out `1.0`, `e.g.`, `i.e.` etc.)
  *  - optionally a `/path` to next whitespace
- * The leading negative lookbehind keeps it from matching mid-word text.
+ * The first group is the character before the match (or nothing), which
+ * keeps it from matching mid-word text and is left out of the match's range.
+ * It stands in for a lookbehind, a syntax error in Safari before 16.4 that
+ * would stop this whole file from loading.
  */
 const URL_RE =
-  /(?<![\w@])(?:https?:\/\/)?(?:[\w-]+\.)+[a-zA-Z]{2,24}(?:\/\S*)?/g;
+  /(^|[^\w@])(?:https?:\/\/)?(?:[\w-]+\.)+[a-zA-Z]{2,24}(?:\/\S*)?/g;
 // X-style handles: leading @ (preceded by non-word/non-@), 2–15 word chars.
-const HANDLE_RE = /(?<![\w@])@\w{2,15}\b/g;
+const HANDLE_RE = /(^|[^\w@])@\w{2,15}\b/g;
 
 const findLinks = (text: string): LinkMatch[] => {
   const out: LinkMatch[] = [];
@@ -48,13 +51,17 @@ const findLinks = (text: string): LinkMatch[] => {
   URL_RE.lastIndex = 0;
   let m: RegExpExecArray | null;
   while ((m = URL_RE.exec(text)) !== null) {
-    out.push({ start: m.index, end: m.index + m[0].length, type: "url" });
+    out.push({
+      start: m.index + m[1].length,
+      end: m.index + m[0].length,
+      type: "url",
+    });
   }
 
   HANDLE_RE.lastIndex = 0;
   while ((m = HANDLE_RE.exec(text)) !== null) {
-    const start = m.index;
-    const end = start + m[0].length;
+    const start = m.index + m[1].length;
+    const end = m.index + m[0].length;
     const overlaps = out.some((x) => start < x.end && end > x.start);
     if (!overlaps) out.push({ start, end, type: "handle" });
   }
