@@ -1,3 +1,5 @@
+import type { CombinedError } from "urql";
+
 import { graphql } from "@/gql";
 import type { RecapSetPicksQuery, RecapSetsQuery } from "@/gql/graphql";
 import type { RecapEvent, RecapSet } from "@/types/recap/Recap";
@@ -6,10 +8,11 @@ import { startggLoadError } from "@/utils/startgg/describeError";
 
 // The year's sets are read as two queries over the same pages of sets, joined
 // by set id. Who played, the score and the round are 13 of start.gg's
-// objects a set whatever the set, so 70 fit in a request; the picks are
+// objects a singles set (17 or more in doubles), the same from one set to
+// the next of its kind, so pages can be large; the picks are
 // anything from none to 26 a set (five games, a pick each, and whose it was).
 // Asked for together a page had to be sized for the heaviest set and held 18:
-// 80 requests for 1,440 sets, where this is about 50.
+// 80 requests for 1,440 sets, where this is about 66.
 const RecapSetsQueryDoc = graphql(`
   query RecapSets(
     $playerId: ID!
@@ -157,15 +160,18 @@ const toRecapSet = (
   };
 };
 
-// 13 objects a set: 70 are 913, under start.gg's limit of 1000.
-const PER_PAGE = 70;
-// Picks vary: 48 sets were 270 to 680 objects when measured. A page start.gg
-// still refuses as too complex is asked for again as two halves.
+// A singles set is 13 objects, but a doubles set is 17 or more (two players
+// an entrant) and a player's year can be mostly doubles: 70 a page, sized for
+// singles, was refused for them. 40 of the heaviest are about 720.
+const PER_PAGE = 40;
+// Picks vary: 48 sets were 270 to 680 objects when measured.
 const PICKS_PER_PAGE = 48;
-const MIN_PICKS_PER_PAGE = 12;
+// A page start.gg still refuses as too complex is asked for again as two
+// halves, down to this many sets: nothing here relies on a page size being
+// right for every player.
+const MIN_PER_PAGE = 10;
 const CONCURRENCY = 4;
-// 64 requests: the most that still fits in start.gg's minute with the
-// events' own.
+// 83 requests at most; past 70 the rest wait for start.gg's next minute.
 const MAX_SETS = 1800;
 
 // A page that fails is asked for again after a pause. (A rate limit or a
@@ -178,64 +184,60 @@ const wait = (ms: number) =>
 const isTooComplex = (message: string | undefined) =>
   /complexity/i.test(message ?? "");
 
-const fetchPage = async (
-  playerId: string,
-  eventIds: string[],
+type PageAnswer<Node> = {
+  nodes: Node[] | null;
+  total: number | null;
+  error: CombinedError | undefined;
+};
+
+// One page of the player's sets through `ask`, whatever it takes: halved
+// while start.gg finds it too complex, tried again after a pause otherwise.
+const fetchSetsPage = async <Node>(
+  ask: (
+    page: number,
+    perPage: number,
+    requestPolicy: "cache-first" | "network-only",
+  ) => Promise<PageAnswer<Node>>,
   page: number,
-) => {
+  perPage: number,
+): Promise<{ nodes: Node[]; total: number | null }> => {
   for (let attempt = 0; ; attempt++) {
-    const result = await startggClient
-      .query(
-        RecapSetsQueryDoc,
-        { playerId, page, perPage: PER_PAGE, eventIds },
-        // A retry must not be answered from the failed attempt.
-        { requestPolicy: attempt ? "network-only" : "cache-first" },
-      )
-      .toPromise();
-    const connection = result.data?.player?.sets;
-    if (!result.error && connection) return connection;
+    // A retry must not be answered from the failed attempt.
+    const answer = await ask(
+      page,
+      perPage,
+      attempt ? "network-only" : "cache-first",
+    );
+    if (!answer.error && answer.nodes) {
+      return { nodes: answer.nodes, total: answer.total };
+    }
+    const half = Math.floor(perPage / 2);
+    if (
+      isTooComplex(answer.error?.message) &&
+      perPage % 2 === 0 &&
+      half >= MIN_PER_PAGE
+    ) {
+      // Page n of a size is pages 2n-1 and 2n of half that size.
+      const [first, second] = await Promise.all([
+        fetchSetsPage(ask, page * 2 - 1, half),
+        fetchSetsPage(ask, page * 2, half),
+      ]);
+      return {
+        nodes: [...first.nodes, ...second.nodes],
+        total: first.total,
+      };
+    }
     if (attempt >= RETRY_DELAYS_MS.length) {
-      throw startggLoadError(result.error, "Could not load sets");
+      throw startggLoadError(answer.error, "Could not load sets");
     }
     await wait(RETRY_DELAYS_MS[attempt]);
   }
 };
 
-const fetchPicksPage = async (
-  playerId: string,
-  eventIds: string[],
-  page: number,
-  perPage: number,
-): Promise<PicksNode[]> => {
-  for (let attempt = 0; ; attempt++) {
-    const result = await startggClient
-      .query(
-        RecapSetPicksQueryDoc,
-        { playerId, page, perPage, eventIds },
-        { requestPolicy: attempt ? "network-only" : "cache-first" },
-      )
-      .toPromise();
-    const nodes = result.data?.player?.sets?.nodes;
-    if (!result.error && nodes) {
-      return nodes.filter((node): node is PicksNode => node !== null);
-    }
-    if (
-      isTooComplex(result.error?.message) &&
-      perPage / 2 >= MIN_PICKS_PER_PAGE
-    ) {
-      // Page n of a size is pages 2n-1 and 2n of half that size.
-      const halves = await Promise.all([
-        fetchPicksPage(playerId, eventIds, page * 2 - 1, perPage / 2),
-        fetchPicksPage(playerId, eventIds, page * 2, perPage / 2),
-      ]);
-      return halves.flat();
-    }
-    if (attempt >= RETRY_DELAYS_MS.length) {
-      throw startggLoadError(result.error, "Could not load sets");
-    }
-    await wait(RETRY_DELAYS_MS[attempt]);
-  }
-};
+const present = <Node>(
+  nodes: (Node | null)[] | null | undefined,
+): Node[] | null =>
+  nodes ? nodes.filter((node): node is Node => node !== null) : null;
 
 // Every set the player finished in the given events, oldest first.
 // `onProgress` is called with the share of requests that are in (0–1).
@@ -249,28 +251,60 @@ export const fetchRecapSets = async (
   const eventIds = events.map((event) => event.id);
   const eventStart = new Map(events.map((event) => [event.id, event.startAt]));
 
-  const first = await fetchPage(playerId, eventIds, 1);
-  const total = Math.min(first.pageInfo?.total ?? 0, MAX_SETS);
-  const nodes = [...(first.nodes ?? [])];
+  const askSets = async (
+    page: number,
+    perPage: number,
+    requestPolicy: "cache-first" | "network-only",
+  ): Promise<PageAnswer<SetNode>> => {
+    const result = await startggClient
+      .query(
+        RecapSetsQueryDoc,
+        { playerId, page, perPage, eventIds },
+        { requestPolicy },
+      )
+      .toPromise();
+    const connection = result.data?.player?.sets;
+    return {
+      nodes: present(connection?.nodes),
+      total: connection?.pageInfo?.total ?? null,
+      error: result.error,
+    };
+  };
+  const askPicks = async (
+    page: number,
+    perPage: number,
+    requestPolicy: "cache-first" | "network-only",
+  ): Promise<PageAnswer<PicksNode>> => {
+    const result = await startggClient
+      .query(
+        RecapSetPicksQueryDoc,
+        { playerId, page, perPage, eventIds },
+        { requestPolicy },
+      )
+      .toPromise();
+    return {
+      nodes: present(result.data?.player?.sets?.nodes),
+      total: null,
+      error: result.error,
+    };
+  };
+
+  const first = await fetchSetsPage(askSets, 1, PER_PAGE);
+  const total = Math.min(first.total ?? 0, MAX_SETS);
+  const nodes = [...first.nodes];
   const games = new Map<string, PicksNode["games"]>();
 
   // The rest of the sets and all of the picks, a few requests at a time.
   const jobs: (() => Promise<void>)[] = [];
   for (let page = 2; page <= Math.ceil(total / PER_PAGE); page++) {
     jobs.push(async () => {
-      const connection = await fetchPage(playerId, eventIds, page);
-      nodes.push(...(connection.nodes ?? []));
+      nodes.push(...(await fetchSetsPage(askSets, page, PER_PAGE)).nodes);
     });
   }
   for (let page = 1; page <= Math.ceil(total / PICKS_PER_PAGE); page++) {
     jobs.push(async () => {
-      const picks = await fetchPicksPage(
-        playerId,
-        eventIds,
-        page,
-        PICKS_PER_PAGE,
-      );
-      for (const node of picks) {
+      const picks = await fetchSetsPage(askPicks, page, PICKS_PER_PAGE);
+      for (const node of picks.nodes) {
         if (node.id) games.set(String(node.id), node.games);
       }
     });
@@ -289,14 +323,12 @@ export const fetchRecapSets = async (
 
   return nodes
     .map((node) =>
-      node
-        ? toRecapSet(
-            node,
-            playerId,
-            eventStart,
-            games.get(String(node.id)) ?? null,
-          )
-        : null,
+      toRecapSet(
+        node,
+        playerId,
+        eventStart,
+        games.get(String(node.id)) ?? null,
+      ),
     )
     .filter((set): set is RecapSet => set !== null)
     .sort((a, b) => a.completedAt - b.completedAt);
