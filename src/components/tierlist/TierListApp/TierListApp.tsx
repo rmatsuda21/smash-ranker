@@ -17,7 +17,6 @@ import {
   KeyboardSensor,
   useSensor,
   useSensors,
-  pointerWithin,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { FaPlus } from "react-icons/fa6";
@@ -28,6 +27,7 @@ import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 
 import { TierRow } from "@/components/tierlist/TierRow/TierRow";
+import { visiblePointerWithin } from "@/utils/tierlist/visibleCollisions";
 import { CharacterPool } from "@/components/tierlist/CharacterPool/CharacterPool";
 import { TierListToolbar } from "@/components/tierlist/TierListToolbar/TierListToolbar";
 import { TierListTitle } from "@/components/tierlist/TierListTitle/TierListTitle";
@@ -135,6 +135,11 @@ export const TierListApp = () => {
   tiersRef.current = tiers;
   const poolRef = useRef(pool);
   poolRef.current = pool;
+  // A move to another container changes the layout under the pointer, which
+  // can ask for a move straight back: one such move a tick, so two of them
+  // can never feed each other inside a single render pass. The drop settles
+  // where the character ends up.
+  const movedThisTick = useRef(false);
 
   const handleAddTier = useCallback(() => {
     const palette =
@@ -231,6 +236,12 @@ export const TierListApp = () => {
         }
       }
 
+      if (movedThisTick.current) return;
+      movedThisTick.current = true;
+      window.setTimeout(() => {
+        movedThisTick.current = false;
+      }, 0);
+
       dispatch({
         type: "MOVE_CHARACTER",
         instanceId: activeInstanceId,
@@ -278,23 +289,20 @@ export const TierListApp = () => {
         return;
       }
 
-      // Same-container reorder on drop
+      // Dropped on a character: take its place. Usually that is a reorder
+      // inside one container; it is another container's character only when
+      // the move there was held back while dragging.
       const overContainer = findContainer(overId, currentTiers, currentPool);
-      if (
-        !activeContainer ||
-        !overContainer ||
-        activeContainer !== overContainer
-      )
-        return;
+      if (!activeContainer || !overContainer) return;
 
       const items =
         overContainer === "pool"
           ? currentPool
           : (currentTiers.find((t) => t.id === overContainer)?.characterIds ??
             []);
-      const activeIndex = items.indexOf(activeInstanceId);
       const overIndex = items.indexOf(overId);
-      if (activeIndex < 0 || overIndex < 0 || activeIndex === overIndex) return;
+      if (overIndex < 0 || items.indexOf(activeInstanceId) === overIndex)
+        return;
 
       dispatch({
         type: "MOVE_CHARACTER",
@@ -375,7 +383,7 @@ export const TierListApp = () => {
       <TierListToolbar exportRef={exportRef} />
       <DndContext
         sensors={sensors}
-        collisionDetection={pointerWithin}
+        collisionDetection={visiblePointerWithin}
         onDragStart={handleDragStart}
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
