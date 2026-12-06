@@ -1372,8 +1372,13 @@ $run-row: 8.6cqw;
     right: 0;
     top: 0;
     color: $mute;
-    font: 800 2.8cqw/4cqw inherit;
+    // Not the `font` shorthand: it has no way to keep the family, and a
+    // shorthand with `inherit` in it is dropped whole.
+    font-size: 2.8cqw;
+    font-weight: 800;
     font-style: normal;
+    line-height: 4cqw;
+    white-space: nowrap;
   }
 }
 .runPath {
