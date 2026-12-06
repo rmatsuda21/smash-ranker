@@ -27,6 +27,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": 0,
+            "y": 0.18
+          },
+          "cropScale": 2.6
+        },
         "2": {
           "cropOffset": {
             "x": -0.03,
@@ -124,6 +131,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": 0.03,
+            "y": 0.28
+          },
+          "cropScale": 2.4
+        },
         "3": {
           "cropOffset": {
             "x": -0.35,
@@ -229,6 +243,13 @@
       },
       "cropScale": 1.5,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.31,
+            "y": 0.21
+          },
+          "cropScale": 2
+        },
         "2": {
           "cropOffset": {
             "x": -0.37,
@@ -295,6 +316,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": 0,
+            "y": 0.28
+          },
+          "cropScale": 2.6
+        },
         "9": {
           "cropOffset": {
             "x": -0.31,
@@ -348,6 +376,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.43,
+            "y": 0.22
+          },
+          "cropScale": 2.6
+        },
         "5": {
           "cropOffset": {
             "x": -0.34,
@@ -415,6 +450,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.36,
+            "y": 0.08
+          },
+          "cropScale": 2.2
+        },
         "2": {
           "cropOffset": {
             "x": -0.33,
@@ -459,6 +501,13 @@
       },
       "cropScale": 1.5,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.05,
+            "y": 0.04
+          },
+          "cropScale": 1.7
+        },
         "2": {
           "cropOffset": {
             "x": -0.18,
@@ -512,6 +561,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.02,
+            "y": -0.02
+          },
+          "cropScale": 2
+        },
         "2": {
           "cropOffset": {
             "x": -0.3,
@@ -598,6 +654,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.21,
+            "y": 0.19
+          },
+          "cropScale": 2.6
+        },
         "4": {
           "cropOffset": {
             "x": -0.18,
@@ -635,6 +698,13 @@
       },
       "cropScale": 1.5,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.17,
+            "y": 0.23
+          },
+          "cropScale": 1.8
+        },
         "2": {
           "cropOffset": {
             "x": -0.18,
@@ -702,6 +772,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": 0.08,
+            "y": 0.26
+          },
+          "cropScale": 2.6
+        },
         "2": {
           "cropOffset": {
             "x": -0.22,
@@ -764,6 +841,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": 0.04,
+            "y": 0.21
+          },
+          "cropScale": 2.6
+        },
         "7": {
           "cropOffset": {
             "x": -0.07,
@@ -803,6 +887,13 @@
       },
       "cropScale": 1.5,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": 0.06,
+            "y": 0.14
+          },
+          "cropScale": 1.8
+        },
         "1": {
           "cropOffset": {
             "x": -0.37,
@@ -865,6 +956,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.04,
+            "y": 0.28
+          },
+          "cropScale": 2.6
+        },
         "12": {
           "cropOffset": {
             "x": -0.09,
@@ -900,7 +998,16 @@
         "x": -0.1,
         "y": 0.32
       },
-      "cropScale": 1.8
+      "cropScale": 1.8,
+      "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.09,
+            "y": 0.35
+          },
+          "cropScale": 2.6
+        }
+      }
     },
     {
       "name": "Wrastor",
@@ -930,6 +1037,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.08,
+            "y": 0.29
+          },
+          "cropScale": 2.6
+        },
         "2": {
           "cropOffset": {
             "x": -0.12,
@@ -1004,6 +1118,13 @@
       },
       "cropScale": 1.8,
       "altOverrides": {
+        "0": {
+          "cropOffset": {
+            "x": -0.25,
+            "y": 0.15
+          },
+          "cropScale": 2.6
+        },
         "15": {
           "cropOffset": {
             "x": -0.19,
