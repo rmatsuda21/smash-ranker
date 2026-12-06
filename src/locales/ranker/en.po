@@ -1687,7 +1687,7 @@ msgstr ""
 msgid "Mural"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:201
+#: src/components/top8/InfoPanel/InfoPanel.tsx:218
 msgid "Mural alternate costume renders"
 msgstr ""
 
@@ -1915,7 +1915,7 @@ msgstr ""
 msgid "Original concept & inspiration"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:213
+#: src/components/top8/InfoPanel/InfoPanel.tsx:230
 msgid "Original mural isolation"
 msgstr ""
 
@@ -2357,12 +2357,16 @@ msgstr ""
 msgid "Rivals 2"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:188
+#: src/components/top8/InfoPanel/InfoPanel.tsx:205
 msgid "Rivals 2 renders, artwork & icons"
 msgstr ""
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:38
 msgid "Rivals and the characters you play most"
+msgstr ""
+
+#: src/components/top8/InfoPanel/InfoPanel.tsx:188
+msgid "Rivals of Aether II characters & official renders, from the press kit"
 msgstr ""
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:180

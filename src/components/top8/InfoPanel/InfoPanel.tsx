@@ -178,6 +178,23 @@ export const InfoPanel = ({ className }: Props) => {
             {hasRivals2 && (
               <div>
                 <a
+                  href="https://www.rivals2.com/presskit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Aether Studios
+                </a>
+                <span className={styles.creditDesc}>
+                  <Trans>
+                    Rivals of Aether II characters & official renders, from the
+                    press kit
+                  </Trans>
+                </span>
+              </div>
+            )}
+            {hasRivals2 && (
+              <div>
+                <a
                   href="https://dragdown.wiki/wiki/Rivals_of_Aether_II"
                   target="_blank"
                   rel="noopener noreferrer"

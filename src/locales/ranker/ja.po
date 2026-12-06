@@ -1687,7 +1687,7 @@ msgstr "カードの上でマウスを動かしてみよう"
 msgid "Mural"
 msgstr "壁画"
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:201
+#: src/components/top8/InfoPanel/InfoPanel.tsx:218
 msgid "Mural alternate costume renders"
 msgstr "壁画のカラー違い"
 
@@ -1915,7 +1915,7 @@ msgstr "オリジナル"
 msgid "Original concept & inspiration"
 msgstr "元ネタ・着想元"
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:213
+#: src/components/top8/InfoPanel/InfoPanel.tsx:230
 msgid "Original mural isolation"
 msgstr "壁画イラストの切り抜き"
 
@@ -2357,13 +2357,17 @@ msgstr "ライバル"
 msgid "Rivals 2"
 msgstr "Rivals 2"
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:188
+#: src/components/top8/InfoPanel/InfoPanel.tsx:205
 msgid "Rivals 2 renders, artwork & icons"
 msgstr "Rivals 2の立ち絵・イラスト・アイコン"
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:38
 msgid "Rivals and the characters you play most"
 msgstr "ライバルとよく使うキャラ"
+
+#: src/components/top8/InfoPanel/InfoPanel.tsx:188
+msgid "Rivals of Aether II characters & official renders, from the press kit"
+msgstr "Rivals of Aether IIのキャラクターと公式立ち絵（プレスキットより）"
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:180
 msgid "Round"
