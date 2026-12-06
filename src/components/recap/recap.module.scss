@@ -3122,8 +3122,25 @@ $run-row: 8.6cqw;
 // The cover star's costumes, one head icon each, in a row under the cover.
 .alts {
   display: flex;
-  justify-content: center;
   gap: 1.6cqw;
+  // A character with more costumes than fit (Rivals 2 has up to 20) gets a
+  // row that scrolls sideways. Auto margins centre a short row and, unlike
+  // justify-content, leave a long one reachable from its first costume.
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  // Room for the hover lift and the focus ring inside the scroll box.
+  padding: 1cqw;
+  margin: -1cqw;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  button:first-child {
+    margin-left: auto;
+  }
+  button:last-child {
+    margin-right: auto;
+  }
 
   // A set width and height, not aspect-ratio: Safari let the icon's own
   // height stretch the buttons into ovals.
@@ -3158,6 +3175,11 @@ $run-row: 8.6cqw;
     object-fit: contain;
     pointer-events: none;
   }
+}
+// Costumes shown as renders: the head fills the circle.
+.altsRenders button {
+  padding: 0;
+  overflow: hidden;
 }
 .altOn {
   background: $yellow !important;

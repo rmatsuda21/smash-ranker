@@ -46,8 +46,10 @@ import { formatOrdinal } from "@/utils/user/ordinal";
 import { isAndroid } from "@/utils/isAndroid";
 import { isIOS } from "@/utils/isIOS";
 import { getPref, setPref } from "@/utils/prefs";
-import { getRenderAlts } from "@/utils/top8/characterCatalog";
-import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
+import { GAMES } from "@/consts/games";
+import { getCharacterGame, getRenderAlts } from "@/utils/top8/characterCatalog";
+import { getCharacterCrop } from "@/utils/top8/getCharacterCrop";
+import { getCostumeImgUrl } from "@/utils/top8/getCharImgUrl";
 
 import styles from "../recap.module.scss";
 
@@ -114,6 +116,18 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     setAlt(next);
     setPref(PREF_KEYS.RECAP_COVER_ALT, `${mainId}:${next}`);
   };
+  // A game with one icon per character (Rivals 2) shows each costume's
+  // render, cut to the head by the character's crop.
+  const mainGame = mainId ? getCharacterGame(mainId) : undefined;
+  const showsRenders = !!mainGame && !GAMES[mainGame].hasCostumeIcons;
+  // A long row scrolls sideways: bring the costume in use into view.
+  const altsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = altsRef.current;
+    const on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !on) return;
+    row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  }, [alt, alts]);
   // The layers play in once; a costume picked after that is drawn at once.
   const introPlayed = useRef(false);
   const locale = i18n.locale;
@@ -410,13 +424,21 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
           does not give up height for a row added under it. */}
       {!xPrompt && alts.length > 1 && mainId && (
         <div
-          className={cn(styles.alts, styles.rise)}
+          ref={altsRef}
+          className={cn(
+            styles.alts,
+            styles.rise,
+            showsRenders && styles.altsRenders,
+          )}
           style={{ "--i": 2 } as CSSProperties}
           role="group"
           aria-label={_(msg`Costume`)}
         >
           {alts.map((option) => {
             const number = option + 1;
+            const crop = showsRenders
+              ? getCharacterCrop(mainId, option)
+              : undefined;
             return (
               <button
                 key={option}
@@ -427,11 +449,13 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
                 onClick={() => pickAlt(option)}
               >
                 <img
-                  src={getCharImgUrl({
-                    characterId: mainId,
-                    alt: option,
-                    type: "stock",
-                  })}
+                  src={getCostumeImgUrl(mainId, option)}
+                  style={
+                    crop && {
+                      transform: `translate(${crop.offset.x * crop.scale * 100}%, ${crop.offset.y * crop.scale * 100}%) scale(${crop.scale})`,
+                    }
+                  }
+                  loading="lazy"
                   alt=""
                   draggable={false}
                 />
