@@ -3128,10 +3128,15 @@ $run-row: 8.6cqw;
   // justify-content, leave a long one reachable from its first costume.
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  // Sideways only: the browser starts the scroll at once instead of
+  // waiting to see which way the finger goes.
+  touch-action: pan-x;
   scrollbar-width: none;
-  // Room for the hover lift and the focus ring inside the scroll box.
-  padding: 1cqw;
-  margin: -1cqw;
+  // Taller than its costumes, so a swipe that starts a little above or
+  // below them still catches the row; sideways, room for the focus ring.
+  --alts-reach: 2.4cqw;
+  padding: var(--alts-reach) 1cqw;
+  margin: calc(var(--alts-reach) * -1) -1cqw;
   &::-webkit-scrollbar {
     display: none;
   }
@@ -3154,9 +3159,15 @@ $run-row: 8.6cqw;
     background: $ink3;
     box-shadow: inset 0 0 0 0.5cqw transparent;
     cursor: pointer;
+    touch-action: pan-x;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
     transition:
       box-shadow 0.15s,
       transform 0.15s;
+    &:active {
+      transform: scale(0.92);
+    }
 
     @media (hover: hover) {
       &:hover {
@@ -3175,6 +3186,19 @@ $run-row: 8.6cqw;
     object-fit: contain;
     pointer-events: none;
   }
+}
+// A row that scrolls fades out at both ends, and is padded by the fade's
+// width so its first and last costumes come clear of it.
+.altsLong {
+  --alts-fade: 10cqw;
+  padding-inline: var(--alts-fade);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--alts-fade),
+    #000 calc(100% - var(--alts-fade)),
+    transparent
+  );
 }
 // Costumes shown as renders: the head fills the circle.
 .altsRenders button {

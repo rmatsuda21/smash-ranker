@@ -74,6 +74,9 @@ const canSharePost = (file: File, text: string): boolean => {
   }
 };
 
+// How many costumes the row shows at once; a longer one scrolls.
+const ALTS_IN_VIEW = 8;
+
 // The costume last picked for this character's cover, or the first.
 const savedAlt = (characterId: string | null, alts: number[]): number => {
   const [id, alt] = (getPref(PREF_KEYS.RECAP_COVER_ALT) ?? "").split(":");
@@ -120,13 +123,16 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
   // render, cut to the head by the character's crop.
   const mainGame = mainId ? getCharacterGame(mainId) : undefined;
   const showsRenders = !!mainGame && !GAMES[mainGame].hasCostumeIcons;
-  // A long row scrolls sideways: bring the costume in use into view.
+  // A long row scrolls sideways: bring the costume in use to its middle.
   const altsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const row = altsRef.current;
     const on = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (!row || !on) return;
-    row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+    const rowBox = row.getBoundingClientRect();
+    const onBox = on.getBoundingClientRect();
+    row.scrollLeft +=
+      onBox.left - rowBox.left - (rowBox.width - onBox.width) / 2;
   }, [alt, alts]);
   // The layers play in once; a costume picked after that is drawn at once.
   const introPlayed = useRef(false);
@@ -429,10 +435,18 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
             styles.alts,
             styles.rise,
             showsRenders && styles.altsRenders,
+            alts.length > ALTS_IN_VIEW && styles.altsLong,
           )}
           style={{ "--i": 2 } as CSSProperties}
           role="group"
           aria-label={_(msg`Costume`)}
+          // A press between two costumes is not a tap on the story.
+          onPointerDown={(event) => event.stopPropagation()}
+          onWheel={(event) => {
+            // A mouse wheel turns up and down: let it move the row too.
+            if (Math.abs(event.deltaY) > Math.abs(event.deltaX))
+              event.currentTarget.scrollLeft += event.deltaY;
+          }}
         >
           {alts.map((option) => {
             const number = option + 1;
