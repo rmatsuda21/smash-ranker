@@ -277,6 +277,10 @@ msgstr "この素材を削除しますか？"
 #~ msgid "Art style"
 #~ msgstr "アートスタイル"
 
+#: src/consts/games.ts:13
+msgid "Artwork"
+msgstr "イラスト"
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:34
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:256
 #~ msgid "Asking start.gg very nicely..."
@@ -1627,13 +1631,17 @@ msgstr "対戦情報"
 msgid "Matches"
 msgstr "対戦カード"
 
-#: src/consts/games.ts:38
+#: src/consts/games.ts:40
 msgid "Melee"
 msgstr "DX"
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:167
-msgid "Melee asset packs"
-msgstr "DXの素材パック"
+msgid "Melee and Rivals 2 asset packs"
+msgstr "DXとRivals 2の素材パック"
+
+#: src/components/top8/InfoPanel/InfoPanel.tsx:167
+#~ msgid "Melee asset packs"
+#~ msgstr "DXの素材パック"
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:153
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
@@ -1679,7 +1687,7 @@ msgstr "カードの上でマウスを動かしてみよう"
 msgid "Mural"
 msgstr "壁画"
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:179
+#: src/components/top8/InfoPanel/InfoPanel.tsx:191
 msgid "Mural alternate costume renders"
 msgstr "壁画のカラー違い"
 
@@ -1907,7 +1915,7 @@ msgstr "オリジナル"
 msgid "Original concept & inspiration"
 msgstr "元ネタ・着想元"
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:191
+#: src/components/top8/InfoPanel/InfoPanel.tsx:203
 msgid "Original mural isolation"
 msgstr "壁画イラストの切り抜き"
 
@@ -2344,6 +2352,14 @@ msgstr "右"
 #: src/components/user/StatsBoard/StatsBoard.tsx:437
 msgid "Rival"
 msgstr "ライバル"
+
+#: src/consts/games.ts:55
+msgid "Rivals 2"
+msgstr "Rivals 2"
+
+#: src/components/top8/InfoPanel/InfoPanel.tsx:179
+msgid "Rivals 2 renders, artwork & icons"
+msgstr "Rivals 2の立ち絵・イラスト・アイコン"
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:38
 msgid "Rivals and the characters you play most"
@@ -3265,7 +3281,7 @@ msgstr "X ID"
 msgid "Type"
 msgstr "形式"
 
-#: src/consts/games.ts:23
+#: src/consts/games.ts:24
 msgid "Ultimate"
 msgstr "SP"
 

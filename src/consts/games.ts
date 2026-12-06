@@ -10,6 +10,7 @@ import {
 export const RENDER_STYLES: Record<RenderStyleId, RenderStyleDefinition> = {
   standard: { id: "standard", label: msg`Standard`, assetFolder: "main" },
   mural: { id: "mural", label: msg`Mural`, assetFolder: "mural" },
+  art: { id: "art", label: msg`Artwork`, assetFolder: "art" },
 };
 
 export const DEFAULT_RENDER_STYLE: RenderStyleId = "standard";
@@ -30,6 +31,7 @@ export const GAMES: Record<GameId, GameDefinition> = {
       "スマブラsp",
     ],
     hiveeContent: "smash_sp",
+    hasCostumeIcons: true,
     defaultCharacterId: "1293",
     hasPlayerDataset: true,
   },
@@ -44,7 +46,26 @@ export const GAMES: Record<GameId, GameDefinition> = {
       "ブラザーズdx",
       "スマブラdx",
     ],
+    hasCostumeIcons: true,
     defaultCharacterId: "6",
+    hasPlayerDataset: false,
+  },
+  rivals2: {
+    id: "rivals2",
+    label: msg`Rivals 2`,
+    startggVideogameId: "53945",
+    // "standard" is the in-game 3D render of each skin, "art" the official
+    // 2D artwork (default skin only).
+    renderStyles: ["standard", "art"],
+    // Without the "ii" or "2" these would also match the first game.
+    nameFragments: [
+      "rivalsofaetherii",
+      "rivalsofaether2",
+      "rivalsii",
+      "rivals2",
+    ],
+    hasCostumeIcons: false,
+    defaultCharacterId: "2499",
     hasPlayerDataset: false,
   },
 };

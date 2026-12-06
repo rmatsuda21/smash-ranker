@@ -1,7 +1,9 @@
 import ultCharacters from "@/consts/top8/ultCharacters.json";
 import meleeCharacters from "@/consts/top8/meleeCharacters.json";
+import rivals2Characters from "@/consts/top8/rivals2Characters.json";
 import { GAME_IDS } from "@/consts/games";
 import ultMuralRenders from "@/consts/top8/ultMuralRenders.json";
+import rivals2ArtRenders from "@/consts/top8/rivals2ArtRenders.json";
 import { GameId, RenderStyleId } from "@/types/Game";
 import { CharacterEntry, CharacterRenderSet } from "@/types/top8/Character";
 
@@ -11,6 +13,7 @@ import { CharacterEntry, CharacterRenderSet } from "@/types/top8/Character";
 const CHARACTERS_BY_GAME: Record<GameId, CharacterEntry[]> = {
   ultimate: ultCharacters.characters as CharacterEntry[],
   melee: meleeCharacters.characters as CharacterEntry[],
+  rivals2: rivals2Characters.characters as CharacterEntry[],
 };
 
 const characterById = new Map<string, CharacterEntry>();
@@ -45,6 +48,7 @@ const RENDER_SETS: Partial<
   Record<RenderStyleId, Record<string, CharacterRenderSet>>
 > = {
   mural: ultMuralRenders.renders as Record<string, CharacterRenderSet>,
+  art: rivals2ArtRenders.renders as Record<string, CharacterRenderSet>,
 };
 
 // The character's art in a style, or undefined when it has none there (and

@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { getCharacter } from "@/utils/top8/characterCatalog";
 import { getTierCharacterImageUrl } from "@/utils/tierlist/characterImage";
+import { getCostumeImgUrl } from "@/utils/top8/getCharImgUrl";
 import { getCharacterDisplayName } from "@/utils/top8/getCharacterName";
 import { useTierListStore } from "@/store/tierListStore";
 import { ImageDisplayMode } from "@/types/tierlist/TierList";
@@ -99,11 +100,18 @@ export const AltPicker = ({
             tooltipIsLabel
           >
             <img
-              src={getTierCharacterImageUrl(
-                character.characterId,
-                i,
-                imageMode,
-              )}
+              // In icon mode a game with one icon per character shows the
+              // costume's render, or every choice would look the same.
+              src={
+                imageMode === "stock"
+                  ? getCostumeImgUrl(character.characterId, i)
+                  : getTierCharacterImageUrl(
+                      character.characterId,
+                      i,
+                      imageMode,
+                    )
+              }
+              loading="lazy"
               alt={charData.altNames?.[i] ?? t`Alt ${i}`}
               width={40}
               height={40}

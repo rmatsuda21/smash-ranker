@@ -1,7 +1,9 @@
+import { RenderStyleId } from "@/types/Game";
+
 export type TierCharacter = {
   instanceId: string;
   characterId: string;
-  alt: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  alt: number;
 };
 
 export type Tier = {
@@ -11,8 +13,10 @@ export type Tier = {
   characterIds: string[];
 };
 
-// "main" is the standard render, "mural" the mural render style.
-export type ImageDisplayMode = "stock" | "main" | "mural";
+// "main" is the standard render; the rest are the other render styles, each
+// offered only for a game that has it.
+export type ImageDisplayMode =
+  "stock" | "main" | Exclude<RenderStyleId, "standard">;
 
 export type TierListLayout = "side" | "top" | "fancy";
 

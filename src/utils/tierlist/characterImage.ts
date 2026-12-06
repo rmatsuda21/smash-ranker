@@ -1,8 +1,9 @@
 import { ImageDisplayMode } from "@/types/tierlist/TierList";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 
-// The image a tier list character shows in an image mode. "mural" is the
-// mural render where the character has one (its standard render otherwise).
+// The image a tier list character shows in an image mode. A render style's
+// mode is that style's art where the character has some (its standard
+// render otherwise).
 export const getTierCharacterImageUrl = (
   characterId: string,
   alt: number,
@@ -12,5 +13,6 @@ export const getTierCharacterImageUrl = (
     characterId,
     alt,
     type: imageMode === "stock" ? "stock" : "main",
-    style: imageMode === "mural" ? "mural" : undefined,
+    style:
+      imageMode === "stock" || imageMode === "main" ? undefined : imageMode,
   });

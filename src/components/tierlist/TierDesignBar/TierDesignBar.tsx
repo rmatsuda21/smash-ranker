@@ -35,6 +35,7 @@ import {
 import { useTierListStore } from "@/store/tierListStore";
 import { logEvent } from "@/utils/observability/log";
 import { GAMES, RENDER_STYLES } from "@/consts/games";
+import { RenderStyleId } from "@/types/Game";
 import {
   TIER_PALETTES,
   getColorsForTierCount,
@@ -81,8 +82,11 @@ export const TierDesignBar = ({ className }: Props) => {
   const { _ } = useLingui();
   const dispatch = useTierListStore((s) => s.dispatch);
   const game = useTierListStore((s) => s.game);
-  // Offered only for a game that has mural art.
-  const hasMural = GAMES[game].renderStyles.includes("mural");
+  // The game's other render styles, each offered as an image style.
+  const extraStyles = GAMES[game].renderStyles.filter(
+    (style): style is Exclude<RenderStyleId, "standard"> =>
+      style !== "standard",
+  );
   const layout = useTierListStore((s) => s.layout);
   const imageMode = useTierListStore((s) => s.imageMode);
   const labelFont = useTierListStore((s) => s.labelFont);
@@ -195,7 +199,14 @@ export const TierDesignBar = ({ className }: Props) => {
           <Trans>Image Style</Trans>
         </span>
         <RadioGroup<ImageDisplayMode>
-          value={imageMode === "mural" && !hasMural ? "main" : imageMode}
+          // A style picked for another game falls back to the main art.
+          value={
+            imageMode === "stock" ||
+            imageMode === "main" ||
+            extraStyles.includes(imageMode)
+              ? imageMode
+              : "main"
+          }
           onChange={(value) => {
             dispatch({ type: "SET_IMAGE_MODE", mode: value });
             logDesignChange("image_style", value);
@@ -203,14 +214,10 @@ export const TierDesignBar = ({ className }: Props) => {
           options={[
             { value: "stock", label: <Trans>Stock</Trans> },
             { value: "main", label: <Trans>Main Art</Trans> },
-            ...(hasMural
-              ? [
-                  {
-                    value: "mural" as const,
-                    label: _(RENDER_STYLES.mural.label),
-                  },
-                ]
-              : []),
+            ...extraStyles.map((style) => ({
+              value: style,
+              label: _(RENDER_STYLES[style].label),
+            })),
           ]}
         />
       </div>

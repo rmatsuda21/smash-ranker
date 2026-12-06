@@ -1,0 +1,1029 @@
+{
+  "characters": [
+    {
+      "name": "Absa",
+      "id": "2709",
+      "alts": 15,
+      "altNames": [
+        "Default",
+        "Gazelle",
+        "Abyss",
+        "Boer",
+        "Pool Party",
+        "Mecha",
+        "Pirate",
+        "Witch",
+        "Retro",
+        "Reindeer",
+        "Apprentice",
+        "Champion",
+        "Lovers",
+        "Dreamer",
+        "Primal"
+      ],
+      "cropOffset": {
+        "x": -0.04,
+        "y": 0.14
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.03,
+            "y": 0.12
+          },
+          "cropScale": 1.8
+        },
+        "4": {
+          "cropOffset": {
+            "x": 0,
+            "y": 0.14
+          },
+          "cropScale": 1.8
+        },
+        "5": {
+          "cropOffset": {
+            "x": 0.02,
+            "y": 0.12
+          },
+          "cropScale": 1.8
+        },
+        "6": {
+          "cropOffset": {
+            "x": 0.02,
+            "y": 0.16
+          },
+          "cropScale": 1.8
+        },
+        "7": {
+          "cropOffset": {
+            "x": 0.05,
+            "y": 0.14
+          },
+          "cropScale": 1.8
+        },
+        "9": {
+          "cropOffset": {
+            "x": 0.02,
+            "y": 0.1
+          },
+          "cropScale": 1.8
+        },
+        "10": {
+          "cropOffset": {
+            "x": 0.02,
+            "y": 0.14
+          },
+          "cropScale": 1.8
+        },
+        "12": {
+          "cropOffset": {
+            "x": 0.05,
+            "y": 0.14
+          },
+          "cropScale": 1.8
+        },
+        "13": {
+          "cropOffset": {
+            "x": -0.05,
+            "y": 0.11
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Clairen",
+      "id": "2503",
+      "alts": 20,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Ranger",
+        "Slasher",
+        "Leopard",
+        "Léon",
+        "Abyss",
+        "Low Poly",
+        "Tiger",
+        "Lovers",
+        "Rainy Day",
+        "Baseball",
+        "Pool Party",
+        "Mecha",
+        "Pirate",
+        "Champion",
+        "Elf",
+        "Samurai",
+        "Cyber",
+        "Catzerker"
+      ],
+      "cropOffset": {
+        "x": -0.37,
+        "y": 0.19
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "3": {
+          "cropOffset": {
+            "x": -0.35,
+            "y": 0.2
+          },
+          "cropScale": 1.8
+        },
+        "6": {
+          "cropOffset": {
+            "x": -0.32,
+            "y": 0.2
+          },
+          "cropScale": 1.8
+        },
+        "7": {
+          "cropOffset": {
+            "x": -0.36,
+            "y": 0.16
+          },
+          "cropScale": 1.8
+        },
+        "10": {
+          "cropOffset": {
+            "x": -0.35,
+            "y": 0.23
+          },
+          "cropScale": 1.8
+        },
+        "11": {
+          "cropOffset": {
+            "x": -0.35,
+            "y": 0.25
+          },
+          "cropScale": 1.8
+        },
+        "12": {
+          "cropOffset": {
+            "x": -0.36,
+            "y": 0.17
+          },
+          "cropScale": 1.8
+        },
+        "13": {
+          "cropOffset": {
+            "x": -0.34,
+            "y": 0.19
+          },
+          "cropScale": 1.8
+        },
+        "16": {
+          "cropOffset": {
+            "x": -0.35,
+            "y": 0.21
+          },
+          "cropScale": 1.8
+        },
+        "17": {
+          "cropOffset": {
+            "x": -0.34,
+            "y": 0.18
+          },
+          "cropScale": 1.8
+        },
+        "18": {
+          "cropOffset": {
+            "x": -0.34,
+            "y": 0.2
+          },
+          "cropScale": 1.8
+        },
+        "19": {
+          "cropOffset": {
+            "x": -0.31,
+            "y": 0.24
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Etalus",
+      "id": "2615",
+      "alts": 14,
+      "altNames": [
+        "Default",
+        "Sunbear",
+        "Abyss",
+        "Retro",
+        "Striped",
+        "Primal",
+        "Honey",
+        "Mecha",
+        "Franken",
+        "Low Poly",
+        "Grizzly",
+        "Champion",
+        "Lucha",
+        "Goo"
+      ],
+      "cropOffset": {
+        "x": -0.37,
+        "y": 0.26
+      },
+      "cropScale": 1.5,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.23
+          },
+          "cropScale": 1.5
+        },
+        "6": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.11
+          },
+          "cropScale": 1.5
+        },
+        "7": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.16
+          },
+          "cropScale": 1.5
+        },
+        "9": {
+          "cropOffset": {
+            "x": -0.36,
+            "y": 0.19
+          },
+          "cropScale": 1.5
+        },
+        "10": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.24
+          },
+          "cropScale": 1.5
+        }
+      }
+    },
+    {
+      "name": "Fleet",
+      "id": "2498",
+      "alts": 17,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Pool Party",
+        "Sunny",
+        "Aussie",
+        "Abyss",
+        "Fan Girl",
+        "Husky",
+        "Badger Princess",
+        "Night Owl",
+        "Badger",
+        "Cupid",
+        "Ranger",
+        "Lovers",
+        "Champion",
+        "Arctic",
+        "Werefleet"
+      ],
+      "cropOffset": {
+        "x": -0.3,
+        "y": 0.21
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "9": {
+          "cropOffset": {
+            "x": -0.31,
+            "y": 0.17
+          },
+          "cropScale": 1.8
+        },
+        "11": {
+          "cropOffset": {
+            "x": -0.27,
+            "y": 0.21
+          },
+          "cropScale": 1.8
+        },
+        "15": {
+          "cropOffset": {
+            "x": -0.32,
+            "y": 0.21
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Forsburn",
+      "id": "2599",
+      "alts": 18,
+      "altNames": [
+        "Default",
+        "Wasteland",
+        "Retro",
+        "Doberman",
+        "Aardwolf",
+        "Abyss",
+        "Dalmatian",
+        "Krampus",
+        "Primal",
+        "Opera",
+        "Smoke Clan",
+        "Pool Party",
+        "Undead",
+        "Champion",
+        "Ranger",
+        "Quilted",
+        "Cyber",
+        "Low Poly"
+      ],
+      "cropOffset": {
+        "x": -0.36,
+        "y": 0.07
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "5": {
+          "cropOffset": {
+            "x": -0.34,
+            "y": 0.04
+          },
+          "cropScale": 1.8
+        },
+        "7": {
+          "cropOffset": {
+            "x": -0.43,
+            "y": 0.06
+          },
+          "cropScale": 1.8
+        },
+        "8": {
+          "cropOffset": {
+            "x": -0.34,
+            "y": 0.08
+          },
+          "cropScale": 1.8
+        },
+        "9": {
+          "cropOffset": {
+            "x": -0.43,
+            "y": 0.07
+          },
+          "cropScale": 1.8
+        },
+        "10": {
+          "cropOffset": {
+            "x": -0.42,
+            "y": 0.08
+          },
+          "cropScale": 1.8
+        },
+        "14": {
+          "cropOffset": {
+            "x": -0.35,
+            "y": 0.05
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Galvan",
+      "id": "2794",
+      "alts": 11,
+      "altNames": [
+        "Default",
+        "Dozer",
+        "Abyss",
+        "Skink",
+        "Blowup",
+        "Retro",
+        "Genesis",
+        "Yuletide",
+        "Luchador",
+        "Champion",
+        "Primal"
+      ],
+      "cropOffset": {
+        "x": -0.37,
+        "y": 0.08
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.33,
+            "y": 0.06
+          },
+          "cropScale": 1.8
+        },
+        "8": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.06
+          },
+          "cropScale": 1.8
+        },
+        "10": {
+          "cropOffset": {
+            "x": -0.38,
+            "y": 0.12
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Gouie",
+      "id": "3252",
+      "alts": 9,
+      "altNames": [
+        "Default",
+        "Penguin",
+        "Abyss",
+        "Mallard",
+        "Louie",
+        "Lucha",
+        "Champion",
+        "Mecha",
+        "Booie"
+      ],
+      "cropOffset": {
+        "x": -0.18,
+        "y": 0.15
+      },
+      "cropScale": 1.5,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.18,
+            "y": 0.12
+          },
+          "cropScale": 1.5
+        },
+        "5": {
+          "cropOffset": {
+            "x": -0.16,
+            "y": 0.16
+          },
+          "cropScale": 1.5
+        },
+        "7": {
+          "cropOffset": {
+            "x": -0.18,
+            "y": 0.12
+          },
+          "cropScale": 1.5
+        }
+      }
+    },
+    {
+      "name": "Kragg",
+      "id": "2504",
+      "alts": 18,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Primal",
+        "Rockstar",
+        "Scarab",
+        "Soccer",
+        "Ladybug",
+        "Goliath",
+        "Abyss",
+        "Low Poly",
+        "Bee",
+        "Snowman",
+        "Easter Egg",
+        "Champion",
+        "Mecha",
+        "Salaryman",
+        "Luchador",
+        "Lovers"
+      ],
+      "cropOffset": {
+        "x": -0.32,
+        "y": 0
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.3,
+            "y": -0.01
+          },
+          "cropScale": 1.8
+        },
+        "3": {
+          "cropOffset": {
+            "x": -0.25,
+            "y": 0.02
+          },
+          "cropScale": 1.8
+        },
+        "4": {
+          "cropOffset": {
+            "x": -0.3,
+            "y": -0.01
+          },
+          "cropScale": 1.8
+        },
+        "8": {
+          "cropOffset": {
+            "x": -0.3,
+            "y": 0
+          },
+          "cropScale": 1.8
+        },
+        "11": {
+          "cropOffset": {
+            "x": -0.33,
+            "y": -0.03
+          },
+          "cropScale": 1.8
+        },
+        "14": {
+          "cropOffset": {
+            "x": -0.3,
+            "y": 0
+          },
+          "cropScale": 1.8
+        },
+        "15": {
+          "cropOffset": {
+            "x": -0.29,
+            "y": 0.02
+          },
+          "cropScale": 1.8
+        },
+        "16": {
+          "cropOffset": {
+            "x": -0.28,
+            "y": 0
+          },
+          "cropScale": 1.8
+        },
+        "17": {
+          "cropOffset": {
+            "x": -0.29,
+            "y": 0
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "La Reina",
+      "id": "2834",
+      "alts": 9,
+      "altNames": [
+        "Default",
+        "Abyss",
+        "Flower Mantis",
+        "Hornet",
+        "Lucha",
+        "Primal",
+        "Evo",
+        "Champion",
+        "Pajama"
+      ],
+      "cropOffset": {
+        "x": -0.15,
+        "y": 0.12
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "4": {
+          "cropOffset": {
+            "x": -0.18,
+            "y": 0.12
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Loxodont",
+      "id": "2505",
+      "alts": 16,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Primal",
+        "Zebra",
+        "Giraffe",
+        "Chef",
+        "Abyss",
+        "Cow",
+        "White Elephant",
+        "Hockey",
+        "Dark Future",
+        "Gardener",
+        "Pool Party",
+        "Champion",
+        "Lovers",
+        "Plushie"
+      ],
+      "cropOffset": {
+        "x": -0.2,
+        "y": 0.1
+      },
+      "cropScale": 1.5,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.18,
+            "y": 0.09
+          },
+          "cropScale": 1.5
+        },
+        "6": {
+          "cropOffset": {
+            "x": -0.23,
+            "y": 0.07
+          },
+          "cropScale": 1.5
+        },
+        "9": {
+          "cropOffset": {
+            "x": -0.22,
+            "y": 0.19
+          },
+          "cropScale": 1.5
+        },
+        "12": {
+          "cropOffset": {
+            "x": -0.2,
+            "y": 0.13
+          },
+          "cropScale": 1.5
+        },
+        "15": {
+          "cropOffset": {
+            "x": -0.22,
+            "y": 0.09
+          },
+          "cropScale": 1.5
+        }
+      }
+    },
+    {
+      "name": "Maypul",
+      "id": "2502",
+      "alts": 18,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Bandit",
+        "Winter Stoat",
+        "Skunk",
+        "Civet",
+        "Abyss",
+        "Marten",
+        "Pirate",
+        "Birder",
+        "Diner",
+        "Champion",
+        "Otter",
+        "Mummy",
+        "Primal",
+        "Sylvan Acolyte",
+        "Plup",
+        "Low Poly"
+      ],
+      "cropOffset": {
+        "x": -0.3,
+        "y": 0.04
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.22,
+            "y": 0.04
+          },
+          "cropScale": 1.8
+        },
+        "6": {
+          "cropOffset": {
+            "x": -0.3,
+            "y": -0.01
+          },
+          "cropScale": 1.8
+        },
+        "9": {
+          "cropOffset": {
+            "x": -0.28,
+            "y": 0.04
+          },
+          "cropScale": 1.8
+        },
+        "10": {
+          "cropOffset": {
+            "x": -0.28,
+            "y": 0.06
+          },
+          "cropScale": 1.8
+        },
+        "12": {
+          "cropOffset": {
+            "x": -0.3,
+            "y": 0.06
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Olympia",
+      "id": "2619",
+      "alts": 13,
+      "altNames": [
+        "Default",
+        "Spotted",
+        "Abyss",
+        "Opossum",
+        "Lovers",
+        "Badger Co.",
+        "Evo",
+        "Baker",
+        "Retro",
+        "Low Poly",
+        "Champion",
+        "Primal",
+        "Pool Party"
+      ],
+      "cropOffset": {
+        "x": -0.08,
+        "y": 0.17
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "7": {
+          "cropOffset": {
+            "x": -0.07,
+            "y": 0.15
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Orcane",
+      "id": "2597",
+      "alts": 18,
+      "altNames": [
+        "Default",
+        "Axolotl",
+        "Retro",
+        "Leopard Shark",
+        "Clownfish",
+        "Abyss",
+        "Blue Tang",
+        "Primal",
+        "Hearts",
+        "Genesis",
+        "Demigod",
+        "Root Beer Float",
+        "Plushie",
+        "Low Poly",
+        "Champion",
+        "Pool Party",
+        "Last Stock",
+        "Goo"
+      ],
+      "cropOffset": {
+        "x": -0.36,
+        "y": 0.18
+      },
+      "cropScale": 1.5,
+      "altOverrides": {
+        "1": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.2
+          },
+          "cropScale": 1.5
+        },
+        "5": {
+          "cropOffset": {
+            "x": -0.37,
+            "y": 0.13
+          },
+          "cropScale": 1.5
+        },
+        "7": {
+          "cropOffset": {
+            "x": -0.4,
+            "y": 0.18
+          },
+          "cropScale": 1.5
+        },
+        "11": {
+          "cropOffset": {
+            "x": -0.36,
+            "y": 0.11
+          },
+          "cropScale": 1.5
+        }
+      }
+    },
+    {
+      "name": "Ranno",
+      "id": "2501",
+      "alts": 20,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Tuxedo",
+        "Solid",
+        "Dart",
+        "Black Widow",
+        "Abyss",
+        "Slam Dunk",
+        "Low Poly",
+        "Tree Frog",
+        "Snow Day",
+        "Champion",
+        "Pool Party",
+        "Clown",
+        "Luchador",
+        "Smoke Clan",
+        "Lovers",
+        "Goo",
+        "Mecha",
+        "Primal"
+      ],
+      "cropOffset": {
+        "x": -0.03,
+        "y": 0.28
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "12": {
+          "cropOffset": {
+            "x": -0.09,
+            "y": 0.25
+          },
+          "cropScale": 1.8
+        },
+        "16": {
+          "cropOffset": {
+            "x": -0.06,
+            "y": 0.27
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Slade",
+      "id": "2953",
+      "alts": 9,
+      "altNames": [
+        "Default",
+        "Abyss",
+        "Lovers",
+        "Wobbegong",
+        "Zebra",
+        "Champion",
+        "Pool Party",
+        "Goo",
+        "Genesis"
+      ],
+      "cropOffset": {
+        "x": -0.1,
+        "y": 0.32
+      },
+      "cropScale": 1.8
+    },
+    {
+      "name": "Wrastor",
+      "id": "2500",
+      "alts": 16,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Early Bird",
+        "Mecha",
+        "Parrot",
+        "Bluejay",
+        "Abyss",
+        "Low Poly",
+        "Puffin",
+        "Spangled",
+        "Tony Tailslide",
+        "Lovers",
+        "Champion",
+        "BBQ",
+        "Pirate",
+        "Primal"
+      ],
+      "cropOffset": {
+        "x": -0.16,
+        "y": 0.24
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "2": {
+          "cropOffset": {
+            "x": -0.12,
+            "y": 0.23
+          },
+          "cropScale": 1.8
+        },
+        "3": {
+          "cropOffset": {
+            "x": -0.08,
+            "y": 0.23
+          },
+          "cropScale": 1.8
+        },
+        "7": {
+          "cropOffset": {
+            "x": -0.14,
+            "y": 0.23
+          },
+          "cropScale": 1.8
+        },
+        "10": {
+          "cropOffset": {
+            "x": -0.16,
+            "y": 0.28
+          },
+          "cropScale": 1.8
+        },
+        "11": {
+          "cropOffset": {
+            "x": -0.11,
+            "y": 0.24
+          },
+          "cropScale": 1.8
+        },
+        "15": {
+          "cropOffset": {
+            "x": -0.18,
+            "y": 0.31
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Zetterburn",
+      "id": "2499",
+      "alts": 18,
+      "altNames": [
+        "Default",
+        "Retro",
+        "Lovers",
+        "Vampire",
+        "Tiger",
+        "Panther",
+        "Abyss",
+        "Cheetah",
+        "Excaliburn",
+        "Champion",
+        "Dandelion",
+        "Flavorburn",
+        "Cyber",
+        "Low Poly",
+        "Santa",
+        "Plushie",
+        "Pajama",
+        "Mecha"
+      ],
+      "cropOffset": {
+        "x": -0.22,
+        "y": 0.1
+      },
+      "cropScale": 1.8,
+      "altOverrides": {
+        "15": {
+          "cropOffset": {
+            "x": -0.19,
+            "y": 0.09
+          },
+          "cropScale": 1.8
+        }
+      }
+    },
+    {
+      "name": "Random",
+      "id": "2837",
+      "alts": 1,
+      "altNames": ["Random"],
+      "cropOffset": {
+        "x": 0,
+        "y": -0.05
+      },
+      "cropScale": 0.8,
+      "nameJa": "おまかせ"
+    }
+  ]
+}

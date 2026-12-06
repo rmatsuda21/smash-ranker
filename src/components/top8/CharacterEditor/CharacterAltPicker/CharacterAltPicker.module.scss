@@ -1,10 +1,13 @@
 .container {
-  --selected-alt: 0;
-  --num-alts: 8;
+  --selected-col: 0;
+  --selected-row: 0;
+  --cols: 8;
+  --rows: 1;
   --alt-gap: 5px;
 
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: var(--alt-gap);
 
   border: 1px solid var(--border-strong);
@@ -14,15 +17,16 @@
   &:before {
     content: "";
     position: absolute;
-    height: 100%;
-    width: calc(
-      (100% - (var(--num-alts) - 1) * var(--alt-gap)) / var(--num-alts)
-    );
+    height: calc((100% - (var(--rows) - 1) * var(--alt-gap)) / var(--rows));
+    width: calc((100% - (var(--cols) - 1) * var(--alt-gap)) / var(--cols));
     top: 0;
     left: 0;
 
     outline: 2px solid var(--accent-9);
-    transform: translateX(calc(var(--selected-alt) * (100% + var(--alt-gap))));
+    transform: translate(
+      calc(var(--selected-col) * (100% + var(--alt-gap))),
+      calc(var(--selected-row) * (100% + var(--alt-gap)))
+    );
     transition: transform var(--duration-base) var(--ease-in-out);
   }
 
@@ -37,8 +41,6 @@
 }
 
 .label {
-  flex: 1;
-
   max-height: 40px;
   aspect-ratio: 1 / 1;
   position: relative;

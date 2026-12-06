@@ -1,13 +1,16 @@
 import { CSSProperties, useMemo } from "react";
 
 import { EMPTY_CHARACTER_ID } from "@/consts/top8/characters";
-import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
+import { getCostumeImgUrl } from "@/utils/top8/getCharImgUrl";
 import { getCharacter, getRenderAlts } from "@/utils/top8/characterCatalog";
 import { RenderStyleId } from "@/types/Game";
 import { CharacerData } from "@/types/top8/Player";
 import { useTooltip } from "@/hooks/useTooltip";
 
 import styles from "./CharacterAltPicker.module.scss";
+
+// Costumes to a row; a character with more gets more rows.
+const MAX_COLUMNS = 8;
 
 type Props = {
   selectedCharacter?: CharacerData;
@@ -53,7 +56,7 @@ const AltOption = ({
         disabled={disabled}
       />
 
-      {icon && <img src={icon} alt={`Alt ${alt}`} />}
+      {icon && <img src={icon} alt={`Alt ${alt}`} loading="lazy" />}
       {tooltip}
     </label>
   );
@@ -77,12 +80,8 @@ const getAltsAndIcons = (characterId?: string, style?: RenderStyleId) => {
   // in every style.
   return getRenderAlts(characterId, style).map((i) => ({
     id: `${character?.id}-${i}`,
-    alt: i as CharacerData["alt"],
-    icon: getCharImgUrl({
-      characterId,
-      alt: i as CharacerData["alt"],
-      type: "stock",
-    }),
+    alt: i,
+    icon: getCostumeImgUrl(characterId, i),
     altName: character?.altNames?.[i]
       ? `${i}: ${character?.altNames?.[i]}`
       : null,
@@ -108,15 +107,20 @@ export const CharacterAltPicker = ({
 
   if (altsAndIcons.length === 0) return null;
 
+  const columns = Math.min(altsAndIcons.length, MAX_COLUMNS);
+
   return (
     <div
       className={styles.container}
-      // Characters differ in how many alts they have (Melee: 4 to 6), so the
-      // highlight's width and position come from the current list.
+      // Characters differ in how many alts they have (Melee: 4 to 6, Rivals 2:
+      // up to 20, which wrap), so the highlight's size and position come from
+      // the current list.
       style={
         {
-          "--num-alts": altsAndIcons.length,
-          "--selected-alt": selectedPosition,
+          "--cols": columns,
+          "--rows": Math.ceil(altsAndIcons.length / columns),
+          "--selected-col": selectedPosition % columns,
+          "--selected-row": Math.floor(selectedPosition / columns),
         } as CSSProperties
       }
       role="radiogroup"

@@ -164,7 +164,19 @@ export const InfoPanel = ({ className }: Props) => {
                 TournamentStreamHelper
               </a>
               <span className={styles.creditDesc}>
-                <Trans>Melee asset packs</Trans>
+                <Trans>Melee and Rivals 2 asset packs</Trans>
+              </span>
+            </div>
+            <div>
+              <a
+                href="https://dragdown.wiki/wiki/Rivals_of_Aether_II"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dragdown
+              </a>
+              <span className={styles.creditDesc}>
+                <Trans>Rivals 2 renders, artwork & icons</Trans>
               </span>
             </div>
             <div>

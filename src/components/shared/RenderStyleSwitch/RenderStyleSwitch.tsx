@@ -27,7 +27,9 @@ export const RenderStyleSwitch = ({
   return (
     <RadioGroup<RenderStyleId>
       className={className}
-      value={value}
+      // The graphic's style can be one this game has no art in (it was chosen
+      // for another game); its characters are then drawn in the first.
+      value={styles.includes(value) ? value : styles[0]}
       onChange={onChange}
       options={styles.map((style) => ({
         value: style,

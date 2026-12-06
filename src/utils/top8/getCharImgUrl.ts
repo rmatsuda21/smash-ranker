@@ -1,8 +1,12 @@
 import { CharacerData } from "@/types/top8/Player";
 import { RenderStyleId } from "@/types/Game";
 import { EMPTY_CHARACTER_ID } from "@/consts/top8/characters";
-import { RENDER_STYLES } from "@/consts/games";
-import { getRenderSet, resolveRenderAlt } from "@/utils/top8/characterCatalog";
+import { GAMES, RENDER_STYLES } from "@/consts/games";
+import {
+  getCharacterGame,
+  getRenderSet,
+  resolveRenderAlt,
+} from "@/utils/top8/characterCatalog";
 
 // The asset repo as Cloudflare serves it: every push to its `main` is
 // deployed as static files, with CORS and a one-day cache (the repo's
@@ -52,4 +56,15 @@ export const getCharImgUrl = ({
   }
 
   return `${ASSET_BASE}/${type}/${id}/${alt}.webp`;
+};
+
+// The image that stands for one costume in a picker: its icon, or its render
+// in a game whose icon is the same for every costume.
+export const getCostumeImgUrl = (
+  characterId: string | number,
+  alt: number,
+): string => {
+  const game = getCharacterGame(String(characterId));
+  const hasIcons = !game || GAMES[game].hasCostumeIcons;
+  return getCharImgUrl({ characterId, alt, type: hasIcons ? "stock" : "main" });
 };

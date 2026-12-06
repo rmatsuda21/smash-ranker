@@ -7,7 +7,9 @@ export type LineupSource = "final" | "live" | "seeds" | "entrants" | "none";
 
 export type CharacerData = {
   id: string;
-  alt: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  // Costume number, from 0. How many a character has is in the catalog
+  // (Ultimate: 8, Melee: 4 to 6, Rivals 2: up to 20).
+  alt: number;
   // Which art the full render uses; unset means the standard render. Set by
   // the player store from the graphic's render style, only on characters
   // that have art in that style.

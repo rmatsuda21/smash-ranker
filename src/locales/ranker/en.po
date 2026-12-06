@@ -277,6 +277,10 @@ msgstr ""
 #~ msgid "Art style"
 #~ msgstr ""
 
+#: src/consts/games.ts:13
+msgid "Artwork"
+msgstr ""
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:34
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:256
 #~ msgid "Asking start.gg very nicely..."
@@ -1627,13 +1631,17 @@ msgstr ""
 msgid "Matches"
 msgstr ""
 
-#: src/consts/games.ts:38
+#: src/consts/games.ts:40
 msgid "Melee"
 msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:167
-msgid "Melee asset packs"
+msgid "Melee and Rivals 2 asset packs"
 msgstr ""
+
+#: src/components/top8/InfoPanel/InfoPanel.tsx:167
+#~ msgid "Melee asset packs"
+#~ msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:153
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
@@ -1679,7 +1687,7 @@ msgstr ""
 msgid "Mural"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:179
+#: src/components/top8/InfoPanel/InfoPanel.tsx:191
 msgid "Mural alternate costume renders"
 msgstr ""
 
@@ -1907,7 +1915,7 @@ msgstr ""
 msgid "Original concept & inspiration"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:191
+#: src/components/top8/InfoPanel/InfoPanel.tsx:203
 msgid "Original mural isolation"
 msgstr ""
 
@@ -2343,6 +2351,14 @@ msgstr ""
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:437
 msgid "Rival"
+msgstr ""
+
+#: src/consts/games.ts:55
+msgid "Rivals 2"
+msgstr ""
+
+#: src/components/top8/InfoPanel/InfoPanel.tsx:179
+msgid "Rivals 2 renders, artwork & icons"
 msgstr ""
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:38
@@ -3265,7 +3281,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: src/consts/games.ts:23
+#: src/consts/games.ts:24
 msgid "Ultimate"
 msgstr ""
 

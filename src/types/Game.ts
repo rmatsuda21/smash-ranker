@@ -3,11 +3,12 @@ import { type MessageDescriptor } from "@lingui/core";
 // Every game the site has character art for. Adding an id here makes the
 // compiler ask for its entry in `GAMES` (src/consts/games.ts) and its
 // character list in the catalog (src/utils/top8/characterCatalog.ts).
-export type GameId = "ultimate" | "melee";
+export type GameId = "ultimate" | "melee" | "rivals2";
 
 // A set of full-size character art. Every game has "standard"; a game can
-// offer more (Ultimate's mural art). Head icons are the same for all of them.
-export type RenderStyleId = "standard" | "mural";
+// offer more (Ultimate's mural art, Rivals 2's 2D artwork). Head icons are
+// the same for all of them.
+export type RenderStyleId = "standard" | "mural" | "art";
 
 export type RenderStyleDefinition = {
   id: RenderStyleId;
@@ -29,6 +30,10 @@ export type GameDefinition = {
   hiveeContent?: string;
   // The render styles this game has art for, default first.
   renderStyles: RenderStyleId[];
+  // Whether a character's small icon is different for each costume. Where it
+  // is not (Rivals 2's icon is the character's emblem), costume pickers show
+  // the render instead.
+  hasCostumeIcons: boolean;
   // Character a newly added slot starts with.
   defaultCharacterId: string;
   // Whether the better-gg player dataset (each player's main) covers this

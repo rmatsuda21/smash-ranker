@@ -1,0 +1,140 @@
+{
+  "renders": {
+    "2498": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": 0.14,
+        "y": 0.22
+      }
+    },
+    "2499": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.21,
+        "y": 0.18
+      }
+    },
+    "2500": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.37,
+        "y": 0.15
+      }
+    },
+    "2501": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.01,
+        "y": 0.26
+      }
+    },
+    "2502": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.34,
+        "y": 0.12
+      }
+    },
+    "2503": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.36,
+        "y": 0.26
+      }
+    },
+    "2504": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.24,
+        "y": 0.1
+      }
+    },
+    "2505": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.13,
+        "y": 0.12
+      }
+    },
+    "2597": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.1,
+        "y": 0.2
+      }
+    },
+    "2599": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.28,
+        "y": 0.12
+      }
+    },
+    "2615": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.32,
+        "y": 0.29
+      }
+    },
+    "2619": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.14,
+        "y": 0.21
+      }
+    },
+    "2709": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": 0.09,
+        "y": 0.26
+      }
+    },
+    "2794": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.34,
+        "y": 0.14
+      }
+    },
+    "2834": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.28,
+        "y": -0.02
+      }
+    },
+    "2953": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": 0.04,
+        "y": 0.33
+      }
+    },
+    "3252": {
+      "alts": [0],
+      "cropScale": 1.9,
+      "cropOffset": {
+        "x": -0.26,
+        "y": 0.23
+      }
+    }
+  }
+}
