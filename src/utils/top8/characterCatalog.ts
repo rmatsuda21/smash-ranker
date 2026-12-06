@@ -6,6 +6,7 @@ import ultMuralRenders from "@/consts/top8/ultMuralRenders.json";
 import rivals2ArtRenders from "@/consts/top8/rivals2ArtRenders.json";
 import { GameId, RenderStyleId } from "@/types/Game";
 import { CharacterEntry, CharacterRenderSet } from "@/types/top8/Character";
+import { isGameEnabled } from "@/utils/games";
 
 // Every character the site has art for, by game. Ids are start.gg character
 // ids, which never repeat between games, so anything that only draws a
@@ -39,9 +40,12 @@ export const getCharacterGame = (characterId: string): GameId | undefined =>
   gameById.get(characterId);
 
 // Ids from start.gg can belong to a game the site has no art for (or be a
-// pick with no art, like Random); those must not reach an image URL.
-export const isKnownCharacter = (characterId: string): boolean =>
-  characterById.has(characterId);
+// pick with no art, like Random); those must not reach an image URL. A game
+// behind a feature flag that is off counts as one the site has no art for.
+export const isKnownCharacter = (characterId: string): boolean => {
+  const game = gameById.get(characterId);
+  return game !== undefined && isGameEnabled(game);
+};
 
 // Art in the non-standard render styles, by character id.
 const RENDER_SETS: Partial<

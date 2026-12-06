@@ -1,5 +1,7 @@
 import { type MessageDescriptor } from "@lingui/core";
 
+import type { FeatureFlagKey } from "@/hooks/useFeatureFlags";
+
 // Every game the site has character art for. Adding an id here makes the
 // compiler ask for its entry in `GAMES` (src/consts/games.ts) and its
 // character list in the catalog (src/utils/top8/characterCatalog.ts).
@@ -21,6 +23,10 @@ export type GameDefinition = {
   id: GameId;
   // Short name shown in game switches.
   label: MessageDescriptor;
+  // The feature flag the game is behind, while it is. With the flag off the
+  // game is offered nowhere and its events and characters are not recognised
+  // (`isGameEnabled` in src/utils/games.ts).
+  flag?: FeatureFlagKey;
   // start.gg `videogame.id`.
   startggVideogameId: string;
   // Lowercase fragments of the game's name as Challonge and Tonamel write

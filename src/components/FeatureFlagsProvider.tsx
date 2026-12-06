@@ -16,6 +16,7 @@ import {
   flagsRequestFor,
   shouldFetchFlags,
 } from "@/utils/flags/flagsRequest";
+import { setGameFlags } from "@/utils/games";
 import { logWarning } from "@/utils/observability/log";
 import { getPref, setPref } from "@/utils/prefs";
 
@@ -176,6 +177,11 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
       controller.abort();
     };
   }, [accessToken, userId]);
+
+  // Code outside React asks which games are on (a fetcher naming an event's
+  // game). Handed over while rendering, not in an effect: children's effects
+  // run before this component's, and one of them may load a tournament.
+  setGameFlags(flags);
 
   const flagsValue = useMemo(() => flags, [flags]);
   const debugValue = useMemo(

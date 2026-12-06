@@ -2,6 +2,8 @@ import { FaXTwitter, FaDiscord } from "react-icons/fa6";
 import { FaCoffee } from "react-icons/fa";
 import { Trans } from "@lingui/react/macro";
 
+import { useFeatureFlag } from "@/hooks/useFeatureFlags";
+
 import styles from "./InfoPanel.module.scss";
 
 type Props = {
@@ -9,6 +11,8 @@ type Props = {
 };
 
 export const InfoPanel = ({ className }: Props) => {
+  // The credits name Rivals 2 only for someone who can see the game.
+  const hasRivals2 = useFeatureFlag("rivals2-enabled");
   return (
     <div className={className}>
       <div className={styles.info}>
@@ -164,21 +168,27 @@ export const InfoPanel = ({ className }: Props) => {
                 TournamentStreamHelper
               </a>
               <span className={styles.creditDesc}>
-                <Trans>Melee and Rivals 2 asset packs</Trans>
+                {hasRivals2 ? (
+                  <Trans>Melee and Rivals 2 asset packs</Trans>
+                ) : (
+                  <Trans>Melee asset packs</Trans>
+                )}
               </span>
             </div>
-            <div>
-              <a
-                href="https://dragdown.wiki/wiki/Rivals_of_Aether_II"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Dragdown
-              </a>
-              <span className={styles.creditDesc}>
-                <Trans>Rivals 2 renders, artwork & icons</Trans>
-              </span>
-            </div>
+            {hasRivals2 && (
+              <div>
+                <a
+                  href="https://dragdown.wiki/wiki/Rivals_of_Aether_II"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dragdown
+                </a>
+                <span className={styles.creditDesc}>
+                  <Trans>Rivals 2 renders, artwork & icons</Trans>
+                </span>
+              </div>
+            )}
             <div>
               <a
                 href="https://x.com/MuralAltDrive"

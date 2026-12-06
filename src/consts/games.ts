@@ -52,6 +52,7 @@ export const GAMES: Record<GameId, GameDefinition> = {
   },
   rivals2: {
     id: "rivals2",
+    flag: "rivals2-enabled",
     label: msg`Rivals 2`,
     startggVideogameId: "53945",
     // "standard" is the in-game 3D render of each skin, "art" the official

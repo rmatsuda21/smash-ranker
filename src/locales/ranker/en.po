@@ -405,7 +405,7 @@ msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
 msgstr ""
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:45
-#: src/components/top8/InfoPanel/InfoPanel.tsx:74
+#: src/components/top8/InfoPanel/InfoPanel.tsx:78
 msgid "Buy me a coffee"
 msgstr ""
 
@@ -762,11 +762,11 @@ msgstr ""
 #~ msgid "Create Template"
 #~ msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:17
+#: src/components/top8/InfoPanel/InfoPanel.tsx:21
 msgid "Created by"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:81
+#: src/components/top8/InfoPanel/InfoPanel.tsx:85
 msgid "Credits & Inspiration"
 msgstr ""
 
@@ -1368,11 +1368,11 @@ msgstr ""
 msgid "Japanese"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:49
+#: src/components/top8/InfoPanel/InfoPanel.tsx:53
 msgid "Join Discord"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:37
+#: src/components/top8/InfoPanel/InfoPanel.tsx:41
 msgid "Join the official server for help, feedback, and updates!"
 msgstr ""
 
@@ -1586,7 +1586,7 @@ msgstr ""
 msgid "Losers Final"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:59
+#: src/components/top8/InfoPanel/InfoPanel.tsx:63
 msgid "Love Smash Ranker? Support the project!"
 msgstr ""
 
@@ -1619,7 +1619,7 @@ msgstr ""
 msgid "Manage Assets"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:62
+#: src/components/top8/InfoPanel/InfoPanel.tsx:66
 msgid "Many cups of coffee were consumed during development 👀"
 msgstr ""
 
@@ -1635,15 +1635,15 @@ msgstr ""
 msgid "Melee"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:167
+#: src/components/top8/InfoPanel/InfoPanel.tsx:172
 msgid "Melee and Rivals 2 asset packs"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:167
-#~ msgid "Melee asset packs"
-#~ msgstr ""
+#: src/components/top8/InfoPanel/InfoPanel.tsx:174
+msgid "Melee asset packs"
+msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:153
+#: src/components/top8/InfoPanel/InfoPanel.tsx:157
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
 msgstr ""
 
@@ -1687,7 +1687,7 @@ msgstr ""
 msgid "Mural"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:191
+#: src/components/top8/InfoPanel/InfoPanel.tsx:201
 msgid "Mural alternate costume renders"
 msgstr ""
 
@@ -1911,11 +1911,11 @@ msgstr ""
 msgid "Original"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:93
+#: src/components/top8/InfoPanel/InfoPanel.tsx:97
 msgid "Original concept & inspiration"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:203
+#: src/components/top8/InfoPanel/InfoPanel.tsx:213
 msgid "Original mural isolation"
 msgstr ""
 
@@ -2353,11 +2353,11 @@ msgstr ""
 msgid "Rival"
 msgstr ""
 
-#: src/consts/games.ts:55
+#: src/consts/games.ts:56
 msgid "Rivals 2"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:179
+#: src/components/top8/InfoPanel/InfoPanel.tsx:188
 msgid "Rivals 2 renders, artwork & icons"
 msgstr ""
 
@@ -2745,7 +2745,7 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:129
+#: src/components/top8/InfoPanel/InfoPanel.tsx:133
 msgid "Stock icons"
 msgstr ""
 
@@ -2767,7 +2767,7 @@ msgstr ""
 msgid "Strip"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:56
+#: src/components/top8/InfoPanel/InfoPanel.tsx:60
 msgid "Support"
 msgstr ""
 
@@ -2847,8 +2847,8 @@ msgstr ""
 msgid "Template"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:105
-#: src/components/top8/InfoPanel/InfoPanel.tsx:117
+#: src/components/top8/InfoPanel/InfoPanel.tsx:109
+#: src/components/top8/InfoPanel/InfoPanel.tsx:121
 msgid "Template design inspiration"
 msgstr ""
 
@@ -3156,7 +3156,7 @@ msgstr ""
 msgid "Tournament"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:141
+#: src/components/top8/InfoPanel/InfoPanel.tsx:145
 msgid "Tournament & Player data"
 msgstr ""
 

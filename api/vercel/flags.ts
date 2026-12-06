@@ -42,6 +42,10 @@ const DESCRIPTIONS = {
   "recap-enabled": {
     description: "Enables the yearly recap story at /recap",
   },
+  "rivals2-enabled": {
+    description:
+      "Offers Rivals of Aether II as a game and recognises its events",
+  },
 };
 
 // VERCEL_PROJECT_ID is one of the system environment variables Vercel sets on

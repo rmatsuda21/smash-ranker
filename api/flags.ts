@@ -13,6 +13,7 @@ const FLAG_KEYS = [
   "thumbnail-enabled",
   "results-enabled",
   "recap-enabled",
+  "rivals2-enabled",
 ] as const;
 type FlagKey = (typeof FLAG_KEYS)[number];
 type FlagValues = Record<FlagKey, boolean>;
@@ -21,6 +22,7 @@ const DEFAULTS: FlagValues = {
   "thumbnail-enabled": false,
   "results-enabled": false,
   "recap-enabled": false,
+  "rivals2-enabled": false,
 };
 
 type DebugEntry = {

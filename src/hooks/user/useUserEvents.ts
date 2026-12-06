@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { GAME_IDS } from "@/consts/games";
 import { useAuthUser } from "@/store/authStore";
 import type { GameId } from "@/types/Game";
 import type { UserEvent } from "@/types/user/UserEvent";
+import { getEnabledGames } from "@/utils/games";
 import {
   fetchUserEventsPage,
   type UserEventsPage,
@@ -68,7 +68,7 @@ export const useUserEvents = ({
       if (!request) {
         request = fetchUserEventsPage(
           { slug, id: userId },
-          game ? [game] : GAME_IDS,
+          game ? [game] : getEnabledGames(),
           page,
           perPage,
         );

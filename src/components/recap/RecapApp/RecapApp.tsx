@@ -36,7 +36,7 @@ import { buildRecapFixture } from "@/utils/recap/devFixtures";
 import { fetchRecapPlayer } from "@/utils/recap/fetchRecapPlayer";
 import { loadRecapGlobe } from "@/utils/recap/loadGlobe";
 import { getCharactersForGame } from "@/utils/top8/characterCatalog";
-import { isGameId } from "@/utils/games";
+import { isGameEnabled, isGameId } from "@/utils/games";
 import { pickProfileGame } from "@/utils/user/profileGame";
 
 import styles from "../recap.module.scss";
@@ -121,7 +121,7 @@ const devSlug = (): string | null => {
 // so a link can be made for each game's players.
 const askedGame = (): GameId | null => {
   const id = new URLSearchParams(window.location.search).get("g");
-  return isGameId(id) ? id : null;
+  return isGameId(id) && isGameEnabled(id) ? id : null;
 };
 
 // In development, `?s=<slide id>` opens on one slide and holds it there.

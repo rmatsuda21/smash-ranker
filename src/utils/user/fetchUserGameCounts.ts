@@ -1,5 +1,6 @@
 import { GAME_IDS, GAMES } from "@/consts/games";
 import type { GameId } from "@/types/Game";
+import { getEnabledGames } from "@/utils/games";
 import { startggClient } from "@/utils/startgg/client";
 import { startggLoadError } from "@/utils/startgg/describeError";
 
@@ -7,14 +8,17 @@ export type UserGameCounts = Record<GameId, number>;
 
 // How many events the user has entered in each game the site covers, in one
 // request. The query is built from the game registry (one aliased field per
-// game), so it is a plain string rather than a generated document.
+// game), so it is a plain string rather than a generated document. A game
+// that is not on for this visitor is not asked about and counts as none.
 export const fetchUserGameCounts = async (
   slug: string,
 ): Promise<UserGameCounts> => {
-  const fields = GAME_IDS.map(
-    (game) =>
-      `${game}: events(query: { page: 1, perPage: 1, filter: { videogameId: [${Number(GAMES[game].startggVideogameId)}] } }) { pageInfo { total } }`,
-  ).join("\n");
+  const fields = getEnabledGames()
+    .map(
+      (game) =>
+        `${game}: events(query: { page: 1, perPage: 1, filter: { videogameId: [${Number(GAMES[game].startggVideogameId)}] } }) { pageInfo { total } }`,
+    )
+    .join("\n");
 
   const result = await startggClient
     .query<{
