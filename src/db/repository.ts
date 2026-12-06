@@ -8,6 +8,8 @@ import {
   Store,
 } from "@/types/Repository";
 
+import { isQuotaError } from "@/utils/safeStorage";
+
 import { getDb, type StoreName } from "./indexDB";
 
 interface RepositoryOptions {
@@ -47,9 +49,60 @@ const createRepository = <T extends { id: string }>(
 };
 
 export const templateRepository = createRepository<DBTemplate>("templates");
-export const assetRepository = createRepository<DBAsset>("assets", {
-  orderBy: "date",
-});
+// An image as it is stored when the browser will not store its Blob: the
+// bytes and the type side by side. `public/idb-image-sw.js` reads both shapes.
+type StoredAsset = DBAsset | (Omit<DBAsset, "data"> & StoredBytes);
+type StoredBytes = { data: ArrayBuffer; type: string };
+
+const reviveAsset = (stored: StoredAsset): DBAsset =>
+  stored.data instanceof ArrayBuffer
+    ? {
+        id: stored.id,
+        src: stored.src,
+        fileName: stored.fileName,
+        date: stored.date,
+        data: new Blob([stored.data], {
+          type: (stored as StoredBytes).type,
+        }),
+      }
+    : (stored as DBAsset);
+
+// WebKit can refuse a Blob in IndexedDB ("Error preparing Blob/File data to
+// be stored in object store": seen on iOS in Safari, Chrome and in-app
+// browsers), while it stores the same bytes as an ArrayBuffer. So a Blob that
+// is refused is stored as its bytes, and turned back into a Blob when read:
+// nothing outside this file sees the difference.
+const createAssetRepository = (): Store<DBAsset> => {
+  const stored = createRepository<StoredAsset>("assets", { orderBy: "date" });
+
+  return {
+    async get(id) {
+      const asset = await stored.get(id);
+      return asset && reviveAsset(asset);
+    },
+    async getAll() {
+      return (await stored.getAll()).map(reviveAsset);
+    },
+    async put(item) {
+      try {
+        await stored.put(item);
+      } catch (error) {
+        // Bytes take the same room: a full disk stays a full disk.
+        if (isQuotaError(error)) throw error;
+        await stored.put({
+          ...item,
+          data: await item.data.arrayBuffer(),
+          type: item.data.type,
+        });
+      }
+      return item;
+    },
+    delete: stored.delete,
+    clear: stored.clear,
+  };
+};
+
+export const assetRepository = createAssetRepository();
 export const customFontRepository = createRepository<DBCustomFont>(
   "customFonts",
   { orderBy: "date" },

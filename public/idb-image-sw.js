@@ -111,12 +111,19 @@ const getAsset = async (id) => {
   }
 };
 
-const createBlobResponse = (blob) => {
-  return new Response(blob, {
+// An asset's data is a Blob, or, where the browser refused to store one, an
+// ArrayBuffer with the type beside it on the asset (see `assetRepository`).
+const createAssetResponse = (asset) => {
+  const { data } = asset;
+  const isBlob = data instanceof Blob;
+  const type = isBlob ? data.type : asset.type;
+  const size = isBlob ? data.size : data.byteLength;
+
+  return new Response(data, {
     status: 200,
     headers: {
-      "Content-Type": blob.type || "application/octet-stream",
-      "Content-Length": blob.size.toString(),
+      "Content-Type": type || "application/octet-stream",
+      "Content-Length": size.toString(),
       ...ASSET_HEADERS,
     },
   });
@@ -139,7 +146,7 @@ const handleImageRequest = async (imageId) => {
     const asset = await getAsset(imageId);
 
     if (asset && asset.data) {
-      return createBlobResponse(asset.data);
+      return createAssetResponse(asset);
     }
 
     return missingAssetResponse();
