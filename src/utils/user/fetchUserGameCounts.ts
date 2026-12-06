@@ -6,6 +6,13 @@ import { startggLoadError } from "@/utils/startgg/describeError";
 
 export type UserGameCounts = Record<GameId, number>;
 
+// start.gg leaves events it hides (an upcoming one, often first in the list)
+// out of a page after cutting it, and reports a total of 0 for a page that
+// comes back empty. Asking for one event read a player with 312 Ultimate
+// events as having none, so the page is a few events long. No event fields
+// are read, so the size costs nothing.
+const COUNT_PAGE_SIZE = 5;
+
 // How many events the user has entered in each game the site covers, in one
 // request. The query is built from the game registry (one aliased field per
 // game), so it is a plain string rather than a generated document. A game
@@ -16,7 +23,7 @@ export const fetchUserGameCounts = async (
   const fields = getEnabledGames()
     .map(
       (game) =>
-        `${game}: events(query: { page: 1, perPage: 1, filter: { videogameId: [${Number(GAMES[game].startggVideogameId)}] } }) { pageInfo { total } }`,
+        `${game}: events(query: { page: 1, perPage: ${COUNT_PAGE_SIZE}, filter: { videogameId: [${Number(GAMES[game].startggVideogameId)}] } }) { pageInfo { total } }`,
     )
     .join("\n");
 
