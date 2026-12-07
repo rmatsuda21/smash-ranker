@@ -74,71 +74,6 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
     ],
   },
   {
-    id: "top8er",
-    name: msg`Top8er`,
-    variants: [
-      {
-        id: "top8er",
-        name: msg`Original`,
-        design: top8erDesign,
-        font: "Noto Sans JP",
-        mode: "singles",
-      },
-      {
-        id: "top8er-squares",
-        name: msg`Square Variant`,
-        short: msg`Square`,
-        design: squaresDesign,
-        font: "Noto Sans JP",
-        mode: "singles",
-      },
-    ],
-  },
-  {
-    id: "standings",
-    name: msg`Standings`,
-    variants: [
-      {
-        id: "standings-dark",
-        name: msg`Dark`,
-        design: standingsDarkDesign,
-        font: "Noto Sans JP",
-        mode: "singles",
-        swatch: ["rgb(24, 24, 28)", "rgb(255, 198, 53)"],
-      },
-      {
-        id: "standings-light",
-        name: msg`Light`,
-        design: standingsLightDesign,
-        font: "Noto Sans JP",
-        mode: "singles",
-        swatch: ["rgb(244, 244, 242)", "rgb(226, 54, 54)"],
-      },
-    ],
-  },
-  {
-    id: "minimal",
-    name: msg`Minimal`,
-    variants: [
-      {
-        id: "minimal-dark",
-        name: msg`Dark`,
-        design: minimalDarkDesign,
-        font: "Noto Sans JP",
-        mode: "singles",
-        swatch: ["rgb(24, 24, 27)", "rgb(245, 245, 245)"],
-      },
-      {
-        id: "minimal-light",
-        name: msg`Light`,
-        design: minimalLightDesign,
-        font: "Noto Sans JP",
-        mode: "singles",
-        swatch: ["rgb(245, 245, 245)", "rgb(24, 24, 27)"],
-      },
-    ],
-  },
-  {
     id: "tape",
     name: msg`Tape`,
     variants: [
@@ -185,6 +120,84 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
     ],
   },
   {
+    id: "standings",
+    name: msg`Standings`,
+    variants: [
+      {
+        id: "standings-dark",
+        name: msg`Dark`,
+        design: standingsDarkDesign,
+        font: "Noto Sans JP",
+        mode: "singles",
+        swatch: ["rgb(24, 24, 28)", "rgb(255, 198, 53)"],
+      },
+      {
+        id: "standings-light",
+        name: msg`Light`,
+        design: standingsLightDesign,
+        font: "Noto Sans JP",
+        mode: "singles",
+        swatch: ["rgb(244, 244, 242)", "rgb(226, 54, 54)"],
+      },
+    ],
+  },
+  {
+    id: "top8er",
+    name: msg`Top8er`,
+    variants: [
+      {
+        id: "top8er",
+        name: msg`Original`,
+        design: top8erDesign,
+        font: "Noto Sans JP",
+        mode: "singles",
+      },
+      {
+        id: "top8er-squares",
+        name: msg`Square Variant`,
+        short: msg`Square`,
+        design: squaresDesign,
+        font: "Noto Sans JP",
+        mode: "singles",
+      },
+    ],
+  },
+  {
+    id: "comic-book",
+    name: msg`Comic Book`,
+    variants: [
+      {
+        id: "comic-book",
+        name: msg`Original`,
+        design: comicBookDesign,
+        font: "Dela Gothic One",
+        mode: "singles",
+      },
+    ],
+  },
+  {
+    id: "minimal",
+    name: msg`Minimal`,
+    variants: [
+      {
+        id: "minimal-dark",
+        name: msg`Dark`,
+        design: minimalDarkDesign,
+        font: "Noto Sans JP",
+        mode: "singles",
+        swatch: ["rgb(24, 24, 27)", "rgb(245, 245, 245)"],
+      },
+      {
+        id: "minimal-light",
+        name: msg`Light`,
+        design: minimalLightDesign,
+        font: "Noto Sans JP",
+        mode: "singles",
+        swatch: ["rgb(245, 245, 245)", "rgb(24, 24, 27)"],
+      },
+    ],
+  },
+  {
     id: "colour-bars",
     name: msg`Colour Bars`,
     variants: [
@@ -219,19 +232,6 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
         font: "Noto Sans JP",
         mode: "singles",
         swatch: ["rgb(200, 40, 34)", "rgb(96, 96, 100)"],
-      },
-    ],
-  },
-  {
-    id: "comic-book",
-    name: msg`Comic Book`,
-    variants: [
-      {
-        id: "comic-book",
-        name: msg`Original`,
-        design: comicBookDesign,
-        font: "Dela Gothic One",
-        mode: "singles",
       },
     ],
   },
