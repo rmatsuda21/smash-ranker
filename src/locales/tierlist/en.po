@@ -17,7 +17,7 @@ msgstr ""
 msgid "← swipe to scroll →"
 msgstr ""
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:428
+#: src/components/tierlist/TierListApp/TierListApp.tsx:436
 msgid "Add Tier"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgstr ""
 msgid "Drag into a tier · Right-click to change costume"
 msgstr ""
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:441
+#: src/components/tierlist/TierListApp/TierListApp.tsx:449
 msgid "Drag to resize · Double-click to reset"
 msgstr ""
 
@@ -322,7 +322,7 @@ msgstr ""
 msgid "Tier list preview"
 msgstr ""
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:437
+#: src/components/tierlist/TierListApp/TierListApp.tsx:445
 msgid "Tier list width"
 msgstr ""
 

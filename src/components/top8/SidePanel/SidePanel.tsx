@@ -10,6 +10,7 @@ import { SidePanelNav } from "@/components/top8/SidePanel/SidePanelNav";
 import { InfoPanel } from "@/components/top8/InfoPanel/InfoPanel";
 import { SettingsPanel } from "@/components/top8/SettingsPanel/SettingsPanel";
 import { logEvent } from "@/utils/observability/log";
+import { TOUR_TARGET } from "@/consts/top8/tour";
 
 import styles from "./SidePanel.module.scss";
 
@@ -74,6 +75,7 @@ export const SidePanel = ({ className }: Props) => {
 
   return (
     <div
+      data-tour={TOUR_TARGET.EDITOR}
       className={cn(className, styles.sidePanel, {
         [styles.closed]: !isSidePanelOpen,
       })}

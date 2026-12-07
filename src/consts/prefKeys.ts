@@ -16,4 +16,6 @@ export const PREF_KEYS = {
   HOME_TOURNAMENTS_HEIGHT: "home-tournaments-height",
   // The costume picked for the recap cover, as "<character id>:<alt>".
   RECAP_COVER_ALT: "recap-cover-alt",
+  // Set once the ranker's walkthrough has been shown.
+  RANKER_TOUR_SEEN: "ranker-tour-seen",
 };

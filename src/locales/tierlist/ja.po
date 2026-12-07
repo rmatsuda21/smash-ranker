@@ -17,7 +17,7 @@ msgstr ""
 msgid "← swipe to scroll →"
 msgstr "← スワイプでスクロール →"
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:428
+#: src/components/tierlist/TierListApp/TierListApp.tsx:436
 msgid "Add Tier"
 msgstr "ランク追加"
 
@@ -130,7 +130,7 @@ msgstr "ダウンロード"
 msgid "Drag into a tier · Right-click to change costume"
 msgstr "ランクにドラッグ · 右クリックでカラー変更"
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:441
+#: src/components/tierlist/TierListApp/TierListApp.tsx:449
 msgid "Drag to resize · Double-click to reset"
 msgstr "ドラッグで幅を変更 · ダブルクリックでリセット"
 
@@ -322,7 +322,7 @@ msgstr "シン"
 msgid "Tier list preview"
 msgstr "キャラランクのプレビュー"
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:437
+#: src/components/tierlist/TierListApp/TierListApp.tsx:445
 msgid "Tier list width"
 msgstr "キャラランクの幅"
 

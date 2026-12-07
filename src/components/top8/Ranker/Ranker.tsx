@@ -12,6 +12,8 @@ import { useEditorStore } from "@/store/editorStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import { useEffectiveCanvasSize } from "@/hooks/top8/useEffectiveCanvasSize";
 import { useVirtualKeyboard } from "@/hooks/useVirtualKeyboard";
+import { useRankerTourAutoStart } from "@/hooks/top8/useRankerTourAutoStart";
+import { TOUR_TARGET } from "@/consts/top8/tour";
 import { SidePanel } from "@/components/top8/SidePanel/SidePanel";
 import { Header } from "@/components/top8/Ranker/Header/Header";
 import { BracketLoader } from "@/components/shared/BracketLoader/BracketLoader";
@@ -59,6 +61,8 @@ export const Ranker = () => {
     preloadCharacterImages(game);
   }, [game]);
 
+  useRankerTourAutoStart();
+
   const isPreviewExpanded = mobile && isCanvasExpanded && !isTyping;
 
   return (
@@ -77,7 +81,7 @@ export const Ranker = () => {
       <Header />
       <div ref={bodyRef} className={styles.body}>
         <SidePanel className={styles.sidePanel} />
-        <div className={styles.canvasWrapper}>
+        <div className={styles.canvasWrapper} data-tour={TOUR_TARGET.PREVIEW}>
           <Suspense
             fallback={
               <div className={cn(styles.canvas, styles.canvasFallback)}>

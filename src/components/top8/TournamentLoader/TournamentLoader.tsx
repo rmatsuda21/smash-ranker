@@ -24,6 +24,7 @@ import {
   tournamentLink,
 } from "@/utils/user/toolLinks";
 import { logEvent } from "@/utils/observability/log";
+import { TOUR_TARGET } from "@/consts/top8/tour";
 
 import styles from "./TournamentLoader.module.scss";
 import { Trans } from "@lingui/react/macro";
@@ -121,6 +122,7 @@ export const TournamentLoader = ({ className }: Props) => {
   return (
     <div className={cn(styles.tournamentLoader, className)}>
       <div
+        data-tour={TOUR_TARGET.URL}
         className={cn(styles.field, {
           [styles.valid]: hasInput && isValid,
           [styles.error]: hasInput && !isValid,

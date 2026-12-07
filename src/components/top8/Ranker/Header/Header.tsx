@@ -12,6 +12,7 @@ import { Button } from "@/components/shared/Button/Button";
 import { useCanvasStore } from "@/store/canvasStore";
 import { useHistoryStore } from "@/store/historyStore";
 import { useStageBlobCache } from "@/hooks/top8/useStageBlobCache";
+import { TOUR_TARGET } from "@/consts/top8/tour";
 
 import styles from "./Header.module.scss";
 
@@ -49,7 +50,10 @@ export const Header = () => {
         <AssetManager />
       </div>
       <TournamentLoader className={styles.tournamentLoader} />
-      <div className={cn(styles.group, styles.export)}>
+      <div
+        className={cn(styles.group, styles.export)}
+        data-tour={TOUR_TARGET.EXPORT}
+      >
         <SocialShareButton
           isOpen={isShareOpen}
           onOpenChange={setIsShareOpen}

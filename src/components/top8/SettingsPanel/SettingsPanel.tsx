@@ -1,4 +1,5 @@
 import { ThumbnailRegenButton } from "./ThumbnailRegenButton";
+import { TourReplayButton } from "./TourReplayButton";
 
 import styles from "./SettingsPanel.module.scss";
 
@@ -11,6 +12,7 @@ export const SettingsPanel = ({ className }: Props) => {
     <div className={className}>
       <div className={styles.settings}>
         <ThumbnailRegenButton />
+        <TourReplayButton />
       </div>
     </div>
   );

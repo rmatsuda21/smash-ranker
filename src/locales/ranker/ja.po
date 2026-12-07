@@ -18,19 +18,19 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr "「{0}」はこのブラウザで読み込めるフォントファイルではありません。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:169
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:171
 msgid "(https://challonge.com/[tournament])"
 msgstr "(https://challonge.com/[大会名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:173
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "(https://hivee.jp/events/[event])"
 msgstr "(https://hivee.jp/events/[イベント])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:167
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:169
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr "(https://start.gg/tournament/[大会名]/event/[イベント名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:171
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:173
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr "(https://tonamel.com/competition/[スラッグ])"
 
@@ -256,7 +256,7 @@ msgstr "すべての大会と戦績"
 msgid "Amber"
 msgstr "アンバー"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:95
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:96
 msgid "Any current player and tournament data will be overwritten."
 msgstr "今の選手と大会のデータは上書きされます。"
 
@@ -307,6 +307,10 @@ msgstr "シード順で自動入力"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:372
 msgid "Avatar"
 msgstr "アイコン"
+
+#: src/utils/top8/rankerTour.ts:171
+msgid "Back"
+msgstr "戻る"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
@@ -465,6 +469,10 @@ msgstr "優勝者メモ"
 msgid "Champion: {champion}"
 msgstr "優勝: {champion}"
 
+#: src/utils/top8/rankerTour.ts:80
+msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
+msgstr "色、フォント、背景を大会に合わせて変えられます。大会情報と文言は「大会情報」「テキスト」タブで編集できます。"
+
 #: src/components/top8/DesignEditor/DesignEditor.tsx:40
 msgid "Character Art"
 msgstr "キャラクターアート"
@@ -504,6 +512,10 @@ msgstr "シードが妥当だったか確認中..."
 #: src/components/results/ResultsApp/ResultsApp.tsx:39
 msgid "Checking who actually made it past pools..."
 msgstr "予選を本当に抜けた人を確認中..."
+
+#: src/utils/top8/rankerTour.ts:74
+msgid "Choose a layout. Your players and tournament carry over, so try as many as you like."
+msgstr "レイアウトを選べます。選手と大会情報はそのまま引き継がれるので、いろいろ試してみてください。"
 
 #: src/components/top8/AssetSelector/AssetSelector.tsx:87
 msgid "Choose image"
@@ -547,6 +559,10 @@ msgstr "閉じる"
 #: src/components/thumbnail/SetList/SetList.tsx:105
 msgid "Close event"
 msgstr "大会を閉じる"
+
+#: src/utils/top8/rankerTour.ts:173
+msgid "Close tour"
+msgstr "ツアーを閉じる"
 
 #: src/consts/top8/colorLabels.ts:27
 msgid "Color 1"
@@ -874,6 +890,7 @@ msgid "Deselect All"
 msgstr "全選択解除"
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:28
+#: src/utils/top8/rankerTour.ts:79
 msgid "Design"
 msgstr "デザイン"
 
@@ -916,7 +933,8 @@ msgstr "区切り線"
 msgid "Don't show again"
 msgstr "次回から表示しない"
 
-#: src/components/top8/Ranker/Ranker.tsx:103
+#: src/components/top8/Ranker/Ranker.tsx:107
+#: src/utils/top8/rankerTour.ts:172
 msgid "Done"
 msgstr "完了"
 
@@ -959,6 +977,10 @@ msgstr "画像をダウンロード"
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:144
 msgid "Download Options"
 msgstr "ダウンロード設定"
+
+#: src/utils/top8/rankerTour.ts:85
+msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
+msgstr "完成した画像のダウンロードやシェアはここから。このツアーはタブの横の歯車からもう一度見られます。"
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:415
 msgid "Downloaded!"
@@ -1015,7 +1037,7 @@ msgstr "画像に表示されるテキストを編集できます。"
 msgid "English"
 msgstr "英語"
 
-#: src/components/top8/Ranker/Ranker.tsx:114
+#: src/components/top8/Ranker/Ranker.tsx:118
 msgid "Enlarge preview"
 msgstr "プレビューを拡大"
 
@@ -1032,7 +1054,7 @@ msgstr "{0}を入力..."
 #~ msgid "Enter a start.gg, Challonge, or Tonamel event URL"
 #~ msgstr "start.gg、Challonge、Tonamelの大会URLを入力してください"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:163
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:165
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr "start.gg、Challonge、Tonamel、Hiveeの大会URLを入力してください"
 
@@ -1082,6 +1104,18 @@ msgstr "大会"
 msgctxt "tournament page"
 msgid "Events"
 msgstr "イベント"
+
+#: src/utils/top8/rankerTour.ts:46
+msgid "Every change shows up here right away."
+msgstr "変更はすぐここに反映されます。"
+
+#: src/utils/top8/rankerTour.ts:40
+msgid "Every change shows up here right away. Click a player on the graphic to edit them."
+msgstr "変更はすぐここに反映されます。画像の選手をクリックすると、その選手を編集できます。"
+
+#: src/utils/top8/rankerTour.ts:44
+msgid "Every change shows up here right away. The button in its corner enlarges the preview."
+msgstr "変更はすぐここに反映されます。隅のボタンでプレビューを大きくできます。"
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:85
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:88
@@ -1456,7 +1490,7 @@ msgstr "開催中"
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:88
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:113
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:190
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:192
 msgid "Load"
 msgstr "取得"
 
@@ -1477,7 +1511,7 @@ msgstr "テンプレを読み込む: {0}"
 msgid "Load Template?"
 msgstr "テンプレを読み込みますか？"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:93
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:94
 msgid "Load Tournament?"
 msgstr "大会を読み込みますか？"
 
@@ -1493,7 +1527,7 @@ msgstr "テンプレを読み込むと、今のデザインは上書きされま
 msgid "Loading character"
 msgstr "キャラ読み込み中"
 
-#: src/components/top8/SidePanel/SidePanel.tsx:88
+#: src/components/top8/SidePanel/SidePanel.tsx:90
 msgid "Loading Configs..."
 msgstr "読み込み中..."
 
@@ -1732,6 +1766,10 @@ msgstr "ネオンサイン"
 msgid "Never lost to"
 msgstr "無敗の相手"
 
+#: src/utils/top8/rankerTour.ts:170
+msgid "Next"
+msgstr "次へ"
+
 #: src/consts/top8/templateCatalog.ts:179
 #: src/utils/thumbnail/templates.ts:326
 msgid "Night"
@@ -1960,7 +1998,11 @@ msgstr "start.ggかHiveeのイベントURLを貼ると試合を読み込めま�
 msgid "Paste a start.gg or Hivee event URL, pick a player, and generate a shareable recap of their run."
 msgstr "start.ggかHiveeのイベントURLを貼って選手を選ぶだけ。シェアできるリザルト画像が作れます。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:115
+#: src/utils/top8/rankerTour.ts:57
+msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
+msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼り付けると、選手、使用キャラ、大会情報が自動で入ります。"
+
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:116
 msgid "Paste a tournament URL"
 msgstr "大会URLを貼り付け"
 
@@ -1971,7 +2013,7 @@ msgstr "大会URLを貼って順位を予想、そのままシェアしよう。
 #: src/components/predict/PredictApp/PredictApp.tsx:150
 #: src/components/results/ResultsApp/ResultsApp.tsx:246
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:190
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:115
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:116
 msgid "Paste URL"
 msgstr "大会URL"
 
@@ -2003,6 +2045,10 @@ msgstr "キャラ未設定"
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
 msgid "Pick a player"
 msgstr "選手を選択"
+
+#: src/utils/top8/rankerTour.ts:68
+msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
+msgstr "上の列から選手を選んで、名前の修正、キャラとカラーの選択、スポンサーや国の追加ができます。"
 
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:103
 msgid "Pick a player to see their results."
@@ -2107,6 +2153,7 @@ msgid "Player Tag"
 msgstr "選手名"
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
+#: src/utils/top8/rankerTour.ts:67
 msgid "Players"
 msgstr "選手情報"
 
@@ -2249,7 +2296,7 @@ msgid "Red"
 msgstr "レッド"
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:211
-#: src/components/top8/Ranker/Header/Header.tsx:44
+#: src/components/top8/Ranker/Header/Header.tsx:45
 msgid "Redo"
 msgstr "やり直す"
 
@@ -2310,6 +2357,10 @@ msgstr "相方を外しますか？"
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:108
 msgid "Replace"
 msgstr "変更"
+
+#: src/components/top8/SettingsPanel/TourReplayButton.tsx:27
+msgid "Replay Tour"
+msgstr "ツアーをもう一度見る"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:39
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:58
@@ -2404,6 +2455,10 @@ msgstr "デザインをテンプレとして保存"
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:220
 msgid "Save image"
 msgstr "画像を保存"
+
+#: src/utils/top8/rankerTour.ts:84
+msgid "Save or share"
+msgstr "保存・シェア"
 
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:183
 msgid "Save Template"
@@ -2565,7 +2620,7 @@ msgstr "シードを調整中..."
 msgid "Show"
 msgstr "表示"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:159
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:161
 msgid "Show help"
 msgstr "ヘルプを表示"
 
@@ -2582,7 +2637,7 @@ msgstr "もっと見る（{total}人中{0}人）"
 msgid "Show more upsets"
 msgstr "アップセットをもっと見る"
 
-#: src/components/top8/Ranker/Ranker.tsx:113
+#: src/components/top8/Ranker/Ranker.tsx:117
 msgid "Shrink preview"
 msgstr "プレビューを縮小"
 
@@ -2605,6 +2660,10 @@ msgstr "シングルス"
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
 msgstr "容量"
+
+#: src/utils/top8/rankerTour.ts:191
+msgid "Skip tour"
+msgstr "スキップ"
 
 #: src/consts/top8/templateCatalog.ts:163
 msgid "Sky"
@@ -2685,6 +2744,14 @@ msgstr "順位表"
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:346
 msgid "Star a template to keep it here."
 msgstr "テンプレに星を付けるとここに表示されます。"
+
+#: src/utils/top8/rankerTour.ts:153
+msgid "Start tour"
+msgstr "ツアーを始める"
+
+#: src/utils/top8/rankerTour.ts:56
+msgid "Start with your tournament"
+msgstr "まずは大会を読み込む"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:221
 msgid "start.gg and Hivee"
@@ -2870,6 +2937,7 @@ msgid "Template preview"
 msgstr "テンプレのプレビュー"
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:36
+#: src/utils/top8/rankerTour.ts:73
 msgid "Templates"
 msgstr "テンプレ"
 
@@ -3154,6 +3222,10 @@ msgstr "右上テキスト"
 msgid "Top8er"
 msgstr "Top8er"
 
+#: src/components/top8/SettingsPanel/TourReplayButton.tsx:17
+msgid "Tour"
+msgstr "ツアー"
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:24
 #: src/hooks/useDocumentTitle.ts:39
 #: src/utils/social/templateTokens.ts:56
@@ -3214,8 +3286,8 @@ msgstr "大会名"
 msgid "Tournament not found"
 msgstr "大会が見つかりませんでした"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:201
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:202
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:204
 msgid "Tournament page"
 msgstr "大会ページ"
 
@@ -3242,7 +3314,7 @@ msgstr "開催地（都道府県）"
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:71
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:103
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:141
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:143
 #: src/consts/top8/placeholders.ts:46
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -3273,6 +3345,10 @@ msgstr "優勝者スポットライト"
 msgid "Try again"
 msgstr "もう一度試す"
 
+#: src/utils/top8/rankerTour.ts:52
+msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
+msgstr "大会の結果から、投稿できるTOP8画像を作れます。このツアーは1分もかかりません。"
+
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:233
 #~ msgid "Twitter"
 #~ msgstr "X"
@@ -3290,7 +3366,7 @@ msgid "Ultimate"
 msgstr "SP"
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:201
-#: src/components/top8/Ranker/Header/Header.tsx:35
+#: src/components/top8/Ranker/Header/Header.tsx:36
 msgid "Undo"
 msgstr "元に戻す"
 
@@ -3379,6 +3455,10 @@ msgstr "vs"
 msgid "W"
 msgstr "W"
 
+#: src/components/top8/SettingsPanel/TourReplayButton.tsx:20
+msgid "Walk through the main parts of the Ranker again."
+msgstr "リザルト作成の使い方をもう一度確認できます。"
+
 #: src/consts/top8/colorLabels.ts:74
 msgid "Wall"
 msgstr "壁"
@@ -3390,6 +3470,10 @@ msgstr "配信"
 #: src/components/user/StatsBoard/StatsBoard.tsx:194
 msgid "weeks in a row with a tournament, at your longest"
 msgstr "週連続で大会に参加（最長）"
+
+#: src/utils/top8/rankerTour.ts:51
+msgid "Welcome to the Ranker"
+msgstr "リザルト作成へようこそ"
 
 #. placeholder {0}: setStats.longestWinStreak
 #: src/components/user/StatsBoard/StatsBoard.tsx:419
@@ -3459,6 +3543,10 @@ msgstr "今のデザインは上書きされます！"
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:22
 msgid "Your first bracket is still ahead of you"
 msgstr "最初の大会はこれから"
+
+#: src/utils/top8/rankerTour.ts:61
+msgid "Your graphic"
+msgstr "作成中の画像"
 
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:156
 msgid "Your player card"

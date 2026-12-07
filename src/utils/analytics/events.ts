@@ -77,6 +77,10 @@ export type EventName =
   | "recap_finish"
   // Editor engagement
   | "panel_switch"
+  // Walkthrough for new users
+  | "tour_start"
+  | "tour_finish"
+  | "tour_dismiss"
   // Graphic export funnel
   | "graphic_export_start"
   | "graphic_export_complete"

@@ -18,19 +18,19 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:169
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:171
 msgid "(https://challonge.com/[tournament])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:173
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "(https://hivee.jp/events/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:167
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:169
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:171
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:173
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr ""
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "Amber"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:95
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:96
 msgid "Any current player and tournament data will be overwritten."
 msgstr ""
 
@@ -306,6 +306,10 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:372
 msgid "Avatar"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:171
+msgid "Back"
 msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
@@ -465,6 +469,10 @@ msgstr ""
 msgid "Champion: {champion}"
 msgstr ""
 
+#: src/utils/top8/rankerTour.ts:80
+msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
+msgstr ""
+
 #: src/components/top8/DesignEditor/DesignEditor.tsx:40
 msgid "Character Art"
 msgstr ""
@@ -503,6 +511,10 @@ msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:39
 msgid "Checking who actually made it past pools..."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:74
+msgid "Choose a layout. Your players and tournament carry over, so try as many as you like."
 msgstr ""
 
 #: src/components/top8/AssetSelector/AssetSelector.tsx:87
@@ -546,6 +558,10 @@ msgstr ""
 
 #: src/components/thumbnail/SetList/SetList.tsx:105
 msgid "Close event"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:173
+msgid "Close tour"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:27
@@ -874,6 +890,7 @@ msgid "Deselect All"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:28
+#: src/utils/top8/rankerTour.ts:79
 msgid "Design"
 msgstr ""
 
@@ -916,7 +933,8 @@ msgstr ""
 msgid "Don't show again"
 msgstr ""
 
-#: src/components/top8/Ranker/Ranker.tsx:103
+#: src/components/top8/Ranker/Ranker.tsx:107
+#: src/utils/top8/rankerTour.ts:172
 msgid "Done"
 msgstr ""
 
@@ -958,6 +976,10 @@ msgstr ""
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:144
 msgid "Download Options"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:85
+msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
 msgstr ""
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:415
@@ -1015,7 +1037,7 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: src/components/top8/Ranker/Ranker.tsx:114
+#: src/components/top8/Ranker/Ranker.tsx:118
 msgid "Enlarge preview"
 msgstr ""
 
@@ -1032,7 +1054,7 @@ msgstr ""
 #~ msgid "Enter a start.gg, Challonge, or Tonamel event URL"
 #~ msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:163
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:165
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr ""
 
@@ -1081,6 +1103,18 @@ msgstr ""
 #: src/components/tournament/InfoTab/InfoTab.tsx:112
 msgctxt "tournament page"
 msgid "Events"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:46
+msgid "Every change shows up here right away."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:40
+msgid "Every change shows up here right away. Click a player on the graphic to edit them."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:44
+msgid "Every change shows up here right away. The button in its corner enlarges the preview."
 msgstr ""
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:85
@@ -1456,7 +1490,7 @@ msgstr ""
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:88
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:113
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:190
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:192
 msgid "Load"
 msgstr ""
 
@@ -1477,7 +1511,7 @@ msgstr ""
 msgid "Load Template?"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:93
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:94
 msgid "Load Tournament?"
 msgstr ""
 
@@ -1493,7 +1527,7 @@ msgstr ""
 msgid "Loading character"
 msgstr ""
 
-#: src/components/top8/SidePanel/SidePanel.tsx:88
+#: src/components/top8/SidePanel/SidePanel.tsx:90
 msgid "Loading Configs..."
 msgstr ""
 
@@ -1732,6 +1766,10 @@ msgstr ""
 msgid "Never lost to"
 msgstr ""
 
+#: src/utils/top8/rankerTour.ts:170
+msgid "Next"
+msgstr ""
+
 #: src/consts/top8/templateCatalog.ts:179
 #: src/utils/thumbnail/templates.ts:326
 msgid "Night"
@@ -1960,7 +1998,11 @@ msgstr ""
 msgid "Paste a start.gg or Hivee event URL, pick a player, and generate a shareable recap of their run."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:115
+#: src/utils/top8/rankerTour.ts:57
+msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
+msgstr ""
+
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:116
 msgid "Paste a tournament URL"
 msgstr ""
 
@@ -1971,7 +2013,7 @@ msgstr ""
 #: src/components/predict/PredictApp/PredictApp.tsx:150
 #: src/components/results/ResultsApp/ResultsApp.tsx:246
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:190
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:115
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:116
 msgid "Paste URL"
 msgstr ""
 
@@ -2002,6 +2044,10 @@ msgstr ""
 
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
 msgid "Pick a player"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:68
+msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
 msgstr ""
 
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:103
@@ -2107,6 +2153,7 @@ msgid "Player Tag"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
+#: src/utils/top8/rankerTour.ts:67
 msgid "Players"
 msgstr ""
 
@@ -2249,7 +2296,7 @@ msgid "Red"
 msgstr ""
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:211
-#: src/components/top8/Ranker/Header/Header.tsx:44
+#: src/components/top8/Ranker/Header/Header.tsx:45
 msgid "Redo"
 msgstr ""
 
@@ -2309,6 +2356,10 @@ msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:108
 msgid "Replace"
+msgstr ""
+
+#: src/components/top8/SettingsPanel/TourReplayButton.tsx:27
+msgid "Replay Tour"
 msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:39
@@ -2403,6 +2454,10 @@ msgstr ""
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:220
 msgid "Save image"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:84
+msgid "Save or share"
 msgstr ""
 
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:183
@@ -2565,7 +2620,7 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:159
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:161
 msgid "Show help"
 msgstr ""
 
@@ -2582,7 +2637,7 @@ msgstr ""
 msgid "Show more upsets"
 msgstr ""
 
-#: src/components/top8/Ranker/Ranker.tsx:113
+#: src/components/top8/Ranker/Ranker.tsx:117
 msgid "Shrink preview"
 msgstr ""
 
@@ -2604,6 +2659,10 @@ msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:191
+msgid "Skip tour"
 msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:163
@@ -2684,6 +2743,14 @@ msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:346
 msgid "Star a template to keep it here."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:153
+msgid "Start tour"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:56
+msgid "Start with your tournament"
 msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:221
@@ -2870,6 +2937,7 @@ msgid "Template preview"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:36
+#: src/utils/top8/rankerTour.ts:73
 msgid "Templates"
 msgstr ""
 
@@ -3154,6 +3222,10 @@ msgstr ""
 msgid "Top8er"
 msgstr ""
 
+#: src/components/top8/SettingsPanel/TourReplayButton.tsx:17
+msgid "Tour"
+msgstr ""
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:24
 #: src/hooks/useDocumentTitle.ts:39
 #: src/utils/social/templateTokens.ts:56
@@ -3214,8 +3286,8 @@ msgstr ""
 msgid "Tournament not found"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:201
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:202
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:204
 msgid "Tournament page"
 msgstr ""
 
@@ -3242,7 +3314,7 @@ msgstr ""
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:71
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:103
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:141
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:143
 #: src/consts/top8/placeholders.ts:46
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -3273,6 +3345,10 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
+#: src/utils/top8/rankerTour.ts:52
+msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
+msgstr ""
+
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:233
 #~ msgid "Twitter"
 #~ msgstr ""
@@ -3290,7 +3366,7 @@ msgid "Ultimate"
 msgstr ""
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:201
-#: src/components/top8/Ranker/Header/Header.tsx:35
+#: src/components/top8/Ranker/Header/Header.tsx:36
 msgid "Undo"
 msgstr ""
 
@@ -3379,6 +3455,10 @@ msgstr ""
 msgid "W"
 msgstr ""
 
+#: src/components/top8/SettingsPanel/TourReplayButton.tsx:20
+msgid "Walk through the main parts of the Ranker again."
+msgstr ""
+
 #: src/consts/top8/colorLabels.ts:74
 msgid "Wall"
 msgstr ""
@@ -3389,6 +3469,10 @@ msgstr ""
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:194
 msgid "weeks in a row with a tournament, at your longest"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:51
+msgid "Welcome to the Ranker"
 msgstr ""
 
 #. placeholder {0}: setStats.longestWinStreak
@@ -3458,6 +3542,10 @@ msgstr ""
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:22
 msgid "Your first bracket is still ahead of you"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:61
+msgid "Your graphic"
 msgstr ""
 
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:156

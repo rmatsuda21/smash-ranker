@@ -245,6 +245,16 @@ The TextEditor panel (`src/components/top8/TextEditor/`) allows users to edit te
 - **Lazy loaded** via `React.lazy` in `SidePanel.tsx` under `EditorTab.TEXTS`.
 - **Data flow** — `design.textPalette` → TextEditor → RichTextInput → `UPDATE_TEXT_CONTENT` → canvasStore → `resolveText()` → `replacePlaceholders()` → Konva Text nodes.
 
+### Walkthrough
+
+A first visit to `/ranker` plays a seven-step tour (welcome, URL field, preview, the Players, Templates and Design tabs, export), drawn by **driver.js**. The gear tab's "Replay Tour" starts it again.
+
+- **Code** — `src/utils/top8/rankerTour.ts` holds the steps and `startRankerTour` / `stopRankerTour`; driver.js and its stylesheet are imported there, dynamically, so they load only when a tour starts. `useRankerTourAutoStart` (called by `Ranker`) starts it once (`PREF_KEYS.RANKER_TOUR_SEEN`), not for a visit that arrives with a tool link (`?s=`) and not in a scripted browser (`navigator.webdriver`: the promo recorders and golden tests).
+- **Targets** — a step points at an element marked `data-tour={TOUR_TARGET.X}` (`src/consts/top8/tour.ts`). A step with a `tab` opens that side panel tab first; the tab that was open comes back when the tour ends.
+- **Steps must work on a phone** — a target has to exist and be visible in both layouts, and wording must not name a position ("on the left"). Text that differs by device is chosen in `previewBody`.
+- **Look** — the popover is driver.js's own DOM on `<body>`, themed under `:global(.driver-popover.ranker-tour)` in `Ranker.module.scss` with the app's tokens; buttons are 44px tall on touch screens. Nothing under the tour reacts while it runs, and only Skip tour, the close button, Escape or Done end it (a tap on the overlay does not). Skip tour is our own button, added to the footer in `onPopoverRender` (driver.js has none) and hidden by CSS on the last step.
+- **Analytics** — `tour_start`, `tour_finish`, `tour_dismiss` (with `step_index`), each with `trigger: "auto" | "manual"`.
+
 ### Fonts
 
 Fonts are sourced from **Fontsource** (https://fontsource.org) — no Google Fonts dependency, no API key. Static `@fontsource/<id>` packages are used (not `@fontsource-variable`) so family names match what's stored in user designs. All loading is mediated by a single central loader.

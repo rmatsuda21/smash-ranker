@@ -157,3 +157,189 @@
     gap: var(--space-2);
   }
 }
+
+// The walkthrough's popover (driver.js, see src/utils/top8/rankerTour.ts).
+// driver.js adds it to <body> and brings a stylesheet of its own, loaded
+// when a tour starts: these rules win on specificity, whatever the order.
+:global(.driver-popover.ranker-tour) {
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 2 * var(--space-3)));
+  min-width: 0;
+  max-width: none;
+  padding: var(--space-4);
+
+  font-family: inherit;
+  color: var(--fg-1);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+
+  :global(.driver-popover-title) {
+    // Clear of the close button.
+    padding-right: var(--space-8);
+    font-family: inherit;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  :global(.driver-popover-description) {
+    margin-top: var(--space-2);
+    font-family: inherit;
+    font-size: var(--font-size-md);
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+
+  :global(.driver-popover-close-btn) {
+    top: var(--space-1);
+    right: var(--space-1);
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    line-height: 40px;
+    color: var(--fg-3);
+    border-radius: var(--radius);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--fg-1);
+    }
+  }
+
+  :global(.driver-popover-footer) {
+    margin-top: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  :global(.driver-popover-progress-text) {
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-3);
+  }
+
+  // Ours, added by the tour: a quiet way out beside the step count.
+  :global(.ranker-tour-skip) {
+    all: unset;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 0 var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 36px;
+    white-space: nowrap;
+    color: var(--fg-3);
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--fg-1);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-9);
+      outline-offset: 2px;
+    }
+  }
+
+  // The last step ends with Done.
+  :global(.driver-popover-footer):has(:global(.driver-popover-done-btn))
+    :global(.ranker-tour-skip) {
+    display: none;
+  }
+
+  :global(.driver-popover-navigation-btns) {
+    gap: var(--space-2);
+
+    button + button {
+      margin-inline-start: 0;
+    }
+  }
+
+  :global(.driver-popover-footer-btn) {
+    min-height: 36px;
+    padding: 0 var(--space-4);
+    font-family: inherit;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    line-height: 36px;
+    text-shadow: none;
+    color: var(--fg-1);
+    background-color: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    transition: background-color var(--duration-base) var(--ease-standard);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--gray-4);
+    }
+  }
+
+  :global(.driver-popover-next-btn) {
+    color: #fff;
+    background-color: var(--accent-9);
+    border-color: var(--accent-9);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-10);
+    }
+  }
+
+  :global(.driver-popover-close-btn):focus-visible,
+  :global(.driver-popover-footer-btn):focus-visible {
+    outline: 2px solid var(--accent-9);
+    outline-offset: 2px;
+  }
+
+  :global(.driver-popover-arrow) {
+    border-color: var(--bg-raised);
+  }
+
+  :global(.driver-popover-arrow-side-left) {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  :global(.driver-popover-arrow-side-right) {
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+  }
+
+  :global(.driver-popover-arrow-side-top) {
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+  }
+
+  :global(.driver-popover-arrow-side-bottom) {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-left-color: transparent;
+  }
+
+  // Fingers need more room than a pointer.
+  @media (pointer: coarse) {
+    :global(.driver-popover-footer-btn) {
+      min-height: 44px;
+      line-height: 44px;
+    }
+
+    :global(.ranker-tour-skip) {
+      min-height: 44px;
+      line-height: 44px;
+    }
+
+    :global(.driver-popover-close-btn) {
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+    }
+  }
+}
