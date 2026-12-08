@@ -373,13 +373,17 @@ const cardElements = (card: Card): ElementConfig[] => {
       }
     : {
         // A close-up in a square as wide as the card, standing on the strip
-        // with its head above the card's top edge.
+        // with its head above the card's top edge. The clip leaves exactly
+        // that much room above the card, so it cuts nothing until the user
+        // asks for characters to be kept inside their cards.
         type: "characterImage",
         id: "character",
         position: p(0, panelHeight - width),
         size: { width, height: width },
         fillMode: "contain",
         shadowEnabled: false,
+        clip: true,
+        clipOffset: { top: Math.max(0, width - panelHeight) },
       };
 
   return [
