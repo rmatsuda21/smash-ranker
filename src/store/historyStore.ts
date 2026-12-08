@@ -8,6 +8,7 @@ export type HistoryActionType =
   | "SET_CHARACTER_SCALE"
   | "SET_CONTAIN_CHARACTERS"
   | "UPDATE_COLOR_PALETTE"
+  | "UPDATE_GRADIENT"
   | "SET_FONT"
   | "SET_PLAYER_COUNT";
 

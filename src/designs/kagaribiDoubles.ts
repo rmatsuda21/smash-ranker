@@ -1,6 +1,7 @@
 import { Design, ElementConfig, PlayerDesign } from "@/types/top8/Design";
 import { TeamMember } from "@/types/top8/Player";
 import { DesignPlaceholder } from "@/consts/top8/placeholders";
+import { CARD_FADE_ID, cardFade } from "@/utils/top8/editableGradients";
 import { baselineShift } from "@/utils/top8/baselineShift";
 import {
   KAGARIBI_CARD_GAP,
@@ -16,6 +17,14 @@ import {
 // the foot of the card.
 
 const p = (x: number, y: number) => ({ x, y });
+
+// The fade at the foot of a card, which the Design tab can edit. Deeper
+// than the singles one: two names sit on it.
+const CARD_FADE_STOPS = [
+  { position: 0, color: "rgba(0, 0, 0, 0)" },
+  { position: 0.6, color: "rgba(0, 0, 0, 0.8)" },
+  { position: 1, color: "rgba(0, 0, 0, 0.9)" },
+];
 
 type Box = { x: number; y: number; width: number; height: number };
 
@@ -175,11 +184,8 @@ const createPlayerElements = (
       fill: {
         type: "linear",
         angle: 180,
-        colorStops: [
-          { position: 0, color: "rgba(0, 0, 0, 0)" },
-          { position: 0.6, color: "rgba(0, 0, 0, 0.8)" },
-          { position: 1, color: "rgba(0, 0, 0, 0.9)" },
-        ],
+        paletteId: CARD_FADE_ID,
+        colorStops: CARD_FADE_STOPS,
       },
       position: p(0, h - shadeHeight),
       size: { width: w, height: shadeHeight },
@@ -244,6 +250,7 @@ export const kagaribiDoublesDesign: Design = {
   name: "Kagaribi Doubles",
   doubles: true,
   colorPalette: kagaribiColorPalette,
+  gradientPalette: cardFade(CARD_FADE_STOPS),
   textPalette: {
     ...kagaribiDesign.textPalette,
     entrantsText: {

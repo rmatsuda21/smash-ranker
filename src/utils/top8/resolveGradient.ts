@@ -1,10 +1,28 @@
 import type { Design } from "@/types/top8/Design";
 import type {
   GradientColorStop,
+  GradientConfig,
   LinearGradientConfig,
   RadialGradientConfig,
 } from "@/types/top8/Gradient";
 import { resolveColor } from "@/utils/top8/resolveColor";
+import { prepareEditedStops } from "@/utils/top8/gradientStops";
+
+/**
+ * The gradient with the stops the user edited for it, when it names an entry
+ * of the design's gradient palette and that entry is a real gradient. Any
+ * other gradient is returned as it is (the same object).
+ */
+export const applyEditedStops = <T extends GradientConfig>(
+  gradient: T,
+  gradientPalette?: Design["gradientPalette"],
+): T => {
+  const edited = gradient.paletteId
+    ? gradientPalette?.[gradient.paletteId]?.colorStops
+    : undefined;
+  if (!edited || edited.length < 2) return gradient;
+  return { ...gradient, colorStops: prepareEditedStops(edited) };
+};
 
 /** Resolve palette key references in gradient stops */
 export const resolveGradientStops = (

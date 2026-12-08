@@ -3,6 +3,7 @@ import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { Stage } from "konva/lib/Stage";
 
 import { ElementConfig, Design, PlayerDesign } from "@/types/top8/Design";
+import type { GradientColorStop } from "@/types/top8/Gradient";
 import { kagaribiDesign } from "@/designs/kagaribi";
 import {
   useHistoryStore,
@@ -15,6 +16,7 @@ import { collectDesignFontWeights } from "@/utils/fonts/designWeights";
 import { resizePlayerSlots } from "@/utils/top8/playerCount";
 import { safeLocalStorage } from "@/utils/safeStorage";
 import { clampCharacterScale } from "@/consts/top8/characterScale";
+import { withEditableGradients } from "@/utils/top8/editableGradients";
 
 const DEFAULT_FONT = "Dela Gothic One";
 
@@ -54,6 +56,13 @@ export type CanvasAction =
       type: "UPDATE_COLOR_PALETTE";
       payload: { id: string; value: { color: string; name: string } };
     }
+  /** New stops for one of the design's editable gradients. `step` marks a
+   *  change that is an undo step of its own (a stop added or removed) and
+   *  not more of the drag before it. */
+  | {
+      type: "UPDATE_GRADIENT";
+      payload: { id: string; colorStops: GradientColorStop[]; step?: boolean };
+    }
   | {
       type: "UPDATE_TEXT_CONTENT";
       payload: { id: string; value: { text: string; name: string } };
@@ -69,6 +78,7 @@ const HISTORY_ACTION_TYPES: Set<string> = new Set([
   "SET_CHARACTER_SCALE",
   "SET_CONTAIN_CHARACTERS",
   "UPDATE_COLOR_PALETTE",
+  "UPDATE_GRADIENT",
   "SET_FONT",
   "SET_PLAYER_COUNT",
 ]);
@@ -76,6 +86,7 @@ const HISTORY_ACTION_TYPES: Set<string> = new Set([
 // Dragged values: changes within this long of each other are one undo step.
 const MERGED_HISTORY_ACTION_TYPES: Set<string> = new Set([
   "SET_CHARACTER_SCALE",
+  "UPDATE_GRADIENT",
 ]);
 const HISTORY_MERGE_MS = 1000;
 
@@ -86,6 +97,24 @@ const initialState: CanvasState = {
   font: DEFAULT_FONT,
   stageRef: null,
   editable: false,
+};
+
+/** The design with new stops for one of its editable gradients; a gradient
+ *  the design does not have is left alone. */
+const setGradientStops = (
+  design: Design,
+  id: string,
+  colorStops: GradientColorStop[],
+): Design => {
+  const gradient = design.gradientPalette?.[id];
+  if (!gradient) return design;
+  return {
+    ...design,
+    gradientPalette: {
+      ...design.gradientPalette,
+      [id]: { ...gradient, colorStops },
+    },
+  };
 };
 
 function captureUndoData(state: CanvasState, action: CanvasAction): unknown {
@@ -104,6 +133,12 @@ function captureUndoData(state: CanvasState, action: CanvasAction): unknown {
         id: action.payload.id,
         value: state.design.colorPalette?.[action.payload.id],
       };
+    case "UPDATE_GRADIENT":
+      return {
+        id: action.payload.id,
+        colorStops:
+          state.design.gradientPalette?.[action.payload.id]?.colorStops,
+      };
     case "SET_FONT":
       return state.font;
     case "SET_PLAYER_COUNT":
@@ -121,6 +156,7 @@ function captureRedoData(state: CanvasState, action: CanvasAction): unknown {
     case "SET_BACKGROUND_IMAGE_DARKNESS":
     case "SET_CHARACTER_SCALE":
     case "SET_CONTAIN_CHARACTERS":
+    case "UPDATE_GRADIENT":
       return action.payload;
     case "UPDATE_COLOR_PALETTE":
       return {
@@ -144,7 +180,7 @@ const canvasReducer = (
 ): Partial<CanvasState> => {
   switch (action.type) {
     case "SET_DESIGN":
-      return { design: action.payload };
+      return { design: withEditableGradients(action.payload) };
     case "SET_STAGE_REF":
       return { stageRef: action.payload };
     case "ADD_TOURNAMENT_ELEMENT":
@@ -250,6 +286,14 @@ const canvasReducer = (
           },
         },
       };
+    case "UPDATE_GRADIENT":
+      return {
+        design: setGradientStops(
+          state.design,
+          action.payload.id,
+          action.payload.colorStops,
+        ),
+      };
     case "UPDATE_TEXT_CONTENT":
       return {
         design: {
@@ -339,6 +383,18 @@ function applyHistoryEntry(
       };
     }
 
+    case "UPDATE_GRADIENT": {
+      const { id, colorStops } = data as {
+        id: string;
+        colorStops?: GradientColorStop[];
+      };
+      return {
+        design: colorStops
+          ? setGradientStops(state.design, id, colorStops)
+          : state.design,
+      };
+    }
+
     case "SET_FONT": {
       const fontFamily = data as string;
       const fontStore = useFontStore.getState();
@@ -377,6 +433,7 @@ export const useCanvasStore = create<CanvasStore>()(
 
             if (
               MERGED_HISTORY_ACTION_TYPES.has(action.type) &&
+              !(action.type === "UPDATE_GRADIENT" && action.payload.step) &&
               last?.type === action.type &&
               Date.now() - last.timestamp < HISTORY_MERGE_MS
             ) {
@@ -424,7 +481,7 @@ export const useCanvasStore = create<CanvasStore>()(
       }),
       {
         name: "canvas-store",
-        version: 3,
+        version: 4,
         storage: createJSONStorage(() => safeLocalStorage),
         partialize: (state) => ({
           design: state.design,
@@ -463,7 +520,9 @@ export const useCanvasStore = create<CanvasStore>()(
               ? DEFAULT_FONT
               : (persistedAny.font as string);
 
-          return { design: design as Design, font };
+          // v3 → v4: the card fade of a design kept from before it could be
+          // edited becomes an editable gradient.
+          return { design: withEditableGradients(design as Design), font };
         },
         onRehydrateStorage: () => (state) => {
           if (state?.font) {

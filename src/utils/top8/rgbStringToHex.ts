@@ -1,4 +1,4 @@
-const colorStringToRgba = (
+export const colorStringToRgba = (
   color: string,
 ): { r: number; g: number; b: number; a: number } => {
   const trimmed = color.trim().toLowerCase();

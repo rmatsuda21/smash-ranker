@@ -8,6 +8,7 @@ import { useTournamentStore } from "@/store/tournamentStore";
 import { GAMES } from "@/consts/games";
 import { RenderStyleSwitch } from "@/components/shared/RenderStyleSwitch/RenderStyleSwitch";
 import { ColorPaletteEditor } from "@/components/top8/DesignEditor/ColorPaletteEditor/ColorPaletteEditor";
+import { GradientPaletteEditor } from "@/components/top8/DesignEditor/GradientEditor/GradientEditor";
 import { AssetSelector } from "@/components/top8/AssetSelector/AssetSelector";
 import { Slider } from "@/components/shared/Slider/Slider";
 import { Button } from "@/components/shared/Button/Button";
@@ -155,6 +156,7 @@ export const DesignEditor = ({ className }: Props) => {
 
       <EditorCard title={<Trans>Color Palette</Trans>}>
         <ColorPaletteEditor />
+        <GradientPaletteEditor />
       </EditorCard>
     </EditorPanel>
   );

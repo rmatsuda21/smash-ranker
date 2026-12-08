@@ -21,6 +21,9 @@ export const useSceneDesign = (): SceneDesign => {
   const textPalette = useCanvasStore(
     useShallow((state) => state.design.textPalette),
   );
+  const gradientPalette = useCanvasStore(
+    (state) => state.design.gradientPalette,
+  );
   const bgAssetId = useCanvasStore((state) => state.design.bgAssetId);
   const bgImageDarkness = useCanvasStore(
     (state) => state.design.bgImageDarkness,
@@ -36,6 +39,7 @@ export const useSceneDesign = (): SceneDesign => {
     () => ({
       colorPalette,
       textPalette,
+      gradientPalette,
       bgAssetId,
       bgImageDarkness,
       characterScale,
@@ -44,6 +48,7 @@ export const useSceneDesign = (): SceneDesign => {
     [
       colorPalette,
       textPalette,
+      gradientPalette,
       bgAssetId,
       bgImageDarkness,
       characterScale,

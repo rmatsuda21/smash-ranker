@@ -16,6 +16,7 @@ export const COLOR_LABELS: Record<string, MessageDescriptor> = {
   Accent: msg`Accent`,
   Background: msg`Background`,
   Bars: msg`Bars`,
+  "Bottom Gradient": msg`Bottom Gradient`,
   Bricks: msg`Bricks`,
   Card: msg`Card`,
   "Card Background": msg`Card Background`,

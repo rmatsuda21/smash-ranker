@@ -1,0 +1,154 @@
+@use "@/_theme" as *;
+
+// Thumb diameter; the rail is inset by half of it so the end stops stay
+// inside the card.
+$thumb: 20px;
+
+.gradient {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+
+.rail {
+  padding-inline: calc($thumb / 2);
+}
+
+.track {
+  position: relative;
+  height: 28px;
+  border-radius: var(--radius);
+  cursor: copy;
+  // The bar owns its gestures: a drag moves a stop, not the page.
+  touch-action: none;
+  user-select: none;
+
+  &.full {
+    cursor: default;
+  }
+
+  @include mobile {
+    height: 36px;
+  }
+}
+
+.fill {
+  @include checkerboard(8px);
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: inherit;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+
+  // The gradient itself, over the checkerboard.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient);
+  }
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: $thumb;
+  height: $thumb;
+  padding: 0;
+  translate: -50% -50%;
+
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+  overflow: visible;
+  transition: scale var(--duration-base) var(--ease-standard);
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  // A finger needs more than the dot.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+
+    @include mobile {
+      inset: -12px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-9);
+    outline-offset: 3px;
+  }
+
+  &.selected {
+    z-index: 1;
+    scale: 1.2;
+    box-shadow:
+      0 0 0 2px var(--accent-9),
+      0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.thumbColor {
+  @include checkerboard(6px);
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: inherit;
+  }
+}
+
+.stop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.position {
+  width: 96px;
+}
+
+.unit {
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+}
+
+.remove {
+  margin-left: auto;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--fg-3);
+}

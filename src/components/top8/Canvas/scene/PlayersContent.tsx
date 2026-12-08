@@ -45,14 +45,19 @@ export const PlayersContent = memo(
     onHoverChange,
     onReady,
   }: Props) => {
-    // Player elements only resolve colors and the character art settings.
-    // Narrowing
-    // here keeps text edits and background-image changes from rebuilding
-    // every player.
-    const { colorPalette, characterScale, containCharacters } = design;
+    // Player elements only resolve colors, gradients and the character art
+    // settings. Narrowing here keeps text edits and background-image changes
+    // from rebuilding every player.
+    const { colorPalette, gradientPalette, characterScale, containCharacters } =
+      design;
     const playerDesign = useMemo<SceneDesign>(
-      () => ({ colorPalette, characterScale, containCharacters }),
-      [colorPalette, characterScale, containCharacters],
+      () => ({
+        colorPalette,
+        gradientPalette,
+        characterScale,
+        containCharacters,
+      }),
+      [colorPalette, gradientPalette, characterScale, containCharacters],
     );
 
     const paintOrder = useMemo(

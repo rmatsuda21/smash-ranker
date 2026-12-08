@@ -6,6 +6,13 @@ import {
 } from "@/types/top8/Design";
 import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
+import { CARD_FADE_ID, cardFade } from "@/utils/top8/editableGradients";
+
+// The fade at the foot of a card, which the Design tab can edit.
+const CARD_FADE_STOPS = [
+  { position: 0, color: "rgba(0, 0, 0, 0)" },
+  { position: 1, color: "rgba(0, 0, 0, 0.85)" },
+];
 
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
@@ -88,10 +95,8 @@ const createPlayerElements = (
     fill: {
       type: "linear",
       angle: 180,
-      colorStops: [
-        { position: 0, color: "rgba(0, 0, 0, 0)" },
-        { position: 1, color: "rgba(0, 0, 0, 0.85)" },
-      ],
+      paletteId: CARD_FADE_ID,
+      colorStops: CARD_FADE_STOPS,
     },
     position: { x: 0, y: h * 0.75 },
     size: { width: w, height: h * 0.25 },
@@ -446,6 +451,7 @@ export const kagaribiDesign: Design = {
   },
   canvasDisplayScale: 0.5,
   colorPalette: kagaribiColorPalette,
+  gradientPalette: cardFade(CARD_FADE_STOPS),
   textPalette: {
     titleText: {
       text: DesignPlaceholder.TOURNAMENT_NAME,

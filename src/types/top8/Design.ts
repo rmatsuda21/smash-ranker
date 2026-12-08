@@ -3,7 +3,10 @@ import { Group, Image, Rect, Text } from "react-konva";
 
 import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
-import { type GradientConfig } from "@/types/top8/Gradient";
+import {
+  type EditableGradient,
+  type GradientConfig,
+} from "@/types/top8/Gradient";
 import { type TeamMember } from "@/types/top8/Player";
 
 export type ImageFillMode = "contain" | "cover";
@@ -412,6 +415,9 @@ export interface Design {
     { color: string; name: string; group?: string }
   >;
   textPalette?: Record<string, { text: string; name: string }>;
+  /** Gradients the user can edit in the Design tab. A gradient fill draws
+   *  one of them by naming its key as `paletteId`. */
+  gradientPalette?: Record<string, EditableGradient>;
   bgAssetId?: string;
   bgImageDarkness?: number;
   /** The user's size for every player's character render, as a multiple of

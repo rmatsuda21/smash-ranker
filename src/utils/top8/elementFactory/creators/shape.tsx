@@ -10,6 +10,7 @@ import type {
 import type { ElementCreator } from "@/types/top8/ElementFactory";
 import { resolveColor } from "@/utils/top8/resolveColor";
 import {
+  applyEditedStops,
   resolveLinearGradientProps,
   resolveRadialGradientProps,
 } from "@/utils/top8/resolveGradient";
@@ -38,7 +39,10 @@ export const createRectElement: ElementCreator<RectElementConfig> = ({
     opacity: element.opacity,
   };
 
-  const gradient = fill != null && typeof fill === "object" ? fill : undefined;
+  const gradient =
+    fill != null && typeof fill === "object"
+      ? applyEditedStops(fill, context.design?.gradientPalette)
+      : undefined;
 
   // A real gradient needs at least two stops.
   if (gradient && gradient.colorStops.length >= 2) {
