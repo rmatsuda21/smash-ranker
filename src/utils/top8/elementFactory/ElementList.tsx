@@ -17,6 +17,7 @@ import { evaluateElementCondition } from "@/utils/top8/evaluateElementCondition"
 import { SelectableElement } from "@/components/top8/Canvas/SelectableElement";
 import { FilteredElement } from "@/components/top8/Canvas/FilteredElement";
 import { perfMeasure } from "@/utils/top8/renderPerf";
+import { getClipOffset } from "@/utils/top8/characterOverflow";
 import { elementCreators } from "./creators";
 import { getElementKey } from "./elementKey";
 
@@ -44,6 +45,7 @@ const isContainer = (element: ElementConfig) =>
 const getClip = (
   element: ElementConfig,
   containerSize: { width: number; height: number },
+  containCharacters: boolean | undefined,
 ) => {
   const points = element.clipPoints;
   if (points && points.length >= 3) {
@@ -67,7 +69,7 @@ const getClip = (
   const height = toSelf
     ? (element.size?.height ?? containerSize.height)
     : containerSize.height;
-  const inset = element.clipOffset;
+  const inset = getClipOffset(element, containCharacters);
   const x = -(inset?.left ?? 0);
   const y = -(inset?.top ?? 0);
   const w = width + (inset?.left ?? 0) + (inset?.right ?? 0);
@@ -128,6 +130,7 @@ const renderElement = (
   const clip = getClip(
     element,
     context.containerSize ?? DEFAULT_CONTAINER_SIZE,
+    context.design?.containCharacters,
   );
   const filters = element.filterEffects?.length
     ? element.filterEffects

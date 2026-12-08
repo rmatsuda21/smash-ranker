@@ -314,7 +314,7 @@ msgstr "戻る"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
-#: src/pages/oauthCallback.tsx:100
+#: src/pages/oauthCallback.tsx:101
 msgid "Back to home"
 msgstr "ホームに戻る"
 
@@ -326,7 +326,7 @@ msgstr "プレーンテキストに戻る"
 msgid "Background"
 msgstr "背景"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:59
+#: src/components/top8/DesignEditor/DesignEditor.tsx:118
 msgid "Background Image"
 msgstr "背景画像"
 
@@ -473,7 +473,7 @@ msgstr "優勝: {champion}"
 msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
 msgstr "色、フォント、背景を大会に合わせて変えられます。大会情報と文言は「大会情報」「テキスト」タブで編集できます。"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:40
+#: src/components/top8/DesignEditor/DesignEditor.tsx:59
 msgid "Character Art"
 msgstr "キャラクターアート"
 
@@ -488,6 +488,10 @@ msgstr "キャラ枠"
 #: src/consts/top8/colorLabels.ts:26
 msgid "Character Shadow"
 msgstr "キャラの影"
+
+#: src/components/top8/DesignEditor/DesignEditor.tsx:75
+msgid "Character size"
+msgstr "キャラクターのサイズ"
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:147
 #~ msgid "Characters"
@@ -576,11 +580,11 @@ msgstr "カラー2"
 msgid "Color 3"
 msgstr "カラー3"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:97
+#: src/components/top8/DesignEditor/DesignEditor.tsx:156
 msgid "Color Palette"
 msgstr "カラーパレット"
 
-#: src/consts/top8/templateCatalog.ts:189
+#: src/consts/top8/templateCatalog.ts:202
 msgid "Colour Bars"
 msgstr "カラーバー"
 
@@ -588,7 +592,7 @@ msgstr "カラーバー"
 msgid "Colours"
 msgstr "カラー"
 
-#: src/consts/top8/templateCatalog.ts:227
+#: src/consts/top8/templateCatalog.ts:167
 msgid "Comic Book"
 msgstr "コミック"
 
@@ -681,7 +685,7 @@ msgstr "イベントを取得できませんでした"
 msgid "Couldn't load this page"
 msgstr "このページを読み込めませんでした"
 
-#: src/pages/oauthCallback.tsx:80
+#: src/pages/oauthCallback.tsx:81
 msgid "Couldn't log you in"
 msgstr "ログインできませんでした"
 
@@ -800,7 +804,7 @@ msgstr "カスタム"
 msgid "Custom Flag"
 msgstr "カスタム国旗"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:54
+#: src/components/top8/DesignEditor/DesignEditor.tsx:113
 msgid "Custom Fonts"
 msgstr "カスタムフォント"
 
@@ -825,8 +829,8 @@ msgstr "カスタム画像"
 #~ msgstr "自作順位表テンプレート"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:19
-#: src/consts/top8/templateCatalog.ts:103
-#: src/consts/top8/templateCatalog.ts:125
+#: src/consts/top8/templateCatalog.ts:128
+#: src/consts/top8/templateCatalog.ts:184
 msgid "Dark"
 msgstr "ダーク"
 
@@ -1126,12 +1130,12 @@ msgstr "エクスポート"
 msgid "Failed to fetch Challonge tournament"
 msgstr "Challongeの大会を取得できませんでした"
 
-#: src/hooks/top8/useFetchHivee.ts:213
+#: src/hooks/top8/useFetchHivee.ts:216
 msgid "Failed to fetch Hivee tournament"
 msgstr "Hiveeの大会を取得できませんでした"
 
-#: src/hooks/results/useFetchPlayerResults.ts:298
-#: src/hooks/results/useFetchPlayerResults.ts:445
+#: src/hooks/results/useFetchPlayerResults.ts:304
+#: src/hooks/results/useFetchPlayerResults.ts:473
 msgid "Failed to fetch player results"
 msgstr "選手のリザルトを取得できませんでした"
 
@@ -1151,14 +1155,14 @@ msgstr "Tonamelの大会を取得できませんでした"
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchResult.ts:832
-#: src/hooks/top8/useFetchResult.ts:925
-#: src/hooks/top8/useFetchResult.ts:927
+#: src/hooks/top8/useFetchResult.ts:839
+#: src/hooks/top8/useFetchResult.ts:932
+#: src/hooks/top8/useFetchResult.ts:934
 msgid "Failed to fetch tournament data"
 msgstr "大会データを取得できませんでした"
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:221
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:355
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:369
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:183
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:226
 msgid "Failed to generate image"
@@ -1239,7 +1243,7 @@ msgid "Flip"
 msgstr "反転"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:141
-#: src/components/top8/DesignEditor/DesignEditor.tsx:52
+#: src/components/top8/DesignEditor/DesignEditor.tsx:111
 msgid "Font"
 msgstr "フォント"
 
@@ -1371,7 +1375,7 @@ msgstr "トナメを盛り上げ中..."
 msgid "Icon"
 msgstr "アイコン"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:79
+#: src/components/top8/DesignEditor/DesignEditor.tsx:138
 msgid "Image darkness"
 msgstr "背景画像の暗さ"
 
@@ -1410,13 +1414,17 @@ msgstr "参加"
 msgid "Join the official server for help, feedback, and updates!"
 msgstr "公式サーバーで情報発信を行なってます！"
 
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:37
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:39
 msgid "Jump straight to graphics for your own tournaments"
 msgstr "自分が出た大会の画像をすぐに作れます"
 
 #: src/consts/top8/templateCatalog.ts:49
 msgid "Kagaribi"
 msgstr "篝火"
+
+#: src/components/top8/DesignEditor/DesignEditor.tsx:106
+msgid "Keep characters inside their cards"
+msgstr "キャラクターをカード内に収める"
 
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:143
 msgid "Keeps the current layout, colors and font so you can load them again from My Templates."
@@ -1467,8 +1475,8 @@ msgid "Lettering"
 msgstr "文字"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:20
-#: src/consts/top8/templateCatalog.ts:111
-#: src/consts/top8/templateCatalog.ts:133
+#: src/consts/top8/templateCatalog.ts:136
+#: src/consts/top8/templateCatalog.ts:192
 msgid "Light"
 msgstr "ライト"
 
@@ -1575,7 +1583,7 @@ msgstr "この大会を見るにはログインが必要です"
 msgid "Log in to use this tool"
 msgstr "このツールを使うにはログインが必要です"
 
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:34
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:36
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
 
@@ -1588,7 +1596,7 @@ msgstr "start.ggでログインすると、これまで出た大会が一覧で�
 msgid "Log out"
 msgstr "ログアウト"
 
-#: src/pages/oauthCallback.tsx:107
+#: src/pages/oauthCallback.tsx:108
 msgid "Logging you in with start.gg..."
 msgstr "start.ggでログイン中..."
 
@@ -1685,7 +1693,7 @@ msgstr "DXの立ち絵・アイコン（Efisio、Cjag、Cahalan、Radzo73）"
 #~ msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73, via TournamentStreamHelper"
 #~ msgstr "DXのレンダー・アイコン（Efisio、Cjag、Cahalan、Radzo73）、TournamentStreamHelper経由"
 
-#: src/consts/top8/templateCatalog.ts:121
+#: src/consts/top8/templateCatalog.ts:180
 msgid "Minimal"
 msgstr "ミニマル"
 
@@ -1693,7 +1701,7 @@ msgstr "ミニマル"
 msgid "Minimalist"
 msgstr "ミニマル"
 
-#: src/consts/top8/templateCatalog.ts:155
+#: src/consts/top8/templateCatalog.ts:90
 msgid "Mint"
 msgstr "ミント"
 
@@ -1705,7 +1713,7 @@ msgstr "画像が見つかりません"
 msgid "Mode"
 msgstr "モード"
 
-#: src/consts/top8/templateCatalog.ts:217
+#: src/consts/top8/templateCatalog.ts:230
 msgid "Mono"
 msgstr "モノクロ"
 
@@ -1770,7 +1778,7 @@ msgstr "無敗の相手"
 msgid "Next"
 msgstr "次へ"
 
-#: src/consts/top8/templateCatalog.ts:179
+#: src/consts/top8/templateCatalog.ts:114
 #: src/utils/thumbnail/templates.ts:326
 msgid "Night"
 msgstr "ナイト"
@@ -1940,9 +1948,9 @@ msgstr "主催者"
 
 #: src/consts/top8/templateCatalog.ts:53
 #: src/consts/top8/templateCatalog.ts:82
-#: src/consts/top8/templateCatalog.ts:147
-#: src/consts/top8/templateCatalog.ts:193
-#: src/consts/top8/templateCatalog.ts:231
+#: src/consts/top8/templateCatalog.ts:150
+#: src/consts/top8/templateCatalog.ts:171
+#: src/consts/top8/templateCatalog.ts:206
 #: src/consts/top8/templateCatalog.ts:244
 #: src/consts/top8/templateCatalog.ts:257
 #: src/consts/top8/templateCatalog.ts:270
@@ -2017,7 +2025,7 @@ msgstr "大会URLを貼って順位を予想、そのままシェアしよう。
 msgid "Paste URL"
 msgstr "大会URL"
 
-#: src/consts/top8/templateCatalog.ts:209
+#: src/consts/top8/templateCatalog.ts:222
 msgid "Pastel"
 msgstr "パステル"
 
@@ -2059,7 +2067,7 @@ msgid "Pick an event"
 msgstr "イベントを選ぶ"
 
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:24
-#: src/consts/top8/templateCatalog.ts:171
+#: src/consts/top8/templateCatalog.ts:106
 msgid "Pink"
 msgstr "ピンク"
 
@@ -2143,8 +2151,8 @@ msgstr "選手所属"
 msgid "Player recap"
 msgstr "選手の戦績"
 
-#: src/hooks/results/useFetchPlayerResults.ts:273
-#: src/hooks/results/useFetchPlayerResults.ts:354
+#: src/hooks/results/useFetchPlayerResults.ts:279
+#: src/hooks/results/useFetchPlayerResults.ts:382
 msgid "Player results not available."
 msgstr "選手のリザルトを取得できません。"
 
@@ -2380,6 +2388,10 @@ msgstr "アプリデータをリセット"
 msgid "Reset application state"
 msgstr "アプリ初期化"
 
+#: src/components/top8/DesignEditor/DesignEditor.tsx:93
+msgid "Reset size"
+msgstr "サイズをリセット"
+
 #: src/components/ErrorBoundary.tsx:140
 msgid "Resetting…"
 msgstr "リセット中…"
@@ -2552,7 +2564,7 @@ msgstr "{0}を選択"
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr "項目を選ぶと、大会名や開催日などを自動で入れられます。"
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:343
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:357
 msgid "Select a player first."
 msgstr "まずは選手を選んでください。"
 
@@ -2645,7 +2657,7 @@ msgstr "プレビューを縮小"
 #~ msgid "Shrinking the tag that's way too long..."
 #~ msgstr "長すぎるタグを縮めています..."
 
-#: src/consts/top8/templateCatalog.ts:201
+#: src/consts/top8/templateCatalog.ts:214
 msgid "Signal"
 msgstr "シグナル"
 
@@ -2665,7 +2677,7 @@ msgstr "容量"
 msgid "Skip tour"
 msgstr "スキップ"
 
-#: src/consts/top8/templateCatalog.ts:163
+#: src/consts/top8/templateCatalog.ts:98
 msgid "Sky"
 msgstr "スカイ"
 
@@ -2724,11 +2736,11 @@ msgstr "スポンサー"
 msgid "Spot Colour"
 msgstr "特色"
 
-#: src/consts/top8/templateCatalog.ts:90
+#: src/consts/top8/templateCatalog.ts:158
 msgid "Square"
 msgstr "スクエア"
 
-#: src/consts/top8/templateCatalog.ts:89
+#: src/consts/top8/templateCatalog.ts:157
 msgid "Square Variant"
 msgstr "正方形版"
 
@@ -2737,7 +2749,7 @@ msgid "Standard"
 msgstr "標準"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:48
-#: src/consts/top8/templateCatalog.ts:99
+#: src/consts/top8/templateCatalog.ts:124
 msgid "Standings"
 msgstr "順位表"
 
@@ -2775,11 +2787,11 @@ msgstr "start.gg ID"
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr "start.ggで現在問題が発生しています。しばらくしてからもう一度お試しください。"
 
-#: src/hooks/top8/useFetchResult.ts:880
+#: src/hooks/top8/useFetchResult.ts:887
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直すか、start.ggでログインしてください。"
 
-#: src/hooks/top8/useFetchResult.ts:881
+#: src/hooks/top8/useFetchResult.ts:888
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直してください。"
 
@@ -2884,7 +2896,7 @@ msgid "Tap the card, then tilt your phone"
 msgstr "カードをタップして、スマホを傾けてみよう"
 
 #: src/consts/top8/colorLabels.ts:66
-#: src/consts/top8/templateCatalog.ts:143
+#: src/consts/top8/templateCatalog.ts:78
 msgid "Tape"
 msgstr "テープ"
 
@@ -2998,7 +3010,7 @@ msgstr "リザルトをテンプレに"
 #~ msgid "The start.gg login didn't go through. Nothing was changed — you can try again from the home page."
 #~ msgstr "start.ggでのログインが完了しませんでした。何も変更されていません。ホームからもう一度お試しください。"
 
-#: src/pages/oauthCallback.tsx:83
+#: src/pages/oauthCallback.tsx:84
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr "start.ggのログインがうまくいきませんでした。何も変わっていません。"
 
@@ -3034,7 +3046,7 @@ msgstr "読み込めませんでした。"
 #~ msgstr "取得できませんでした。ページを再読み込みしてください。"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:243
-#: src/hooks/top8/useFetchHivee.ts:140
+#: src/hooks/top8/useFetchHivee.ts:143
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
 msgid "This event has no bracket to load."
@@ -3218,7 +3230,7 @@ msgstr "右上ラベル"
 msgid "Top Right Text"
 msgstr "右上テキスト"
 
-#: src/consts/top8/templateCatalog.ts:78
+#: src/consts/top8/templateCatalog.ts:146
 msgid "Top8er"
 msgstr "Top8er"
 
@@ -3280,7 +3292,7 @@ msgstr "大会名"
 #: src/hooks/predict/useFetchPredictionEntrants.ts:118
 #: src/hooks/results/useFetchResultsEntrantPool.ts:74
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:62
-#: src/hooks/top8/useFetchResult.ts:792
+#: src/hooks/top8/useFetchResult.ts:799
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -3299,7 +3311,7 @@ msgstr "大会振り返り"
 #~ msgid "Tournament results are start.gg-only for now. Paste a start.gg event URL to continue."
 #~ msgstr "リザルトは今のところstart.ggのみ対応です。start.ggのイベントURLを貼ってください。"
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:370
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:384
 msgid "Tournament results graphic"
 msgstr "大会リザルト画像"
 
@@ -3341,7 +3353,7 @@ msgstr "優勝者スポットライト"
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
 #: src/components/user/UserPage/UserPage.tsx:316
 #: src/components/user/UserPage/UserPage.tsx:396
-#: src/pages/oauthCallback.tsx:96
+#: src/pages/oauthCallback.tsx:97
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -3535,6 +3547,10 @@ msgstr "X ID"
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:147
 msgid "yes"
 msgstr "はい"
+
+#: src/hooks/useStartLogin.ts:21
+msgid "Your browser is blocking this site's storage, which logging in needs. Allow cookies and site data for this site, then try again."
+msgstr "ブラウザがこのサイトのデータ保存をブロックしているため、ログインできません。このサイトの Cookie とサイトデータを許可してから、もう一度お試しください。"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:273
 msgid "Your current design will be overwritten!"

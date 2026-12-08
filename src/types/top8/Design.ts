@@ -414,6 +414,12 @@ export interface Design {
   textPalette?: Record<string, { text: string; name: string }>;
   bgAssetId?: string;
   bgImageDarkness?: number;
+  /** The user's size for every player's character render, as a multiple of
+   *  the size the design draws it at (the Design tab's slider). Unset is 1. */
+  characterScale?: number;
+  /** The user's choice to cut character art at its card's edges where the
+   *  design lets it reach past them (the Design tab's checkbox). */
+  containCharacters?: boolean;
   background: LayerDesign;
   tournament: LayerDesign;
   basePlayer: PlayerDesign;

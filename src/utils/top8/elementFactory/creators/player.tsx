@@ -54,8 +54,11 @@ export const createCharacterImageElement: ElementCreator<
 
   let imageSrc = getCanvasCharacterSrc(character, isStock ? "stock" : "main");
   let cropOffset = uncropped ? { x: 0, y: 0 } : characterCrop.offset;
+  // The user's size applies to renders; a head icon keeps the design's.
   let cropScale =
-    (uncropped ? 1 : characterCrop.scale) * (element.cropScaleMultiplier ?? 1);
+    (uncropped ? 1 : characterCrop.scale) *
+    (element.cropScaleMultiplier ?? 1) *
+    (isStock ? 1 : (design?.characterScale ?? 1));
 
   // A whole figure that fills its file (Jigglypuff, Kirby, King Dedede) is
   // drawn a little smaller, so a round body is not far bigger than a
@@ -493,7 +496,10 @@ function renderTemplateForCharacter(
         character.alt,
         character.style,
       );
-      const cropScale = characterCrop.scale * (charEl.cropScaleMultiplier ?? 1);
+      const cropScale =
+        characterCrop.scale *
+        (charEl.cropScaleMultiplier ?? 1) *
+        (context.design?.characterScale ?? 1);
 
       return (
         <CustomImage

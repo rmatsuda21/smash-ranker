@@ -14,6 +14,7 @@ import { loadFamily } from "@/utils/fonts/fontLoader";
 import { collectDesignFontWeights } from "@/utils/fonts/designWeights";
 import { resizePlayerSlots } from "@/utils/top8/playerCount";
 import { safeLocalStorage } from "@/utils/safeStorage";
+import { clampCharacterScale } from "@/consts/top8/characterScale";
 
 const DEFAULT_FONT = "Dela Gothic One";
 
@@ -45,6 +46,10 @@ export type CanvasAction =
   | { type: "CLEAR_BACKGROUND_IMG" }
   | { type: "SET_BACKGROUND_IMG"; payload: string }
   | { type: "SET_BACKGROUND_IMAGE_DARKNESS"; payload: number }
+  /** Every player's render size, as a multiple of the design's own. */
+  | { type: "SET_CHARACTER_SCALE"; payload: number }
+  /** Cut character art at its card's edges. */
+  | { type: "SET_CONTAIN_CHARACTERS"; payload: boolean }
   | {
       type: "UPDATE_COLOR_PALETTE";
       payload: { id: string; value: { color: string; name: string } };
@@ -61,10 +66,18 @@ const HISTORY_ACTION_TYPES: Set<string> = new Set([
   "SET_BACKGROUND_IMG",
   "CLEAR_BACKGROUND_IMG",
   "SET_BACKGROUND_IMAGE_DARKNESS",
+  "SET_CHARACTER_SCALE",
+  "SET_CONTAIN_CHARACTERS",
   "UPDATE_COLOR_PALETTE",
   "SET_FONT",
   "SET_PLAYER_COUNT",
 ]);
+
+// Dragged values: changes within this long of each other are one undo step.
+const MERGED_HISTORY_ACTION_TYPES: Set<string> = new Set([
+  "SET_CHARACTER_SCALE",
+]);
+const HISTORY_MERGE_MS = 1000;
 
 const HISTORY_CLEARING_ACTIONS: Set<string> = new Set(["SET_DESIGN"]);
 
@@ -82,6 +95,10 @@ function captureUndoData(state: CanvasState, action: CanvasAction): unknown {
       return state.design.bgAssetId;
     case "SET_BACKGROUND_IMAGE_DARKNESS":
       return state.design.bgImageDarkness;
+    case "SET_CHARACTER_SCALE":
+      return state.design.characterScale ?? 1;
+    case "SET_CONTAIN_CHARACTERS":
+      return !!state.design.containCharacters;
     case "UPDATE_COLOR_PALETTE":
       return {
         id: action.payload.id,
@@ -102,6 +119,8 @@ function captureRedoData(state: CanvasState, action: CanvasAction): unknown {
       return undefined;
     case "SET_BACKGROUND_IMG":
     case "SET_BACKGROUND_IMAGE_DARKNESS":
+    case "SET_CHARACTER_SCALE":
+    case "SET_CONTAIN_CHARACTERS":
       return action.payload;
     case "UPDATE_COLOR_PALETTE":
       return {
@@ -207,6 +226,17 @@ const canvasReducer = (
           bgImageDarkness: Math.max(0, Math.min(1, action.payload)),
         },
       };
+    case "SET_CHARACTER_SCALE":
+      return {
+        design: {
+          ...state.design,
+          characterScale: clampCharacterScale(action.payload),
+        },
+      };
+    case "SET_CONTAIN_CHARACTERS":
+      return {
+        design: { ...state.design, containCharacters: action.payload },
+      };
     case "UPDATE_COLOR_PALETTE":
       return {
         design: {
@@ -277,6 +307,19 @@ function applyHistoryEntry(
         },
       };
 
+    case "SET_CHARACTER_SCALE":
+      return {
+        design: {
+          ...state.design,
+          characterScale: clampCharacterScale(data as number),
+        },
+      };
+
+    case "SET_CONTAIN_CHARACTERS":
+      return {
+        design: { ...state.design, containCharacters: data as boolean },
+      };
+
     case "UPDATE_COLOR_PALETTE": {
       const colorData = data as {
         id: string;
@@ -329,12 +372,29 @@ export const useCanvasStore = create<CanvasStore>()(
           } else if (!skipHistory && HISTORY_ACTION_TYPES.has(action.type)) {
             const undoData = captureUndoData(state, action);
             const redoData = captureRedoData(state, action);
+            const { past } = useHistoryStore.getState();
+            const last = past[past.length - 1];
 
-            useHistoryStore.getState().pushAction({
-              type: action.type as HistoryActionType,
-              undoData,
-              redoData,
-            });
+            if (
+              MERGED_HISTORY_ACTION_TYPES.has(action.type) &&
+              last?.type === action.type &&
+              Date.now() - last.timestamp < HISTORY_MERGE_MS
+            ) {
+              // Still the same drag: keep where it started, move its end.
+              useHistoryStore.setState({
+                past: [
+                  ...past.slice(0, -1),
+                  { ...last, redoData, timestamp: Date.now() },
+                ],
+                future: [],
+              });
+            } else {
+              useHistoryStore.getState().pushAction({
+                type: action.type as HistoryActionType,
+                undoData,
+                redoData,
+              });
+            }
           }
 
           set((state) => canvasReducer(state, action), false, action);

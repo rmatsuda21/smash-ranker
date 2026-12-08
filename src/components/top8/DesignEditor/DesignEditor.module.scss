@@ -1,6 +1,6 @@
 // The shared Slider colours its label with the accent; match the quiet
 // field labels used across the editor tabs instead.
-div.darkness label {
+div.slider label {
   width: 100%;
   font-weight: 500;
   color: var(--fg-3);
@@ -21,6 +21,7 @@ div.darkness label {
 }
 
 // As wide as its options, not the card.
-.renderStyle {
+.renderStyle,
+.reset {
   align-self: flex-start;
 }

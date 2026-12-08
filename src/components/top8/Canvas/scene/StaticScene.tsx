@@ -53,11 +53,26 @@ export const StaticScene = ({
   const canvasSize = useShallowStable(design.canvasSize);
   const colorPalette = useShallowStable(design.colorPalette);
   const textPalette = useShallowStable(design.textPalette);
-  const { bgAssetId, bgImageDarkness } = design;
+  const { bgAssetId, bgImageDarkness, characterScale, containCharacters } =
+    design;
 
   const sceneDesign = useMemo<SceneDesign>(
-    () => ({ colorPalette, textPalette, bgAssetId, bgImageDarkness }),
-    [colorPalette, textPalette, bgAssetId, bgImageDarkness],
+    () => ({
+      colorPalette,
+      textPalette,
+      bgAssetId,
+      bgImageDarkness,
+      characterScale,
+      containCharacters,
+    }),
+    [
+      colorPalette,
+      textPalette,
+      bgAssetId,
+      bgImageDarkness,
+      characterScale,
+      containCharacters,
+    ],
   );
 
   const metricsVersion = useTextMetricsVersion();

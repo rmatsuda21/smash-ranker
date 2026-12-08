@@ -26,9 +26,29 @@ export const useSceneDesign = (): SceneDesign => {
     (state) => state.design.bgImageDarkness,
   );
 
+  const characterScale = useCanvasStore((state) => state.design.characterScale);
+
+  const containCharacters = useCanvasStore(
+    (state) => state.design.containCharacters,
+  );
+
   return useMemo(
-    () => ({ colorPalette, textPalette, bgAssetId, bgImageDarkness }),
-    [colorPalette, textPalette, bgAssetId, bgImageDarkness],
+    () => ({
+      colorPalette,
+      textPalette,
+      bgAssetId,
+      bgImageDarkness,
+      characterScale,
+      containCharacters,
+    }),
+    [
+      colorPalette,
+      textPalette,
+      bgAssetId,
+      bgImageDarkness,
+      characterScale,
+      containCharacters,
+    ],
   );
 };
 

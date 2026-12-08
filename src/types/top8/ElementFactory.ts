@@ -9,7 +9,12 @@ export interface ElementFactoryContext {
   tournament?: TournamentInfo;
   design?: Pick<
     Design,
-    "colorPalette" | "textPalette" | "bgAssetId" | "bgImageDarkness"
+    | "colorPalette"
+    | "textPalette"
+    | "bgAssetId"
+    | "bgImageDarkness"
+    | "characterScale"
+    | "containCharacters"
   >;
   containerSize?: { width: number; height: number };
   onElementSelect?: () => void;

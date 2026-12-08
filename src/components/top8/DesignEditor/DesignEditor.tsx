@@ -10,6 +10,14 @@ import { RenderStyleSwitch } from "@/components/shared/RenderStyleSwitch/RenderS
 import { ColorPaletteEditor } from "@/components/top8/DesignEditor/ColorPaletteEditor/ColorPaletteEditor";
 import { AssetSelector } from "@/components/top8/AssetSelector/AssetSelector";
 import { Slider } from "@/components/shared/Slider/Slider";
+import { Button } from "@/components/shared/Button/Button";
+import { Checkbox } from "@/components/shared/Checkbox/Checkbox";
+import { hasCharacterOverflow } from "@/utils/top8/characterOverflow";
+import {
+  CHARACTER_SCALE_MAX,
+  CHARACTER_SCALE_MIN,
+  CHARACTER_SCALE_STEP,
+} from "@/consts/top8/characterScale";
 import {
   EditorCard,
   EditorPanel,
@@ -31,13 +39,26 @@ export const DesignEditor = ({ className }: Props) => {
   const game = useTournamentStore((state) => state.game);
   const renderStyle = usePlayerStore((state) => state.renderStyle);
   const playerDispatch = usePlayerStore((state) => state.dispatch);
+  const characterScale = useCanvasStore(
+    (state) => state.design.characterScale ?? 1,
+  );
+  const containCharacters = useCanvasStore(
+    (state) => !!state.design.containCharacters,
+  );
+  // Only a design whose art reaches past its cards has anything to contain.
+  const canContain = useCanvasStore((state) =>
+    hasCharacterOverflow(state.design),
+  );
   const darknessPercent = Math.round(bgImageDarkness * 100);
+  const characterPercent = Math.round(characterScale * 100);
+  const setCharacterScale = (scale: number) =>
+    canvasDispatch({ type: "SET_CHARACTER_SCALE", payload: scale });
 
   return (
     <EditorPanel className={className}>
-      {/* One style for every player; only for a game with more than one. */}
-      {GAMES[game].renderStyles.length > 1 && (
-        <EditorCard title={<Trans>Character Art</Trans>}>
+      <EditorCard title={<Trans>Character Art</Trans>}>
+        {/* One style for every player; only for a game with more than one. */}
+        {GAMES[game].renderStyles.length > 1 && (
           <RenderStyleSwitch
             className={styles.renderStyle}
             game={game}
@@ -46,8 +67,46 @@ export const DesignEditor = ({ className }: Props) => {
               playerDispatch({ type: "SET_RENDER_STYLE", payload: value })
             }
           />
-        </EditorCard>
-      )}
+        )}
+        <div className={styles.slider}>
+          <Slider
+            label={
+              <span className={styles.sliderLabel}>
+                <Trans>Character size</Trans>
+                <span className={styles.sliderValue}>{characterPercent}%</span>
+              </span>
+            }
+            min={CHARACTER_SCALE_MIN * 100}
+            max={CHARACTER_SCALE_MAX * 100}
+            step={CHARACTER_SCALE_STEP * 100}
+            value={characterPercent}
+            onValueChange={(value) => setCharacterScale(value / 100)}
+          />
+        </div>
+        {characterPercent !== 100 && (
+          <Button
+            className={styles.reset}
+            variant="subtle"
+            size="sm"
+            onClick={() => setCharacterScale(1)}
+          >
+            <Trans>Reset size</Trans>
+          </Button>
+        )}
+        {canContain && (
+          <Checkbox
+            size="sm"
+            checked={containCharacters}
+            onChange={(checked) =>
+              canvasDispatch({
+                type: "SET_CONTAIN_CHARACTERS",
+                payload: checked,
+              })
+            }
+            label={<Trans>Keep characters inside their cards</Trans>}
+          />
+        )}
+      </EditorCard>
 
       <EditorCard title={<Trans>Font</Trans>}>
         <FontSelect />
@@ -72,7 +131,7 @@ export const DesignEditor = ({ className }: Props) => {
           }}
         />
         {bgAssetId && (
-          <div className={styles.darkness}>
+          <div className={styles.slider}>
             <Slider
               label={
                 <span className={styles.sliderLabel}>

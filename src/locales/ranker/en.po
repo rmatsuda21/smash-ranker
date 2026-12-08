@@ -314,7 +314,7 @@ msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
-#: src/pages/oauthCallback.tsx:100
+#: src/pages/oauthCallback.tsx:101
 msgid "Back to home"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:59
+#: src/components/top8/DesignEditor/DesignEditor.tsx:118
 msgid "Background Image"
 msgstr ""
 
@@ -473,7 +473,7 @@ msgstr ""
 msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
 msgstr ""
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:40
+#: src/components/top8/DesignEditor/DesignEditor.tsx:59
 msgid "Character Art"
 msgstr ""
 
@@ -487,6 +487,10 @@ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:26
 msgid "Character Shadow"
+msgstr ""
+
+#: src/components/top8/DesignEditor/DesignEditor.tsx:75
+msgid "Character size"
 msgstr ""
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:147
@@ -576,11 +580,11 @@ msgstr ""
 msgid "Color 3"
 msgstr ""
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:97
+#: src/components/top8/DesignEditor/DesignEditor.tsx:156
 msgid "Color Palette"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:189
+#: src/consts/top8/templateCatalog.ts:202
 msgid "Colour Bars"
 msgstr ""
 
@@ -588,7 +592,7 @@ msgstr ""
 msgid "Colours"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:227
+#: src/consts/top8/templateCatalog.ts:167
 msgid "Comic Book"
 msgstr ""
 
@@ -681,7 +685,7 @@ msgstr ""
 msgid "Couldn't load this page"
 msgstr ""
 
-#: src/pages/oauthCallback.tsx:80
+#: src/pages/oauthCallback.tsx:81
 msgid "Couldn't log you in"
 msgstr ""
 
@@ -800,7 +804,7 @@ msgstr "Custom"
 msgid "Custom Flag"
 msgstr ""
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:54
+#: src/components/top8/DesignEditor/DesignEditor.tsx:113
 msgid "Custom Fonts"
 msgstr ""
 
@@ -825,8 +829,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:19
-#: src/consts/top8/templateCatalog.ts:103
-#: src/consts/top8/templateCatalog.ts:125
+#: src/consts/top8/templateCatalog.ts:128
+#: src/consts/top8/templateCatalog.ts:184
 msgid "Dark"
 msgstr ""
 
@@ -1126,12 +1130,12 @@ msgstr ""
 msgid "Failed to fetch Challonge tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchHivee.ts:213
+#: src/hooks/top8/useFetchHivee.ts:216
 msgid "Failed to fetch Hivee tournament"
 msgstr ""
 
-#: src/hooks/results/useFetchPlayerResults.ts:298
-#: src/hooks/results/useFetchPlayerResults.ts:445
+#: src/hooks/results/useFetchPlayerResults.ts:304
+#: src/hooks/results/useFetchPlayerResults.ts:473
 msgid "Failed to fetch player results"
 msgstr ""
 
@@ -1151,14 +1155,14 @@ msgstr ""
 msgid "Failed to fetch tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:832
-#: src/hooks/top8/useFetchResult.ts:925
-#: src/hooks/top8/useFetchResult.ts:927
+#: src/hooks/top8/useFetchResult.ts:839
+#: src/hooks/top8/useFetchResult.ts:932
+#: src/hooks/top8/useFetchResult.ts:934
 msgid "Failed to fetch tournament data"
 msgstr ""
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:221
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:355
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:369
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:183
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:226
 msgid "Failed to generate image"
@@ -1239,7 +1243,7 @@ msgid "Flip"
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:141
-#: src/components/top8/DesignEditor/DesignEditor.tsx:52
+#: src/components/top8/DesignEditor/DesignEditor.tsx:111
 msgid "Font"
 msgstr ""
 
@@ -1371,7 +1375,7 @@ msgstr ""
 msgid "Icon"
 msgstr ""
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:79
+#: src/components/top8/DesignEditor/DesignEditor.tsx:138
 msgid "Image darkness"
 msgstr ""
 
@@ -1410,12 +1414,16 @@ msgstr ""
 msgid "Join the official server for help, feedback, and updates!"
 msgstr ""
 
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:37
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:39
 msgid "Jump straight to graphics for your own tournaments"
 msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:49
 msgid "Kagaribi"
+msgstr ""
+
+#: src/components/top8/DesignEditor/DesignEditor.tsx:106
+msgid "Keep characters inside their cards"
 msgstr ""
 
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:143
@@ -1467,8 +1475,8 @@ msgid "Lettering"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:20
-#: src/consts/top8/templateCatalog.ts:111
-#: src/consts/top8/templateCatalog.ts:133
+#: src/consts/top8/templateCatalog.ts:136
+#: src/consts/top8/templateCatalog.ts:192
 msgid "Light"
 msgstr ""
 
@@ -1575,7 +1583,7 @@ msgstr ""
 msgid "Log in to use this tool"
 msgstr ""
 
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:34
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:36
 msgid "Log in with start.gg"
 msgstr ""
 
@@ -1588,7 +1596,7 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
-#: src/pages/oauthCallback.tsx:107
+#: src/pages/oauthCallback.tsx:108
 msgid "Logging you in with start.gg..."
 msgstr ""
 
@@ -1685,7 +1693,7 @@ msgstr ""
 #~ msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73, via TournamentStreamHelper"
 #~ msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:121
+#: src/consts/top8/templateCatalog.ts:180
 msgid "Minimal"
 msgstr ""
 
@@ -1693,7 +1701,7 @@ msgstr ""
 msgid "Minimalist"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:155
+#: src/consts/top8/templateCatalog.ts:90
 msgid "Mint"
 msgstr ""
 
@@ -1705,7 +1713,7 @@ msgstr ""
 msgid "Mode"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:217
+#: src/consts/top8/templateCatalog.ts:230
 msgid "Mono"
 msgstr ""
 
@@ -1770,7 +1778,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:179
+#: src/consts/top8/templateCatalog.ts:114
 #: src/utils/thumbnail/templates.ts:326
 msgid "Night"
 msgstr ""
@@ -1940,9 +1948,9 @@ msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:53
 #: src/consts/top8/templateCatalog.ts:82
-#: src/consts/top8/templateCatalog.ts:147
-#: src/consts/top8/templateCatalog.ts:193
-#: src/consts/top8/templateCatalog.ts:231
+#: src/consts/top8/templateCatalog.ts:150
+#: src/consts/top8/templateCatalog.ts:171
+#: src/consts/top8/templateCatalog.ts:206
 #: src/consts/top8/templateCatalog.ts:244
 #: src/consts/top8/templateCatalog.ts:257
 #: src/consts/top8/templateCatalog.ts:270
@@ -2017,7 +2025,7 @@ msgstr ""
 msgid "Paste URL"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:209
+#: src/consts/top8/templateCatalog.ts:222
 msgid "Pastel"
 msgstr ""
 
@@ -2059,7 +2067,7 @@ msgid "Pick an event"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:24
-#: src/consts/top8/templateCatalog.ts:171
+#: src/consts/top8/templateCatalog.ts:106
 msgid "Pink"
 msgstr ""
 
@@ -2143,8 +2151,8 @@ msgstr ""
 msgid "Player recap"
 msgstr ""
 
-#: src/hooks/results/useFetchPlayerResults.ts:273
-#: src/hooks/results/useFetchPlayerResults.ts:354
+#: src/hooks/results/useFetchPlayerResults.ts:279
+#: src/hooks/results/useFetchPlayerResults.ts:382
 msgid "Player results not available."
 msgstr ""
 
@@ -2380,6 +2388,10 @@ msgstr ""
 msgid "Reset application state"
 msgstr ""
 
+#: src/components/top8/DesignEditor/DesignEditor.tsx:93
+msgid "Reset size"
+msgstr ""
+
 #: src/components/ErrorBoundary.tsx:140
 msgid "Resetting…"
 msgstr ""
@@ -2552,7 +2564,7 @@ msgstr ""
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:343
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:357
 msgid "Select a player first."
 msgstr ""
 
@@ -2645,7 +2657,7 @@ msgstr ""
 #~ msgid "Shrinking the tag that's way too long..."
 #~ msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:201
+#: src/consts/top8/templateCatalog.ts:214
 msgid "Signal"
 msgstr ""
 
@@ -2665,7 +2677,7 @@ msgstr ""
 msgid "Skip tour"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:163
+#: src/consts/top8/templateCatalog.ts:98
 msgid "Sky"
 msgstr ""
 
@@ -2724,11 +2736,11 @@ msgstr ""
 msgid "Spot Colour"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:90
+#: src/consts/top8/templateCatalog.ts:158
 msgid "Square"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:89
+#: src/consts/top8/templateCatalog.ts:157
 msgid "Square Variant"
 msgstr ""
 
@@ -2737,7 +2749,7 @@ msgid "Standard"
 msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:48
-#: src/consts/top8/templateCatalog.ts:99
+#: src/consts/top8/templateCatalog.ts:124
 msgid "Standings"
 msgstr ""
 
@@ -2775,11 +2787,11 @@ msgstr ""
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:880
+#: src/hooks/top8/useFetchResult.ts:887
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:881
+#: src/hooks/top8/useFetchResult.ts:888
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr ""
 
@@ -2884,7 +2896,7 @@ msgid "Tap the card, then tilt your phone"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:66
-#: src/consts/top8/templateCatalog.ts:143
+#: src/consts/top8/templateCatalog.ts:78
 msgid "Tape"
 msgstr ""
 
@@ -2998,7 +3010,7 @@ msgstr ""
 #~ msgid "The start.gg login didn't go through. Nothing was changed — you can try again from the home page."
 #~ msgstr ""
 
-#: src/pages/oauthCallback.tsx:83
+#: src/pages/oauthCallback.tsx:84
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr ""
 
@@ -3034,7 +3046,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:243
-#: src/hooks/top8/useFetchHivee.ts:140
+#: src/hooks/top8/useFetchHivee.ts:143
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
 msgid "This event has no bracket to load."
@@ -3218,7 +3230,7 @@ msgstr ""
 msgid "Top Right Text"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:78
+#: src/consts/top8/templateCatalog.ts:146
 msgid "Top8er"
 msgstr ""
 
@@ -3280,7 +3292,7 @@ msgstr ""
 #: src/hooks/predict/useFetchPredictionEntrants.ts:118
 #: src/hooks/results/useFetchResultsEntrantPool.ts:74
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:62
-#: src/hooks/top8/useFetchResult.ts:792
+#: src/hooks/top8/useFetchResult.ts:799
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -3299,7 +3311,7 @@ msgstr ""
 #~ msgid "Tournament results are start.gg-only for now. Paste a start.gg event URL to continue."
 #~ msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:370
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:384
 msgid "Tournament results graphic"
 msgstr ""
 
@@ -3341,7 +3353,7 @@ msgstr ""
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
 #: src/components/user/UserPage/UserPage.tsx:316
 #: src/components/user/UserPage/UserPage.tsx:396
-#: src/pages/oauthCallback.tsx:96
+#: src/pages/oauthCallback.tsx:97
 msgid "Try again"
 msgstr ""
 
@@ -3534,6 +3546,10 @@ msgstr ""
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:147
 msgid "yes"
+msgstr ""
+
+#: src/hooks/useStartLogin.ts:21
+msgid "Your browser is blocking this site's storage, which logging in needs. Allow cookies and site data for this site, then try again."
 msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:273
