@@ -17,6 +17,12 @@ const IGNORED_ERRORS = [
   /^AbortError: Abort due to cancellation of share/,
   // A start.gg request dropped because its page was left (urql's teardown).
   /^AbortError: signal is aborted without reason/,
+  // The same, in Firefox's words.
+  /^AbortError: The operation was aborted/,
+  // An Android in-app browser's own bridge, gone when its page was closed.
+  /Java object is gone/,
+  // A browser extension's content script talking to a tab that has closed.
+  /Invalid call to runtime\.sendMessage\(\)/,
 ];
 
 // Scripts injected by browser extensions, and Vercel's own analytics scripts,

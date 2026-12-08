@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Image as KonvaImage } from "konva/lib/shapes/Image";
 
 import { getArtCentre, getArtFill } from "@/utils/artBounds";
-import { isIdbImageSrc } from "@/utils/assetSrc";
+import { assetRepository } from "@/db/repository";
+import { assetIdFromSrc, isIdbImageSrc } from "@/utils/assetSrc";
 import { LRUCache } from "@/utils/LRUCache";
 import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
 import type { ImageTone } from "@/types/top8/Design";
@@ -98,8 +99,41 @@ const reportLoadFailure = (imageSrc: string) => {
   logWarning("canvas image failed to load", { area: "assets", source });
 };
 
+// A stored image's address is answered by the image service worker, and some
+// browsers never run it (in-app browsers, a registration the browser turns
+// down). The image itself is still in the database: read it from there.
+const loadStoredImage = async (
+  imageSrc: string,
+): Promise<HTMLImageElement | null> => {
+  const id = assetIdFromSrc(imageSrc);
+  if (!id) return null;
+  const asset = await assetRepository.get(id).catch(() => undefined);
+  if (!asset) return null;
+
+  const objectUrl = URL.createObjectURL(asset.data);
+  return new Promise((resolve) => {
+    const image = new window.Image();
+    const settle = (result: HTMLImageElement | null) => {
+      image.onload = null;
+      image.onerror = null;
+      // The decoded image outlives its address.
+      URL.revokeObjectURL(objectUrl);
+      resolve(result);
+    };
+    image.onload = () => settle(image);
+    image.onerror = () => settle(null);
+    image.src = objectUrl;
+  });
+};
+
 const fetchSource = (imageSrc: string): Promise<HTMLImageElement> =>
   new Promise((resolve, reject) => {
+    const fail = () => {
+      // An <img> error event carries no reason: name the image instead.
+      reportLoadFailure(imageSrc);
+      reject(new Error(`Image failed to load: ${describeSource(imageSrc)}`));
+    };
+
     const attemptLoad = (attempt: number) => {
       const image = new window.Image();
       if (imageSrc.startsWith("http://") || imageSrc.startsWith("https://")) {
@@ -113,16 +147,21 @@ const fetchSource = (imageSrc: string): Promise<HTMLImageElement> =>
       image.onerror = () => {
         image.onload = null;
         image.onerror = null;
-        if (isIdbImageSrc(imageSrc) && attempt < MAX_RETRIES) {
+        if (!isIdbImageSrc(imageSrc)) {
+          fail();
+          return;
+        }
+        if (attempt < MAX_RETRIES) {
           setTimeout(
             () => attemptLoad(attempt + 1),
             RETRY_BACKOFF_MS[attempt] ?? 2000,
           );
           return;
         }
-        // An <img> error event carries no reason: name the image instead.
-        reportLoadFailure(imageSrc);
-        reject(new Error(`Image failed to load: ${describeSource(imageSrc)}`));
+        loadStoredImage(imageSrc).then((stored) => {
+          if (stored) resolve(stored);
+          else fail();
+        });
       };
       image.src = imageSrc;
     };

@@ -96,15 +96,8 @@ export const useFetchPlayerFallbackCharacter = () => {
 
     timer = setTimeout(() => {
       if (done) return;
-      logWarning("results fallback-character fetch timed out", {
-        area: "results-fetch",
-        tournament_platform: "startgg",
-        tournament_url: useResultsStore.getState().tournamentUrl,
-        videogame_id: videogameId,
-        entrant_id: entrantId,
-        player_id: playerId,
-        timeout_ms: FALLBACK_FETCH_TIMEOUT_MS,
-      });
+      // start.gg being slow, or the request waiting its turn behind others
+      // (see takeStartggSlot): the row goes without a character.
       resolve(null);
     }, FALLBACK_FETCH_TIMEOUT_MS);
 

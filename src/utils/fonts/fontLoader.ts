@@ -253,6 +253,8 @@ export const loadFamily = (
   })();
 
   inflight.set(inflightKey, promise);
-  promise.finally(() => inflight.delete(inflightKey));
+  // `finally` returns a promise of its own, which rejects with the load: the
+  // caller hears of the failure through `promise`, so this one is swallowed.
+  promise.finally(() => inflight.delete(inflightKey)).catch(() => {});
   return promise;
 };

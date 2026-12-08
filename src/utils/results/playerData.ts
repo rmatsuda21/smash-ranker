@@ -2,6 +2,7 @@
 // source for the fallback-character lookup. Falling back to start.gg's
 // recentStandings is slower (1 request per opponent) and noisier (we have to
 // aggregate set-level character selections), so we try the local data first.
+import { isNetworkFailure } from "@/utils/loadError";
 import { logWarning } from "@/utils/observability/log";
 
 const PLAYERS_DATA_URL =
@@ -45,11 +46,13 @@ const fetchOnce = async (): Promise<Map<string, LocalPlayer>> => {
   } catch (err) {
     // Best-effort lookup — failure just means callers fall through to the
     // start.gg query. Don't surface as an error to the user.
-    logWarning("better-gg players data fetch failed", {
-      area: "results-fetch",
-      url: PLAYERS_DATA_URL,
-      error: err instanceof Error ? err.message : String(err),
-    });
+    if (!isNetworkFailure(err)) {
+      logWarning("better-gg players data fetch failed", {
+        area: "results-fetch",
+        url: PLAYERS_DATA_URL,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
     cache = new Map();
     return cache;
   }

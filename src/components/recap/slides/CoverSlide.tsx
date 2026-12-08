@@ -317,6 +317,11 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     } catch (err) {
       // Closing the share sheet is not an error.
       if (err instanceof DOMException && err.name === "AbortError") return;
+      // A second tap while the sheet is still opening (InvalidStateError,
+      // "An earlier share has not yet completed"): the first one is on its
+      // way, so nothing else is saved.
+      if (err instanceof DOMException && err.name === "InvalidStateError")
+        return;
       // A browser that will not open the sheet here (an in-app browser, an
       // old Safari) says NotAllowedError; anything else is worth hearing of.
       if (!(err instanceof DOMException && err.name === "NotAllowedError")) {

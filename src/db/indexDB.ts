@@ -210,10 +210,8 @@ const openDatabase = async (): Promise<IDBPDatabase<Top8DB>> => {
     },
     terminated() {
       // The browser closed the connection itself (storage cleared, a
-      // backgrounded tab on iOS). The next read or write opens another.
-      logWarning("Database connection closed by the browser.", {
-        area: "storage",
-      });
+      // backgrounded tab on iOS). The next read or write opens another, so
+      // there is nothing to report.
       forget(db);
     },
   });

@@ -53,6 +53,10 @@ const RESULTS_IMAGE_ENDPOINT = "/api/results-image";
 // Vercel answers 414 for URLs past roughly 32K characters. Stay well under
 // that for GET; longer payloads are sent as POST.
 const MAX_GET_PAYLOAD_LENGTH = 20_000;
+// What api/results-image.ts accepts for one side of a set (its
+// MAX_CHARACTERS_PER_SIDE): a doubles team, or a player who went through
+// their whole pocket, can have more, and the function refuses the payload.
+const MAX_CHARACTERS_PER_SIDE = 4;
 
 export type ResultsPreviewCache = {
   key: string;
@@ -114,7 +118,9 @@ const buildPayload = (
     upsetFactor: s.upsetFactor,
     phaseId: s.phaseId,
     phaseName: s.phaseName,
-    selfCharacters: s.selfCharacters.map((c) => c.id),
+    selfCharacters: s.selfCharacters
+      .slice(0, MAX_CHARACTERS_PER_SIDE)
+      .map((c) => c.id),
     opponent: {
       name: s.opponent.name,
       prefix: s.opponent.prefix,
@@ -122,7 +128,9 @@ const buildPayload = (
       topRanking: s.opponent.topRanking,
       seed: s.opponent.seed,
       placement: s.opponent.placement,
-      characters: s.opponent.characters.map((c) => c.id),
+      characters: s.opponent.characters
+        .slice(0, MAX_CHARACTERS_PER_SIDE)
+        .map((c) => c.id),
       fallbackCharacterId: fallbackCharacters[s.opponent.id] ?? null,
     },
   })),
@@ -257,11 +265,17 @@ export const ResultsPreview = ({ cacheRef }: Props) => {
           // The payload is built by this client, so any non-2xx is a bug on
           // our side (a crashed function or a payload the server rejects),
           // not bad user input. Report it as an error, not a warning.
+          // The function says which field it refused (`{ error }`).
+          const reason = await res
+            .json()
+            .then((body: { error?: unknown }) => String(body?.error ?? ""))
+            .catch(() => "");
           logError(
             new Error(`results image request failed with ${res.status}`),
             {
               area: "results-render",
               status: res.status,
+              reason: reason.slice(0, 200) || undefined,
               request_id: requestIdOf(res),
               vercel_error: res.headers.get("x-vercel-error"),
               tournament_url: tournamentUrl,

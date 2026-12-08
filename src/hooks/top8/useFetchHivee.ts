@@ -26,6 +26,7 @@ import {
   failureKindOf,
   LoadError,
   reportLoadFailure,
+  isNetworkFailure,
 } from "@/utils/loadError";
 import { logEvent, logWarning } from "@/utils/observability/log";
 import {
@@ -64,12 +65,14 @@ const storeIcon = async (
       },
     });
   } catch (error) {
-    logWarning("hivee image fetch failed", {
-      area: "hivee-image-store",
-      tournament_platform: "hivee",
-      image_url: imageUrl,
-      error: error instanceof Error ? error.message : String(error),
-    });
+    if (!isNetworkFailure(error)) {
+      logWarning("hivee image fetch failed", {
+        area: "hivee-image-store",
+        tournament_platform: "hivee",
+        image_url: imageUrl,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
     return undefined;
   }
 };

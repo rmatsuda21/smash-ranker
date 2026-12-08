@@ -32,6 +32,7 @@ import { logError, logEvent, logWarning } from "@/utils/observability/log";
 import {
   failureDetail,
   failureKindOf,
+  isNetworkFailure,
   LoadError,
   reportLoadFailure,
 } from "@/utils/loadError";
@@ -192,7 +193,13 @@ const upgradeToHttps = (url: string): string => {
 };
 
 const fetchImage = async (image: TournamentImage): Promise<Blob> => {
-  const response = await fetch(upgradeToHttps(image.url));
+  const url = upgradeToHttps(image.url);
+  // The same file is shown elsewhere as a plain <img>, and a copy the
+  // browser cached from a request without CORS makes this one fail: ask the
+  // network again before giving up.
+  const response = await fetch(url).catch(() =>
+    fetch(url, { cache: "reload" }),
+  );
 
   if (!response.ok) {
     throw new Error(`Failed to fetch image: ${response.statusText}`);
@@ -220,7 +227,7 @@ const storeTournamentImages = async (
   results.forEach((result, index) => {
     if (result.status === "fulfilled") {
       storedImages.set(images[index].type, result.value);
-    } else {
+    } else if (!isNetworkFailure(result.reason)) {
       // The icon is a bonus: the graphic loads without it.
       logWarning("tournament image save failed", {
         area: "tournament-image-store",
@@ -462,7 +469,7 @@ const fetchEntrantCharacters = async (
         // Reported once for the whole batch by the caller: a load over the
         // limit fails every lookup at once.
         if (report) report.rateLimited = true;
-      } else {
+      } else if (kind !== "network") {
         // Per-entrant character fetches are best-effort; transient start.gg
         // flakes shouldn't inflate Sentry exception counts. Warning level
         // keeps the trail without a noisy alert.

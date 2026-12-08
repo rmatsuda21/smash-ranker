@@ -26,7 +26,13 @@ export const isLoginAvailable = (): boolean => Boolean(CLIENT_ID);
 // (start.gg's app or a sign-in provider takes over the link and hands back to
 // a new tab), and sessionStorage is per tab. It still expires after 15 minutes
 // and is used once.
+//
+// Several are kept, newest last: someone who taps Log in, wanders off from
+// start.gg's screen, and taps it again has two logins under way, and either
+// start.gg page may be the one they finish. A callback counts if its `state`
+// is any of them.
 type PendingLogin = { state: string; returnTo: string; startedAt: number };
+const MAX_PENDING = 5;
 
 export type SessionTokens = { accessToken: string; expiresIn: number };
 
@@ -60,15 +66,19 @@ export class LoginError extends Error {
   }
 }
 
-const readPending = (): PendingLogin | null => {
+const readPending = (): PendingLogin[] => {
   try {
     const raw = localStorage.getItem(PENDING_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as PendingLogin;
-    if (Date.now() - parsed.startedAt > PENDING_MAX_AGE_MS) return null;
-    return parsed;
+    if (!raw) return [];
+    // One login, not a list, is what earlier builds stored.
+    const parsed = JSON.parse(raw) as PendingLogin | PendingLogin[];
+    return (Array.isArray(parsed) ? parsed : [parsed]).filter(
+      (login) =>
+        typeof login?.state === "string" &&
+        Date.now() - login.startedAt <= PENDING_MAX_AGE_MS,
+    );
   } catch {
-    return null;
+    return [];
   }
 };
 
@@ -94,7 +104,10 @@ export const startLogin = (returnTo: string = window.location.pathname) => {
     startedAt: Date.now(),
   };
   try {
-    localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+    localStorage.setItem(
+      PENDING_KEY,
+      JSON.stringify([...readPending(), pending].slice(-MAX_PENDING)),
+    );
   } catch {
     throw new LoginError(
       "Could not start login: storage is unavailable",
@@ -135,7 +148,7 @@ export const completeLogin = async (
   search: string,
 ): Promise<{ tokens: SessionTokens; returnTo: string }> => {
   const params = new URLSearchParams(search);
-  const pending = readPending();
+  const logins = readPending();
   clearPending();
 
   if (params.get("error")) {
@@ -145,9 +158,15 @@ export const completeLogin = async (
   if (!code) {
     throw new LoginError("Missing authorization code", "stale_callback");
   }
-  if (!pending) throw new LoginError("No login in progress", "stale_callback");
+  if (logins.length === 0)
+    throw new LoginError("No login in progress", "stale_callback");
   const state = params.get("state");
-  if (state !== null && state !== pending.state) {
+  // Without a `state` to go by, the login started last.
+  const pending =
+    state === null
+      ? logins[logins.length - 1]
+      : logins.find((login) => login.state === state);
+  if (!pending) {
     throw new LoginError("Login state mismatch", "state_mismatch");
   }
 

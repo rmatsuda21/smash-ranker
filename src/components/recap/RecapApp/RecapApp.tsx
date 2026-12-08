@@ -26,11 +26,12 @@ import { RECAP_YEAR } from "@/consts/recap/recap";
 import { useRecap } from "@/hooks/recap/useRecap";
 import { useRecapCatalog } from "@/hooks/recap/useRecapCatalog";
 import { useStartggWaiting } from "@/hooks/useStartggWaiting";
+import { useStartLogin } from "@/hooks/useStartLogin";
 import { useUserGameCounts } from "@/hooks/user/useUserGameCounts";
 import { useAuthUser } from "@/store/authStore";
 import type { GameId } from "@/types/Game";
 import type { Recap, RecapPlayer } from "@/types/recap/Recap";
-import { isLoginAvailable, startLogin } from "@/utils/auth/oauth";
+import { isLoginAvailable } from "@/utils/auth/oauth";
 import { logEvent, logWarning } from "@/utils/observability/log";
 import { buildRecapFixture } from "@/utils/recap/devFixtures";
 import { fetchRecapPlayer } from "@/utils/recap/fetchRecapPlayer";
@@ -228,6 +229,7 @@ const Status = ({ children }: { children: React.ReactNode }) => (
 // story.
 export const RecapApp = () => {
   const [, navigate] = useLocation();
+  const startLogin = useStartLogin();
   const user = useAuthUser();
   const [fixture] = useState(devFixture);
   const [otherSlug] = useState(devSlug);

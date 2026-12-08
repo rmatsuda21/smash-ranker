@@ -37,6 +37,12 @@ import { startggLoadError } from "@/utils/startgg/describeError";
 // rare and silently truncating would lose data, so the hook logs a
 // warning instead of paginating; revisit the cap if it starts firing.
 const SETS_PER_PAGE = 64;
+// A set costs more the more games it has and the more its players are
+// ranked: a long run of long sets came back as 1154 objects, over start.gg's
+// 1000. Such a run is read again in pages this small, all at once.
+const SMALL_PAGE = 8;
+const isTooComplex = (message: string | undefined): boolean =>
+  /complexity/i.test(message ?? "");
 
 const PlayerTournamentResultsQueryDoc = graphql(`
   query PlayerTournamentResults(
@@ -339,14 +345,36 @@ export const useFetchPlayerResults = () => {
     let playerId: string | undefined;
 
     try {
-      const result = await client
-        .query(PlayerTournamentResultsQueryDoc, {
-          entrantId,
-          videogameId: videogameId ?? null,
-          page: 1,
-          perPage: SETS_PER_PAGE,
-        })
-        .toPromise();
+      const readPage = (page: number, perPage: number) =>
+        client
+          .query(PlayerTournamentResultsQueryDoc, {
+            entrantId,
+            videogameId: videogameId ?? null,
+            page,
+            perPage,
+          })
+          .toPromise();
+
+      let result = await readPage(1, SETS_PER_PAGE);
+      // The sets of the pages after the first, when the run is read in
+      // small pages.
+      const laterSets: SetNode[] = [];
+      if (isTooComplex(result.error?.message)) {
+        result = await readPage(1, SMALL_PAGE);
+        const pages = Math.min(
+          result.data?.entrant?.paginatedSets?.pageInfo?.totalPages ?? 1,
+          SETS_PER_PAGE / SMALL_PAGE,
+        );
+        const rest = await Promise.all(
+          Array.from({ length: Math.max(0, pages - 1) }, (_, i) =>
+            readPage(i + 2, SMALL_PAGE),
+          ),
+        );
+        for (const page of rest) {
+          if (page.error) throw startggLoadError(page.error, "");
+          laterSets.push(...(page.data?.entrant?.paginatedSets?.nodes ?? []));
+        }
+      }
 
       if (myRequest !== requestIdRef.current) return;
 
@@ -376,8 +404,8 @@ export const useFetchPlayerResults = () => {
       const record = parseSetRecord(entrant.standing?.setRecordWithoutByes);
 
       const pageInfo = entrant.paginatedSets?.pageInfo;
-      if ((pageInfo?.totalPages ?? 1) > 1) {
-        // We only request page 1. >64 sets in a bracket run is rare but
+      if ((pageInfo?.total ?? 0) > SETS_PER_PAGE) {
+        // Only the newest 64 are read. More in a bracket run is rare but
         // possible (super-long round-robins); warn so we can revisit
         // pagination if it shows up in logs.
         logWarning("results player set list truncated", {
@@ -392,7 +420,7 @@ export const useFetchPlayerResults = () => {
         });
       }
 
-      const setNodes = entrant.paginatedSets?.nodes ?? [];
+      const setNodes = [...(entrant.paginatedSets?.nodes ?? []), ...laterSets];
       const sets: PlayerSet[] = [];
       const phaseTemporalKey = new Map<string, number>();
       const selfSeed = entrant.initialSeedNum ?? 0;

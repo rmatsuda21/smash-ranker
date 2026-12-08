@@ -2,6 +2,7 @@ import { getCharactersForGame } from "@/utils/top8/characterCatalog";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 import { CharacerData } from "@/types/top8/Player";
 import { GameId } from "@/types/Game";
+import { isNetworkFailure } from "@/utils/loadError";
 import { logWarning } from "@/utils/observability/log";
 
 const CACHE_NAME = "character-stocks-v1";
@@ -25,10 +26,14 @@ const preloadBatch = async (urls: string[]): Promise<void> => {
       }
       return;
     } catch (error) {
-      logWarning("Error caching character stock images", {
-        area: "assets",
-        error: error instanceof Error ? error.message : String(error),
-      });
+      // A dropped connection fails the whole batch; the icons load again
+      // when they are shown.
+      if (!isNetworkFailure(error)) {
+        logWarning("Error caching character stock images", {
+          area: "assets",
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
     }
   }
 

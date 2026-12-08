@@ -20,7 +20,12 @@ export const useLazyCatalog = (
     load(locale)
       .catch((err: unknown) => {
         // A catalog chunk gone after a deploy: the reload brings the new one.
-        if (isChunkLoadError(err) && reloadForStaleChunk()) return;
+        // When it does not (already reloaded a moment ago, or offline), the
+        // page goes on untranslated: nothing to triage either way.
+        if (isChunkLoadError(err)) {
+          reloadForStaleChunk();
+          return;
+        }
         logWarning(`${area} catalog failed to load`, {
           area,
           error: err instanceof Error ? err.message : String(err),

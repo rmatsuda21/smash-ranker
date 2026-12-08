@@ -9,8 +9,8 @@ import {
   isLoginAvailable,
   LoginError,
   type LoginFailureReason,
-  startLogin,
 } from "@/utils/auth/oauth";
+import { useStartLogin } from "@/hooks/useStartLogin";
 import { fetchCurrentUser } from "@/utils/user/fetchCurrentUser";
 import { logEvent, logWarning } from "@/utils/observability/log";
 
@@ -35,6 +35,7 @@ const finishLogin = (search: string): Promise<string> => {
 // Where start.gg sends the user back to after they approve the login.
 const OAuthCallbackPage = () => {
   const [, navigate] = useLocation();
+  const startLogin = useStartLogin();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {

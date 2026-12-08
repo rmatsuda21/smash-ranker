@@ -23,10 +23,30 @@ export class LoadError extends Error {
   }
 }
 
-// `fetch` rejects with a TypeError when the request never got an answer.
-const isNetworkFailure = (error: unknown): boolean =>
-  error instanceof TypeError ||
-  (typeof navigator !== "undefined" && navigator.onLine === false);
+// What browsers say when a request never got an answer: the connection
+// dropped, a content blocker stepped in, or the page was left mid-request.
+const NETWORK_MESSAGE =
+  /failed to fetch|load failed|networkerror|network request failed|network connection was lost|internet connection appears to be offline|cancell?ed/i;
+
+// Whether a request failed without an answer, which says something about the
+// visitor's connection and nothing about the site. `fetch` rejects with a
+// TypeError then; urql wraps that as `networkError` with no response; and
+// code that only kept the message can pass the message itself.
+export const isNetworkFailure = (error: unknown): boolean => {
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
+    return true;
+  if (error instanceof TypeError) return true;
+  if (typeof error === "string") return NETWORK_MESSAGE.test(error);
+  if (error && typeof error === "object") {
+    const wrapped = error as {
+      networkError?: unknown;
+      response?: { status?: number };
+    };
+    if (wrapped.networkError && wrapped.response?.status === undefined)
+      return true;
+  }
+  return false;
+};
 
 export const failureKindOf = (error: unknown): FetchFailureKind => {
   if (error instanceof LoadError) return error.kind;
@@ -53,8 +73,9 @@ export const failureKindForStatus = (status: number): FetchFailureKind => {
   return "query_error";
 };
 
-// Reports a failed load to Sentry unless it was the user's input or the
-// browser is offline, and returns its kind for the analytics event. Loads
+// Reports a failed load to Sentry unless it was the user's input or a request
+// that never got an answer (their connection, a content blocker), and returns
+// its kind for the analytics event, which counts those too. Loads
 // that go through one of our proxy functions (Challonge, Tonamel) are
 // captured there and should not be reported again from the browser.
 export const reportLoadFailure = (
@@ -63,8 +84,7 @@ export const reportLoadFailure = (
   context?: Record<string, unknown>,
 ): FetchFailureKind => {
   const kind = failureKindOf(error);
-  const offline = typeof navigator !== "undefined" && !navigator.onLine;
-  if (!isUserInputFailure(kind) && !offline) {
+  if (!isUserInputFailure(kind) && kind !== "network") {
     logWarning(label, {
       ...context,
       failure_kind: kind,

@@ -17,10 +17,15 @@ import {
   shouldFetchFlags,
 } from "@/utils/flags/flagsRequest";
 import { setGameFlags } from "@/utils/games";
+import { isNetworkFailure } from "@/utils/loadError";
 import { logWarning } from "@/utils/observability/log";
 import { getPref, setPref } from "@/utils/prefs";
 
 const FLAGS_FETCH_TIMEOUT_MS = 2500;
+// An answer a little past the wait is ordinary (a cold function, a slow
+// phone) and costs nothing: the remembered flags were used meanwhile. Only
+// one this slow says something about the endpoint.
+const FLAGS_SLOW_REPORT_MS = 10_000;
 
 // Only known keys with boolean values are taken from a response or from
 // storage, so neither can put anything else into the flags.
@@ -110,9 +115,11 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
     // waiting for it.
     const reportLate = (outcome: "answered" | "failed", error?: string) => {
       if (!timedOut) return;
+      const durationMs = Math.round(performance.now() - request.startedAt);
+      if (outcome === "answered" && durationMs < FLAGS_SLOW_REPORT_MS) return;
       logWarning(`feature flags ${outcome} after the app stopped waiting`, {
         area: "flags",
-        duration_ms: Math.round(performance.now() - request.startedAt),
+        duration_ms: durationMs,
         timeout_ms: FLAGS_FETCH_TIMEOUT_MS,
         has_token: Boolean(accessToken),
         ...(error ? { error } : {}),
@@ -159,14 +166,19 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
         if (unmounted || (settled && !timedOut)) return;
         doneWithFlagsRequest(request);
         const message = error instanceof Error ? error.message : String(error);
+        // A request that never got an answer is the visitor's connection:
+        // the remembered flags stand in, and there is nothing to triage.
+        const noAnswer = isNetworkFailure(error);
         if (timedOut) {
-          reportLate("failed", message);
+          if (!noAnswer) reportLate("failed", message);
           return;
         }
-        logWarning("feature flags endpoint unreachable", {
-          area: "flags",
-          error: message,
-        });
+        if (!noAnswer) {
+          logWarning("feature flags endpoint unreachable", {
+            area: "flags",
+            error: message,
+          });
+        }
         finalize();
       });
 

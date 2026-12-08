@@ -1,7 +1,8 @@
 import { Trans } from "@lingui/react/macro";
 import { FaArrowRight, FaRightToBracket } from "react-icons/fa6";
 
-import { isLoginAvailable, startLogin } from "@/utils/auth/oauth";
+import { useStartLogin } from "@/hooks/useStartLogin";
+import { isLoginAvailable } from "@/utils/auth/oauth";
 import { logEvent } from "@/utils/observability/log";
 
 import styles from "./LoginPrompt.module.scss";
@@ -15,6 +16,7 @@ export const LoginPrompt = ({
   returnTo?: string;
   source?: "prompt" | "gate";
 }) => {
+  const startLogin = useStartLogin();
   if (!isLoginAvailable()) return null;
 
   return (
