@@ -9,6 +9,7 @@ export type HistoryActionType =
   | "SET_CONTAIN_CHARACTERS"
   | "UPDATE_COLOR_PALETTE"
   | "UPDATE_GRADIENT"
+  | "SET_TEXT_COLOR"
   | "SET_FONT"
   | "SET_PLAYER_COUNT";
 

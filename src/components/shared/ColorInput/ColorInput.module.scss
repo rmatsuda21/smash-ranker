@@ -16,6 +16,30 @@
 .picker {
   z-index: var(--z-max);
 
+  .resetBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 200px;
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    cursor: pointer;
+
+    color: var(--fg-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    background-color: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    transition: background-color var(--duration-base) var(--ease-standard);
+
+    &:hover {
+      color: var(--fg-1);
+      background-color: var(--bg-surface);
+    }
+  }
+
   .hexInput {
     display: flex;
     gap: 0;

@@ -10,6 +10,7 @@ import type {
 } from "@/types/top8/ElementFactory";
 import { SmartText } from "@/components/top8/SmartText/SmartText";
 import { resolveColor } from "@/utils/top8/resolveColor";
+import { resolveTextFill } from "@/utils/top8/textColor";
 import { resolveElementText } from "@/utils/top8/resolveElementText";
 import { composeFontStyle } from "@/utils/fonts/fontLoader";
 import { getElementKey } from "../elementKey";
@@ -38,7 +39,7 @@ const resolveTextProps = (
       element.fontWeight,
       element.fontStyle,
     ),
-    fill: resolveColor(element.fill, palette) ?? "white",
+    fill: resolveTextFill(element, design) ?? "white",
     align: element.align ?? "left",
     shadowColor: resolveColor(element.shadowColor, palette),
     shadowBlur: element.shadowBlur,

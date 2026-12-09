@@ -12,6 +12,7 @@ export interface ElementFactoryContext {
     | "colorPalette"
     | "textPalette"
     | "gradientPalette"
+    | "textColors"
     | "bgAssetId"
     | "bgImageDarkness"
     | "characterScale"

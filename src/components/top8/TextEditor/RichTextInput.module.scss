@@ -1,14 +1,24 @@
 @use "@/_theme" as *;
 
+// The field, anything beside it, then the chips on a row of their own.
 .richTextInput {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.trailing {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: var(--field-h, 36px);
 }
 
 // Drawn like the other editor fields. Holds text and placeholder pills in
 // one editable line that wraps when it runs out of room.
 .editor {
+  flex: 1;
+  min-width: 0;
   min-height: var(--field-h, 36px);
   padding: var(--space-1) var(--space-3);
   cursor: text;
@@ -123,10 +133,14 @@
 // never covers the field below.
 .chipBar {
   display: none;
+  flex-basis: 100%;
   flex-wrap: wrap;
   gap: var(--space-1);
 
-  .richTextInput:focus-within & {
+  // Open for the field itself (and while a chip has focus), not for what
+  // sits beside the field: its colour picker opens inside this element.
+  .editor:focus ~ &,
+  &:focus-within {
     display: flex;
   }
 }

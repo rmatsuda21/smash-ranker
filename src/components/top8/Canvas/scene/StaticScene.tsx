@@ -55,6 +55,7 @@ export const StaticScene = ({
   const textPalette = useShallowStable(design.textPalette);
   const {
     gradientPalette,
+    textColors,
     bgAssetId,
     bgImageDarkness,
     characterScale,
@@ -66,6 +67,7 @@ export const StaticScene = ({
       colorPalette,
       textPalette,
       gradientPalette,
+      textColors,
       bgAssetId,
       bgImageDarkness,
       characterScale,
@@ -75,6 +77,7 @@ export const StaticScene = ({
       colorPalette,
       textPalette,
       gradientPalette,
+      textColors,
       bgAssetId,
       bgImageDarkness,
       characterScale,

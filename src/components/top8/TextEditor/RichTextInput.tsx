@@ -64,6 +64,9 @@ type Props = {
   className?: string;
   placeholder?: string;
   "aria-label"?: string;
+  /** Shown beside the field, level with its first line (the text's colour).
+   *  The chips under the field keep the full width. */
+  trailing?: React.ReactNode;
 };
 
 export const RichTextInput = ({
@@ -72,6 +75,7 @@ export const RichTextInput = ({
   className,
   placeholder = "Enter text...",
   "aria-label": ariaLabel,
+  trailing,
 }: Props) => {
   const { i18n } = useLingui();
   const editorRef = useRef<HTMLDivElement>(null);
@@ -241,6 +245,7 @@ export const RichTextInput = ({
         onDragStart={(e) => e.preventDefault()}
         onDrop={(e) => e.preventDefault()}
       />
+      {trailing && <div className={styles.trailing}>{trailing}</div>}
       <div className={styles.chipBar} onMouseDown={keepFocus}>
         {chips.map(([key, label]) => (
           <button

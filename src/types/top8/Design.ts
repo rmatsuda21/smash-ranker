@@ -407,6 +407,10 @@ export interface PlayerDesign extends BaseElementConfig {
   position: { x: number; y: number };
 }
 
+/** What a text on a player's card is, read from its placeholders
+ *  (`getTextRole`). */
+export type TextRole = "name" | "prefix" | "placement";
+
 export interface Design {
   canvasSize: { width: number; height: number };
   canvasDisplayScale: number;
@@ -414,7 +418,12 @@ export interface Design {
     string,
     { color: string; name: string; group?: string }
   >;
-  textPalette?: Record<string, { text: string; name: string }>;
+  /** The texts the user can edit in the Texts tab. `color` is one the user
+   *  gave that text, in place of its element's `fill`. */
+  textPalette?: Record<string, { text: string; name: string; color?: string }>;
+  /** Colours the user gave the text on a player's card, by what the text
+   *  is, in place of each element's `fill`. */
+  textColors?: Partial<Record<TextRole, string>>;
   /** Gradients the user can edit in the Design tab. A gradient fill draws
    *  one of them by naming its key as `paletteId`. */
   gradientPalette?: Record<string, EditableGradient>;

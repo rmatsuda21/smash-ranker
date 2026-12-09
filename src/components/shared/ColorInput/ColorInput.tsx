@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HexAlphaColorPicker } from "react-colorful";
-import { FaCheck, FaEyeDropper } from "react-icons/fa6";
+import { FaCheck, FaEyeDropper, FaRotateLeft } from "react-icons/fa6";
 import debounce from "lodash/debounce";
 import cn from "classnames";
 
@@ -22,6 +22,11 @@ type Props = {
   onChange: (color: string) => void;
   onClick?: () => void;
   className?: string;
+  /** With `resetLabel`: a button under the picker that gives the colour up
+   *  (back to a default the caller knows) and closes the picker. Pass it
+   *  only while there is something to reset. */
+  onReset?: () => void;
+  resetLabel?: React.ReactNode;
 };
 
 const isValidHex = (value: string): boolean => {
@@ -36,7 +41,14 @@ const normalizeHex = (value: string): string => {
   return hex;
 };
 
-export const ColorInput = ({ color, onChange, onClick, className }: Props) => {
+export const ColorInput = ({
+  color,
+  onChange,
+  onClick,
+  className,
+  onReset,
+  resetLabel,
+}: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [internalColor, setInternalColor] = useState(color);
   const [inputValue, setInputValue] = useState(color);
@@ -147,6 +159,21 @@ export const ColorInput = ({ color, onChange, onClick, className }: Props) => {
             <FaCheck size={18} />
           </button>
         </div>
+        {onReset && (
+          <button
+            type="button"
+            className={styles.resetBtn}
+            onClick={() => {
+              // A change still waiting to be sent must not land after it.
+              debouncedOnChange.cancel();
+              onReset();
+              setIsOpen(false);
+            }}
+          >
+            <FaRotateLeft size={12} />
+            {resetLabel}
+          </button>
+        )}
       </Popover>
     </div>
   );

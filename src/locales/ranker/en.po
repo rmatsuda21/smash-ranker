@@ -588,7 +588,7 @@ msgstr ""
 msgid "Color Palette"
 msgstr ""
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:168
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:185
 msgid "Color stop"
 msgstr ""
 
@@ -808,6 +808,10 @@ msgstr ""
 msgid "Custom"
 msgstr "Custom"
 
+#: src/components/top8/TextEditor/TextEditor.tsx:59
+msgid "Custom color"
+msgstr ""
+
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:380
 msgid "Custom Flag"
 msgstr ""
@@ -1007,7 +1011,7 @@ msgstr ""
 msgid "Drag a character to move it. Scroll over it to resize it."
 msgstr ""
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:228
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:245
 msgid "Drag a stop to move it."
 msgstr ""
 
@@ -1045,7 +1049,7 @@ msgstr ""
 msgid "Each cell is the row player's score against the column player."
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:64
+#: src/components/top8/TextEditor/TextEditor.tsx:122
 msgid "Edit the text content displayed in your graphic."
 msgstr ""
 
@@ -1058,7 +1062,7 @@ msgid "Enlarge preview"
 msgstr ""
 
 #. placeholder {0}: translatedName.toLowerCase()
-#: src/components/top8/TextEditor/TextEditor.tsx:83
+#: src/components/top8/TextEditor/TextEditor.tsx:141
 msgid "Enter {0}..."
 msgstr ""
 
@@ -1762,6 +1766,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:68
+#: src/components/top8/TextEditor/TextEditor.tsx:31
 #: src/consts/top8/colorLabels.ts:46
 msgid "Name"
 msgstr ""
@@ -1851,7 +1856,7 @@ msgstr ""
 msgid "No sets here. Try another filter."
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:49
+#: src/components/top8/TextEditor/TextEditor.tsx:106
 msgid "No text content defined in this design."
 msgstr ""
 
@@ -2090,6 +2095,7 @@ msgstr ""
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:47
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:314
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:315
+#: src/components/top8/TextEditor/TextEditor.tsx:33
 msgid "Placement"
 msgstr ""
 
@@ -2172,6 +2178,10 @@ msgstr ""
 msgid "Player Tag"
 msgstr ""
 
+#: src/components/top8/TextEditor/TextEditor.tsx:157
+msgid "Player Text Colors"
+msgstr ""
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:67
 msgid "Players"
@@ -2193,7 +2203,7 @@ msgstr ""
 msgid "Pools"
 msgstr ""
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:200
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:217
 msgid "Position"
 msgstr ""
 
@@ -2227,6 +2237,7 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:301
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:302
+#: src/components/top8/TextEditor/TextEditor.tsx:32
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
 msgstr ""
@@ -2360,7 +2371,7 @@ msgstr ""
 msgid "Remove {0}"
 msgstr ""
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:215
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:232
 msgid "Remove color"
 msgstr ""
 
@@ -2580,7 +2591,7 @@ msgstr ""
 msgid "Select {0}"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:67
+#: src/components/top8/TextEditor/TextEditor.tsx:125
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr ""
 
@@ -2911,7 +2922,7 @@ msgstr ""
 msgid "Tap entrants to add predictions"
 msgstr ""
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:224
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:241
 msgid "Tap or click the bar to add a color. Drag a stop to move it."
 msgstr ""
 
@@ -2986,7 +2997,7 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:52
+#: src/components/top8/TextEditor/TextEditor.tsx:109
 msgid "Text content is configured in the design layout."
 msgstr ""
 
@@ -3057,6 +3068,10 @@ msgstr ""
 
 #: src/pages/notFound.tsx:12
 msgid "There is nothing at this address. The link may be mistyped, or the page may not be available right now."
+msgstr ""
+
+#: src/components/top8/TextEditor/TextEditor.tsx:159
+msgid "These apply to every player."
 msgstr ""
 
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:26
@@ -3449,6 +3464,10 @@ msgstr ""
 
 #: src/consts/top8/textLabels.ts:41
 msgid "URL"
+msgstr ""
+
+#: src/components/top8/TextEditor/TextEditor.tsx:68
+msgid "Use the template's color"
 msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:226

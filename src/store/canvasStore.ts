@@ -17,6 +17,11 @@ import { resizePlayerSlots } from "@/utils/top8/playerCount";
 import { safeLocalStorage } from "@/utils/safeStorage";
 import { clampCharacterScale } from "@/consts/top8/characterScale";
 import { withEditableGradients } from "@/utils/top8/editableGradients";
+import {
+  getTextColor,
+  setTextColor,
+  type TextColorTarget,
+} from "@/utils/top8/textColor";
 
 const DEFAULT_FONT = "Dela Gothic One";
 
@@ -63,6 +68,11 @@ export type CanvasAction =
       type: "UPDATE_GRADIENT";
       payload: { id: string; colorStops: GradientColorStop[]; step?: boolean };
     }
+  /** A text's own colour, or `null` to hand it back to the design's. */
+  | {
+      type: "SET_TEXT_COLOR";
+      payload: { target: TextColorTarget; color: string | null };
+    }
   | {
       type: "UPDATE_TEXT_CONTENT";
       payload: { id: string; value: { text: string; name: string } };
@@ -79,6 +89,7 @@ const HISTORY_ACTION_TYPES: Set<string> = new Set([
   "SET_CONTAIN_CHARACTERS",
   "UPDATE_COLOR_PALETTE",
   "UPDATE_GRADIENT",
+  "SET_TEXT_COLOR",
   "SET_FONT",
   "SET_PLAYER_COUNT",
 ]);
@@ -139,6 +150,11 @@ function captureUndoData(state: CanvasState, action: CanvasAction): unknown {
         colorStops:
           state.design.gradientPalette?.[action.payload.id]?.colorStops,
       };
+    case "SET_TEXT_COLOR":
+      return {
+        target: action.payload.target,
+        color: getTextColor(state.design, action.payload.target) ?? null,
+      };
     case "SET_FONT":
       return state.font;
     case "SET_PLAYER_COUNT":
@@ -157,6 +173,7 @@ function captureRedoData(state: CanvasState, action: CanvasAction): unknown {
     case "SET_CHARACTER_SCALE":
     case "SET_CONTAIN_CHARACTERS":
     case "UPDATE_GRADIENT":
+    case "SET_TEXT_COLOR":
       return action.payload;
     case "UPDATE_COLOR_PALETTE":
       return {
@@ -294,13 +311,25 @@ const canvasReducer = (
           action.payload.colorStops,
         ),
       };
+    case "SET_TEXT_COLOR":
+      return {
+        design: setTextColor(
+          state.design,
+          action.payload.target,
+          action.payload.color,
+        ),
+      };
     case "UPDATE_TEXT_CONTENT":
       return {
         design: {
           ...state.design,
           textPalette: {
             ...state.design.textPalette,
-            [action.payload.id]: action.payload.value,
+            // Spread over the entry: it may hold the text's own colour.
+            [action.payload.id]: {
+              ...state.design.textPalette?.[action.payload.id],
+              ...action.payload.value,
+            },
           },
         },
       };
@@ -393,6 +422,14 @@ function applyHistoryEntry(
           ? setGradientStops(state.design, id, colorStops)
           : state.design,
       };
+    }
+
+    case "SET_TEXT_COLOR": {
+      const { target, color } = data as {
+        target: TextColorTarget;
+        color: string | null;
+      };
+      return { design: setTextColor(state.design, target, color) };
     }
 
     case "SET_FONT": {

@@ -588,7 +588,7 @@ msgstr "カラー3"
 msgid "Color Palette"
 msgstr "カラーパレット"
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:168
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:185
 msgid "Color stop"
 msgstr "色の位置"
 
@@ -808,6 +808,10 @@ msgstr "星取表"
 msgid "Custom"
 msgstr "カスタム"
 
+#: src/components/top8/TextEditor/TextEditor.tsx:59
+msgid "Custom color"
+msgstr "カスタムカラー"
+
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:380
 msgid "Custom Flag"
 msgstr "カスタム国旗"
@@ -1007,7 +1011,7 @@ msgstr "DQ"
 msgid "Drag a character to move it. Scroll over it to resize it."
 msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小できます。"
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:228
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:245
 msgid "Drag a stop to move it."
 msgstr "つまみをドラッグで移動できます。"
 
@@ -1045,7 +1049,7 @@ msgstr "各セルはそのラウンドのスコアと対戦相手です。"
 msgid "Each cell is the row player's score against the column player."
 msgstr "各セルは行の選手から見たスコアです。"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:64
+#: src/components/top8/TextEditor/TextEditor.tsx:122
 msgid "Edit the text content displayed in your graphic."
 msgstr "画像に表示されるテキストを編集できます。"
 
@@ -1058,7 +1062,7 @@ msgid "Enlarge preview"
 msgstr "プレビューを拡大"
 
 #. placeholder {0}: translatedName.toLowerCase()
-#: src/components/top8/TextEditor/TextEditor.tsx:83
+#: src/components/top8/TextEditor/TextEditor.tsx:141
 msgid "Enter {0}..."
 msgstr "{0}を入力..."
 
@@ -1762,6 +1766,7 @@ msgstr "マイテンプレ"
 #~ msgstr "マイ大会"
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:68
+#: src/components/top8/TextEditor/TextEditor.tsx:31
 #: src/consts/top8/colorLabels.ts:46
 msgid "Name"
 msgstr "名前"
@@ -1851,7 +1856,7 @@ msgstr "このトーナメント表の試合はまだ行われていません。
 msgid "No sets here. Try another filter."
 msgstr "該当する試合がありません。絞り込みを変えてみてください。"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:49
+#: src/components/top8/TextEditor/TextEditor.tsx:106
 msgid "No text content defined in this design."
 msgstr "このデザインには編集できるテキストがありません。"
 
@@ -2090,6 +2095,7 @@ msgstr "ピクセル比"
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:47
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:314
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:315
+#: src/components/top8/TextEditor/TextEditor.tsx:33
 msgid "Placement"
 msgstr "順位"
 
@@ -2172,6 +2178,10 @@ msgstr "選手のリザルトを取得できません。"
 msgid "Player Tag"
 msgstr "選手名"
 
+#: src/components/top8/TextEditor/TextEditor.tsx:157
+msgid "Player Text Colors"
+msgstr "選手テキストの色"
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:67
 msgid "Players"
@@ -2193,7 +2203,7 @@ msgstr "プール"
 msgid "Pools"
 msgstr "予選"
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:200
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:217
 msgid "Position"
 msgstr "位置"
 
@@ -2227,6 +2237,7 @@ msgstr "順位予想"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:301
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:302
+#: src/components/top8/TextEditor/TextEditor.tsx:32
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
 msgstr "所属"
@@ -2360,7 +2371,7 @@ msgstr "削除"
 msgid "Remove {0}"
 msgstr "{0}を削除"
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:215
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:232
 msgid "Remove color"
 msgstr "色を削除"
 
@@ -2580,7 +2591,7 @@ msgstr "シード{0}"
 msgid "Select {0}"
 msgstr "{0}を選択"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:67
+#: src/components/top8/TextEditor/TextEditor.tsx:125
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr "項目を選ぶと、大会名や開催日などを自動で入れられます。"
 
@@ -2911,9 +2922,9 @@ msgstr "トナメの神に祈り中..."
 msgid "Tap entrants to add predictions"
 msgstr "参加者をタップして予想に追加"
 
-#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:224
+#: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:241
 msgid "Tap or click the bar to add a color. Drag a stop to move it."
-msgstr"バーをタップまたはクリックで色を追加、つまみをドラッグで移動できます。"
+msgstr "バーをタップまたはクリックで色を追加、つまみをドラッグで移動できます。"
 
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:178
 msgid "Tap the card, then tilt your phone"
@@ -2986,7 +2997,7 @@ msgstr "利用規約"
 msgid "Text"
 msgstr "テキスト"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:52
+#: src/components/top8/TextEditor/TextEditor.tsx:109
 msgid "Text content is configured in the design layout."
 msgstr "テキストはデザインレイアウトで設定されます。"
 
@@ -3058,6 +3069,10 @@ msgstr "このIDの大会は見つかりません。削除されたか、非公�
 #: src/pages/notFound.tsx:12
 msgid "There is nothing at this address. The link may be mistyped, or the page may not be available right now."
 msgstr "このアドレスにはページがありません。リンクが間違っているか、現在このページは利用できない可能性があります。"
+
+#: src/components/top8/TextEditor/TextEditor.tsx:159
+msgid "These apply to every player."
+msgstr "すべての選手に適用されます。"
 
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:26
 msgid "This didn't load."
@@ -3450,6 +3465,10 @@ msgstr "UF {upsetFactor}"
 #: src/consts/top8/textLabels.ts:41
 msgid "URL"
 msgstr "URL"
+
+#: src/components/top8/TextEditor/TextEditor.tsx:68
+msgid "Use the template's color"
+msgstr "テンプレートの色に戻す"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:226
 msgid "Use this image"
