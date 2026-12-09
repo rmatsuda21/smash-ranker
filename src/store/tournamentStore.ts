@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import isEqual from "lodash/isEqual";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 
 import { TournamentInfo } from "@/types/top8/Tournament";
@@ -6,6 +7,8 @@ import { GameId } from "@/types/Game";
 import { DEFAULT_GAME } from "@/consts/games";
 import { SAMPLE_TOURNAMENT } from "@/utils/top8/sampleTournament";
 import { safeLocalStorage, mergePersisted } from "@/utils/safeStorage";
+import { useHistoryStore, registerHistoryScope } from "@/store/historyStore";
+import { editedFieldsKey } from "@/utils/top8/historyMerge";
 
 interface TournamentState {
   info: TournamentInfo;
@@ -102,16 +105,39 @@ const initialState: TournamentState = {
 };
 
 interface TournamentStore extends TournamentState {
-  dispatch: (action: TournamentAction) => void;
+  /** A change to the tournament's details is an undo step. `skipHistory`
+   *  is for one that is not the user's edit (a tournament being loaded). */
+  dispatch: (action: TournamentAction, skipHistory?: boolean) => void;
 }
 
 export const useTournamentStore = create<TournamentStore>()(
   devtools(
     persist(
-      (set) => ({
+      (set, get) => ({
         ...initialState,
-        dispatch: (action: TournamentAction) =>
-          set((state) => tournamentReducer(state, action), false, action),
+        dispatch: (action: TournamentAction, skipHistory = false) => {
+          const state = get();
+          const next = tournamentReducer(state, action);
+
+          if (next.info && next.info !== state.info) {
+            // Nothing changed: no step and no re-render.
+            if (action.type !== "RESET" && isEqual(next.info, state.info)) {
+              return;
+            }
+            if (!skipHistory && action.type !== "RESET") {
+              const fields = editedFieldsKey(state.info, next.info);
+              useHistoryStore.getState().record({
+                scope: "tournament",
+                type: action.type,
+                mergeKey: fields && `tournament:${fields}`,
+                undoData: { info: state.info },
+                redoData: { info: next.info },
+              });
+            }
+          }
+
+          set(next, false, action);
+        },
       }),
       {
         name: "tournament-store",
@@ -123,3 +149,10 @@ export const useTournamentStore = create<TournamentStore>()(
     ),
   ),
 );
+
+// Undo and redo put the recorded tournament details back.
+registerHistoryScope("tournament", (data) => {
+  useTournamentStore.setState({
+    info: (data as { info: TournamentInfo }).info,
+  });
+});

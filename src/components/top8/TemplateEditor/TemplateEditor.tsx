@@ -74,7 +74,7 @@ export const TemplateEditor = ({ className }: Props) => {
 
   const dispatch = useCanvasStore((state) => state.dispatch);
   const playerDispatch = usePlayerStore((state) => state.dispatch);
-  const selectFont = useFontStore((state) => state.selectFont);
+  const fontDispatch = useFontStore((state) => state.dispatch);
   const favoriteIds = useTemplateFavoritesStore((state) => state.favoriteIds);
   const toggleFavorite = useTemplateFavoritesStore(
     (state) => state.toggleFavorite,
@@ -216,8 +216,6 @@ export const TemplateEditor = ({ className }: Props) => {
       ).catch(() => {
         /* apply the template anyway; the canvas falls back gracefully */
       });
-      // Skip history for font change since SET_DESIGN will clear history anyway
-      await selectFont(template.font, true);
       // A built-in template whose player count is adjustable keeps the count
       // the user already chose, so switching between its variants (light to
       // dark) doesn't drop rows. A saved template keeps the count it was
@@ -227,7 +225,10 @@ export const TemplateEditor = ({ className }: Props) => {
         defaultTemplate && current.dynamicPlayerCount
           ? resizePlayerSlots(template.design, current.players.length)
           : template.design;
-      dispatch({ type: "SET_DESIGN", payload: design });
+      // The design and its font go in together, as one undo step: undoing
+      // a template load brings back the design it replaced, edits included.
+      fontDispatch({ type: "SET_SELECTED_FONT", payload: template.font });
+      dispatch({ type: "SET_DESIGN", payload: design, font: template.font });
       playerDispatch({ type: "CLEAR_SELECTED_PLAYER" });
       setActiveTemplateId(id);
     }

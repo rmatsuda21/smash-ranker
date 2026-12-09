@@ -189,10 +189,19 @@ export const useFetchHivee = () => {
         ),
       );
 
-      tournamentDispatch({
-        type: "SET_TOURNAMENT_INFO",
-        payload: toTournamentInfo(event, program, entrantCount, slug, iconSrc),
-      });
+      tournamentDispatch(
+        {
+          type: "SET_TOURNAMENT_INFO",
+          payload: toTournamentInfo(
+            event,
+            program,
+            entrantCount,
+            slug,
+            iconSrc,
+          ),
+        },
+        true,
+      );
       const game = getGameForHiveeContent(program.content);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
 

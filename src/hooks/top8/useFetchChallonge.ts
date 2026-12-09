@@ -136,10 +136,13 @@ export const useFetchChallonge = () => {
       if (!isCurrentTournamentLoad(loadId)) return;
 
       const tournamentInfo = parseTournamentInfo(data.tournament);
-      tournamentDispatch({
-        type: "SET_TOURNAMENT_INFO",
-        payload: tournamentInfo,
-      });
+      tournamentDispatch(
+        {
+          type: "SET_TOURNAMENT_INFO",
+          payload: tournamentInfo,
+        },
+        true,
+      );
       const game = getGameForName(data.tournament.game_name);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
 

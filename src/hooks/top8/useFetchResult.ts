@@ -869,10 +869,13 @@ export const useFetchResult = () => {
       const tournamentInfo = buildTournamentInfo(event, storedImages);
       const game = getGameForStartggVideogame(event.videogame?.id);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
-      tournamentDispatch({
-        type: "SET_TOURNAMENT_INFO",
-        payload: tournamentInfo,
-      });
+      tournamentDispatch(
+        {
+          type: "SET_TOURNAMENT_INFO",
+          payload: tournamentInfo,
+        },
+        true,
+      );
 
       const paddedPlayers = padPlayersWithBlanks(players, playerCount);
       playerDispatch({

@@ -1,15 +1,12 @@
 import { create } from "zustand";
+import isEqual from "lodash/isEqual";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { Stage } from "konva/lib/Stage";
 
 import { ElementConfig, Design, PlayerDesign } from "@/types/top8/Design";
 import type { GradientColorStop } from "@/types/top8/Gradient";
 import { kagaribiDesign } from "@/designs/kagaribi";
-import {
-  useHistoryStore,
-  HistoryActionType,
-  HistoryEntry,
-} from "@/store/historyStore";
+import { useHistoryStore, registerHistoryScope } from "@/store/historyStore";
 import { useFontStore } from "@/store/fontStore";
 import { loadFamily } from "@/utils/fonts/fontLoader";
 import { collectDesignFontWeights } from "@/utils/fonts/designWeights";
@@ -17,11 +14,7 @@ import { resizePlayerSlots } from "@/utils/top8/playerCount";
 import { safeLocalStorage } from "@/utils/safeStorage";
 import { clampCharacterScale } from "@/consts/top8/characterScale";
 import { withEditableGradients } from "@/utils/top8/editableGradients";
-import {
-  getTextColor,
-  setTextColor,
-  type TextColorTarget,
-} from "@/utils/top8/textColor";
+import { setTextColor, type TextColorTarget } from "@/utils/top8/textColor";
 
 const DEFAULT_FONT = "Dela Gothic One";
 
@@ -33,7 +26,9 @@ interface CanvasState {
 }
 
 export type CanvasAction =
-  | { type: "SET_DESIGN"; payload: Design }
+  /** A whole design, as a template load gives it, with the font it is
+   *  drawn in when that changes too. */
+  | { type: "SET_DESIGN"; payload: Design; font?: string }
   | { type: "SET_STAGE_REF"; payload: Stage | null }
   | { type: "ADD_TOURNAMENT_ELEMENT"; payload: ElementConfig }
   | {
@@ -81,27 +76,34 @@ export type CanvasAction =
   /** Only for designs with `dynamicPlayerCount`; clamped to its range. */
   | { type: "SET_PLAYER_COUNT"; payload: number };
 
-const HISTORY_ACTION_TYPES: Set<string> = new Set([
-  "SET_BACKGROUND_IMG",
-  "CLEAR_BACKGROUND_IMG",
-  "SET_BACKGROUND_IMAGE_DARKNESS",
-  "SET_CHARACTER_SCALE",
-  "SET_CONTAIN_CHARACTERS",
-  "UPDATE_COLOR_PALETTE",
-  "UPDATE_GRADIENT",
-  "SET_TEXT_COLOR",
-  "SET_FONT",
-  "SET_PLAYER_COUNT",
-]);
+// Dragged and typed values: changes with the same key made soon after one
+// another are one undo step. Everything else is a step of its own.
+const getMergeKey = (action: CanvasAction): string | undefined => {
+  switch (action.type) {
+    case "SET_CHARACTER_SCALE":
+    case "SET_BACKGROUND_IMAGE_DARKNESS":
+      return action.type;
+    case "UPDATE_COLOR_PALETTE":
+      return `color:${action.payload.id}`;
+    case "UPDATE_GRADIENT":
+      // A stop added or removed is not more of the drag before it.
+      return action.payload.step ? undefined : `gradient:${action.payload.id}`;
+    case "SET_TEXT_COLOR":
+      // Handing the colour back to the design is not more of a drag.
+      return action.payload.color === null
+        ? undefined
+        : `textColor:${JSON.stringify(action.payload.target)}`;
+    case "UPDATE_TEXT_CONTENT":
+      return `text:${action.payload.id}`;
+    default:
+      return undefined;
+  }
+};
 
-// Dragged values: changes within this long of each other are one undo step.
-const MERGED_HISTORY_ACTION_TYPES: Set<string> = new Set([
-  "SET_CHARACTER_SCALE",
-  "UPDATE_GRADIENT",
-]);
-const HISTORY_MERGE_MS = 1000;
-
-const HISTORY_CLEARING_ACTIONS: Set<string> = new Set(["SET_DESIGN"]);
+// What an undo step of this store keeps: the design and font from before
+// and after it, by reference. Designs are never mutated, so a step shares
+// everything it did not change with its neighbours.
+type CanvasSnapshot = Pick<CanvasState, "design" | "font">;
 
 const initialState: CanvasState = {
   design: kagaribiDesign,
@@ -128,76 +130,16 @@ const setGradientStops = (
   };
 };
 
-function captureUndoData(state: CanvasState, action: CanvasAction): unknown {
-  switch (action.type) {
-    case "SET_BACKGROUND_IMG":
-    case "CLEAR_BACKGROUND_IMG":
-      return state.design.bgAssetId;
-    case "SET_BACKGROUND_IMAGE_DARKNESS":
-      return state.design.bgImageDarkness;
-    case "SET_CHARACTER_SCALE":
-      return state.design.characterScale ?? 1;
-    case "SET_CONTAIN_CHARACTERS":
-      return !!state.design.containCharacters;
-    case "UPDATE_COLOR_PALETTE":
-      return {
-        id: action.payload.id,
-        value: state.design.colorPalette?.[action.payload.id],
-      };
-    case "UPDATE_GRADIENT":
-      return {
-        id: action.payload.id,
-        colorStops:
-          state.design.gradientPalette?.[action.payload.id]?.colorStops,
-      };
-    case "SET_TEXT_COLOR":
-      return {
-        target: action.payload.target,
-        color: getTextColor(state.design, action.payload.target) ?? null,
-      };
-    case "SET_FONT":
-      return state.font;
-    case "SET_PLAYER_COUNT":
-      return state.design.players.length;
-    default:
-      return null;
-  }
-}
-
-function captureRedoData(state: CanvasState, action: CanvasAction): unknown {
-  switch (action.type) {
-    case "CLEAR_BACKGROUND_IMG":
-      return undefined;
-    case "SET_BACKGROUND_IMG":
-    case "SET_BACKGROUND_IMAGE_DARKNESS":
-    case "SET_CHARACTER_SCALE":
-    case "SET_CONTAIN_CHARACTERS":
-    case "UPDATE_GRADIENT":
-    case "SET_TEXT_COLOR":
-      return action.payload;
-    case "UPDATE_COLOR_PALETTE":
-      return {
-        id: action.payload.id,
-        value: {
-          ...state.design.colorPalette?.[action.payload.id],
-          ...action.payload.value,
-        },
-      };
-    case "SET_FONT":
-    case "SET_PLAYER_COUNT":
-      return action.payload;
-    default:
-      return null;
-  }
-}
-
 const canvasReducer = (
   state: CanvasState,
   action: CanvasAction,
 ): Partial<CanvasState> => {
   switch (action.type) {
     case "SET_DESIGN":
-      return { design: withEditableGradients(action.payload) };
+      return {
+        design: withEditableGradients(action.payload),
+        ...(action.font !== undefined && { font: action.font }),
+      };
     case "SET_STAGE_REF":
       return { stageRef: action.payload };
     case "ADD_TOURNAMENT_ELEMENT":
@@ -343,113 +285,10 @@ const canvasReducer = (
 };
 
 interface CanvasStore extends CanvasState {
+  /** Any change to the design or font is an undo step, whatever the action:
+   *  a new action needs nothing to be undoable. `skipHistory` is for a
+   *  change that is not the user's. */
   dispatch: (action: CanvasAction, skipHistory?: boolean) => void;
-  undo: () => void;
-  redo: () => void;
-}
-
-function applyHistoryEntry(
-  state: CanvasState,
-  entry: HistoryEntry,
-  isUndo: boolean,
-): Partial<CanvasState> {
-  const data = isUndo ? entry.undoData : entry.redoData;
-
-  switch (entry.type) {
-    case "SET_BACKGROUND_IMG":
-      return {
-        design: {
-          ...state.design,
-          bgAssetId: data as string | undefined,
-        },
-      };
-
-    case "CLEAR_BACKGROUND_IMG":
-      return {
-        design: {
-          ...state.design,
-          bgAssetId: data as string | undefined,
-        },
-      };
-
-    case "SET_BACKGROUND_IMAGE_DARKNESS":
-      return {
-        design: {
-          ...state.design,
-          bgImageDarkness: Math.max(0, Math.min(1, data as number)),
-        },
-      };
-
-    case "SET_CHARACTER_SCALE":
-      return {
-        design: {
-          ...state.design,
-          characterScale: clampCharacterScale(data as number),
-        },
-      };
-
-    case "SET_CONTAIN_CHARACTERS":
-      return {
-        design: { ...state.design, containCharacters: data as boolean },
-      };
-
-    case "UPDATE_COLOR_PALETTE": {
-      const colorData = data as {
-        id: string;
-        value?: { color: string; name: string };
-      };
-      const newPalette = { ...state.design.colorPalette };
-      if (colorData.value) {
-        newPalette[colorData.id] = colorData.value;
-      } else {
-        delete newPalette[colorData.id];
-      }
-      return {
-        design: {
-          ...state.design,
-          colorPalette: newPalette,
-        },
-      };
-    }
-
-    case "UPDATE_GRADIENT": {
-      const { id, colorStops } = data as {
-        id: string;
-        colorStops?: GradientColorStop[];
-      };
-      return {
-        design: colorStops
-          ? setGradientStops(state.design, id, colorStops)
-          : state.design,
-      };
-    }
-
-    case "SET_TEXT_COLOR": {
-      const { target, color } = data as {
-        target: TextColorTarget;
-        color: string | null;
-      };
-      return { design: setTextColor(state.design, target, color) };
-    }
-
-    case "SET_FONT": {
-      const fontFamily = data as string;
-      const fontStore = useFontStore.getState();
-      fontStore.dispatch({ type: "SET_SELECTED_FONT", payload: fontFamily });
-      loadFamily(fontFamily, collectDesignFontWeights(state.design)).catch(
-        () => {
-          /* failure handled by the Canvas's own load gate */
-        },
-      );
-      return { font: fontFamily };
-    }
-
-    case "SET_PLAYER_COUNT":
-      return { design: resizePlayerSlots(state.design, data as number) };
-
-    default:
-      return state;
-  }
 }
 
 export const useCanvasStore = create<CanvasStore>()(
@@ -459,61 +298,34 @@ export const useCanvasStore = create<CanvasStore>()(
         ...initialState,
         dispatch: (action: CanvasAction, skipHistory = false) => {
           const state = get();
+          const next = canvasReducer(state, action);
+          const design = next.design ?? state.design;
+          const font = next.font ?? state.font;
 
-          if (HISTORY_CLEARING_ACTIONS.has(action.type)) {
-            useHistoryStore.getState().clearHistory();
-          } else if (!skipHistory && HISTORY_ACTION_TYPES.has(action.type)) {
-            const undoData = captureUndoData(state, action);
-            const redoData = captureRedoData(state, action);
-            const { past } = useHistoryStore.getState();
-            const last = past[past.length - 1];
+          if (design !== state.design || font !== state.font) {
+            // An action that changes nothing (the same colour picked again,
+            // a count already at its limit) is no step and no re-render.
+            // Unchanged parts are the same objects, so this compares only
+            // what the action rebuilt.
+            if (font === state.font && isEqual(design, state.design)) return;
 
-            if (
-              MERGED_HISTORY_ACTION_TYPES.has(action.type) &&
-              !(action.type === "UPDATE_GRADIENT" && action.payload.step) &&
-              last?.type === action.type &&
-              Date.now() - last.timestamp < HISTORY_MERGE_MS
-            ) {
-              // Still the same drag: keep where it started, move its end.
-              useHistoryStore.setState({
-                past: [
-                  ...past.slice(0, -1),
-                  { ...last, redoData, timestamp: Date.now() },
-                ],
-                future: [],
-              });
-            } else {
-              useHistoryStore.getState().pushAction({
-                type: action.type as HistoryActionType,
+            if (!skipHistory) {
+              const undoData: CanvasSnapshot = {
+                design: state.design,
+                font: state.font,
+              };
+              const redoData: CanvasSnapshot = { design, font };
+              useHistoryStore.getState().record({
+                scope: "canvas",
+                type: action.type,
+                mergeKey: getMergeKey(action),
                 undoData,
                 redoData,
               });
             }
           }
 
-          set((state) => canvasReducer(state, action), false, action);
-        },
-
-        undo: () => {
-          const entry = useHistoryStore.getState().undo();
-          if (entry) {
-            set(
-              (state) => applyHistoryEntry(state, entry, true),
-              false,
-              "UNDO",
-            );
-          }
-        },
-
-        redo: () => {
-          const entry = useHistoryStore.getState().redo();
-          if (entry) {
-            set(
-              (state) => applyHistoryEntry(state, entry, false),
-              false,
-              "REDO",
-            );
-          }
+          set(next, false, action);
         },
       }),
       {
@@ -570,3 +382,24 @@ export const useCanvasStore = create<CanvasStore>()(
     ),
   ),
 );
+
+// Undo and redo put a recorded design and font back as they were.
+registerHistoryScope("canvas", (data, entry) => {
+  const { design, font } = data as CanvasSnapshot;
+  const fontChanged = font !== useCanvasStore.getState().font;
+
+  useCanvasStore.setState({ design, font });
+
+  if (fontChanged) {
+    useFontStore
+      .getState()
+      .dispatch({ type: "SET_SELECTED_FONT", payload: font });
+  }
+  // A design from another template can draw in weights this one never
+  // asked for.
+  if (fontChanged || entry.type === "SET_DESIGN") {
+    loadFamily(font, collectDesignFontWeights(design)).catch(() => {
+      /* failure handled by the Canvas's own load gate */
+    });
+  }
+});

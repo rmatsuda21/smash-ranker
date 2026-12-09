@@ -228,10 +228,13 @@ export const useFetchTonamel = () => {
 
       const tournamentInfo = await parseTournamentInfo(data.competition, slug);
       if (!isCurrentTournamentLoad(loadId)) return;
-      tournamentDispatch({
-        type: "SET_TOURNAMENT_INFO",
-        payload: tournamentInfo,
-      });
+      tournamentDispatch(
+        {
+          type: "SET_TOURNAMENT_INFO",
+          payload: tournamentInfo,
+        },
+        true,
+      );
       const game = getGameForName(data.competition.game?.name);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
 

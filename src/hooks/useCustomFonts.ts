@@ -5,7 +5,9 @@ import { useToast } from "@/components/Toast";
 
 import { DBCustomFont } from "@/types/Repository";
 import { customFontRepository } from "@/db/repository";
-import { useFontStore, Font } from "@/store/fontStore";
+import { useFontStore, Font, FALLBACK_FONT } from "@/store/fontStore";
+import { useCanvasStore } from "@/store/canvasStore";
+import { useHistoryStore } from "@/store/historyStore";
 import {
   registerCustomFontFace,
   getFontFamilyFromFileName,
@@ -153,6 +155,18 @@ export const useCustomFonts = () => {
 
       unregisterCustomFamily(removed.fontFamily);
       dispatch({ type: "REMOVE_CUSTOM_FONT", payload: removed.fontFamily });
+      // The design and its undo history must not keep naming a font that
+      // is gone: an undo would switch to it and draw in a fallback.
+      const canvas = useCanvasStore.getState();
+      if (canvas.font === removed.fontFamily) {
+        canvas.dispatch({ type: "SET_FONT", payload: FALLBACK_FONT }, true);
+      }
+      useHistoryStore.getState().rebase("canvas", (data) => {
+        const step = data as { font: string };
+        return step.font === removed.fontFamily
+          ? { ...step, font: FALLBACK_FONT }
+          : step;
+      });
       setCustomFonts((prev) => prev.filter((f) => f.id !== id));
     },
     [dispatch, showToast, t],

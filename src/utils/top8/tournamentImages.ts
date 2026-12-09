@@ -1,6 +1,6 @@
 import { assetRepository, templateRepository } from "@/db/repository";
 import { useCanvasStore } from "@/store/canvasStore";
-import { useHistoryStore } from "@/store/historyStore";
+import { getHistoryValues } from "@/store/historyStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import { assetSrc } from "@/utils/assetSrc";
 import { logWarning } from "@/utils/observability/log";
@@ -48,13 +48,12 @@ const hashKey = async (key: string): Promise<string> => {
 // the graphic on screen and its undo history, the loaded tournament, and
 // the designs of saved templates.
 const referencedText = async (): Promise<string> => {
-  const { past, future } = useHistoryStore.getState();
   const templates = await templateRepository.getAll();
   return JSON.stringify([
     useCanvasStore.getState().design,
     useTournamentStore.getState().info,
-    past,
-    future,
+    // Each design, player and tournament the history keeps, once.
+    getHistoryValues(),
     templates.map((template) => template.design),
   ]);
 };

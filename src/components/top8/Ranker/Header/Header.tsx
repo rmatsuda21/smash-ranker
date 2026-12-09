@@ -9,7 +9,6 @@ import { CanvasDownloader } from "@/components/top8/CanvasDownloader/CanvasDownl
 import { SocialShareButton } from "@/components/top8/SocialShareButton/SocialShareButton";
 import { AssetManager } from "@/components/top8/AssetManager/AssetManager";
 import { Button } from "@/components/shared/Button/Button";
-import { useCanvasStore } from "@/store/canvasStore";
 import { useHistoryStore } from "@/store/historyStore";
 import { useStageBlobCache } from "@/hooks/top8/useStageBlobCache";
 import { TOUR_TARGET } from "@/consts/top8/tour";
@@ -18,8 +17,8 @@ import styles from "./Header.module.scss";
 
 export const Header = () => {
   const { _ } = useLingui();
-  const undo = useCanvasStore((state) => state.undo);
-  const redo = useCanvasStore((state) => state.redo);
+  const undo = useHistoryStore((state) => state.undo);
+  const redo = useHistoryStore((state) => state.redo);
   const canUndo = useHistoryStore((state) => state.past.length > 0);
   const canRedo = useHistoryStore((state) => state.future.length > 0);
   const [isShareOpen, setIsShareOpen] = useState(false);

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import isEqual from "lodash/isEqual";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 
 import { CharacerData, PlayerInfo } from "@/types/top8/Player";
@@ -7,6 +8,8 @@ import { createSamplePlayers } from "@/utils/top8/samplePlayers";
 import { applyRenderStyle } from "@/utils/top8/renderStyle";
 import { DEFAULT_RENDER_STYLE } from "@/consts/games";
 import { RenderStyleId } from "@/types/Game";
+import { useHistoryStore, registerHistoryScope } from "@/store/historyStore";
+import { editedFieldsKey } from "@/utils/top8/historyMerge";
 import {
   safeLocalStorage,
   mergePersisted,
@@ -42,6 +45,42 @@ type PlayerAction =
       >;
     }
   | { type: "RESET" };
+
+type CharacterFill = Extract<
+  PlayerAction,
+  { type: "FILL_PLAYER_CHARACTERS" }
+>["payload"];
+
+const fillPlayer = (player: PlayerInfo, fill: CharacterFill): PlayerInfo => {
+  const found = fill[player.entrantId];
+  if (!found) return player;
+  // Only a player still waiting for characters: one the user has given a
+  // character in the meantime keeps it.
+  const fillMain = hasNoCharacter(player);
+  const fillTeammate =
+    player.teammate && found.teammate && hasNoCharacter(player.teammate);
+  if (!fillMain && !fillTeammate) return player;
+
+  return {
+    ...player,
+    ...(fillMain && { characters: found.player }),
+    ...(fillTeammate && {
+      teammate: { ...player.teammate!, characters: found.teammate! },
+    }),
+  };
+};
+
+const fillCharacters = (
+  players: PlayerInfo[],
+  fill: CharacterFill,
+): PlayerInfo[] => players.map((player) => fillPlayer(player, fill));
+
+// What this store's undo steps keep, before and after, by reference: one
+// slot's player for an edit, or every player with the style for a change of
+// render style (which can move any character to another costume).
+type PlayerStep =
+  | { index: number; player: PlayerInfo }
+  | { players: PlayerInfo[]; renderStyle: RenderStyleId };
 
 const playerReducer = (
   state: PlayerState,
@@ -79,26 +118,7 @@ const playerReducer = (
     case "FILL_PLAYER_CHARACTERS":
       return {
         players: applyRenderStyle(
-          state.players.map((player) => {
-            const found = action.payload[player.entrantId];
-            if (!found) return player;
-            // Only a player still waiting for characters: one the user has
-            // given a character in the meantime keeps it.
-            const fillPlayer = hasNoCharacter(player);
-            const fillTeammate =
-              player.teammate &&
-              found.teammate &&
-              hasNoCharacter(player.teammate);
-            if (!fillPlayer && !fillTeammate) return player;
-
-            return {
-              ...player,
-              ...(fillPlayer && { characters: found.player }),
-              ...(fillTeammate && {
-                teammate: { ...player.teammate!, characters: found.teammate! },
-              }),
-            };
-          }),
+          fillCharacters(state.players, action.payload),
           state.renderStyle,
         ),
       };
@@ -141,10 +161,72 @@ interface PlayerStore extends PlayerState {
 export const usePlayerStore = create<PlayerStore>()(
   devtools(
     persist(
-      (set) => ({
+      (set, get) => ({
         ...initialState,
-        dispatch: (action: PlayerAction) =>
-          set((state) => playerReducer(state, action), false, action),
+        dispatch: (action: PlayerAction) => {
+          const state = get();
+          const next = playerReducer(state, action);
+          const history = useHistoryStore.getState();
+
+          if (action.type === "UPDATE_PLAYER") {
+            const { index } = action.payload;
+            const before = state.players[index];
+            const after = next.players?.[index];
+            if (before && after) {
+              // Nothing changed: no step and no re-render.
+              if (isEqual(before, after)) return;
+              const undoData: PlayerStep = { index, player: before };
+              const redoData: PlayerStep = { index, player: after };
+              const fields = editedFieldsKey(before, after);
+              history.record({
+                scope: "player",
+                type: action.type,
+                mergeKey: fields && `player:${index}:${fields}`,
+                undoData,
+                redoData,
+              });
+            }
+          } else if (action.type === "SET_RENDER_STYLE") {
+            if (action.payload === state.renderStyle) return;
+            const undoData: PlayerStep = {
+              players: state.players,
+              renderStyle: state.renderStyle,
+            };
+            const redoData: PlayerStep = {
+              players: next.players ?? state.players,
+              renderStyle: action.payload,
+            };
+            history.record({
+              scope: "player",
+              type: action.type,
+              undoData,
+              redoData,
+            });
+          } else if (action.type === "FILL_PLAYER_CHARACTERS") {
+            // Characters that arrive on their own are not a step, and must
+            // not be lost to one: the players the history keeps get them
+            // too, so undoing an edit made while they were on their way
+            // does not take them away again.
+            history.rebase("player", (data) => {
+              const step = data as PlayerStep;
+              return "index" in step
+                ? { ...step, player: fillPlayer(step.player, action.payload) }
+                : {
+                    ...step,
+                    players: fillCharacters(step.players, action.payload),
+                  };
+            });
+          } else if (
+            action.type === "FETCH_PLAYERS_SUCCESS" ||
+            action.type === "RESET"
+          ) {
+            // Other players now: steps that edited the ones before would
+            // write them over these.
+            history.drop(["player", "tournament"]);
+          }
+
+          set(next, false, action);
+        },
       }),
       {
         name: "player-store",
@@ -157,3 +239,28 @@ export const usePlayerStore = create<PlayerStore>()(
     ),
   ),
 );
+
+// Undo and redo put a recorded player, or all of them, back.
+registerHistoryScope("player", (data) => {
+  const step = data as PlayerStep;
+  const state = usePlayerStore.getState();
+
+  if ("index" in step) {
+    // The slot may have been filled since by a list that is shorter.
+    if (step.index >= state.players.length) return;
+    usePlayerStore.setState({
+      players: applyRenderStyle(
+        state.players.map((player, index) =>
+          index === step.index ? step.player : player,
+        ),
+        state.renderStyle,
+      ),
+    });
+    return;
+  }
+
+  usePlayerStore.setState({
+    renderStyle: step.renderStyle,
+    players: applyRenderStyle(step.players, step.renderStyle),
+  });
+});

@@ -13,6 +13,8 @@ import { customFontRepository } from "@/db/repository";
 import { useCanvasStore } from "@/store/canvasStore";
 
 const DEFAULT_FONT = "Dela Gothic One";
+// What takes the place of a custom font that is removed while in use.
+export const FALLBACK_FONT = "Noto Sans JP";
 
 export type Font = {
   fontFamily: string;
@@ -67,7 +69,7 @@ const fontReducer = (state: FontState, action: FontAction): FontState => {
       };
     }
     case "REMOVE_CUSTOM_FONT": {
-      const fallbackFont = "Noto Sans JP";
+      const fallbackFont = FALLBACK_FONT;
       return {
         ...state,
         fonts: new Set(

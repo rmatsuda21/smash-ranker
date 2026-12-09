@@ -13,6 +13,7 @@ import { useTournamentStore } from "@/store/tournamentStore";
 import { useEffectiveCanvasSize } from "@/hooks/top8/useEffectiveCanvasSize";
 import { useVirtualKeyboard } from "@/hooks/useVirtualKeyboard";
 import { useRankerTourAutoStart } from "@/hooks/top8/useRankerTourAutoStart";
+import { useHistoryShortcuts } from "@/hooks/top8/useHistoryShortcuts";
 import { TOUR_TARGET } from "@/consts/top8/tour";
 import { SidePanel } from "@/components/top8/SidePanel/SidePanel";
 import { Header } from "@/components/top8/Ranker/Header/Header";
@@ -62,6 +63,7 @@ export const Ranker = () => {
   }, [game]);
 
   useRankerTourAutoStart();
+  useHistoryShortcuts();
 
   const isPreviewExpanded = mobile && isCanvasExpanded && !isTyping;
 
