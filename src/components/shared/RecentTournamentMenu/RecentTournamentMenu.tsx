@@ -72,7 +72,7 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
       // before a click on it landed.
       onMouseDown={(e) => e.preventDefault()}
     >
-      <p className={styles.title}>
+      <div className={styles.title}>
         <Trans>Recent tournaments</Trans>
         {menu.disabled && (
           <span className={styles.busy} role="status">
@@ -80,7 +80,7 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
             <Trans>Loading…</Trans>
           </span>
         )}
-      </p>
+      </div>
       <ul
         ref={listRef}
         id={menu.listId}

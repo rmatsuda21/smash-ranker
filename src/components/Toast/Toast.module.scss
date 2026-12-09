@@ -1,104 +1,220 @@
 @use "@/_theme" as *;
 
+// Keep equal to EXIT_MS in ToastProvider.tsx.
+$exit: 200ms;
+$move: 350ms;
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// The stack hangs from one edge of the viewport: the bottom on a wide
+// screen, growing upwards (`--toast-dir: -1`), and the top on a phone, clear
+// of the tools' tab bars, growing downwards.
 .viewport {
+  --toast-dir: -1;
+
   position: fixed;
-  bottom: 1rem;
   right: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  bottom: 1rem;
   z-index: var(--z-max);
-  pointer-events: none;
-  max-width: min(420px, calc(100vw - 2rem));
+  width: min(380px, calc(100vw - 2rem));
+  transition: height $move $ease;
+
+  @include mobile {
+    --toast-dir: 1;
+
+    top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: min(420px, calc(100vw - 1rem));
+    translate: -50% 0;
+  }
+}
+
+.stack {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .toast {
-  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--toast-z);
+  // Scaled from the edge that peeks out, so a toast behind shows the same
+  // sliver whatever its height.
+  transform-origin: center top;
+  transform: translateY(calc(var(--toast-offset) * var(--toast-dir)))
+    scale(var(--toast-scale));
+  opacity: 1;
+  // Transitions, not keyframes: a toast moving out of the way of a new one
+  // can be sent somewhere else mid-move.
+  transition:
+    transform $move $ease,
+    opacity $exit ease,
+    height $move $ease;
+
+  // Where a new toast comes in from: just past the edge it hangs from.
+  @starting-style {
+    transform: translateY(calc(var(--toast-dir) * -24px)) scale(1);
+    opacity: 0;
+  }
+
+  @include mobile {
+    top: 0;
+    bottom: auto;
+    transform-origin: center bottom;
+  }
+}
+
+.leaving {
+  transform: translateY(calc(var(--toast-offset) * var(--toast-dir)))
+    scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Collapsed, a toast behind the front one is its top edge only: cut to the
+// front one's height, with its words faded so they do not show through.
+.behind {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+
+  .content > * {
+    opacity: 0;
+  }
+}
+
+.content {
   display: flex;
   align-items: flex-start;
-  gap: 0.625rem;
-  padding: 0.75rem 0.875rem;
-  border-radius: 8px;
+  gap: var(--space-3);
+  min-height: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+
+  // One card for every kind of toast: the icon says which it is.
   background-color: var(--bg-surface, #1a1a1a);
-  border: 1px solid var(--border, #333);
+  border: 1px solid var(--border-strong, #333);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
   color: var(--fg-1, #f5f5f5);
-  font-size: 0.875rem;
-  line-height: 1.35;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-  animation: slideIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+
+  > * {
+    transition: opacity $exit ease;
+  }
+
+  [data-theme="light"] & {
+    box-shadow: var(--shadow-float);
+  }
 }
 
-.error {
-  border-color: var(--crimson-9, #e5484d);
-}
-
-.success {
-  border-color: var(--green-9, #10b981);
-}
-
-.info {
-  border-color: var(--accent-9, #3b82f6);
-}
-
-.loading {
-  border-color: var(--border-strong, #444);
-}
-
-.spinner {
+.icon {
   flex-shrink: 0;
-  // Level with the first line of the message.
-  margin-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  // One line of the message tall, so it sits level with the first line.
+  height: calc(var(--font-size-md) * 1.4);
+  font-size: 16px;
+  animation: iconIn 260ms $ease;
+
+  .error & {
+    color: var(--crimson-9, #e5484d);
+  }
+
+  .success & {
+    color: var(--green-9, #10b981);
+  }
+
+  .info & {
+    color: var(--accent-9, #3b82f6);
+  }
+
+  .loading & {
+    --spinner-color: var(--fg-2);
+  }
 }
 
-.indicator {
-  width: 4px;
-  align-self: stretch;
-  border-radius: 2px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  margin-bottom: 2px;
-}
-
-.error .indicator {
-  background-color: var(--crimson-9, #e5484d);
-}
-
-.success .indicator {
-  background-color: var(--green-9, #10b981);
-}
-
-.info .indicator {
-  background-color: var(--accent-9, #3b82f6);
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .message {
-  flex: 1;
-  min-width: 0;
-  word-break: break-word;
+  font-weight: 500;
+}
+
+.description {
+  margin-top: 2px;
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
 }
 
 .close {
-  background: transparent;
-  border: none;
-  color: var(--fg-2, #999);
-  cursor: pointer;
-  padding: 0 0.125rem;
-  font-size: 1rem;
-  line-height: 1;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  // Level with the first line, and its hit area out to the card's corner.
+  margin: -2px -4px -2px 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg-4, #999);
+  font-size: 12px;
+  cursor: pointer;
 
   &:hover {
+    background-color: var(--bg-raised);
     color: var(--fg-1, #f5f5f5);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+
+  @media (hover: none) {
+    width: 32px;
+    height: 32px;
+    margin: -6px -8px -6px 0;
   }
 }
 
-@keyframes slideIn {
+@keyframes iconIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: scale(0.6);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport,
+  .toast,
+  .content > * {
+    transition: none;
+  }
+
+  .icon {
+    animation: none;
   }
 }

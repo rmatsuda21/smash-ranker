@@ -16,6 +16,7 @@ import { useTournamentStore } from "@/store/tournamentStore";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { useConfirmation } from "@/hooks/useConfirmation";
 import { useStartggWaiting } from "@/hooks/useStartggWaiting";
+import type { ToastHandle } from "@/components/Toast";
 import { useToast } from "@/components/Toast/useToast";
 import { UrlHint } from "@/components/shared/UrlHint/UrlHint";
 import { RecentTournamentMenu } from "@/components/shared/RecentTournamentMenu/RecentTournamentMenu";
@@ -68,10 +69,10 @@ export const TournamentLoader = ({ className }: Props) => {
   // again: say so, or the spinner looks like a load that hangs.
   const { showToast } = useToast();
   const isWaiting = useStartggWaiting() && isFetching;
-  const dismissWaitingRef = useRef<(() => void) | null>(null);
+  const waitingToastRef = useRef<ToastHandle | null>(null);
   useEffect(() => {
-    if (!isWaiting || dismissWaitingRef.current) return;
-    dismissWaitingRef.current = showToast(
+    if (!isWaiting || waitingToastRef.current) return;
+    waitingToastRef.current = showToast(
       _(msg`Waiting on start.gg's request limit, up to a minute`),
       { variant: "loading" },
     );
@@ -79,13 +80,24 @@ export const TournamentLoader = ({ className }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isWaiting]);
   // It stays for the rest of the load, not just the wait: the requests that
-  // were held back still have to be answered.
+  // were held back still have to be answered. Then the same toast says how
+  // it ended; a failed load has its own error toast.
   useEffect(() => {
     if (isFetching) return;
-    dismissWaitingRef.current?.();
-    dismissWaitingRef.current = null;
+    const toast = waitingToastRef.current;
+    if (!toast) return;
+    waitingToastRef.current = null;
+    if (usePlayerStore.getState().error) {
+      toast();
+    } else {
+      toast.update(_(msg`Tournament loaded`), {
+        variant: "success",
+        durationMs: 2500,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isFetching]);
-  useEffect(() => () => dismissWaitingRef.current?.(), []);
+  useEffect(() => () => waitingToastRef.current?.(), []);
 
   const { fetchResult } = useFetchResult();
   const { fetchChallonge } = useFetchChallonge();

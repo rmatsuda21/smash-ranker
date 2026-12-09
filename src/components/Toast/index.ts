@@ -1,3 +1,7 @@
 export { ToastProvider } from "./ToastProvider";
-export type { ShowToastOptions, ToastVariant } from "./ToastContext";
+export type {
+  ShowToastOptions,
+  ToastHandle,
+  ToastVariant,
+} from "./ToastContext";
 export { useToast } from "./useToast";

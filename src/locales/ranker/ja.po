@@ -18,19 +18,19 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr "「{0}」はこのブラウザで読み込めるフォントファイルではありません。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:229
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:241
 msgid "(https://challonge.com/[tournament])"
 msgstr "(https://challonge.com/[大会名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:233
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:245
 msgid "(https://hivee.jp/events/[event])"
 msgstr "(https://hivee.jp/events/[イベント])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:227
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:239
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr "(https://start.gg/tournament/[大会名]/event/[イベント名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:243
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr "(https://tonamel.com/competition/[スラッグ])"
 
@@ -256,7 +256,7 @@ msgstr "すべての大会と戦績"
 msgid "Amber"
 msgstr "アンバー"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:130
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
 msgid "Any current player and tournament data will be overwritten."
 msgstr "今の選手と大会のデータは上書きされます。"
 
@@ -456,7 +456,7 @@ msgid "Cards"
 msgstr "カード"
 
 #. placeholder {0}: res.status
-#: src/hooks/predict/useFetchPredictionEntrants.ts:162
+#: src/hooks/predict/useFetchPredictionEntrants.ts:172
 #: src/hooks/top8/useFetchChallonge.ts:60
 msgid "Challonge API error: {0}"
 msgstr "Challonge APIエラー: {0}"
@@ -620,7 +620,7 @@ msgstr "コンパクト"
 msgid "Competing since {sinceYear}"
 msgstr "{sinceYear}年から参戦"
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:206
+#: src/hooks/predict/useFetchPredictionEntrants.ts:216
 #: src/hooks/top8/useFetchTonamel.ts:214
 msgid "Competition not found"
 msgstr "大会が見つかりませんでした"
@@ -1074,7 +1074,7 @@ msgstr "{0}を入力..."
 #~ msgid "Enter a start.gg, Challonge, or Tonamel event URL"
 #~ msgstr "start.gg、Challonge、Tonamelの大会URLを入力してください"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:223
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:235
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr "start.gg、Challonge、Tonamel、Hiveeの大会URLを入力してください"
 
@@ -1150,8 +1150,8 @@ msgstr "Challongeの大会を取得できませんでした"
 msgid "Failed to fetch Hivee tournament"
 msgstr "Hiveeの大会を取得できませんでした"
 
-#: src/hooks/results/useFetchPlayerResults.ts:304
-#: src/hooks/results/useFetchPlayerResults.ts:473
+#: src/hooks/results/useFetchPlayerResults.ts:306
+#: src/hooks/results/useFetchPlayerResults.ts:485
 msgid "Failed to fetch player results"
 msgstr "選手のリザルトを取得できませんでした"
 
@@ -1165,15 +1165,15 @@ msgstr "シード情報を取得できませんでした"
 msgid "Failed to fetch Tonamel tournament"
 msgstr "Tonamelの大会を取得できませんでした"
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:336
-#: src/hooks/results/useFetchResultsEntrantPool.ts:244
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:106
+#: src/hooks/predict/useFetchPredictionEntrants.ts:357
+#: src/hooks/results/useFetchResultsEntrantPool.ts:263
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:111
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchResult.ts:840
-#: src/hooks/top8/useFetchResult.ts:944
-#: src/hooks/top8/useFetchResult.ts:946
+#: src/hooks/top8/useFetchResult.ts:851
+#: src/hooks/top8/useFetchResult.ts:959
+#: src/hooks/top8/useFetchResult.ts:961
 msgid "Failed to fetch tournament data"
 msgstr "大会データを取得できませんでした"
 
@@ -1184,7 +1184,7 @@ msgstr "大会データを取得できませんでした"
 msgid "Failed to generate image"
 msgstr "画像を作れませんでした"
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:145
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:150
 msgid "Failed to load more sets"
 msgstr "試合の追加読み込みに失敗しました"
 
@@ -1514,7 +1514,7 @@ msgstr "開催中"
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:124
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:150
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:250
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
 msgid "Load"
 msgstr "取得"
 
@@ -1535,7 +1535,7 @@ msgstr "テンプレを読み込む: {0}"
 msgid "Load Template?"
 msgstr "テンプレを読み込みますか？"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:128
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:140
 msgid "Load Tournament?"
 msgstr "大会を読み込みますか？"
 
@@ -2028,7 +2028,7 @@ msgstr "start.ggかHiveeのイベントURLを貼って選手を選ぶだけ。�
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼り付けると、選手、使用キャラ、大会情報が自動で入ります。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:163
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste a tournament URL"
 msgstr "大会URLを貼り付け"
 
@@ -2039,7 +2039,7 @@ msgstr "大会URLを貼って順位を予想、そのままシェアしよう。
 #: src/components/predict/PredictApp/PredictApp.tsx:152
 #: src/components/results/ResultsApp/ResultsApp.tsx:254
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:196
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:163
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
 msgstr "大会URL"
 
@@ -2170,8 +2170,8 @@ msgstr "選手所属"
 msgid "Player recap"
 msgstr "選手の戦績"
 
-#: src/hooks/results/useFetchPlayerResults.ts:279
-#: src/hooks/results/useFetchPlayerResults.ts:382
+#: src/hooks/results/useFetchPlayerResults.ts:281
+#: src/hooks/results/useFetchPlayerResults.ts:393
 msgid "Player results not available."
 msgstr "選手のリザルトを取得できません。"
 
@@ -2674,7 +2674,7 @@ msgstr "シードを調整中..."
 msgid "Show"
 msgstr "表示"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:219
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
 msgid "Show help"
 msgstr "ヘルプを表示"
 
@@ -2829,11 +2829,11 @@ msgstr "start.gg ID"
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr "start.ggで現在問題が発生しています。しばらくしてからもう一度お試しください。"
 
-#: src/hooks/top8/useFetchResult.ts:891
+#: src/hooks/top8/useFetchResult.ts:902
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直すか、start.ggでログインしてください。"
 
-#: src/hooks/top8/useFetchResult.ts:892
+#: src/hooks/top8/useFetchResult.ts:903
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直してください。"
 
@@ -3095,7 +3095,7 @@ msgstr "読み込めませんでした。"
 #~ msgid "This didn't load. Reload to try again."
 #~ msgstr "取得できませんでした。ページを再読み込みしてください。"
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:244
+#: src/hooks/predict/useFetchPredictionEntrants.ts:254
 #: src/hooks/top8/useFetchHivee.ts:144
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
@@ -3118,11 +3118,11 @@ msgstr "まだ結果がないため、エントリー順に並べています。
 msgid "This event has no results yet. Players are in seed order: load it again once it's played."
 msgstr "まだ結果がないため、シード順に並べています。終了後にもう一度読み込んでください。"
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:66
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:71
 msgid "This event has no sets with players yet."
 msgstr "このイベントにはまだ対戦カードの決まった試合がありません。"
 
-#: src/hooks/results/useFetchResultsEntrantPool.ts:132
+#: src/hooks/results/useFetchResultsEntrantPool.ts:139
 msgid "This event has no standings yet."
 msgstr "このイベントにはまだ順位がありません。"
 
@@ -3182,7 +3182,7 @@ msgstr "サムネイルのプレビュー：{0} vs {1}"
 msgid "Thumbnails"
 msgstr "サムネ"
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:35
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:36
 msgid "Thumbnails load matches from start.gg and Hivee only for now. You can still fill in the match by hand."
 msgstr "試合の読み込みは現在start.ggとHiveeのみ対応しています。手入力でも作成できます。"
 
@@ -3205,7 +3205,7 @@ msgid "Toggle developer settings"
 msgstr "開発者設定を切り替え"
 
 #. placeholder {0}: res.status
-#: src/hooks/predict/useFetchPredictionEntrants.ts:197
+#: src/hooks/predict/useFetchPredictionEntrants.ts:207
 #: src/hooks/top8/useFetchTonamel.ts:72
 msgid "Tonamel API error: {0}"
 msgstr "Tonamel APIエラー: {0}"
@@ -3327,6 +3327,10 @@ msgstr "会場住所"
 msgid "Tournament Info"
 msgstr "大会情報"
 
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:93
+msgid "Tournament loaded"
+msgstr "大会を読み込みました"
+
 #: src/utils/social/templateTokens.ts:14
 #: src/utils/social/templateTokens.ts:46
 msgid "Tournament name"
@@ -3339,17 +3343,17 @@ msgstr "大会名"
 msgid "Tournament Name"
 msgstr "大会名"
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:119
-#: src/hooks/results/useFetchResultsEntrantPool.ts:75
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:63
-#: src/hooks/top8/useFetchResult.ts:800
+#: src/hooks/predict/useFetchPredictionEntrants.ts:128
+#: src/hooks/results/useFetchResultsEntrantPool.ts:82
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:68
+#: src/hooks/top8/useFetchResult.ts:811
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
 msgstr "大会が見つかりませんでした"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:263
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:274
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:275
 msgid "Tournament page"
 msgstr "大会ページ"
 
@@ -3365,7 +3369,7 @@ msgstr "大会振り返り"
 msgid "Tournament results graphic"
 msgstr "大会リザルト画像"
 
-#: src/hooks/results/useFetchResultsEntrantPool.ts:169
+#: src/hooks/results/useFetchResultsEntrantPool.ts:176
 msgid "Tournament results work with start.gg and Hivee for now. Paste a start.gg or Hivee event URL to continue."
 msgstr "リザルトは今のところstart.ggとHiveeのみ対応です。start.ggかHiveeのイベントURLを貼ってください。"
 
@@ -3376,7 +3380,7 @@ msgstr "開催地（都道府県）"
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:102
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:140
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:191
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
 #: src/consts/top8/placeholders.ts:46
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -3522,7 +3526,7 @@ msgid "W"
 msgstr "W"
 
 #: src/components/shared/FetchingState/FetchingState.tsx:56
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:75
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:76
 msgid "Waiting on start.gg's request limit, up to a minute"
 msgstr "start.ggのリクエスト制限のため待機中です（最大1分）"
 

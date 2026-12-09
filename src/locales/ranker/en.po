@@ -18,19 +18,19 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:229
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:241
 msgid "(https://challonge.com/[tournament])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:233
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:245
 msgid "(https://hivee.jp/events/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:227
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:239
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:243
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr ""
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "Amber"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:130
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
 msgid "Any current player and tournament data will be overwritten."
 msgstr ""
 
@@ -456,7 +456,7 @@ msgid "Cards"
 msgstr ""
 
 #. placeholder {0}: res.status
-#: src/hooks/predict/useFetchPredictionEntrants.ts:162
+#: src/hooks/predict/useFetchPredictionEntrants.ts:172
 #: src/hooks/top8/useFetchChallonge.ts:60
 msgid "Challonge API error: {0}"
 msgstr ""
@@ -620,7 +620,7 @@ msgstr ""
 msgid "Competing since {sinceYear}"
 msgstr ""
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:206
+#: src/hooks/predict/useFetchPredictionEntrants.ts:216
 #: src/hooks/top8/useFetchTonamel.ts:214
 msgid "Competition not found"
 msgstr ""
@@ -1074,7 +1074,7 @@ msgstr ""
 #~ msgid "Enter a start.gg, Challonge, or Tonamel event URL"
 #~ msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:223
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:235
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr ""
 
@@ -1150,8 +1150,8 @@ msgstr ""
 msgid "Failed to fetch Hivee tournament"
 msgstr ""
 
-#: src/hooks/results/useFetchPlayerResults.ts:304
-#: src/hooks/results/useFetchPlayerResults.ts:473
+#: src/hooks/results/useFetchPlayerResults.ts:306
+#: src/hooks/results/useFetchPlayerResults.ts:485
 msgid "Failed to fetch player results"
 msgstr ""
 
@@ -1165,15 +1165,15 @@ msgstr ""
 msgid "Failed to fetch Tonamel tournament"
 msgstr ""
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:336
-#: src/hooks/results/useFetchResultsEntrantPool.ts:244
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:106
+#: src/hooks/predict/useFetchPredictionEntrants.ts:357
+#: src/hooks/results/useFetchResultsEntrantPool.ts:263
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:111
 msgid "Failed to fetch tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:840
-#: src/hooks/top8/useFetchResult.ts:944
-#: src/hooks/top8/useFetchResult.ts:946
+#: src/hooks/top8/useFetchResult.ts:851
+#: src/hooks/top8/useFetchResult.ts:959
+#: src/hooks/top8/useFetchResult.ts:961
 msgid "Failed to fetch tournament data"
 msgstr ""
 
@@ -1184,7 +1184,7 @@ msgstr ""
 msgid "Failed to generate image"
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:145
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:150
 msgid "Failed to load more sets"
 msgstr ""
 
@@ -1514,7 +1514,7 @@ msgstr ""
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:124
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:150
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:250
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
 msgid "Load"
 msgstr ""
 
@@ -1535,7 +1535,7 @@ msgstr ""
 msgid "Load Template?"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:128
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:140
 msgid "Load Tournament?"
 msgstr ""
 
@@ -2028,7 +2028,7 @@ msgstr ""
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:163
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste a tournament URL"
 msgstr ""
 
@@ -2039,7 +2039,7 @@ msgstr ""
 #: src/components/predict/PredictApp/PredictApp.tsx:152
 #: src/components/results/ResultsApp/ResultsApp.tsx:254
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:196
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:163
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
 msgstr ""
 
@@ -2170,8 +2170,8 @@ msgstr ""
 msgid "Player recap"
 msgstr ""
 
-#: src/hooks/results/useFetchPlayerResults.ts:279
-#: src/hooks/results/useFetchPlayerResults.ts:382
+#: src/hooks/results/useFetchPlayerResults.ts:281
+#: src/hooks/results/useFetchPlayerResults.ts:393
 msgid "Player results not available."
 msgstr ""
 
@@ -2674,7 +2674,7 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:219
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
 msgid "Show help"
 msgstr ""
 
@@ -2829,11 +2829,11 @@ msgstr ""
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:891
+#: src/hooks/top8/useFetchResult.ts:902
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:892
+#: src/hooks/top8/useFetchResult.ts:903
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr ""
 
@@ -3095,7 +3095,7 @@ msgstr ""
 #~ msgid "This didn't load. Reload to try again."
 #~ msgstr ""
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:244
+#: src/hooks/predict/useFetchPredictionEntrants.ts:254
 #: src/hooks/top8/useFetchHivee.ts:144
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
@@ -3118,11 +3118,11 @@ msgstr ""
 msgid "This event has no results yet. Players are in seed order: load it again once it's played."
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:66
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:71
 msgid "This event has no sets with players yet."
 msgstr ""
 
-#: src/hooks/results/useFetchResultsEntrantPool.ts:132
+#: src/hooks/results/useFetchResultsEntrantPool.ts:139
 msgid "This event has no standings yet."
 msgstr ""
 
@@ -3182,7 +3182,7 @@ msgstr ""
 msgid "Thumbnails"
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:35
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:36
 msgid "Thumbnails load matches from start.gg and Hivee only for now. You can still fill in the match by hand."
 msgstr ""
 
@@ -3205,7 +3205,7 @@ msgid "Toggle developer settings"
 msgstr ""
 
 #. placeholder {0}: res.status
-#: src/hooks/predict/useFetchPredictionEntrants.ts:197
+#: src/hooks/predict/useFetchPredictionEntrants.ts:207
 #: src/hooks/top8/useFetchTonamel.ts:72
 msgid "Tonamel API error: {0}"
 msgstr ""
@@ -3327,6 +3327,10 @@ msgstr ""
 msgid "Tournament Info"
 msgstr ""
 
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:93
+msgid "Tournament loaded"
+msgstr ""
+
 #: src/utils/social/templateTokens.ts:14
 #: src/utils/social/templateTokens.ts:46
 msgid "Tournament name"
@@ -3339,17 +3343,17 @@ msgstr ""
 msgid "Tournament Name"
 msgstr ""
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:119
-#: src/hooks/results/useFetchResultsEntrantPool.ts:75
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:63
-#: src/hooks/top8/useFetchResult.ts:800
+#: src/hooks/predict/useFetchPredictionEntrants.ts:128
+#: src/hooks/results/useFetchResultsEntrantPool.ts:82
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:68
+#: src/hooks/top8/useFetchResult.ts:811
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:263
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:274
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:275
 msgid "Tournament page"
 msgstr ""
 
@@ -3365,7 +3369,7 @@ msgstr ""
 msgid "Tournament results graphic"
 msgstr ""
 
-#: src/hooks/results/useFetchResultsEntrantPool.ts:169
+#: src/hooks/results/useFetchResultsEntrantPool.ts:176
 msgid "Tournament results work with start.gg and Hivee for now. Paste a start.gg or Hivee event URL to continue."
 msgstr ""
 
@@ -3376,7 +3380,7 @@ msgstr ""
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:102
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:140
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:191
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
 #: src/consts/top8/placeholders.ts:46
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -3522,7 +3526,7 @@ msgid "W"
 msgstr ""
 
 #: src/components/shared/FetchingState/FetchingState.tsx:56
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:75
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:76
 msgid "Waiting on start.gg's request limit, up to a minute"
 msgstr ""
 
