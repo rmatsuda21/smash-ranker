@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { hiveeEventDate } from "@/utils/hivee/date";
 import { useRef } from "react";
 import { useClient } from "urql";
@@ -14,12 +15,19 @@ import { fetchEventEntrants } from "@/utils/startgg/fetchEventEntrants";
 import { loadHiveeEventData } from "@/utils/hivee/eventData";
 import { buildHiveeEntrantPool } from "@/utils/hivee/results";
 import { LoadError, reportLoadFailure } from "@/utils/loadError";
+import {
+  loadPolicy,
+  noteLoaded,
+  withRequestPolicy,
+} from "@/utils/startgg/loadCache";
+import { isEventCompleted } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
 
 const ResultsEventMetaQueryDoc = graphql(`
   query ResultsEventMeta($slug: String!) {
     event(slug: $slug) {
       name
+      state
       startAt
       numEntrants
       videogame {
@@ -64,7 +72,7 @@ const fetchStartgg = async (
   client: ReturnType<typeof useClient>,
   slug: string,
   // Called once the event itself is known, before its entrants are fetched.
-  onEvent: (event: { videogameId: string | null }) => void,
+  onEvent: (event: { videogameId: string | null; finished: boolean }) => void,
 ): Promise<FetchResult> => {
   const metaResult = await client
     .query(ResultsEventMetaQueryDoc, { slug })
@@ -94,7 +102,7 @@ const fetchStartgg = async (
     ? event.tournament.countryCode.toLowerCase()
     : undefined;
 
-  onEvent({ videogameId });
+  onEvent({ videogameId, finished: isEventCompleted(event.state) });
 
   const entrants = await fetchEventEntrants(client, {
     slug,
@@ -185,21 +193,33 @@ export const useFetchResultsEntrantPool = () => {
 
     try {
       const tournamentUrl = slugToUrl(detected.platform, detected.slug);
+      // Loaded a moment ago: start.gg is not asked again (loadCache.ts).
+      const cacheKey = `results:${detected.slug}`;
+      const policy = loadPolicy(cacheKey);
+      let finished = false;
       const result =
         detected.platform === "hivee"
           ? await fetchHivee(detected.slug)
-          : await fetchStartgg(client, detected.slug, ({ videogameId }) => {
-              if (!selectEntrantId || myRequest !== requestIdRef.current)
-                return;
-              dispatch({
-                type: "PRESELECT_ENTRANT",
-                payload: {
-                  entrantId: selectEntrantId,
-                  videogameId,
-                  tournamentUrl,
-                },
-              });
-            });
+          : await fetchStartgg(
+              withRequestPolicy(client, policy),
+              detected.slug,
+              (event) => {
+                finished = event.finished;
+                if (!selectEntrantId || myRequest !== requestIdRef.current)
+                  return;
+                dispatch({
+                  type: "PRESELECT_ENTRANT",
+                  payload: {
+                    entrantId: selectEntrantId,
+                    videogameId: event.videogameId,
+                    tournamentUrl,
+                  },
+                });
+              },
+            );
+      if (detected.platform === "startgg") {
+        noteLoaded(cacheKey, policy, finished);
+      }
       if (myRequest !== requestIdRef.current) return;
       result.tournamentUrl = tournamentUrl;
 
@@ -207,6 +227,14 @@ export const useFetchResultsEntrantPool = () => {
       logEvent("results_load", {
         tournament_platform: detected.platform,
         entrant_count: result.entrants.length,
+      });
+      rememberTournament({
+        platform: detected.platform,
+        slug: detected.slug,
+        tournamentName: result.tournamentName,
+        eventName: result.eventName,
+        iconUrl: result.tournamentIconUrl || undefined,
+        date: result.tournamentDate || undefined,
       });
 
       if (result.tournamentIconUrl) {

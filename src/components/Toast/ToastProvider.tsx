@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import cn from "classnames";
 
+import { Spinner } from "@/components/shared/Spinner/Spinner";
 import { usePortalContainer } from "@/hooks/usePortalContainer";
 
 import {
@@ -47,10 +48,16 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
     (message: string, opts?: ShowToastOptions) => {
       const id = ++idRef.current;
       const variant = opts?.variant ?? "info";
-      const durationMs = opts?.durationMs ?? DEFAULT_DURATION_MS;
+      // A loading toast stays until whoever showed it takes it down.
+      const durationMs =
+        opts?.durationMs ??
+        (variant === "loading" ? undefined : DEFAULT_DURATION_MS);
       setToasts((prev) => [...prev, { id, message, variant }]);
-      const timer = setTimeout(() => dismiss(id), durationMs);
-      timersRef.current.set(id, timer);
+      if (durationMs !== undefined) {
+        const timer = setTimeout(() => dismiss(id), durationMs);
+        timersRef.current.set(id, timer);
+      }
+      return () => dismiss(id);
     },
     [dismiss],
   );
@@ -84,7 +91,11 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
                 role={toast.variant === "error" ? "alert" : "status"}
                 className={cn(styles.toast, styles[toast.variant])}
               >
-                <span className={styles.indicator} aria-hidden="true" />
+                {toast.variant === "loading" ? (
+                  <Spinner className={styles.spinner} size={16} />
+                ) : (
+                  <span className={styles.indicator} aria-hidden="true" />
+                )}
                 <div className={styles.message}>{toast.message}</div>
                 <button
                   type="button"

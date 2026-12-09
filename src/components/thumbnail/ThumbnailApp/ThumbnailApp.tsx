@@ -33,6 +33,10 @@ import {
 
 import styles from "./ThumbnailApp.module.scss";
 
+// What this tool can load; the URL field offers recent tournaments from
+// these only.
+const EVENT_PLATFORMS = ["startgg", "hivee"] as const;
+
 // Matches the `wide` mixin: room for the panes side by side.
 const WIDE_QUERY = "(min-width: 1024px)";
 
@@ -185,6 +189,8 @@ export const ThumbnailApp = () => {
           isFetching={fetching}
           inputId="thumbnail-event-url"
           variant="pill"
+          surface="thumbnail"
+          platforms={EVENT_PLATFORMS}
           placeholder={
             isNarrow
               ? _(msg`Paste URL`)

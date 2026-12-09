@@ -40,6 +40,16 @@
   border-color: var(--accent-9, #3b82f6);
 }
 
+.loading {
+  border-color: var(--border-strong, #444);
+}
+
+.spinner {
+  flex-shrink: 0;
+  // Level with the first line of the message.
+  margin-top: 1px;
+}
+
 .indicator {
   width: 4px;
   align-self: stretch;

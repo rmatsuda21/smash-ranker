@@ -49,6 +49,7 @@ export type EventName =
   | "tournament_url_submit"
   | "tournament_load"
   | "tournament_fetch_fail"
+  | "recent_tournament_pick"
   // Predict funnel
   | "prediction_load"
   | "prediction_fetch_fail"

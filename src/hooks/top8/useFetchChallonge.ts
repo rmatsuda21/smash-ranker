@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { t } from "@lingui/core/macro";
 import { LineupSource, PlayerInfo } from "@/types/top8/Player";
 import { TournamentInfo } from "@/types/top8/Tournament";
@@ -159,6 +160,13 @@ export const useFetchChallonge = () => {
         tournament_platform: "challonge",
         player_count: playerCount,
         lineup_source: lineup,
+      });
+      rememberTournament({
+        platform: "challonge",
+        slug,
+        tournamentName: tournamentInfo.tournamentName,
+        eventName: tournamentInfo.eventName,
+        date: tournamentInfo.date,
       });
     } catch (error) {
       if (!isCurrentTournamentLoad(loadId)) return;

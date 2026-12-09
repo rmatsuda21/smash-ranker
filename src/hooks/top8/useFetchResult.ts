@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { useClient } from "urql";
 import type { Client } from "urql";
 import * as countryList from "country-list";
@@ -37,6 +38,11 @@ import {
   reportLoadFailure,
 } from "@/utils/loadError";
 import { fetchTopSeeds, type TopSeed } from "@/utils/startgg/fetchTopSeeds";
+import {
+  loadPolicy,
+  noteLoaded,
+  withRequestPolicy,
+} from "@/utils/startgg/loadCache";
 import { isEventCompleted } from "@/utils/startgg/placement";
 import { getLineupNotice } from "@/utils/top8/lineupNotice";
 import { getUserAccessToken } from "@/utils/auth/session";
@@ -755,7 +761,7 @@ const buildTournamentInfo = (
 };
 
 export const useFetchResult = () => {
-  const client = useClient();
+  const sharedClient = useClient();
   const playerDispatch = usePlayerStore((state) => state.dispatch);
   const tournamentDispatch = useTournamentStore((state) => state.dispatch);
   const { showToast } = useToast();
@@ -770,6 +776,12 @@ export const useFetchResult = () => {
     const loadId = beginTournamentLoad();
     setDeferred(null);
     playerDispatch({ type: "FETCH_PLAYERS" });
+
+    // Loaded a moment ago: start.gg is asked only for what that load did
+    // not fetch, such as more players' characters (loadCache.ts).
+    const cacheKey = `ranker:${slug}`;
+    const policy = loadPolicy(cacheKey);
+    const client = withRequestPolicy(sharedClient, policy);
 
     const failLoad = (failure: LoadError) => {
       playerDispatch({ type: "FETCH_PLAYERS_FAIL", payload: failure.message });
@@ -902,6 +914,18 @@ export const useFetchResult = () => {
         tournament_platform: "startgg",
         player_count: playerCount,
         lineup_source: lineup,
+      });
+      // A load that start.gg cut short is not one to keep.
+      if (!report.rateLimited) {
+        noteLoaded(cacheKey, policy, lineup === "final");
+      }
+      rememberTournament({
+        platform: "startgg",
+        slug,
+        tournamentName: tournamentInfo.tournamentName,
+        eventName: tournamentInfo.eventName,
+        iconUrl: validImages.find((image) => image.type === "profile")?.url,
+        date: tournamentInfo.date,
       });
 
       if (laterPlayers.length > 0 && !report.rateLimited) {

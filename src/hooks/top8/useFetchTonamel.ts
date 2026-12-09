@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { t } from "@lingui/core/macro";
 import { LineupSource, PlayerInfo } from "@/types/top8/Player";
 import { TournamentInfo } from "@/types/top8/Tournament";
@@ -251,6 +252,14 @@ export const useFetchTonamel = () => {
         tournament_platform: "tonamel",
         player_count: playerCount,
         lineup_source: lineup,
+      });
+      rememberTournament({
+        platform: "tonamel",
+        slug,
+        tournamentName: tournamentInfo.tournamentName,
+        eventName: tournamentInfo.eventName,
+        iconUrl: data.competition.imageUrl ?? undefined,
+        date: tournamentInfo.date,
       });
     } catch (error) {
       if (!isCurrentTournamentLoad(loadId)) return;

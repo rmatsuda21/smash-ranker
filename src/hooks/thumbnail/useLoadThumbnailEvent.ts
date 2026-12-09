@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { useRef, useState } from "react";
 import { t } from "@lingui/core/macro";
 
@@ -16,6 +17,7 @@ import {
 } from "@/utils/thumbnail/fetchEventSets";
 import { fetchHiveeThumbnailEvent } from "@/utils/thumbnail/fetchHiveeSets";
 import { LoadError, reportLoadFailure } from "@/utils/loadError";
+import { loadPolicy, noteLoaded } from "@/utils/startgg/loadCache";
 
 // Loads an event's sets into the thumbnail maker. start.gg: the newest pages
 // first, more on request. Hivee: every finished match at once.
@@ -53,10 +55,14 @@ export const useLoadThumbnailEvent = () => {
         meta = loaded.meta;
         firstPages = { sets: loaded.sets, total: loaded.sets.length };
       } else {
+        // Loaded a moment ago: start.gg is not asked again (loadCache.ts).
+        const cacheKey = `thumbnail:${detected.slug}`;
+        const policy = loadPolicy(cacheKey);
         [meta, firstPages] = await Promise.all([
-          fetchThumbnailEventMeta(detected.slug),
-          fetchThumbnailSetPages(detected.slug, 1, SET_PAGES_PER_LOAD),
+          fetchThumbnailEventMeta(detected.slug, policy),
+          fetchThumbnailSetPages(detected.slug, 1, SET_PAGES_PER_LOAD, policy),
         ]);
+        if (meta) noteLoaded(cacheKey, policy, meta.finished);
       }
       if (request !== requestRef.current) return;
       if (!meta) throw new LoadError(t`Tournament not found`, "not_found");
@@ -90,6 +96,14 @@ export const useLoadThumbnailEvent = () => {
         tournament_platform: detected.platform,
         surface: "thumbnail",
         set_count: firstPages.sets.length,
+      });
+      rememberTournament({
+        platform: detected.platform,
+        slug: detected.slug,
+        tournamentName: meta.tournamentName,
+        eventName: meta.eventName,
+        iconUrl: meta.iconUrl || undefined,
+        date: meta.date || undefined,
       });
     } catch (err) {
       if (request !== requestRef.current) return;

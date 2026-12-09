@@ -1,3 +1,5 @@
+import { loadPolicy, noteLoaded } from "@/utils/startgg/loadCache";
+import { isEventCompleted } from "@/utils/startgg/placement";
 import { useRef } from "react";
 import { useClient } from "urql";
 import { t } from "@lingui/core/macro";
@@ -344,15 +346,24 @@ export const useFetchPlayerResults = () => {
     // failed after parsing player info but before dispatching success.
     let playerId: string | undefined;
 
+    // A player picked again a moment later is not fetched again
+    // (loadCache.ts).
+    const cacheKey = `results-player:${entrantId}`;
+    const policy = loadPolicy(cacheKey);
+
     try {
       const readPage = (page: number, perPage: number) =>
         client
-          .query(PlayerTournamentResultsQueryDoc, {
-            entrantId,
-            videogameId: videogameId ?? null,
-            page,
-            perPage,
-          })
+          .query(
+            PlayerTournamentResultsQueryDoc,
+            {
+              entrantId,
+              videogameId: videogameId ?? null,
+              page,
+              perPage,
+            },
+            { requestPolicy: policy },
+          )
           .toPromise();
 
       let result = await readPage(1, SETS_PER_PAGE);
@@ -400,6 +411,7 @@ export const useFetchPlayerResults = () => {
       // 0 until it is final: someone still in an event being played has no
       // placement to show yet.
       const eventState = entrant.event?.state;
+      noteLoaded(cacheKey, policy, isEventCompleted(eventState));
       const placement = finalPlacement(entrant.standing, eventState) ?? 0;
       const record = parseSetRecord(entrant.standing?.setRecordWithoutByes);
 

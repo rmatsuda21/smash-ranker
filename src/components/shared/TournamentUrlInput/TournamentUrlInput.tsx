@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import cn from "classnames";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
@@ -8,7 +8,13 @@ import { FaLink } from "react-icons/fa6";
 import { Button } from "@/components/shared/Button/Button";
 import { Input } from "@/components/shared/Input/Input";
 import { UrlHint } from "@/components/shared/UrlHint/UrlHint";
-import { detectPlatformAndSlug } from "@/consts/platforms";
+import { RecentTournamentMenu } from "@/components/shared/RecentTournamentMenu/RecentTournamentMenu";
+import {
+  detectPlatformAndSlug,
+  slugToUrl,
+  type Platform,
+} from "@/consts/platforms";
+import { useRecentTournamentMenu } from "@/hooks/useRecentTournamentMenu";
 
 import styles from "./TournamentUrlInput.module.scss";
 
@@ -16,6 +22,11 @@ type Props = {
   onLoad: (url: string) => void;
   isFetching: boolean;
   inputId: string;
+  // The tool the field belongs to, for analytics.
+  surface: string;
+  // The platforms the tool loads, when not all of them: the list of recent
+  // tournaments offers only those.
+  platforms?: readonly Platform[];
   placeholder?: string;
   // "pill" is the toolbar field used by /ranker: one rounded control holding
   // the icon, the URL and the Load action, with no label above it.
@@ -27,23 +38,41 @@ export const TournamentUrlInput = ({
   onLoad,
   isFetching,
   inputId,
+  surface,
+  platforms,
   placeholder = "https://start.gg/tournament/.../event/...",
   variant = "labeled",
   className,
 }: Props) => {
   const { _ } = useLingui();
   const [url, setUrl] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const detected = useMemo(() => detectPlatformAndSlug(url), [url]);
   const isValid = detected !== null;
   const hasInput = url.trim().length > 0;
 
   const handleLoad = () => {
-    if (!isValid) return;
+    if (!isValid || isFetching) return;
     onLoad(url);
   };
 
+  const recent = useRecentTournamentMenu({
+    url,
+    isValid,
+    isFetching,
+    platforms,
+    surface,
+    onPick: (item) => {
+      const picked = slugToUrl(item.platform, item.slug);
+      setUrl(picked);
+      inputRef.current?.blur();
+      onLoad(picked);
+    },
+  });
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (recent.handleKeyDown(e)) return;
     if (e.key === "Enter" && isValid) {
       handleLoad();
     }
@@ -59,6 +88,8 @@ export const TournamentUrlInput = ({
       >
         <FaLink className={styles.leadingIcon} aria-hidden="true" />
         <input
+          ref={inputRef}
+          {...recent.inputProps}
           id={inputId}
           name={inputId}
           type="text"
@@ -72,7 +103,12 @@ export const TournamentUrlInput = ({
           aria-invalid={hasInput && !isValid}
           value={url}
           placeholder={placeholder}
-          onChange={(e) => setUrl(e.currentTarget.value)}
+          onFocus={recent.handleFocus}
+          onBlur={recent.handleBlur}
+          onChange={(e) => {
+            setUrl(e.currentTarget.value);
+            recent.handleEdit();
+          }}
           onKeyDown={handleKeyDown}
         />
         <Button
@@ -87,7 +123,8 @@ export const TournamentUrlInput = ({
         >
           <Trans>Load</Trans>
         </Button>
-        {hasInput && !isValid && <UrlHint url={url} />}
+        <RecentTournamentMenu menu={recent} />
+        {hasInput && !isValid && !recent.open && <UrlHint url={url} />}
       </div>
     );
   }

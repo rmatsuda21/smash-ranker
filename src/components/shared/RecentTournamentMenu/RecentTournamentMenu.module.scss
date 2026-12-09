@@ -1,0 +1,169 @@
+@use "@/_theme" as *;
+
+$icon: 32px;
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: var(--z-popover);
+  // As wide as the field, but never too narrow to read a name in.
+  width: max(100%, min(360px, 90vw));
+  max-width: 90vw;
+  // Ten rows fit without scrolling where the screen has the height.
+  max-height: min(540px, 70vh);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1);
+
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  text-align: left;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.list {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &.active {
+    background-color: var(--bg-raised);
+  }
+}
+
+// A load is under way: the rows can be read, not picked.
+.row.disabled {
+  cursor: default;
+
+  &.active {
+    background-color: transparent;
+  }
+
+  .icon,
+  .text {
+    opacity: 0.45;
+  }
+}
+
+.busy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 500;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: $icon;
+  height: $icon;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--gray-3);
+}
+
+.noIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-4);
+  font-size: 14px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name,
+.meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.name {
+  color: var(--fg-1);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.meta {
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+}
+
+.remove {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--fg-4);
+  font-size: 12px;
+  cursor: pointer;
+  // Out of the way until its row is the one pointed at.
+  opacity: 0;
+
+  .row.active &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:hover {
+    background-color: var(--gray-5);
+    color: var(--fg-1);
+  }
+
+  // No hover on a touch screen: always there, and big enough to tap.
+  @media (hover: none) {
+    width: 36px;
+    height: 36px;
+    opacity: 1;
+  }
+}
+
+@include mobile {
+  .menu {
+    width: 100%;
+    max-width: none;
+    // The on-screen keyboard is up while the list is open and takes about
+    // half the screen; the list keeps to the part above it and scrolls.
+    max-height: 40vh;
+  }
+}

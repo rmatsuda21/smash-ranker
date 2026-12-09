@@ -15,8 +15,16 @@ import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { useConfirmation } from "@/hooks/useConfirmation";
+import { useStartggWaiting } from "@/hooks/useStartggWaiting";
+import { useToast } from "@/components/Toast/useToast";
 import { UrlHint } from "@/components/shared/UrlHint/UrlHint";
-import { detectPlatformAndSlug } from "@/consts/platforms";
+import { RecentTournamentMenu } from "@/components/shared/RecentTournamentMenu/RecentTournamentMenu";
+import {
+  detectPlatformAndSlug,
+  slugToUrl,
+  type Platform,
+} from "@/consts/platforms";
+import { useRecentTournamentMenu } from "@/hooks/useRecentTournamentMenu";
 import {
   clearToolLink,
   readToolLink,
@@ -56,6 +64,29 @@ export const TournamentLoader = ({ className }: Props) => {
     (state) => state.design.players.length,
   );
 
+  // Past start.gg's requests a minute nothing is sent until there is room
+  // again: say so, or the spinner looks like a load that hangs.
+  const { showToast } = useToast();
+  const isWaiting = useStartggWaiting() && isFetching;
+  const dismissWaitingRef = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!isWaiting || dismissWaitingRef.current) return;
+    dismissWaitingRef.current = showToast(
+      _(msg`Waiting on start.gg's request limit, up to a minute`),
+      { variant: "loading" },
+    );
+    // Once per load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isWaiting]);
+  // It stays for the rest of the load, not just the wait: the requests that
+  // were held back still have to be answered.
+  useEffect(() => {
+    if (isFetching) return;
+    dismissWaitingRef.current?.();
+    dismissWaitingRef.current = null;
+  }, [isFetching]);
+  useEffect(() => () => dismissWaitingRef.current?.(), []);
+
   const { fetchResult } = useFetchResult();
   const { fetchChallonge } = useFetchChallonge();
   const { fetchTonamel } = useFetchTonamel();
@@ -65,8 +96,11 @@ export const TournamentLoader = ({ className }: Props) => {
   const isValid = detected !== null;
   const hasInput = url.trim().length > 0;
 
-  const loadTournament = () => {
-    if (!detected) return;
+  // `picked` is a tournament from the recent list; without it, the link in
+  // the field.
+  const loadTournament = (picked?: { platform: Platform; slug: string }) => {
+    const target = picked ?? detected;
+    if (!target) return;
 
     playerDispatch({ type: "CLEAR_SELECTED_PLAYER" });
     tournamentDispatch({ type: "CLEAR_SELECTED_ELEMENT" });
@@ -74,18 +108,18 @@ export const TournamentLoader = ({ className }: Props) => {
     const fetchCount = Math.max(designPlayerCount, MIN_FETCH_COUNT);
 
     logEvent("tournament_url_submit", {
-      tournament_platform: detected.platform,
+      tournament_platform: target.platform,
       surface: "ranker",
     });
 
-    if (detected.platform === "startgg") {
-      fetchResult(detected.slug, fetchCount, designPlayerCount);
-    } else if (detected.platform === "challonge") {
-      fetchChallonge(detected.slug, fetchCount);
-    } else if (detected.platform === "tonamel") {
-      fetchTonamel(detected.slug, fetchCount);
-    } else if (detected.platform === "hivee") {
-      fetchHivee(detected.slug, fetchCount);
+    if (target.platform === "startgg") {
+      fetchResult(target.slug, fetchCount, designPlayerCount);
+    } else if (target.platform === "challonge") {
+      fetchChallonge(target.slug, fetchCount);
+    } else if (target.platform === "tonamel") {
+      fetchTonamel(target.slug, fetchCount);
+    } else if (target.platform === "hivee") {
+      fetchHivee(target.slug, fetchCount);
     }
   };
 
@@ -109,6 +143,19 @@ export const TournamentLoader = ({ className }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const recent = useRecentTournamentMenu({
+    url,
+    isValid,
+    isFetching,
+    surface: "ranker",
+    onPick: (item) => {
+      setUrl(slugToUrl(item.platform, item.slug));
+      // Dismiss the on-screen keyboard so the confirmation is visible.
+      inputRef.current?.blur();
+      confirmLoad(item);
+    },
+  });
+
   // On a phone the field shares the toolbar row until it is focused, and
   // only has room for a few words.
   const isNarrow = window.matchMedia("(max-width: 768px)").matches;
@@ -131,6 +178,7 @@ export const TournamentLoader = ({ className }: Props) => {
         <FaLink className={styles.leadingIcon} aria-hidden="true" />
         <input
           ref={inputRef}
+          {...recent.inputProps}
           id="tournament-url"
           name="tournament-url"
           type="text"
@@ -144,10 +192,20 @@ export const TournamentLoader = ({ className }: Props) => {
           aria-invalid={hasInput && !isValid}
           placeholder={placeholder}
           value={url}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          onChange={(e) => setUrl(e.currentTarget.value)}
+          onFocus={() => {
+            setIsFocused(true);
+            recent.handleFocus();
+          }}
+          onBlur={() => {
+            setIsFocused(false);
+            recent.handleBlur();
+          }}
+          onChange={(e) => {
+            setUrl(e.currentTarget.value);
+            recent.handleEdit();
+          }}
           onKeyDown={(e) => {
+            if (recent.handleKeyDown(e)) return;
             if (e.key !== "Enter") return;
             // Dismiss the on-screen keyboard so the confirmation is visible.
             e.currentTarget.blur();
@@ -192,7 +250,8 @@ export const TournamentLoader = ({ className }: Props) => {
           {_(msg`Load`)}
         </Button>
         {/* On a phone the field is a short pill until it is focused. */}
-        {hasInput && !isValid && (!isNarrow || isFocused) && (
+        <RecentTournamentMenu menu={recent} />
+        {hasInput && !isValid && !recent.open && (!isNarrow || isFocused) && (
           <UrlHint url={url} />
         )}
       </div>

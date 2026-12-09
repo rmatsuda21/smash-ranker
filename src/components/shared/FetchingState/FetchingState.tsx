@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import cn from "classnames";
 
+import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 import { type MessageDescriptor } from "@lingui/core";
 
 import { Spinner } from "@/components/shared/Spinner/Spinner";
+import { useStartggWaiting } from "@/hooks/useStartggWaiting";
 
 import styles from "./FetchingState.module.scss";
 
@@ -21,6 +23,9 @@ type Props = {
 export const FetchingState = ({ mode, heading, taglines }: Props) => {
   const { _ } = useLingui();
   const [taglineIdx, setTaglineIdx] = useState(0);
+  // Past start.gg's requests a minute nothing is sent until there is room
+  // again: say so, or it looks like a load that hangs.
+  const waiting = useStartggWaiting();
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -45,12 +50,22 @@ export const FetchingState = ({ mode, heading, taglines }: Props) => {
         <Spinner className={styles.spinner} size={22} />
         <div className={styles.text}>
           <span className={styles.heading}>{heading}</span>
-          {current && (
+          {waiting ? (
             <span className={styles.tagline}>
-              <span key={taglineIdx} className={styles.taglineText}>
-                {_(current)}
+              <span className={styles.taglineText}>
+                <Trans>
+                  Waiting on start.gg's request limit, up to a minute
+                </Trans>
               </span>
             </span>
+          ) : (
+            current && (
+              <span className={styles.tagline}>
+                <span key={taglineIdx} className={styles.taglineText}>
+                  {_(current)}
+                </span>
+              </span>
+            )
           )}
         </div>
         <div className={styles.progressTrack} aria-hidden="true">

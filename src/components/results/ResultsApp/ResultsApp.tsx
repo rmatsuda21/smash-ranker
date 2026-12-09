@@ -33,6 +33,10 @@ import {
 
 import styles from "./ResultsApp.module.scss";
 
+// What this tool can load; the URL field offers recent tournaments from
+// these only.
+const EVENT_PLATFORMS = ["startgg", "hivee"] as const;
+
 const POOL_TAGLINES: MessageDescriptor[] = [
   msg`Asking very nicely...`,
   msg`Finding everyone who showed up...`,
@@ -203,6 +207,8 @@ export const ResultsApp = () => {
               isFetching={fetchingPool}
               inputId="results-tournament-url"
               variant="pill"
+              surface="results"
+              platforms={EVENT_PLATFORMS}
               placeholder={_(msg`https://start.gg/tournament/.../event/...`)}
             />
           </div>
@@ -243,6 +249,8 @@ export const ResultsApp = () => {
           isFetching={fetchingPool}
           inputId="results-tournament-url"
           variant="pill"
+          surface="results"
+          platforms={EVENT_PLATFORMS}
           placeholder={isNarrow ? _(msg`Paste URL`) : undefined}
         />
       </header>

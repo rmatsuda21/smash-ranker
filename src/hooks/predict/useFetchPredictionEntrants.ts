@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { hiveeEventDate } from "@/utils/hivee/date";
 import { useRef } from "react";
 import { useClient } from "urql";
@@ -16,6 +17,12 @@ import {
 } from "@/utils/loadError";
 import { requestIdOf } from "@/utils/observability/requestId";
 import { logEvent } from "@/utils/observability/log";
+import {
+  loadPolicy,
+  noteLoaded,
+  withRequestPolicy,
+} from "@/utils/startgg/loadCache";
+import { isEventCompleted } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
 import { fetchEventEntrants } from "@/utils/startgg/fetchEventEntrants";
 import {
@@ -31,6 +38,7 @@ const EventMetaQueryDoc = graphql(`
   query PredictionEventMeta($slug: String!) {
     event(slug: $slug) {
       name
+      state
       startAt
       numEntrants
       tournament {
@@ -109,6 +117,8 @@ type FetchResult = {
 const fetchStartgg = async (
   client: ReturnType<typeof useClient>,
   slug: string,
+  // Told whether the event is over, which decides how long the load is kept.
+  onState: (finished: boolean) => void,
 ): Promise<FetchResult> => {
   const metaResult = await client
     .query(EventMetaQueryDoc, { slug })
@@ -119,6 +129,7 @@ const fetchStartgg = async (
   }
 
   const event = metaResult.data.event;
+  onState(isEventCompleted(event.state));
   const tournamentName = event.tournament?.name || "";
   const eventName = event.name || "";
   const tournamentDate = event.startAt
@@ -294,7 +305,18 @@ export const useFetchPredictionEntrants = () => {
       let result;
 
       if (detected.platform === "startgg") {
-        result = await fetchStartgg(client, detected.slug);
+        // Loaded a moment ago: start.gg is not asked again (loadCache.ts).
+        const cacheKey = `predict:${detected.slug}`;
+        const policy = loadPolicy(cacheKey);
+        let finished = false;
+        result = await fetchStartgg(
+          withRequestPolicy(client, policy),
+          detected.slug,
+          (isFinished) => {
+            finished = isFinished;
+          },
+        );
+        noteLoaded(cacheKey, policy, finished);
       } else if (detected.platform === "challonge") {
         result = await fetchChallongeEntrants(detected.slug);
       } else if (detected.platform === "tonamel") {
@@ -313,6 +335,14 @@ export const useFetchPredictionEntrants = () => {
       logEvent("prediction_load", {
         tournament_platform: detected.platform,
         entrant_count: result.entrants.length,
+      });
+      rememberTournament({
+        platform: detected.platform,
+        slug: detected.slug,
+        tournamentName: result.tournamentName,
+        eventName: result.eventName,
+        iconUrl: result.tournamentIconUrl || undefined,
+        date: result.tournamentDate || undefined,
       });
 
       if (result.tournamentIconUrl) {

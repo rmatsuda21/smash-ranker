@@ -104,6 +104,7 @@ export const PredictApp = () => {
               isFetching={fetching}
               inputId="predict-tournament-url"
               variant="pill"
+              surface="predict"
             />
           </div>
           {error && <p className={styles.error}>{error}</p>}
@@ -147,6 +148,7 @@ export const PredictApp = () => {
           isFetching={fetching}
           inputId="predict-tournament-url"
           variant="pill"
+          surface="predict"
           placeholder={isNarrow ? _(msg`Paste URL`) : undefined}
         />
         <InviteShareButton className={styles.invite} />

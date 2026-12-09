@@ -4,7 +4,10 @@ import { SETS_PER_PAGE } from "@/consts/thumbnail/thumbnail";
 import type { GameId } from "@/types/Game";
 import type { ThumbnailSet } from "@/types/thumbnail/Thumbnail";
 import { getGameForStartggVideogame } from "@/utils/games";
+import type { RequestPolicy } from "urql";
+
 import { startggClient } from "@/utils/startgg/client";
+import { isEventCompleted } from "@/utils/startgg/placement";
 import { makeSide } from "@/utils/thumbnail/match";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
 import { startggLoadError } from "@/utils/startgg/describeError";
@@ -14,6 +17,7 @@ const ThumbnailEventMetaQueryDoc = graphql(`
     event(slug: $slug) {
       id
       name
+      state
       startAt
       videogame {
         id
@@ -152,13 +156,18 @@ export type ThumbnailEventMeta = {
   date: string;
   iconUrl: string;
   game: GameId | null;
+  // Whether the event is over: how long its load may be reused.
+  finished: boolean;
 };
 
+// `policy` on both fetchers: "cache-first" reads what an earlier load of
+// the same event fetched (loadCache.ts).
 export const fetchThumbnailEventMeta = async (
   slug: string,
+  policy: RequestPolicy = "network-only",
 ): Promise<ThumbnailEventMeta | null> => {
   const result = await startggClient
-    .query(ThumbnailEventMetaQueryDoc, { slug })
+    .query(ThumbnailEventMetaQueryDoc, { slug }, { requestPolicy: policy })
     .toPromise();
   if (result.error) throw startggLoadError(result.error, "");
   const event = result.data?.event;
@@ -173,6 +182,7 @@ export const fetchThumbnailEventMeta = async (
         ?.find((image) => image?.type === "profile")
         ?.url?.replace("http://", "https://") ?? "",
     game: getGameForStartggVideogame(event.videogame?.id)?.id ?? null,
+    finished: isEventCompleted(event.state),
   };
 };
 
@@ -182,15 +192,20 @@ export const fetchThumbnailSetPages = async (
   slug: string,
   from: number,
   count: number,
+  policy: RequestPolicy = "network-only",
 ): Promise<{ sets: ThumbnailSet[]; total: number }> => {
   const pages = await Promise.all(
     Array.from({ length: count }, (_, i) =>
       startggClient
-        .query(ThumbnailEventSetsQueryDoc, {
-          slug,
-          page: from + i,
-          perPage: SETS_PER_PAGE,
-        })
+        .query(
+          ThumbnailEventSetsQueryDoc,
+          {
+            slug,
+            page: from + i,
+            perPage: SETS_PER_PAGE,
+          },
+          { requestPolicy: policy },
+        )
         .toPromise(),
     ),
   );

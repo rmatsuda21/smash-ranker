@@ -1,3 +1,4 @@
+import { rememberTournament } from "@/store/recentTournamentsStore";
 import { hiveeEventDate } from "@/utils/hivee/date";
 import { t } from "@lingui/core/macro";
 
@@ -216,6 +217,14 @@ export const useFetchHivee = () => {
         tournament_platform: "hivee",
         player_count: playerCount,
         lineup_source: lineup,
+      });
+      rememberTournament({
+        platform: "hivee",
+        slug,
+        tournamentName: event.title,
+        eventName: program.title,
+        iconUrl: iconUrl ?? undefined,
+        date: hiveeEventDate(event) || undefined,
       });
     } catch (error) {
       if (!isCurrentTournamentLoad(loadId)) return;
