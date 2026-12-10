@@ -46,6 +46,9 @@ const DESCRIPTIONS = {
     description:
       "Offers Rivals of Aether II as a game and recognises its events",
   },
+  "studio-enabled": {
+    description: "Enables the Top 8 template studio at /studio",
+  },
 };
 
 // VERCEL_PROJECT_ID is one of the system environment variables Vercel sets on

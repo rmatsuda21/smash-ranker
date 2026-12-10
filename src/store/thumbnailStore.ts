@@ -44,7 +44,7 @@ type State = Snapshot & {
 
 type Actions = {
   // `key` names the kind of edit: edits with the same key within a second
-  // (typing, dragging a colour) are one undo step.
+  // (typing, dragging a color) are one undo step.
   updateSide: (
     index: 0 | 1,
     patch: Partial<ThumbnailSide>,

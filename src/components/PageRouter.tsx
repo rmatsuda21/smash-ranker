@@ -14,6 +14,7 @@ const TierPage = lazy(() => import("@/pages/tier"));
 const PredictPage = lazy(() => import("@/pages/predict"));
 const ResultsPage = lazy(() => import("@/pages/results"));
 const ThumbnailPage = lazy(() => import("@/pages/thumbnail"));
+const StudioPage = lazy(() => import("@/pages/studio"));
 const RecapPage = lazy(() => import("@/pages/recap"));
 const TosPage = lazy(() => import("@/pages/tos"));
 const MePage = lazy(() => import("@/pages/me"));
@@ -67,6 +68,15 @@ export const PageRouter = () => {
             <LoginGate>
               <Suspense>
                 <ThumbnailPage />
+              </Suspense>
+            </LoginGate>
+          </FlagGate>
+        </Route>
+        <Route path="/studio">
+          <FlagGate flag="studio-enabled">
+            <LoginGate>
+              <Suspense>
+                <StudioPage />
               </Suspense>
             </LoginGate>
           </FlagGate>

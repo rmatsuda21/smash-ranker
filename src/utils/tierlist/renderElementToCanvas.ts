@@ -11,7 +11,7 @@
  *
  * It is deliberately NOT a general HTML renderer. It supports what the tier
  * list uses:
- *   - background colour and a single `linear-gradient()` layer
+ *   - background color and a single `linear-gradient()` layer
  *   - borders (uniform solid/dashed, or per-side as plain rectangles)
  *   - border-radius, `overflow: hidden` clipping, opacity
  *   - box-shadow (outer and inset) and a single text-shadow
@@ -117,7 +117,7 @@ const parseShadows = (value: string): Shadow[] => {
     const firstLength = lengths[0].index ?? 0;
     const lastLength = lengths[lengths.length - 1];
     const afterLengths = (lastLength.index ?? 0) + lastLength[0].length;
-    // The colour sits before the lengths in computed style, but tolerate it
+    // The color sits before the lengths in computed style, but tolerate it
     // trailing them as authored CSS allows.
     const color =
       withoutInset.slice(0, firstLength).trim() ||
@@ -201,7 +201,7 @@ const parseGradientDirection = (
   return null;
 };
 
-/** `rgba(r, g, b, a)` → the same colour at alpha 0. */
+/** `rgba(r, g, b, a)` → the same color at alpha 0. */
 const withZeroAlpha = (color: string): string => {
   const channels = color.match(
     /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/,
@@ -253,7 +253,7 @@ const createLinearGradient = (
 
   // CSS fades to `transparent` in premultiplied space (the hue holds while
   // alpha drops). Canvas gradients don't, so a transparent stop would drag
-  // the colour toward black. Give it its neighbour's hue at alpha 0.
+  // the color toward black. Give it its neighbour's hue at alpha 0.
   stops.forEach((stop, i) => {
     if (!isTransparent(stop.color)) return;
     const neighbour = stops[i - 1] ?? stops[i + 1];

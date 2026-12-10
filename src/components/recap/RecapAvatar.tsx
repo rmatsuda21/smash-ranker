@@ -11,7 +11,7 @@ type Props = {
   className?: string;
 };
 
-// A player's start.gg picture, or their tag's first letter on a colour of
+// A player's start.gg picture, or their tag's first letter on a color of
 // its own when they have none (or it fails to load).
 export const RecapAvatar = ({ name, url, className }: Props) => {
   const [failed, setFailed] = useState(false);

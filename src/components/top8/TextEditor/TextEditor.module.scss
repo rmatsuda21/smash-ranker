@@ -38,7 +38,7 @@ section.empty {
   display: flex;
   align-items: center;
 
-  // A text with a colour of its own: a dot on the swatch's corner.
+  // A text with a color of its own: a dot on the swatch's corner.
   &.custom::after {
     content: "";
     position: absolute;

@@ -908,7 +908,7 @@ const rankingTitle = (ranking: PlayerRanking): string =>
   ranking.displayTitle ?? ranking.title;
 
 // A player's ranking as a line of small capitals: the ranking's name in the
-// accent colour, the rank itself in the text colour. Used above a ranked
+// accent color, the rank itself in the text color. Used above a ranked
 // opponent's name and beside the player's own name in the header.
 function buildRanking(
   ranking: PlayerRanking,

@@ -23,7 +23,7 @@ export type RecapWipe = "slash" | "iris" | "shutter" | "drop";
 
 export type RecapSlideDefinition = {
   id: string;
-  // The slide's own colour: the wipe that brings it in is painted in it.
+  // The slide's own color: the wipe that brings it in is painted in it.
   ground: RecapGround;
   wipe: RecapWipe;
   render: () => ReactNode;

@@ -59,6 +59,14 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     url: `${SITE}/thumbnail`,
     type: "website",
   },
+  "/studio": {
+    title: "Template Studio | Smash Ranker",
+    description:
+      "Design your own Top 8 graphic template: the player card, the layout and the backdrop.",
+    image: DEFAULT_IMAGE,
+    url: `${SITE}/studio`,
+    type: "website",
+  },
   "/results": {
     title: "Tournament Recap | Smash Ranker",
     tabTitle: "Recap | Smash Ranker",

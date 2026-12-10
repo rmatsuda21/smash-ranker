@@ -188,7 +188,7 @@ export const MainSlide = ({ recap }: { recap: Recap }) => {
           </p>
         </div>
       </div>
-      {/* The chart's title and its key: a swatch in each bar's colour with
+      {/* The chart's title and its key: a swatch in each bar's color with
           the character's head and share of the year's picks. */}
       <div
         className={cn(styles.mSub, styles.rise)}

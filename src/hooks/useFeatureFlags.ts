@@ -1,7 +1,11 @@
 import { createContext, useContext } from "react";
 
 export type FeatureFlagKey =
-  "thumbnail-enabled" | "results-enabled" | "recap-enabled" | "rivals2-enabled";
+  | "thumbnail-enabled"
+  | "results-enabled"
+  | "recap-enabled"
+  | "rivals2-enabled"
+  | "studio-enabled";
 export type FeatureFlags = Record<FeatureFlagKey, boolean>;
 
 export const DEFAULT_FLAGS: FeatureFlags = {
@@ -9,6 +13,7 @@ export const DEFAULT_FLAGS: FeatureFlags = {
   "results-enabled": import.meta.env.DEV,
   "recap-enabled": import.meta.env.DEV,
   "rivals2-enabled": import.meta.env.DEV,
+  "studio-enabled": import.meta.env.DEV,
 };
 
 export const FlagsContext = createContext<FeatureFlags>(DEFAULT_FLAGS);

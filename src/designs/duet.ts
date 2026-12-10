@@ -11,7 +11,7 @@ import { RenderCondition } from "@/consts/top8/renderConditions";
 import { baselineShift } from "@/utils/top8/baselineShift";
 
 // Doubles. A programme page: the winning pair standing together on a panel
-// of one colour, and the other teams listed beside them, two names to a row.
+// of one color, and the other teams listed beside them, two names to a row.
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
 

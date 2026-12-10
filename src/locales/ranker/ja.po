@@ -135,6 +135,14 @@ msgstr "直近{2}セットで<0>{0}勝{1}敗</0>"
 msgid "<0>{weekdayName}</0> is your tournament day"
 msgstr "大会といえば<0>{weekdayName}</0>"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:230
+msgid "0 leaves its parts uncut."
+msgstr "0にすると中のパーツを切り抜きません。"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:439
+msgid "0 lets it shrink as far as it has to."
+msgstr "0にすると必要なだけ縮小します。"
+
 #: src/consts/top8/templateCatalog.ts:61
 msgid "16 Player Variant"
 msgstr "16人用"
@@ -187,13 +195,25 @@ msgstr "7位"
 #~ msgid "8 Players (Light)"
 #~ msgstr "8人用（ライト）"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:192
+msgid "A built-in template opens as a copy: saving makes a new template of your own."
+msgstr "組み込みテンプレートはコピーとして開きます。保存すると自分の新しいテンプレートになります。"
+
 #: src/components/shared/SiteFooter/SiteFooter.tsx:48
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr "ファンが作った非公式サイトです。任天堂や各大会プラットフォームとは関係ありません。"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:346
+#~ msgid "A gradient"
+#~ msgstr "グラデーション"
+
 #: src/hooks/useDbNotices.ts:21
 msgid "A newer version of Smash Ranker is open in another tab. Reload this tab to keep saving."
 msgstr "別のタブで新しいバージョンのスマッシュランカーが開いています。保存を続けるには、このタブを再読み込みしてください。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:394
+msgid "A slot is one player's place in the graphic: slot 1 is the winner."
+msgstr "スロットはグラフィック内の1人分の枠です。スロット1が優勝者です。"
 
 #: src/consts/top8/colorLabels.ts:16
 msgid "Accent"
@@ -203,6 +223,22 @@ msgstr "アクセント"
 msgid "Accent Color"
 msgstr "アクセントカラー"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:290
+msgid "Across, then down"
+msgstr "横に並べてから下へ"
+
+#: src/components/studio/PartsList/AddMenu.tsx:129
+msgid "Add"
+msgstr "追加"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:336
+msgid "Add a color"
+msgstr "色を追加"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:170
+msgid "Add a slot"
+msgstr "枠を追加"
+
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:98
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:99
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:234
@@ -210,10 +246,22 @@ msgstr "アクセントカラー"
 msgid "Add player"
 msgstr "選手を追加"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:139
+msgid "Add the background, the name and the logo."
+msgstr "背景・大会名・ロゴを追加します。"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:196
+msgid "Add the second player's name, character and flag from the Add menu in the Player card step."
+msgstr "2人目の名前・キャラクター・国旗は、プレイヤーカードのステップの追加メニューから追加できます。"
+
 #. placeholder {0}: template.name
 #: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:128
 msgid "Add to favorites: {0}"
 msgstr "お気に入りに追加: {0}"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:62
+msgid "Add what goes around the cards: the background, the tournament's name, date and logo."
+msgstr "カードのまわりに置くものを追加します。背景、大会名、日付、ロゴなど。"
 
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:66
 #~ msgid "Adding a little sparkle to the win column..."
@@ -227,6 +275,26 @@ msgstr "上位{UPSET_SEED_COUNT}シードが相手の試合"
 msgid "Ahead of the field"
 msgstr "全体での立ち位置"
 
+#: src/components/studio/Inspector/AlignButtons.tsx:65
+msgid "Align to the bottom edge"
+msgstr "下端に揃える"
+
+#: src/components/studio/Inspector/AlignButtons.tsx:31
+msgid "Align to the left edge"
+msgstr "左端に揃える"
+
+#: src/components/studio/Inspector/AlignButtons.tsx:45
+msgid "Align to the right edge"
+msgstr "右端に揃える"
+
+#: src/components/studio/Inspector/AlignButtons.tsx:51
+msgid "Align to the top edge"
+msgstr "上端に揃える"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:345
+msgid "Alignment"
+msgstr "揃え"
+
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:50
 msgid "All"
 msgstr "すべて"
@@ -235,6 +303,10 @@ msgstr "すべて"
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:289
 msgid "All {0} placements"
 msgstr "全{0}人の順位"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:382
+msgid "All capitals"
+msgstr "すべて大文字"
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:78
 msgid "All current predictions will be removed."
@@ -252,9 +324,19 @@ msgstr "すべての大会と戦績"
 #~ msgid "Almost there, just one more stock..."
 #~ msgstr "あと少し、ラスト1ストックです..."
 
+#: src/components/studio/Inspector/ElementInspector.tsx:118
+msgid "Always"
+msgstr "常に表示"
+
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:26
 msgid "Amber"
 msgstr "アンバー"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:717
+#: src/components/studio/Inspector/GradientField.tsx:126
+#: src/components/studio/Inspector/GradientField.tsx:131
+msgid "Angle"
+msgstr "角度"
 
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
 msgid "Any current player and tournament data will be overwritten."
@@ -273,11 +355,16 @@ msgstr "{0}件の素材を削除しますか？"
 msgid "Are you sure you want to delete this asset?"
 msgstr "この素材を削除しますか？"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:740
+msgid "Art"
+msgstr "イラスト"
+
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:158
 #~ msgid "Art style"
 #~ msgstr "アートスタイル"
 
 #: src/consts/games.ts:13
+#: src/hooks/studio/useElementTypeLabel.ts:14
 msgid "Artwork"
 msgstr "イラスト"
 
@@ -322,9 +409,23 @@ msgstr "ホームに戻る"
 msgid "Back to plain text"
 msgstr "プレーンテキストに戻る"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:263
+msgid "Back to the Ranker"
+msgstr "Rankerに戻る"
+
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:137
+#: src/components/studio/StudioApp/StudioApp.tsx:61
+msgid "Backdrop and titles"
+msgstr "背景とタイトル"
+
+#: src/components/studio/PartsList/PartsList.tsx:56
 #: src/consts/top8/colorLabels.ts:17
 msgid "Background"
 msgstr "背景"
+
+#: src/hooks/studio/useElementTypeLabel.ts:13
+msgid "Background image"
+msgstr "背景画像"
 
 #: src/components/top8/DesignEditor/DesignEditor.tsx:119
 msgid "Background Image"
@@ -368,6 +469,14 @@ msgstr "最大規模の大会：{1}（<0>{0}人</0>）"
 msgid "Biggest upsets"
 msgstr "大きなアップセット"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:793
+msgid "Black and white"
+msgstr "白黒"
+
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:157
+msgid "Blank template"
+msgstr "白紙のテンプレート"
+
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:27
 msgid "Blue"
 msgstr "ブルー"
@@ -376,9 +485,19 @@ msgstr "ブルー"
 msgid "Bluesky"
 msgstr "Bluesky"
 
+#: src/components/studio/Inspector/EffectCards.tsx:204
+#: src/components/studio/Inspector/ElementInspector.tsx:908
+msgid "Blur"
+msgstr "ぼかし"
+
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:38
 msgid "Both players side by side, score in the middle"
 msgstr "両選手を左右に、スコアを中央に表示"
+
+#: src/components/studio/Inspector/EffectCards.tsx:271
+#: src/components/studio/Inspector/ElementInspector.tsx:392
+msgid "Bottom"
+msgstr "下"
 
 #: src/consts/top8/colorLabels.ts:19
 msgid "Bottom Gradient"
@@ -387,6 +506,14 @@ msgstr "下部グラデーション"
 #: src/consts/top8/textLabels.ts:10
 msgid "Bottom Text"
 msgstr "下部テキスト"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:488
+msgid "Box behind the text"
+msgstr "文字の背景にボックスを表示"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:493
+msgid "Box color"
+msgstr "ボックスの色"
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:42
 #: src/components/tournament/BracketTab/BracketTab.tsx:503
@@ -398,13 +525,33 @@ msgstr "トーナメント表"
 msgid "Bracket company"
 msgstr "同じ大会の参加者"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:690
+#: src/components/studio/PartsList/AddMenu.tsx:95
 #: src/consts/top8/colorLabels.ts:20
 msgid "Bricks"
 msgstr "レンガ"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:864
+msgid "Brightness"
+msgstr "明るさ"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:196
+#: src/components/studio/Inspector/ElementInspector.tsx:197
+msgid "Bring forward"
+msgstr "前面へ"
+
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:189
+msgid "Built in"
+msgstr "組み込み"
+
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:384
 msgid "Built-in"
 msgstr "標準テンプレ"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:689
+#: src/components/studio/PartsList/AddMenu.tsx:94
+msgid "Burst"
+msgstr "集中線"
 
 #. placeholder {0}: monthLabel(career.busiestMonth.month, "long")
 #. placeholder {1}: career.busiestMonth.count
@@ -425,10 +572,27 @@ msgstr "アップセットの確率を計算中..."
 msgid "Calling it for the record..."
 msgstr "予想を記録に残しています..."
 
+#: src/components/studio/Inspector/ElementInspector.tsx:580
+#: src/components/studio/Inspector/GradientField.tsx:145
+msgid "Can be changed in the Ranker"
+msgstr "Rankerで変更できるようにする"
+
 #: src/components/shared/ConfirmationModal/ConfirmationModal.tsx:76
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:180
 msgid "Cancel"
 msgstr "キャンセル"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:296
+msgid "Canvas height"
+msgstr "キャンバスの高さ"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:284
+msgid "Canvas size"
+msgstr "キャンバスサイズ"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:288
+msgid "Canvas width"
+msgstr "キャンバスの幅"
 
 #: src/consts/top8/colorLabels.ts:21
 #: src/utils/thumbnail/templates.ts:422
@@ -447,13 +611,53 @@ msgstr "カード枠"
 msgid "Card Heading"
 msgstr "カード見出し"
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:114
+msgid "Card height"
+msgstr "カードの高さ"
+
+#: src/components/studio/PartsList/PartsList.tsx:54
+msgid "Card parts"
+msgstr "カードのパーツ"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:103
+msgid "Card size"
+msgstr "カードサイズ"
+
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:139
 msgid "Card style"
 msgstr "カードのスタイル"
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:107
+msgid "Card width"
+msgstr "カードの幅"
+
 #: src/consts/top8/colorLabels.ts:24
 msgid "Cards"
 msgstr "カード"
+
+#: src/components/studio/Inspector/EffectCards.tsx:167
+msgid "Cast a shadow"
+msgstr "影をつける"
+
+#: src/components/studio/Inspector/EffectCards.tsx:270
+#: src/components/studio/Inspector/ElementInspector.tsx:350
+#: src/components/studio/Inspector/LayoutCards.tsx:142
+#: src/components/studio/Inspector/LayoutCards.tsx:159
+#: src/components/studio/Inspector/LayoutCards.tsx:278
+msgid "Center"
+msgstr "中央"
+
+#: src/components/studio/Inspector/AlignButtons.tsx:37
+msgid "Center left to right"
+msgstr "左右の中央に置く"
+
+#: src/components/studio/Inspector/AlignButtons.tsx:57
+msgid "Center top to bottom"
+msgstr "上下の中央に置く"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:300
+#~ msgid "Centre"
+#~ msgstr "中央"
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:172
@@ -476,6 +680,23 @@ msgstr "優勝: {champion}"
 #: src/utils/top8/rankerTour.ts:80
 msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
 msgstr "色、フォント、背景を大会に合わせて変えられます。大会情報と文言は「大会情報」「テキスト」タブで編集できます。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:420
+msgid "Changes here reach every slot that has no card of its own."
+msgstr "ここでの変更は、専用カードを持たないすべてのスロットに反映されます。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:418
+msgid "Changes here stay on this slot's card."
+msgstr "ここでの変更はこのスロットのカードだけに反映されます。"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:273
+msgid "Changing the number of players needs the slots in one evenly spaced column."
+msgstr "人数を変更できるようにするには、スロットを等間隔の縦1列に並べる必要があります。"
+
+#: src/components/studio/PartsList/AddMenu.tsx:35
+#: src/hooks/studio/useElementTypeLabel.ts:21
+msgid "Character"
+msgstr "キャラクター"
 
 #: src/components/top8/DesignEditor/DesignEditor.tsx:60
 msgid "Character Art"
@@ -501,6 +722,22 @@ msgstr "キャラクターのサイズ"
 #~ msgid "Characters"
 #~ msgstr "使用キャラ"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:313
+msgid "Characters per column"
+msgstr "1列あたりのキャラクター数"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:312
+msgid "Characters per row"
+msgstr "1行あたりのキャラクター数"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:340
+msgid "Characters to a column, then the space between them. 0 fits as many as there is room for."
+msgstr "1列あたりの数と、キャラクター同士の間隔。0にすると入るだけ並べます。"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:335
+msgid "Characters to a row, then the space between them. 0 fits as many as there is room for."
+msgstr "1行あたりの数と、キャラクター同士の間隔。0にすると入るだけ並べます。"
+
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:303
 #~ msgid "Check your connection and reload the page."
 #~ msgstr "通信状況を確認して、ページを再読み込みしてください。"
@@ -521,6 +758,10 @@ msgstr "シードが妥当だったか確認中..."
 msgid "Checking who actually made it past pools..."
 msgstr "予選を本当に抜けた人を確認中..."
 
+#: src/components/studio/PartsList/AddMenu.tsx:75
+msgid "Chevron"
+msgstr "シェブロン"
+
 #: src/utils/top8/rankerTour.ts:74
 msgid "Choose a layout. Your players and tournament carry over, so try as many as you like."
 msgstr "レイアウトを選べます。選手と大会情報はそのまま引き継がれるので、いろいろ試してみてください。"
@@ -529,6 +770,11 @@ msgstr "レイアウトを選べます。選手と大会情報はそのまま引
 msgid "Choose image"
 msgstr "画像を選択"
 
+#: src/components/studio/PartsList/AddMenu.tsx:73
+msgid "Circle"
+msgstr "円"
+
+#: src/components/studio/PartsList/AddMenu.tsx:62
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:211
 #: src/consts/top8/textLabels.ts:14
 msgid "City"
@@ -557,6 +803,8 @@ msgid "Client ID"
 msgstr "クライアントID"
 
 #: src/components/Layout/SettingsModal/SettingsModal.tsx:54
+#: src/components/studio/Inspector/Inspector.tsx:68
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:112
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:208
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:287
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:310
@@ -572,6 +820,21 @@ msgstr "大会を閉じる"
 msgid "Close tour"
 msgstr "ツアーを閉じる"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:743
+msgid "Close-up"
+msgstr "アップ"
+
+#: src/components/studio/Inspector/EffectCards.tsx:77
+#: src/components/studio/Inspector/EffectCards.tsx:172
+#: src/components/studio/Inspector/ElementInspector.tsx:336
+#: src/components/studio/Inspector/ElementInspector.tsx:698
+msgid "Color"
+msgstr "色"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:93
+msgid "Color {n}"
+msgstr "色 {n}"
+
 #: src/consts/top8/colorLabels.ts:28
 msgid "Color 1"
 msgstr "カラー1"
@@ -584,6 +847,14 @@ msgstr "カラー2"
 msgid "Color 3"
 msgstr "カラー3"
 
+#: src/consts/top8/templateCatalog.ts:202
+msgid "Color Bars"
+msgstr "カラーバー"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:310
+msgid "Color name"
+msgstr "色の名前"
+
 #: src/components/top8/DesignEditor/DesignEditor.tsx:157
 msgid "Color Palette"
 msgstr "カラーパレット"
@@ -592,13 +863,15 @@ msgstr "カラーパレット"
 msgid "Color stop"
 msgstr "色の位置"
 
-#: src/consts/top8/templateCatalog.ts:202
-msgid "Colour Bars"
-msgstr "カラーバー"
-
+#: src/components/studio/Inspector/DocumentInspector.tsx:306
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:49
-msgid "Colours"
+msgid "Colors"
 msgstr "カラー"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:114
+#: src/components/studio/PartsList/AddMenu.tsx:84
+msgid "Column"
+msgstr "縦並び"
 
 #: src/consts/top8/templateCatalog.ts:167
 msgid "Comic Book"
@@ -629,9 +902,17 @@ msgstr "大会が見つかりませんでした"
 msgid "Confirm"
 msgstr "確認"
 
+#: src/components/studio/Inspector/GradientField.tsx:108
+msgid "Conic"
+msgstr "扇形"
+
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:57
 msgid "Consulting Master Hand..."
 msgstr "マスターハンドに相談中..."
+
+#: src/components/studio/Inspector/ElementInspector.tsx:850
+msgid "Contrast"
+msgstr "コントラスト"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:101
 msgid "Copied"
@@ -672,6 +953,15 @@ msgstr "画像をコピー"
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:101
 msgid "Copy link"
 msgstr "リンクをコピー"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:642
+#: src/components/studio/Inspector/LayoutCards.tsx:215
+msgid "Corner radius"
+msgstr "角の丸み"
+
+#: src/components/studio/Inspector/EffectCards.tsx:99
+msgid "Corners"
+msgstr "角"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:177
 msgid "Couldn't delete the template. Try again."
@@ -735,6 +1025,7 @@ msgstr "「{fontFamily}」を保存できませんでした。もう一度お試
 msgid "Couldn't save {0}. Try again."
 msgstr "{0}を保存できませんでした。もう一度お試しください。"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:222
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:257
 msgid "Couldn't save the template. Try again."
 msgstr "テンプレートを保存できませんでした。もう一度お試しください。"
@@ -760,10 +1051,16 @@ msgstr "代わりにDQの数を数えています..."
 msgid "Counting the stocks. All of them..."
 msgstr "ストックを数えています。全部です..."
 
+#: src/components/studio/PartsList/AddMenu.tsx:38
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:346
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:228
 msgid "Country"
 msgstr "国"
+
+#: src/components/studio/PartsList/AddMenu.tsx:37
+#: src/hooks/studio/useElementTypeLabel.ts:25
+msgid "Country flag"
+msgstr "国旗"
 
 #: src/consts/top8/textLabels.ts:15
 msgid "Country Header"
@@ -836,9 +1133,25 @@ msgstr "カスタム画像"
 #~ msgid "Custom player count"
 #~ msgstr "作成"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:126
+msgid "Custom rule"
+msgstr "カスタム条件"
+
 #: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:101
 #~ msgid "Custom Standings Template"
 #~ msgstr "自作順位表テンプレート"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:780
+msgid "Cut at the card's edges"
+msgstr "カードの端で切り取る"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:210
+msgid "Cut to a rounded box"
+msgstr "角丸の枠で切り抜く"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:367
+msgid "Cut with …"
+msgstr "…で省略"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:19
 #: src/consts/top8/templateCatalog.ts:128
@@ -846,6 +1159,7 @@ msgstr "カスタム画像"
 msgid "Dark"
 msgstr "ダーク"
 
+#: src/components/studio/PartsList/AddMenu.tsx:61
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:150
 #: src/consts/top8/textLabels.ts:16
 msgid "Date"
@@ -867,6 +1181,10 @@ msgstr "既定値"
 msgid "Default"
 msgstr "デフォルト"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:232
+#: src/components/studio/Inspector/ElementInspector.tsx:233
+#: src/components/studio/PartsList/PartsList.tsx:205
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:23
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:236
 msgid "Delete"
 msgstr "削除"
@@ -875,6 +1193,10 @@ msgstr "削除"
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:320
 msgid "Delete ({0})"
 msgstr "削除 ({0})"
+
+#: src/components/studio/PartsList/PartsList.tsx:204
+msgid "Delete {name}"
+msgstr "{name}を削除"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:74
 msgid "Delete Asset"
@@ -901,6 +1223,10 @@ msgstr "テンプレを削除しますか？"
 msgid "Delete this template?"
 msgstr "このテンプレを削除しますか？"
 
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:24
+msgid "Deselect"
+msgstr "選択を解除"
+
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:306
 msgid "Deselect All"
 msgstr "全選択解除"
@@ -909,6 +1235,14 @@ msgstr "全選択解除"
 #: src/utils/top8/rankerTour.ts:79
 msgid "Design"
 msgstr "デザイン"
+
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:127
+msgid "Design the card each player is drawn on."
+msgstr "プレイヤー1人分のカードをデザインします。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:52
+msgid "Design the card each player is drawn on. Click a part to change it, drag it to move it, or add one."
+msgstr "プレイヤー1人分のカードをデザインします。パーツをクリックして編集、ドラッグで移動、または新しく追加できます。"
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:141
 #: src/components/tournament/InfoTab/InfoTab.tsx:37
@@ -954,6 +1288,8 @@ msgstr "次回から表示しない"
 msgid "Done"
 msgstr "完了"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:687
+#: src/components/studio/PartsList/AddMenu.tsx:92
 #: src/consts/top8/colorLabels.ts:33
 msgid "Dots"
 msgstr "ドット"
@@ -966,12 +1302,17 @@ msgstr "ドット"
 msgid "Double elimination"
 msgstr "ダブルエリミネーション"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:71
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
 #: src/consts/top8/templateCatalog.ts:69
 #: src/consts/top8/templateCatalog.ts:283
 #: src/consts/top8/templateCatalog.ts:296
 msgid "Doubles"
 msgstr "ダブルス"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:291
+msgid "Down, then across"
+msgstr "縦に並べてから横へ"
 
 #: src/components/predict/ExportBar/ExportBar.tsx:102
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:122
@@ -1011,9 +1352,17 @@ msgstr "DQ"
 msgid "Drag a character to move it. Scroll over it to resize it."
 msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小できます。"
 
+#: src/components/studio/PartsList/SlotList.tsx:51
+msgid "Drag a slot to move it, pull a corner to resize it. Slot 1 is the winner."
+msgstr "枠をドラッグして移動、角を引いてサイズ変更。枠1が優勝者です。"
+
 #: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:245
 msgid "Drag a stop to move it."
 msgstr "つまみをドラッグで移動できます。"
+
+#: src/components/studio/Inspector/EffectCards.tsx:72
+msgid "Draw an outline"
+msgstr "縁取りをつける"
 
 #. placeholder {0}: images.length + 1
 #. placeholder {1}: scenes.length
@@ -1029,6 +1378,10 @@ msgstr "{1}枚中{0}枚目を作成中..."
 #~ msgid "Drawing this one by hand..."
 #~ msgstr "これは手描きで仕上げています..."
 
+#: src/components/studio/Inspector/LayoutCards.tsx:372
+msgid "Drawn as"
+msgstr "表示方法"
+
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:53
 msgid "Drop images here, or upload them. Up to 2MB each."
 msgstr "画像をここにドロップするかアップロード。1枚2MBまで。"
@@ -1037,9 +1390,24 @@ msgstr "画像をここにドロップするかアップロード。1枚2MBま�
 msgid "Drop images to upload"
 msgstr "画像をドロップしてアップロード"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:895
+msgid "Drop shadow"
+msgstr "ドロップシャドウ"
+
 #: src/consts/top8/templateCatalog.ts:292
 msgid "Duet"
 msgstr "デュエット"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:223
+#: src/components/studio/Inspector/ElementInspector.tsx:224
+#: src/components/studio/PartsList/PartsList.tsx:196
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:22
+msgid "Duplicate"
+msgstr "複製"
+
+#: src/components/studio/PartsList/PartsList.tsx:195
+msgid "Duplicate {name}"
+msgstr "{name}を複製"
 
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:205
 msgid "Each cell is the player's score that round, over the opponent they played."
@@ -1052,6 +1420,20 @@ msgstr "各セルは行の選手から見たスコアです。"
 #: src/components/top8/TextEditor/TextEditor.tsx:122
 msgid "Edit the text content displayed in your graphic."
 msgstr "画像に表示されるテキストを編集できます。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:425
+msgid "Editing slot {slotNumber}'s own card"
+msgstr "スロット{slotNumber}の専用カードを編集中"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:427
+msgid "Editing the shared card"
+msgstr "共通カードを編集中"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:143
+#: src/components/studio/Inspector/LayoutCards.tsx:160
+#: src/components/studio/Inspector/LayoutCards.tsx:279
+msgid "End"
+msgstr "終わり"
 
 #: src/components/top8/SettingsPanel/LanguagePicker.tsx:21
 msgid "English"
@@ -1085,6 +1467,7 @@ msgstr "参加者"
 #: src/components/predict/EntrantPoolPanel/EntrantPoolPanel.tsx:44
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:35
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:53
+#: src/components/studio/PartsList/AddMenu.tsx:63
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:165
 #: src/consts/top8/textLabels.ts:19
 msgid "Entrants"
@@ -1102,6 +1485,7 @@ msgstr "保存したデザインと設定を消去しますか？"
 msgid "Error code"
 msgstr "エラーコード"
 
+#: src/components/studio/PartsList/AddMenu.tsx:60
 #: src/consts/top8/textLabels.ts:20
 msgid "Event"
 msgstr "イベント"
@@ -1136,6 +1520,10 @@ msgstr "変更はすぐここに反映されます。画像の選手をクリッ
 #: src/utils/top8/rankerTour.ts:44
 msgid "Every change shows up here right away. The button in its corner enlarges the preview."
 msgstr "変更はすぐここに反映されます。隅のボタンでプレビューを大きくできます。"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:121
+#~ msgid "Every slot draws this card. Pick a part to change it, or add one from the list."
+#~ msgstr "すべての枠がこのカードで描かれます。パーツを選んで編集するか、リストから追加してください。"
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:85
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:88
@@ -1200,6 +1588,10 @@ msgstr "お気に入り"
 msgid "Fetching opponent data..."
 msgstr "対戦相手のデータを取得中..."
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:235
+msgid "Fewest players"
+msgstr "最少人数"
+
 #: src/consts/top8/textLabels.ts:21
 msgid "Fighters Header"
 msgstr "キャラの見出し"
@@ -1212,9 +1604,30 @@ msgstr "誰が敗者側に落とされたか調べています..."
 msgid "Filename"
 msgstr "ファイル名"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:631
+#: src/components/studio/Inspector/ElementInspector.tsx:673
+msgid "Fill"
+msgstr "塗り"
+
+#: src/components/studio/Inspector/EffectCards.tsx:254
+msgid "Fill it"
+msgstr "枠いっぱい"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:286
+msgid "Filled"
+msgstr "並べ方"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:590
+msgid "Filled with"
+msgstr "塗り"
+
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:53
 msgid "Find a tournament on start.gg"
 msgstr "start.ggで大会を探す"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:215
+msgid "Find it under Saved in the Ranker's templates."
+msgstr "Rankerのテンプレートの「保存済み」にあります。"
 
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:64
 #~ msgid "Finding a font that says \"I'm cracked\"..."
@@ -1242,6 +1655,14 @@ msgstr "{1}大会中<0>{0}</0>大会でシード超え"
 msgid "Finished on seed"
 msgstr "シード通り"
 
+#: src/components/studio/StudioStage/StudioStage.tsx:344
+msgid "Fit"
+msgstr "全体表示"
+
+#: src/components/studio/Inspector/EffectCards.tsx:253
+msgid "Fit inside"
+msgstr "枠内に収める"
+
 #: src/components/top8/Canvas/Canvas.tsx:228
 msgid "Fit to window"
 msgstr "画面に合わせる"
@@ -1258,6 +1679,7 @@ msgstr "あなた向けの判定"
 msgid "Flip"
 msgstr "反転"
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:346
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:141
 #: src/components/top8/DesignEditor/DesignEditor.tsx:112
 msgid "Font"
@@ -1267,6 +1689,10 @@ msgstr "フォント"
 msgid "Font \"{fontFamily}\" is already added."
 msgstr "フォント「{fontFamily}」は追加済みです。"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:320
+msgid "Font size"
+msgstr "文字サイズ"
+
 #: src/consts/top8/textLabels.ts:22
 msgid "Footer"
 msgstr "フッター"
@@ -1274,6 +1700,30 @@ msgstr "フッター"
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:124
 msgid "Format"
 msgstr "フォーマット"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:178
+msgid "from the player"
+msgstr "プレイヤーから"
+
+#: src/components/studio/PartsList/AddMenu.tsx:28
+msgid "From the player"
+msgstr "プレイヤーから"
+
+#: src/components/studio/PartsList/AddMenu.tsx:43
+msgid "From the teammate"
+msgstr "チームメイトから"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:180
+msgid "from the tournament"
+msgstr "大会から"
+
+#: src/components/studio/PartsList/AddMenu.tsx:55
+msgid "From the tournament"
+msgstr "大会から"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:744
+msgid "Full figure"
+msgstr "全身"
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:142
 msgid "Game"
@@ -1302,6 +1752,18 @@ msgstr "プレビュー作成中..."
 #~ msgid "Generating recap"
 #~ msgstr "リザルト生成中"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:254
+msgid "Gets smaller when there is no room"
+msgstr "スペースが足りないときに縮む"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:424
+#~ msgid "Give it its own card"
+#~ msgstr "専用のカードにする"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:447
+msgid "Give slot {slotNumber} its own card"
+msgstr "スロット{slotNumber}に専用カードを作る"
+
 #: src/consts/top8/colorLabels.ts:34
 msgid "Glow"
 msgstr "発光"
@@ -1309,6 +1771,12 @@ msgstr "発光"
 #: src/components/user/StatsBoard/StatsBoard.tsx:383
 msgid "Going through your recent sets..."
 msgstr "最近のセットを集計中..."
+
+#: src/components/studio/Inspector/ElementInspector.tsx:595
+#: src/components/studio/Inspector/ElementInspector.tsx:620
+#: src/components/studio/Inspector/GradientField.tsx:114
+msgid "Gradient"
+msgstr "グラデーション"
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:57
 msgid "Gradient edge"
@@ -1330,6 +1798,10 @@ msgstr "グランドファイナル"
 msgid "Green"
 msgstr "グリーン"
 
+#: src/hooks/studio/useElementTypeLabel.ts:17
+msgid "Grid"
+msgstr "グリッド"
+
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:448
 #~ msgid "Grid view"
 #~ msgstr "グリッド表示"
@@ -1338,13 +1810,31 @@ msgstr "グリーン"
 msgid "Ground"
 msgstr "地色"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:207
+#: src/components/studio/PartsList/AddMenu.tsx:85
+#: src/hooks/studio/useElementTypeLabel.ts:15
+msgid "Group"
+msgstr "グループ"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:346
 msgid "Habits"
 msgstr "傾向"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:408
+msgid "Has its own card"
+msgstr "専用のカードあり"
+
 #: src/components/tournament/InfoTab/InfoTab.tsx:80
 msgid "Hashtag"
 msgstr "ハッシュタグ"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:745
+msgid "Head icon"
+msgstr "顔アイコン"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:376
+msgid "Head icons"
+msgstr "ストックアイコン"
 
 #: src/consts/top8/textLabels.ts:23
 msgid "Header Info"
@@ -1354,9 +1844,23 @@ msgstr "ヘッダー情報"
 msgid "Headers"
 msgstr "見出し"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:285
+msgid "Height"
+msgstr "高さ"
+
 #: src/components/shared/SiteFooter/SiteFooter.tsx:35
 msgid "Help & feedback"
 msgstr "ヘルプ・ご意見"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:214
+#: src/components/studio/Inspector/ElementInspector.tsx:215
+#: src/components/studio/PartsList/PartsList.tsx:213
+msgid "Hide"
+msgstr "非表示"
+
+#: src/components/studio/PartsList/PartsList.tsx:217
+msgid "Hide {name}"
+msgstr "{name}を非表示"
 
 #: src/consts/top8/templateCatalog.ts:253
 msgid "High Score"
@@ -1371,6 +1875,10 @@ msgstr "Hivee APIエラー: {0}"
 msgid "Hivee is receiving too many requests. Try again soon."
 msgstr "Hiveeへのリクエストが多すぎます。しばらくしてからもう一度お試しください。"
 
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:21
+msgid "Hold while dragging to stop it snapping"
+msgstr "ドラッグ中に押すとスナップしません"
+
 #: src/components/Layout/NavOverlay/NavOverlay.tsx:24
 msgid "Home"
 msgstr "ホーム"
@@ -1378,6 +1886,10 @@ msgstr "ホーム"
 #: src/components/user/StatsBoard/StatsBoard.tsx:200
 msgid "Home turf"
 msgstr "ホーム"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:798
+msgid "How far it may reach past each edge"
+msgstr "各辺からはみ出せる距離"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:212
 msgid "https://start.gg/tournament/.../event/..."
@@ -1391,9 +1903,30 @@ msgstr "トナメを盛り上げ中..."
 msgid "Icon"
 msgstr "アイコン"
 
+#: src/components/studio/PartsList/PartsList.tsx:188
+msgid "if any"
+msgstr "あれば"
+
+#: src/hooks/studio/useElementTypeLabel.ts:11
+#: src/hooks/studio/useElementTypeLabel.ts:12
+msgid "Image"
+msgstr "画像"
+
 #: src/components/top8/DesignEditor/DesignEditor.tsx:139
 msgid "Image darkness"
 msgstr "背景画像の暗さ"
+
+#: src/components/studio/Inspector/EffectCards.tsx:249
+msgid "In its box"
+msgstr "枠への収め方"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:248
+msgid "In its row or column"
+msgstr "行・列の中での扱い"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:128
+#~ msgid "In this template these slots have a card of their own, which the studio cannot edit yet: {ownCardSlots}"
+#~ msgstr "このテンプレートでは次の枠が専用のカードを持っていて、スタジオではまだ編集できません：{ownCardSlots}"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:127
 #: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:101
@@ -1417,6 +1950,18 @@ msgstr "インク"
 #: src/components/top8/SocialPostComposer/TemplatePicker.tsx:46
 msgid "Insert variable…"
 msgstr "変数を挿入…"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:86
+msgid "Inside"
+msgstr "入れ先"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:144
+msgid "It replaces what is in the studio now. Changes you have not saved are lost."
+msgstr "スタジオの現在の内容が置き換えられます。保存していない変更は失われます。"
+
+#: src/components/studio/Inspector/ColorField.tsx:54
+msgid "Its own color"
+msgstr "個別の色"
 
 #: src/components/top8/SettingsPanel/LanguagePicker.tsx:22
 msgid "Japanese"
@@ -1442,9 +1987,19 @@ msgstr "篝火"
 msgid "Keep characters inside their cards"
 msgstr "キャラクターをカード内に収める"
 
+#: src/components/studio/Inspector/EffectCards.tsx:120
+msgid "Keep the outline behind the letters"
+msgstr "縁取りを文字の後ろに描く"
+
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:143
 msgid "Keeps the current layout, colors and font so you can load them again from My Templates."
 msgstr "今のレイアウト・色・フォントを保存。マイテンプレからいつでも読み込めます。"
+
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:42
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:43
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:58
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
 
 #: src/components/results/SetList/SetRow.tsx:237
 msgid "L"
@@ -1475,9 +2030,15 @@ msgid "Latest"
 msgstr "最新"
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:103
+#: src/components/studio/Inspector/LayoutCards.tsx:110
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:131
+#: src/components/studio/PartsList/AddMenu.tsx:80
+#: src/components/studio/StudioApp/StudioApp.tsx:56
 msgid "Layout"
 msgstr "レイアウト"
 
+#: src/components/studio/Inspector/EffectCards.tsx:268
+#: src/components/studio/Inspector/ElementInspector.tsx:349
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:58
 msgid "Left"
 msgstr "左"
@@ -1485,6 +2046,21 @@ msgstr "左"
 #: src/consts/top8/colorLabels.ts:41
 msgid "Left Border"
 msgstr "左の枠線"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:137
+#: src/components/studio/Inspector/LayoutCards.tsx:154
+#: src/components/studio/Inspector/LayoutCards.tsx:348
+msgid "Left to right"
+msgstr "左右"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:229
+msgid "Let people change how many players there are"
+msgstr "利用者が人数を変更できるようにする"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:402
+#: src/components/studio/Inspector/ElementInspector.tsx:407
+msgid "Letter spacing"
+msgstr "文字間隔"
 
 #: src/consts/top8/colorLabels.ts:42
 msgid "Lettering"
@@ -1495,6 +2071,15 @@ msgstr "文字"
 #: src/consts/top8/templateCatalog.ts:192
 msgid "Light"
 msgstr "ライト"
+
+#: src/components/studio/Inspector/GradientField.tsx:106
+msgid "Linear"
+msgstr "線形"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:688
+#: src/components/studio/PartsList/AddMenu.tsx:93
+msgid "Lines"
+msgstr "ライン"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:87
 msgid "Links"
@@ -1507,6 +2092,10 @@ msgstr "リンク"
 #: src/consts/top8/colorLabels.ts:43
 msgid "Lit Tube"
 msgstr "点灯ネオン管"
+
+#: src/components/studio/Inspector/Inspector.tsx:40
+msgid "live"
+msgstr "ライブ"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:55
 msgid "Live"
@@ -1625,6 +2214,10 @@ msgstr "ロゴ"
 msgid "Logo image"
 msgstr "ロゴ画像"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:68
+msgid "Long names"
+msgstr "長い名前"
+
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:130
 msgid "Look"
 msgstr "デザイン"
@@ -1661,6 +2254,14 @@ msgstr "メインキャラ"
 msgid "Make a Top 8 from any link"
 msgstr "リンクからTOP8画像を作る"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:180
+msgid "Make every part as tall as the row"
+msgstr "すべてのパーツを行の高さに合わせる"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:182
+msgid "Make every part as wide as the column"
+msgstr "すべてのパーツを列の幅に合わせる"
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:393
 msgid "Make my recap"
 msgstr "自分の戦績を作る"
@@ -1668,6 +2269,14 @@ msgstr "自分の戦績を作る"
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:402
 msgid "Make something"
 msgstr "画像を作る"
+
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:104
+msgid "Make your own Top 8 template"
+msgstr "自分だけのTop 8テンプレートを作る"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:439
+msgid "Makes a copy of the shared card for this slot alone, to make the winner look different, for example."
+msgstr "共通カードをこのスロット専用にコピーします。優勝者だけ見た目を変えたいときなどに使います。"
 
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:63
 #~ msgid "Making the upsets look extra dramatic..."
@@ -1690,6 +2299,10 @@ msgstr "対戦情報"
 msgid "Matches"
 msgstr "対戦カード"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:451
+msgid "Maximum height"
+msgstr "最大の高さ"
+
 #: src/consts/games.ts:40
 msgid "Melee"
 msgstr "DX"
@@ -1709,6 +2322,10 @@ msgstr "DXの立ち絵・アイコン（Efisio、Cjag、Cahalan、Radzo73）"
 #: src/components/top8/InfoPanel/InfoPanel.tsx:129
 #~ msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73, via TournamentStreamHelper"
 #~ msgstr "DXのレンダー・アイコン（Efisio、Cjag、Cahalan、Radzo73）、TournamentStreamHelper経由"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:391
+msgid "Middle"
+msgstr "中央"
 
 #: src/consts/top8/templateCatalog.ts:180
 msgid "Minimal"
@@ -1738,6 +2355,18 @@ msgstr "モノクロ"
 msgid "Mortar"
 msgstr "目地"
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:253
+msgid "Most players"
+msgstr "最多人数"
+
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:20
+msgid "Move it by 10"
+msgstr "10ずつ移動"
+
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:19
+msgid "Move the selected part by 1"
+msgstr "選択中のパーツを1ずつ移動"
+
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:180
 msgid "Move your mouse over the card"
 msgstr "カードの上でマウスを動かしてみよう"
@@ -1766,6 +2395,8 @@ msgstr "マイテンプレ"
 #~ msgid "My Tournaments"
 #~ msgstr "マイ大会"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:187
+#: src/components/studio/PartsList/AddMenu.tsx:32
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:68
 #: src/components/top8/TextEditor/TextEditor.tsx:31
 #: src/consts/top8/colorLabels.ts:46
@@ -1795,6 +2426,11 @@ msgstr "無敗の相手"
 #: src/utils/top8/rankerTour.ts:170
 msgid "Next"
 msgstr "次へ"
+
+#. placeholder {0}: _(nextStep.label)
+#: src/components/studio/StudioApp/StudioApp.tsx:351
+msgid "Next: {0}"
+msgstr "次へ：{0}"
 
 #: src/consts/top8/templateCatalog.ts:114
 #: src/utils/thumbnail/templates.ts:326
@@ -1857,6 +2493,10 @@ msgstr "このトーナメント表の試合はまだ行われていません。
 msgid "No sets here. Try another filter."
 msgstr "該当する試合がありません。絞り込みを変えてみてください。"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:69
+msgid "No sponsor, one character"
+msgstr "スポンサーなし・1キャラ"
+
 #: src/components/top8/TextEditor/TextEditor.tsx:106
 msgid "No text content defined in this design."
 msgstr "このデザインには編集できるテキストがありません。"
@@ -1889,6 +2529,14 @@ msgstr "なし"
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:246
 msgid "Not started yet"
 msgstr "まだ始まっていません"
+
+#: src/components/studio/PartsList/PartsList.tsx:114
+msgid "Nothing here yet."
+msgstr "まだ何もありません。"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:75
+msgid "Nothing: on its own"
+msgstr "なし(単独)"
 
 #. placeholder {0}: event.numEntrants
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:360
@@ -1938,6 +2586,21 @@ msgstr "どの大会もワンクリックで画像に"
 msgid "Online"
 msgstr "オンライン"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:656
+#: src/components/studio/Inspector/ElementInspector.tsx:725
+#: src/components/studio/Inspector/ElementInspector.tsx:878
+#: src/components/studio/Inspector/ElementInspector.tsx:945
+msgid "Opacity"
+msgstr "不透明度"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:323
+msgid "Open"
+msgstr "開く"
+
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:106
+msgid "Open a template"
+msgstr "テンプレートを開く"
+
 #: src/components/tournament/InfoTab/InfoTab.tsx:56
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:517
 msgid "Open in Maps"
@@ -1948,9 +2611,17 @@ msgstr "マップで開く"
 msgid "Open link"
 msgstr "リンクを開く"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:51
+msgid "open now"
+msgstr "編集中"
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:364
 msgid "Open template editor"
 msgstr "テンプレエディタを開く"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:142
+msgid "Open this template?"
+msgstr "このテンプレートを開きますか？"
 
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:98
 msgid "Open your player card"
@@ -1983,6 +2654,21 @@ msgstr "元ネタ・着想元"
 msgid "Original mural isolation"
 msgstr "壁画イラストの切り抜き"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:283
+#: src/components/studio/PartsList/AddMenu.tsx:36
+#: src/hooks/studio/useElementTypeLabel.ts:22
+#: src/hooks/studio/useElementTypeLabel.ts:23
+msgid "Other characters"
+msgstr "サブキャラクター"
+
+#: src/components/studio/Inspector/EffectCards.tsx:67
+msgid "Outline"
+msgstr "縁取り"
+
+#: src/components/studio/Inspector/EffectCards.tsx:87
+msgid "Outline width"
+msgstr "縁取りの太さ"
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:169
 msgid "Output: {outputWidth} × {outputHeight} px"
 msgstr "出力: {outputWidth} × {outputHeight} px"
@@ -1991,14 +2677,27 @@ msgstr "出力: {outputWidth} × {outputHeight} px"
 msgid "Overview"
 msgstr "概要"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:508
+msgid "Padding left and right"
+msgstr "左右の余白"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:529
+msgid "Padding top and bottom"
+msgstr "上下の余白"
+
 #: src/consts/top8/colorLabels.ts:48
 msgid "Page"
 msgstr "ページ"
 
-#: src/hooks/useDocumentTitle.ts:33
+#: src/hooks/useDocumentTitle.ts:34
 #: src/pages/notFound.tsx:9
 msgid "Page not found"
 msgstr "ページが見つかりません"
+
+#. placeholder {0}: palette?.[value]?.name
+#: src/components/studio/Inspector/ColorField.tsx:52
+msgid "Palette color: {0}"
+msgstr "パレットの色：{0}"
 
 #: src/consts/top8/colorLabels.ts:49
 msgid "Panel"
@@ -2007,6 +2706,26 @@ msgstr "パネル"
 #: src/consts/top8/colorLabels.ts:50
 msgid "Paper"
 msgstr "紙"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:466
+msgid "Past it the text gets smaller. 0 sets no limit."
+msgstr "超えると文字が小さくなります。0で制限なし。"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:808
+msgid "Past the bottom"
+msgstr "下へのはみ出し"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:830
+msgid "Past the left"
+msgstr "左へのはみ出し"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:831
+msgid "Past the right"
+msgstr "右へのはみ出し"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:807
+msgid "Past the top"
+msgstr "上へのはみ出し"
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:174
 #~ msgid "Paste a start.gg event link to fill in its matches"
@@ -2055,6 +2774,15 @@ msgstr "勝ち上がり"
 msgid "Path has its own look, so card styles are off."
 msgstr "勝ち上がりは専用のデザインのため、カードスタイルは使えません。"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:684
+#: src/hooks/studio/useElementTypeLabel.ts:20
+msgid "Pattern"
+msgstr "パターン"
+
+#: src/components/studio/PartsList/AddMenu.tsx:89
+msgid "Patterns"
+msgstr "パターン"
+
 #: src/components/tournament/BracketTab/BracketTab.tsx:565
 #: src/components/tournament/BracketTab/BracketTab.tsx:581
 msgid "Phase"
@@ -2067,6 +2795,10 @@ msgstr "フェーズ"
 #: src/components/thumbnail/SetList/SetList.tsx:157
 msgid "Pick a character"
 msgstr "キャラ未設定"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:121
+msgid "Pick a part to change it, or add one from the list."
+msgstr "パーツを選んで編集するか、リストから追加してください。"
 
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
 msgid "Pick a player"
@@ -2084,6 +2816,14 @@ msgstr "選手を選ぶとリザルトが出ます。"
 msgid "Pick an event"
 msgstr "イベントを選ぶ"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:143
+msgid "Pick where to start. Changing a built-in template is the quickest way to learn how one is put together. What you save shows up under Saved in the Ranker's templates."
+msgstr "どこから始めるか選んでください。既存のテンプレートを変更してみるのが、仕組みを知る一番の近道です。保存したものはRankerのテンプレートの「保存済み」に表示されます。"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:941
+msgid "Picture"
+msgstr "画像"
+
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:24
 #: src/consts/top8/templateCatalog.ts:106
 msgid "Pink"
@@ -2093,7 +2833,16 @@ msgstr "ピンク"
 msgid "Pixel Ratio"
 msgstr "ピクセル比"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:133
+msgid "Place a card for every player on the canvas."
+msgstr "全プレイヤーのカードをキャンバスに配置します。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:57
+msgid "Place a card for every player on the canvas. Drag a slot to move it and pull a corner to resize it."
+msgstr "全プレイヤーのカードをキャンバスに配置します。スロットをドラッグして移動、角を引いてサイズを変更できます。"
+
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:47
+#: src/components/studio/PartsList/AddMenu.tsx:34
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:314
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:315
 #: src/components/top8/TextEditor/TextEditor.tsx:33
@@ -2133,6 +2882,8 @@ msgstr "プレイヤー1（左）"
 msgid "Player 2 (right)"
 msgstr "プレイヤー2（右）"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:125
+#: src/components/studio/StudioApp/StudioApp.tsx:51
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:99
 msgid "Player card"
 msgstr "プレイヤーカード"
@@ -2208,6 +2959,10 @@ msgstr "予選"
 msgid "Position"
 msgstr "位置"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:241
+msgid "Position and size"
+msgstr "位置とサイズ"
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:433
 msgid "Post"
 msgstr "ポスト"
@@ -2258,7 +3013,7 @@ msgstr "プレビュー"
 msgid "Primary"
 msgstr "メイン"
 
-#: src/hooks/useDocumentTitle.ts:29
+#: src/hooks/useDocumentTitle.ts:30
 msgid "Profile"
 msgstr "マイページ"
 
@@ -2270,9 +3025,17 @@ msgstr "参加者を取得中..."
 msgid "Purple"
 msgstr "パープル"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:187
+msgid "Put parts in it with \"Inside\" on the part. Their X and Y then nudge them from where the layout puts them."
+msgstr "パーツ側の「入れ先」でここに入れます。入れたパーツのXとYは、レイアウトが決めた位置からのずれになります。"
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:178
 msgid "Quality"
 msgstr "品質"
+
+#: src/components/studio/Inspector/GradientField.tsx:107
+msgid "Radial"
+msgstr "円形"
 
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:59
 msgid "Rank"
@@ -2332,10 +3095,18 @@ msgstr "最近読み込んだ大会"
 msgid "Record"
 msgstr "勝敗"
 
+#: src/components/studio/PartsList/AddMenu.tsx:72
+#: src/hooks/studio/useElementTypeLabel.ts:18
+msgid "Rectangle"
+msgstr "長方形"
+
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:25
 msgid "Red"
 msgstr "レッド"
 
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:26
+#: src/components/studio/StudioApp/StudioApp.tsx:308
+#: src/components/studio/StudioApp/StudioApp.tsx:309
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:217
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
@@ -2391,6 +3162,10 @@ msgstr "色を削除"
 msgid "Remove from favorites: {0}"
 msgstr "お気に入りから削除: {0}"
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:178
+msgid "Remove last"
+msgstr "最後を削除"
+
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:71
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:72
 msgid "Remove last player"
@@ -2403,6 +3178,10 @@ msgstr "相方を外す"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:202
 msgid "Remove Teammate?"
 msgstr "相方を外しますか？"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:377
+msgid "Renders"
+msgstr "立ち絵"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:108
 msgid "Replace"
@@ -2450,6 +3229,8 @@ msgstr "ラウンド別の結果"
 msgid "Rewatching every set at 2x speed..."
 msgstr "全セットを2倍速で見返しています..."
 
+#: src/components/studio/Inspector/EffectCards.tsx:272
+#: src/components/studio/Inspector/ElementInspector.tsx:351
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:77
 msgid "Right"
 msgstr "右"
@@ -2474,6 +3255,11 @@ msgstr "ライバルとよく使うキャラ"
 msgid "Rivals of Aether II characters & official renders, from the press kit"
 msgstr "Rivals of Aether IIのキャラクターと公式立ち絵（プレスキットより）"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:295
+msgid "Rotation"
+msgstr "回転"
+
+#: src/components/studio/Inspector/EffectCards.tsx:104
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:180
 msgid "Round"
 msgstr "ラウンド"
@@ -2485,6 +3271,11 @@ msgstr "総当たり"
 #: src/components/predict/PredictApp/PredictApp.tsx:31
 msgid "Rounding up the squad..."
 msgstr "メンバー集合中..."
+
+#: src/components/studio/Inspector/LayoutCards.tsx:113
+#: src/components/studio/PartsList/AddMenu.tsx:83
+msgid "Row"
+msgstr "横並び"
 
 #: src/consts/top8/colorLabels.ts:57
 msgid "Rows"
@@ -2513,6 +3304,12 @@ msgstr "画像を保存"
 #: src/utils/top8/rankerTour.ts:84
 msgid "Save or share"
 msgstr "保存・シェア"
+
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:27
+#: src/components/studio/StudioApp/StudioApp.tsx:326
+#: src/components/studio/StudioApp/StudioApp.tsx:355
+msgid "Save template"
+msgstr "テンプレートを保存"
 
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:183
 msgid "Save Template"
@@ -2630,6 +3427,11 @@ msgstr "国選択"
 msgid "Selected"
 msgstr "選択済み"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:205
+#: src/components/studio/Inspector/ElementInspector.tsx:206
+msgid "Send backward"
+msgstr "背面へ"
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:44
 msgid "server"
 msgstr "サーバー"
@@ -2645,9 +3447,28 @@ msgstr "試合"
 msgid "Settings"
 msgstr "設定"
 
+#: src/components/studio/Inspector/EffectCards.tsx:162
 #: src/consts/top8/colorLabels.ts:62
 msgid "Shadow"
 msgstr "影"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:900
+msgid "Shadow color"
+msgstr "影の色"
+
+#: src/components/studio/Inspector/EffectCards.tsx:182
+msgid "Shadow X offset"
+msgstr "影の横ずれ"
+
+#: src/components/studio/Inspector/EffectCards.tsx:193
+msgid "Shadow Y offset"
+msgstr "影の縦ずれ"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:587
+#: src/components/studio/Inspector/ElementInspector.tsx:671
+#: src/hooks/studio/useElementTypeLabel.ts:19
+msgid "Shape"
+msgstr "図形"
 
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:261
 #: src/components/top8/SocialShareButton/SocialShareButton.tsx:50
@@ -2666,13 +3487,25 @@ msgstr "招待リンクをコピー"
 msgid "Share to social"
 msgstr "SNSでシェア"
 
+#: src/components/studio/Inspector/EffectCards.tsx:103
+msgid "Sharp"
+msgstr "とがらせる"
+
 #: src/components/predict/PredictApp/PredictApp.tsx:29
 msgid "Sharpening the seeds..."
 msgstr "シードを調整中..."
 
+#: src/components/studio/Inspector/ElementInspector.tsx:214
+#: src/components/studio/Inspector/ElementInspector.tsx:215
+#: src/components/studio/Inspector/ElementInspector.tsx:967
+#: src/components/studio/PartsList/PartsList.tsx:213
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:311
 msgid "Show"
 msgstr "表示"
+
+#: src/components/studio/PartsList/PartsList.tsx:216
+msgid "Show {name}"
+msgstr "{name}を表示"
 
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
 msgid "Show help"
@@ -2691,9 +3524,25 @@ msgstr "もっと見る（{total}人中{0}人）"
 msgid "Show more upsets"
 msgstr "アップセットをもっと見る"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:397
+msgid "Show the card of slot"
+msgstr "表示するスロット"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:282
+#~ msgid "Show the player in slot"
+#~ msgstr "表示する枠のプレイヤー"
+
+#: src/components/studio/Inspector/Inspector.tsx:46
+msgid "Show the whole graphic larger"
+msgstr "グラフィック全体を大きく表示"
+
 #: src/components/top8/Ranker/Ranker.tsx:119
 msgid "Shrink preview"
 msgstr "プレビューを縮小"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:366
+msgid "Shrink to fit"
+msgstr "縮小して収める"
 
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:65
 #~ msgid "Shrinking the tag that's way too long..."
@@ -2711,6 +3560,12 @@ msgstr "シングルエリミネーション"
 msgid "Singles"
 msgstr "シングルス"
 
+#: src/components/studio/Inspector/EffectCards.tsx:264
+msgid "Sits at"
+msgstr "配置"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:149
+#: src/components/studio/Inspector/ElementInspector.tsx:765
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
 msgstr "容量"
@@ -2723,6 +3578,10 @@ msgstr "スキップ"
 msgid "Sky"
 msgstr "スカイ"
 
+#: src/components/studio/PartsList/AddMenu.tsx:74
+msgid "Slanted bar"
+msgstr "斜めのバー"
+
 #: src/utils/thumbnail/templates.ts:153
 msgid "Slash"
 msgstr "スラッシュ"
@@ -2732,13 +3591,52 @@ msgstr "スラッシュ"
 msgid "Sleeve"
 msgstr "スリーブ"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:392
+#~ msgid "Slot"
+#~ msgstr "枠"
+
+#. placeholder {0}: index + 1
+#. placeholder {0}: slotIndex + 1
+#: src/components/studio/Inspector/DocumentInspector.tsx:127
+#: src/components/studio/PartsList/SlotList.tsx:40
+msgid "Slot {0}"
+msgstr "枠 {0}"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:413
+#~ msgid "Slot {slotNumber} draws the shared card"
+#~ msgstr "枠{slotNumber}は共通のカード"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:306
+#~ msgid "Slot {slotNumber} draws the shared card. Edits here change every slot that does."
+#~ msgstr "枠{slotNumber}は共通のカードです。ここでの編集は共通カードを使うすべての枠に反映されます。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:411
+#~ msgid "Slot {slotNumber} has its own card"
+#~ msgstr "枠{slotNumber}は専用のカード"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:301
+#~ msgid "Slot {slotNumber} has its own card. Edits here change only this slot."
+#~ msgstr "枠{slotNumber}は専用のカードです。ここでの編集はこの枠だけに反映されます。"
+
+#: src/components/studio/PartsList/SlotList.tsx:19
+msgid "Slots"
+msgstr "枠"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:424
+msgid "Smallest font size"
+msgstr "最小の文字サイズ"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:419
+msgid "Smallest size it shrinks to"
+msgstr "縮小する最小サイズ"
+
 #: src/consts/top8/colorLabels.ts:64
 msgid "Smash Ball"
 msgstr "スマッシュボール"
 
 #: src/components/Layout/Layout.tsx:122
 #: src/components/shared/SiteFooter/SiteFooter.tsx:18
-#: src/hooks/useDocumentTitle.ts:55
+#: src/hooks/useDocumentTitle.ts:56
 msgid "Smash Ranker"
 msgstr "スマッシュランカー"
 
@@ -2749,6 +3647,10 @@ msgstr "別のタブで古いバージョンのスマッシュランカーが開
 #: src/components/shared/LoginGate/LoginGate.tsx:34
 msgid "Smash Ranker needs a start.gg login for now. It takes a few seconds, and you come straight back to this page."
 msgstr "現在、スマッシュランカーを使うにはstart.ggでのログインが必要です。数秒で終わり、ログイン後はこのページに戻ります。"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:594
+msgid "Solid"
+msgstr "単色"
 
 #: src/components/user/UserPage/UserPage.tsx:386
 msgid "Some of your results didn't load, so these stats are incomplete."
@@ -2766,17 +3668,35 @@ msgstr "問題が発生しました"
 msgid "Sound Effect"
 msgstr "効果音"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:328
+msgid "Space between characters"
+msgstr "キャラクター同士の間隔"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:123
+#: src/components/studio/Inspector/LayoutCards.tsx:128
+msgid "Space between parts"
+msgstr "パーツ同士の間隔"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:708
+msgid "Spacing"
+msgstr "間隔"
+
 #: src/utils/thumbnail/templates.ts:47
 msgid "Split"
 msgstr "スプリット"
 
+#: src/components/studio/PartsList/AddMenu.tsx:33
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:59
 msgid "Sponsor"
 msgstr "スポンサー"
 
 #: src/consts/top8/colorLabels.ts:65
-msgid "Spot Colour"
+msgid "Spot Color"
 msgstr "特色"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:144
+msgid "Spread"
+msgstr "均等"
 
 #: src/consts/top8/templateCatalog.ts:158
 msgid "Square"
@@ -2785,6 +3705,10 @@ msgstr "スクエア"
 #: src/consts/top8/templateCatalog.ts:157
 msgid "Square Variant"
 msgstr "正方形版"
+
+#: src/hooks/studio/useElementTypeLabel.ts:16
+msgid "Stack"
+msgstr "スタック"
 
 #: src/consts/games.ts:11
 msgid "Standard"
@@ -2795,13 +3719,31 @@ msgstr "標準"
 msgid "Standings"
 msgstr "順位表"
 
+#: src/components/studio/PartsList/AddMenu.tsx:76
+msgid "Star"
+msgstr "星"
+
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:347
 msgid "Star a template to keep it here."
 msgstr "テンプレに星を付けるとここに表示されます。"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:141
+#: src/components/studio/Inspector/LayoutCards.tsx:158
+#: src/components/studio/Inspector/LayoutCards.tsx:277
+msgid "Start"
+msgstr "始まり"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:171
+msgid "Start a new line when it is full"
+msgstr "いっぱいになったら折り返す"
+
 #: src/utils/top8/rankerTour.ts:153
 msgid "Start tour"
 msgstr "ツアーを始める"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:391
+msgid "Start with the main character"
+msgstr "メインキャラクターから並べる"
 
 #: src/utils/top8/rankerTour.ts:56
 msgid "Start with your tournament"
@@ -2870,6 +3812,16 @@ msgstr "州・都道府県"
 msgid "Stats"
 msgstr "戦績"
 
+#. placeholder {0}: stepIndex + 1
+#. placeholder {1}: STEPS.length
+#: src/components/studio/StudioApp/StudioApp.tsx:335
+msgid "Step {0} of {1}"
+msgstr "ステップ {0} / {1}"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:278
+msgid "Steps"
+msgstr "ステップ"
+
 #: src/components/top8/InfoPanel/InfoPanel.tsx:133
 msgid "Stock icons"
 msgstr "ストックアイコン"
@@ -2880,6 +3832,10 @@ msgstr "ストックアイコン"
 msgid "Storage for Smash Ranker is full in this browser. Remove some saved images, fonts or templates and try again."
 msgstr "このブラウザでスマッシュランカーが使える保存容量がいっぱいです。保存した画像、フォント、テンプレートをいくつか削除して、もう一度お試しください。"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:218
+msgid "Storage is full. Delete a saved template or image."
+msgstr "ストレージがいっぱいです。保存済みのテンプレートか画像を削除してください。"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:189
 msgid "Streak"
 msgstr "連続参加"
@@ -2887,6 +3843,10 @@ msgstr "連続参加"
 #: src/components/tournament/InfoTab/InfoTab.tsx:157
 msgid "Streams"
 msgstr "配信"
+
+#: src/components/studio/Inspector/EffectCards.tsx:213
+msgid "Strength"
+msgstr "濃さ"
 
 #: src/consts/top8/colorLabels.ts:66
 msgid "Strip"
@@ -2897,7 +3857,7 @@ msgid "Support"
 msgstr "サポート"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:64
-msgid "Swap colours"
+msgid "Swap colors"
 msgstr "カラーを入れ替え"
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:173
@@ -2920,9 +3880,17 @@ msgstr "テンプレを切り替えると、入力した内容は上書きされ
 msgid "Tag Team"
 msgstr "タッグチーム"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:260
+msgid "Takes the room left over"
+msgstr "余ったスペースを使う"
+
 #: src/components/predict/PredictApp/PredictApp.tsx:27
 msgid "Talking to the bracket gods..."
 msgstr "トナメの神に祈り中..."
+
+#: src/components/studio/Inspector/ElementInspector.tsx:446
+msgid "Tallest the lines may get"
+msgstr "行全体の最大の高さ"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:41
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:60
@@ -2950,9 +3918,21 @@ msgstr "テープ"
 msgid "Team Header"
 msgstr "所属の見出し"
 
+#: src/components/studio/PartsList/AddMenu.tsx:50
+msgid "Teammate character"
+msgstr "チームメイトのキャラクター"
+
 #: src/consts/top8/placeholders.ts:60
 msgid "Teammate Country"
 msgstr "相方の国"
+
+#: src/components/studio/PartsList/AddMenu.tsx:51
+msgid "Teammate flag"
+msgstr "チームメイトの国旗"
+
+#: src/components/studio/PartsList/AddMenu.tsx:48
+msgid "Teammate name"
+msgstr "チームメイトの名前"
 
 #: src/consts/top8/placeholders.ts:61
 msgid "Teammate Name (w/ Prefix)"
@@ -2962,6 +3942,10 @@ msgstr "相方の名前（所属付き）"
 msgid "Teammate Prefix"
 msgstr "相方の所属"
 
+#: src/components/studio/PartsList/AddMenu.tsx:49
+msgid "Teammate sponsor"
+msgstr "チームメイトのスポンサー"
+
 #: src/consts/top8/placeholders.ts:62
 msgid "Teammate Tag"
 msgstr "相方の名前"
@@ -2970,6 +3954,7 @@ msgstr "相方の名前"
 msgid "Teammate Twitter Handle"
 msgstr "相方のX ID"
 
+#: src/components/studio/Inspector/DocumentInspector.tsx:185
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:129
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:254
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:51
@@ -2981,6 +3966,7 @@ msgstr "テンプレ"
 msgid "Template design inspiration"
 msgstr "テンプレデザインの着想元"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:269
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:393
 msgid "Template name"
 msgstr "テンプレ名"
@@ -2994,19 +3980,42 @@ msgstr "テンプレ名"
 msgid "Template preview"
 msgstr "テンプレのプレビュー"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:213
+msgid "Template saved"
+msgstr "テンプレートを保存しました"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:237
+#: src/hooks/useDocumentTitle.ts:29
+msgid "Template Studio"
+msgstr "テンプレートスタジオ"
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:36
 #: src/utils/top8/rankerTour.ts:73
 msgid "Templates"
 msgstr "テンプレ"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:180
+msgid "Templates you save here or in the Ranker show up in this list."
+msgstr "ここやRankerで保存したテンプレートがこのリストに表示されます。"
+
 #: src/components/shared/SiteFooter/SiteFooter.tsx:25
-#: src/hooks/useDocumentTitle.ts:30
+#: src/hooks/useDocumentTitle.ts:31
 msgid "Terms of Service"
 msgstr "利用規約"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:306
+#: src/components/studio/Inspector/ElementInspector.tsx:310
+#: src/components/studio/Inspector/ElementInspector.tsx:565
+#: src/components/studio/PartsList/AddMenu.tsx:71
 #: src/consts/top8/colorLabels.ts:68
+#: src/hooks/studio/useElementTypeLabel.ts:9
+#: src/hooks/studio/useElementTypeLabel.ts:10
 msgid "Text"
 msgstr "テキスト"
+
+#: src/components/studio/PartsList/AddMenu.tsx:68
+msgid "Text and shapes"
+msgstr "テキストと図形"
 
 #: src/components/top8/TextEditor/TextEditor.tsx:109
 msgid "Text content is configured in the design layout."
@@ -3048,6 +4057,10 @@ msgstr "画像では勝ち上がりをトーナメント表上の線で描きま
 msgid "The next placements didn't load."
 msgstr "続きの順位を読み込めませんでした。"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:413
+msgid "The player's"
+msgstr "プレイヤー"
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:448
 msgid "The standings in a template"
 msgstr "リザルトをテンプレに"
@@ -3059,6 +4072,14 @@ msgstr "リザルトをテンプレに"
 #: src/pages/oauthCallback.tsx:84
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr "start.ggのログインがうまくいきませんでした。何も変わっていません。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:240
+msgid "The studio needs a wider screen for now. Open it on a computer or a tablet held sideways."
+msgstr "スタジオは今のところ広い画面が必要です。パソコンか、横向きのタブレットで開いてください。"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:414
+msgid "The teammate's"
+msgstr "チームメイト"
 
 #: src/components/tournament/BracketTab/BracketTab.tsx:170
 #~ msgid "The top 8 hasn't been played yet."
@@ -3084,6 +4105,10 @@ msgstr "このアドレスにはページがありません。リンクが間違
 #: src/components/top8/TextEditor/TextEditor.tsx:159
 msgid "These apply to every player."
 msgstr "すべての選手に適用されます。"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:339
+msgid "These are the colors people can change when they use the template in the Ranker."
+msgstr "Rankerでこのテンプレートを使う人が変更できる色です。"
 
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:26
 msgid "This didn't load."
@@ -3138,6 +4163,10 @@ msgstr "イベントのリンクではありません。イベントのリンク
 msgid "This link is a tournament, not one of its events."
 msgstr "これは大会のリンクで、イベントのリンクではありません。"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:331
+#~ msgid "This shape is filled with a gradient."
+#~ msgstr "この図形はグラデーションで塗られています。"
+
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:35
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:282
 msgid "This template will be permanently deleted."
@@ -3158,6 +4187,14 @@ msgstr "この枠から2人目の選手を外します。"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:195
 msgid "This will reset all player data for this slot."
 msgstr "この枠の選手情報がすべてリセットされます。"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:70
+msgid "Three characters"
+msgstr "3キャラ"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:436
+msgid "Throws away this slot's own card and draws the shared one again."
+msgstr "このスロットの専用カードを破棄し、共通カードに戻します。"
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:183
 msgid "Thumbnail"
@@ -3200,6 +4237,10 @@ msgstr "キャラランク作成"
 msgid "Title"
 msgstr "タイトル"
 
+#: src/components/studio/PartsList/PartsList.tsx:55
+msgid "Titles and logo"
+msgstr "タイトルとロゴ"
+
 #: src/components/Layout/SettingsModal/SettingsModal.tsx:47
 msgid "Toggle developer settings"
 msgstr "開発者設定を切り替え"
@@ -3209,6 +4250,11 @@ msgstr "開発者設定を切り替え"
 #: src/hooks/top8/useFetchTonamel.ts:72
 msgid "Tonamel API error: {0}"
 msgstr "Tonamel APIエラー: {0}"
+
+#: src/components/studio/Inspector/EffectCards.tsx:269
+#: src/components/studio/Inspector/ElementInspector.tsx:390
+msgid "Top"
+msgstr "上"
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:79
 msgid "Top {topPercent}%"
@@ -3280,6 +4326,12 @@ msgstr "右上ラベル"
 msgid "Top Right Text"
 msgstr "右上テキスト"
 
+#: src/components/studio/Inspector/LayoutCards.tsx:137
+#: src/components/studio/Inspector/LayoutCards.tsx:154
+#: src/components/studio/Inspector/LayoutCards.tsx:360
+msgid "Top to bottom"
+msgstr "上下"
+
 #: src/consts/top8/templateCatalog.ts:146
 msgid "Top8er"
 msgstr "Top8er"
@@ -3289,7 +4341,7 @@ msgid "Tour"
 msgstr "ツアー"
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:24
-#: src/hooks/useDocumentTitle.ts:39
+#: src/hooks/useDocumentTitle.ts:40
 #: src/utils/social/templateTokens.ts:56
 msgid "Tournament"
 msgstr "大会情報"
@@ -3331,6 +4383,12 @@ msgstr "大会情報"
 msgid "Tournament loaded"
 msgstr "大会を読み込みました"
 
+#: src/components/studio/PartsList/AddMenu.tsx:64
+#: src/hooks/studio/useElementTypeLabel.ts:24
+msgid "Tournament logo"
+msgstr "大会ロゴ"
+
+#: src/components/studio/PartsList/AddMenu.tsx:59
 #: src/utils/social/templateTokens.ts:14
 #: src/utils/social/templateTokens.ts:46
 msgid "Tournament name"
@@ -3411,6 +4469,10 @@ msgstr "優勝者スポットライト"
 msgid "Try again"
 msgstr "もう一度試す"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:364
+msgid "Try it with"
+msgstr "データを切り替え"
+
 #: src/utils/top8/rankerTour.ts:52
 msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
 msgstr "大会の結果から、投稿できるTOP8画像を作れます。このツアーは1分もかかりません。"
@@ -3419,22 +4481,49 @@ msgstr "大会の結果から、投稿できるTOP8画像を作れます。こ�
 #~ msgid "Twitter"
 #~ msgstr "X"
 
+#: src/components/studio/PartsList/AddMenu.tsx:39
+msgid "Twitter handle"
+msgstr "Twitter ID"
+
 #: src/consts/top8/placeholders.ts:59
 msgid "Twitter Handle"
 msgstr "X ID"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:192
+msgid "Two players in each slot (doubles)"
+msgstr "各スロットに2人表示する(ダブルス)"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:179
 msgid "Type"
 msgstr "形式"
 
+#: src/components/studio/StudioApp/StudioApp.tsx:67
+msgid "Typical"
+msgstr "標準"
+
 #: src/consts/games.ts:24
 msgid "Ultimate"
 msgstr "SP"
 
+#: src/components/studio/StudioApp/ShortcutsButton.tsx:25
+#: src/components/studio/StudioApp/StudioApp.tsx:298
+#: src/components/studio/StudioApp/StudioApp.tsx:299
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:207
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr "元に戻す"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:316
+msgid "Unsaved changes"
+msgstr "未保存の変更があります"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:271
+msgid "Untitled template"
+msgstr "無題のテンプレート"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:386
+msgid "Up and down"
+msgstr "縦位置"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:54
 #: src/components/user/EventRow/EventRow.tsx:88
@@ -3480,6 +4569,10 @@ msgstr "UF {upsetFactor}"
 #: src/consts/top8/textLabels.ts:41
 msgid "URL"
 msgstr "URL"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:445
+msgid "Use the shared card"
+msgstr "共通のカードを使う"
 
 #: src/components/top8/TextEditor/TextEditor.tsx:68
 msgid "Use the template's color"
@@ -3555,9 +4648,58 @@ msgstr "リザルト作成へようこそ"
 msgid "when it goes the distance. Best win streak: {0}"
 msgstr "最終ゲームまでもつれたセット。最長連勝：{0}"
 
+#: src/components/studio/Inspector/ElementInspector.tsx:362
+msgid "When it is too long"
+msgstr "長すぎるとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:123
+msgid "When the player has a country"
+msgstr "国があるとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:119
+msgid "When the player has a sponsor"
+msgstr "スポンサーがあるとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:124
+msgid "When the player has a teammate"
+msgstr "チームメイトがいるとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:122
+msgid "When the player has a Twitter handle"
+msgstr "Twitter IDがあるとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:120
+msgid "When the player has no sponsor"
+msgstr "スポンサーがないとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:121
+msgid "When the player has other characters"
+msgstr "サブキャラクターがいるとき"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:125
+msgid "When the tournament has a logo"
+msgstr "大会ロゴがあるとき"
+
 #: src/components/tournament/InfoTab/InfoTab.tsx:47
 msgid "Where"
 msgstr "場所"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:208
+msgid "Where cards overlap, earlier slots go on top"
+msgstr "カードが重なるとき、順位が上のスロットを手前にする"
+
+#: src/components/studio/Inspector/Inspector.tsx:38
+#: src/components/studio/Inspector/Inspector.tsx:63
+msgid "Whole graphic"
+msgstr "全体"
+
+#: src/components/studio/Inspector/LayoutCards.tsx:410
+msgid "Whose it is"
+msgstr "誰のものか"
+
+#: src/components/studio/Inspector/ElementInspector.tsx:278
+msgid "Width"
+msgstr "幅"
 
 #. placeholder {0}: winnerHandle[1]
 #: src/utils/social/templateTokens.ts:20
@@ -3599,6 +4741,10 @@ msgstr "ウィナーズファイナル"
 msgid "Wins"
 msgstr "優勝"
 
+#: src/components/studio/Inspector/EffectCards.tsx:225
+msgid "With X and Y at 0 the shadow is a glow."
+msgstr "XとYを0にすると影は光彩になります。"
+
 #: src/components/top8/SocialPostComposer/PlatformTabs.tsx:23
 msgid "X"
 msgstr "X"
@@ -3606,6 +4752,16 @@ msgstr "X"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:340
 msgid "X Handle"
 msgstr "X ID"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:131
+#: src/components/studio/Inspector/ElementInspector.tsx:259
+msgid "X position"
+msgstr "X位置"
+
+#: src/components/studio/Inspector/DocumentInspector.tsx:139
+#: src/components/studio/Inspector/ElementInspector.tsx:267
+msgid "Y position"
+msgstr "Y位置"
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:147
 msgid "yes"
@@ -3652,13 +4808,27 @@ msgstr "出場した大会"
 msgid "Your tournaments, in one place"
 msgstr "出た大会をまとめてチェック"
 
+#: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:153
+msgid "Yours"
+msgstr "あなたのテンプレート"
+
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:96
 msgid "Zoom"
+msgstr "拡大"
+
+#: src/components/studio/StudioStage/StudioStage.tsx:331
+#: src/components/studio/StudioStage/StudioStage.tsx:332
+msgid "Zoom in"
 msgstr "拡大"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:154
 msgid "Zoom In"
 msgstr "拡大"
+
+#: src/components/studio/StudioStage/StudioStage.tsx:320
+#: src/components/studio/StudioStage/StudioStage.tsx:321
+msgid "Zoom out"
+msgstr "縮小"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:136
 msgid "Zoom Out"

@@ -18,7 +18,7 @@ const toHex = (value: number) =>
  * Edited stops as they are drawn: in order of position, and with each fully
  * transparent stop taking the hue of the nearest stop that has one. A canvas
  * blends straight between stops, so "transparent" kept as transparent black
- * would put grey into the fade towards any other colour.
+ * would put grey into the fade towards any other color.
  */
 export const prepareEditedStops = (
   stops: GradientColorStop[],
@@ -55,7 +55,7 @@ export const stopsToCss = (stops: GradientColorStop[]): string =>
     .map((stop) => `${stop.color} ${(stop.position * 100).toFixed(1)}%`)
     .join(", ")})`;
 
-/** The colour the gradient has at a position, as #rrggbbaa: what a stop
+/** The color the gradient has at a position, as #rrggbbaa: what a stop
  *  added there starts as, so adding one changes nothing until it is edited. */
 export const colorAt = (
   stops: GradientColorStop[],

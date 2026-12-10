@@ -23,6 +23,9 @@ export interface ElementFactoryContext {
   options?: {
     editable?: boolean;
     disableSelectable?: boolean;
+    /** Wraps every element in a group named after its id, so an editor can
+     *  find where a nested element was drawn. */
+    tagIds?: boolean;
   };
 }
 

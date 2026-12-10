@@ -138,7 +138,7 @@
   gap: var(--space-1);
 
   // Open for the field itself (and while a chip has focus), not for what
-  // sits beside the field: its colour picker opens inside this element.
+  // sits beside the field: its color picker opens inside this element.
   .editor:focus ~ &,
   &:focus-within {
     display: flex;

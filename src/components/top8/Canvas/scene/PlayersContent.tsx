@@ -46,7 +46,7 @@ export const PlayersContent = memo(
     onReady,
   }: Props) => {
     // Player elements only resolve colors, gradients, their texts' own
-    // colours and the character art settings. Narrowing here keeps text
+    // colors and the character art settings. Narrowing here keeps text
     // edits and background-image changes from rebuilding every player.
     const {
       colorPalette,

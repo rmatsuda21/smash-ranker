@@ -17,7 +17,7 @@ import styles from "./LookPanel.module.scss";
 // The lettering is drawn at the heaviest weight a font has.
 const FONT_WEIGHTS = [900];
 
-// Everything that stays the same across an event's thumbnails: colours,
+// Everything that stays the same across an event's thumbnails: colors,
 // the event's name, the logo and the font.
 export const LookPanel = () => {
   const { _ } = useLingui();
@@ -46,10 +46,10 @@ export const LookPanel = () => {
     <div className={styles.root}>
       <section className={styles.section}>
         <h3 className={styles.heading}>
-          <Trans>Colours</Trans>
+          <Trans>Colors</Trans>
         </h3>
-        <div className={styles.colours}>
-          <div className={styles.colour}>
+        <div className={styles.colors}>
+          <div className={styles.color}>
             <ColorInput
               color={look.left}
               onChange={(left) => updateLook({ left }, "left")}
@@ -61,14 +61,14 @@ export const LookPanel = () => {
           <Button
             variant="ghost"
             size="sm"
-            tooltip={_(msg`Swap colours`)}
+            tooltip={_(msg`Swap colors`)}
             onClick={() =>
               updateLook({ left: look.right, right: look.left }, "")
             }
           >
             <FaArrowRightArrowLeft />
           </Button>
-          <div className={styles.colour}>
+          <div className={styles.color}>
             <ColorInput
               color={look.right}
               onChange={(right) => updateLook({ right }, "right")}

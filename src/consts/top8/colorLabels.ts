@@ -1,7 +1,7 @@
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
 
-// Designs name their palette colours and colour groups in English
+// Designs name their palette colors and color groups in English
 // (`colorPalette[id].name` / `.group`), and those names are saved with the
 // design. The Design tab looks them up here to show them in the user's
 // language; a name that is not listed is shown as it is. A new name or group
@@ -62,7 +62,7 @@ export const COLOR_LABELS: Record<string, MessageDescriptor> = {
   Shadow: msg`Shadow`,
   Sleeve: msg`Sleeve`,
   "Smash Ball": msg`Smash Ball`,
-  "Spot Colour": msg`Spot Colour`,
+  "Spot Colour": msg`Spot Color`,
   Strip: msg`Strip`,
   Tape: msg`Tape`,
   Text: msg`Text`,

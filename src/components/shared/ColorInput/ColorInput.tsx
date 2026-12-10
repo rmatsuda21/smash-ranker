@@ -22,7 +22,7 @@ type Props = {
   onChange: (color: string) => void;
   onClick?: () => void;
   className?: string;
-  /** With `resetLabel`: a button under the picker that gives the colour up
+  /** With `resetLabel`: a button under the picker that gives the color up
    *  (back to a default the caller knows) and closes the picker. Pass it
    *  only while there is something to reset. */
   onReset?: () => void;

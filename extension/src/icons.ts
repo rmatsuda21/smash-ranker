@@ -13,7 +13,7 @@ const svg = (viewBox: string, d: string): IconData => ({
   paths: [{ d, fill: "currentColor" }],
 });
 
-// The site's logo (public/favicon.svg), in the current text colour.
+// The site's logo (public/favicon.svg), in the current text color.
 const logo: IconData = {
   viewBox: "0 0 400 400",
   paths: [

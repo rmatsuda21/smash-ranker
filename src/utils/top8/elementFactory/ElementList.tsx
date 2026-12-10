@@ -116,6 +116,21 @@ const renderElement = (
   index: number,
   context: ElementFactoryContext,
 ): ReactNode => {
+  const node = renderNode(element, index, context);
+  if (!node || !context.options?.tagIds || !element.id) return node;
+  // A group with no transform of its own draws nothing differently.
+  return (
+    <Group key={getElementKey(element, index)} id={element.id}>
+      {node}
+    </Group>
+  );
+};
+
+const renderNode = (
+  element: ElementConfig,
+  index: number,
+  context: ElementFactoryContext,
+): ReactNode => {
   if (!(element.type in elementCreators)) return null;
   if (element.hidden) return null;
   if (!evaluateElementCondition(element.conditions, context)) return null;

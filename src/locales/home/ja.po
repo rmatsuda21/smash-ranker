@@ -65,7 +65,7 @@ msgstr "順位予想"
 #~ msgid "Share your tournament results with a nice graphic!"
 #~ msgstr "自分の戦績をきれいな画像で共有しよう。"
 
-#. The site's name on the home page; the tagged part is drawn in the accent colour
+#. The site's name on the home page; the tagged part is drawn in the accent color
 #: src/pages/home.tsx:120
 msgid "Smash <0>Ranker</0>"
 msgstr "スマッシュ<0>ランカー</0>"

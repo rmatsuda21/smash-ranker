@@ -7,7 +7,7 @@ import {
 import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
 
-// A record sleeve: the winner in one colour on a flat panel, their name in
+// A record sleeve: the winner in one color on a flat panel, their name in
 // tall black capitals under it, and everyone else as a track listing.
 const CANVAS_WIDTH = 1440;
 const CANVAS_HEIGHT = 1730;
@@ -135,7 +135,7 @@ const nameBlock = (hasPrefix: boolean): ElementConfig => ({
 
 const heroElements = (): ElementConfig[] => [
   {
-    // A close-up in one colour: grey art let through at part strength, so
+    // A close-up in one color: grey art let through at part strength, so
     // the panel tints it. The crop's square is drawn at twice the size
     // with the art scaled back by half, so only the panel's edges cut it.
     type: "characterImage",

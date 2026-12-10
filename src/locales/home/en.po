@@ -65,7 +65,7 @@ msgstr ""
 #~ msgid "Share your tournament results with a nice graphic!"
 #~ msgstr ""
 
-#. The site's name on the home page; the tagged part is drawn in the accent colour
+#. The site's name on the home page; the tagged part is drawn in the accent color
 #: src/pages/home.tsx:120
 msgid "Smash <0>Ranker</0>"
 msgstr ""

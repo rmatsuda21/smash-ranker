@@ -62,7 +62,7 @@ export const withAlpha = (hex: string, alpha: number): string => {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
-// Dark or white lettering, whichever reads on the colour.
+// Dark or white lettering, whichever reads on the color.
 export const inkOn = (hex: string): string => {
   const [r, g, b] = parseHex(hex).map((c) => {
     const v = c / 255;
@@ -140,7 +140,7 @@ export const drawText = (p: Painter, text: string, o: TextOptions): number => {
   return size;
 };
 
-// A player's name with the sponsor before it in a quieter colour.
+// A player's name with the sponsor before it in a quieter color.
 export const drawName = (
   p: Painter,
   side: ThumbnailSide,
@@ -179,9 +179,9 @@ export const drawName = (
 type ArtOptions = {
   // Path to clip the art to, when it is not the box itself.
   clip?: () => void;
-  // Colour of a hard drop shadow thrown away from the centre line.
+  // Color of a hard drop shadow thrown away from the centre line.
   shadow?: string;
-  // Colour of a soft glow around the art.
+  // Color of a soft glow around the art.
   glow?: string;
 };
 

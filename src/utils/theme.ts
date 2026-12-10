@@ -1,6 +1,6 @@
-// The site's colour theme: the `data-theme` attribute every stylesheet keys
+// The site's color theme: the `data-theme` attribute every stylesheet keys
 // off, and the browser chrome (a phone's status and address bars), which
-// otherwise keeps index.html's dark colour over a light page.
+// otherwise keeps index.html's dark color over a light page.
 
 export type Theme = "dark" | "light";
 

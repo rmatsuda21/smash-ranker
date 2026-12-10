@@ -29,7 +29,7 @@ import { duetDesign } from "@/designs/duet";
 import type { Design } from "@/types/top8/Design";
 import type { TemplateFamily } from "@/types/top8/TemplateCatalog";
 
-// A colourway's swatch, read from the design so it follows the palette.
+// A colorway's swatch, read from the design so it follows the palette.
 const swatch = (
   design: Design,
   ground: string,
@@ -40,7 +40,7 @@ const swatch = (
 ];
 
 // Every built-in template, one entry per card in the picker. A new template
-// is a new family; a new colourway or layout of one is a variant of it.
+// is a new family; a new colorway or layout of one is a variant of it.
 // Variant ids are what favourites and preview images are stored under, so
 // they never change.
 export const TEMPLATE_FAMILIES: TemplateFamily[] = [
@@ -199,7 +199,7 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
   },
   {
     id: "colour-bars",
-    name: msg`Colour Bars`,
+    name: msg`Color Bars`,
     variants: [
       {
         id: "colour-bars",

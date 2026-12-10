@@ -68,7 +68,7 @@ export const CARD_FONT =
 const TEXT_FONT = '"M PLUS Rounded 1c", sans-serif';
 const INK = "#fff8ee";
 const NIGHT = "13, 10, 31";
-// The app's brand pink, for a card with no art to take a colour from.
+// The app's brand pink, for a card with no art to take a color from.
 const DEFAULT_HUE = 336;
 
 const loadImage = (src: string): Promise<HTMLImageElement | null> =>
@@ -82,7 +82,7 @@ const loadImage = (src: string): Promise<HTMLImageElement | null> =>
   });
 
 // The average hue of the art's opaque pixels, weighted towards the
-// saturated ones so a grey outfit doesn't wash the colour out.
+// saturated ones so a grey outfit doesn't wash the color out.
 const dominantHue = (image: HTMLImageElement): number => {
   const size = 24;
   const canvas = document.createElement("canvas");
@@ -170,7 +170,7 @@ export const drawPlayerCard = (
   ctx.roundRect(0, 0, W, H, 5 * u);
   ctx.clip();
 
-  // Ground: the art's colour, falling off into night.
+  // Ground: the art's color, falling off into night.
   const ground = ctx.createRadialGradient(
     0.7 * W,
     0.2 * H,
@@ -315,7 +315,7 @@ export const drawPlayerCard = (
 
   if (foil) {
     const rainbow = ctx.createLinearGradient(0, 0, W, H * 0.6);
-    const colours = [
+    const colors = [
       "#ff5a5a",
       "#ffd84d",
       "#6dff8e",
@@ -324,7 +324,7 @@ export const drawPlayerCard = (
       "#ff6ae6",
     ];
     for (let i = 0; i <= 12; i++) {
-      rainbow.addColorStop(i / 12, colours[i % colours.length]);
+      rainbow.addColorStop(i / 12, colors[i % colors.length]);
     }
     ctx.globalCompositeOperation = "color-dodge";
     ctx.globalAlpha = 0.26;

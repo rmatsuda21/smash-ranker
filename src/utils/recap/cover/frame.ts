@@ -21,7 +21,7 @@ import {
   type RecapCoverText,
 } from "./kit";
 
-// The cover: a newsweekly's. A coloured border around a studio portrait, the
+// The cover: a newsweekly's. A colored border around a studio portrait, the
 // masthead behind the cover star's head, the other characters as two small
 // portraits down the left, and one centred statement at the foot (the name,
 // the player type, then the year in three numbers).
@@ -290,7 +290,7 @@ export const drawFrameCover = (
     tagSize,
     (run, rx, ry) => ctx.fillText(run, rx, ry),
   );
-  // The strap, on ink: the portrait behind it can be any colour.
+  // The strap, on ink: the portrait behind it can be any color.
   ctx.font = body(2.7);
   ctx.textAlign = "center";
   const strap = text.strap.toUpperCase();

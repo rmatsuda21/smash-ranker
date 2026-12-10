@@ -33,20 +33,20 @@ const ROLE_LABELS: Record<TextRole, MessageDescriptor> = {
   placement: msg`Placement`,
 };
 
-// What a text with no colour of its own and no fill is drawn in.
+// What a text with no color of its own and no fill is drawn in.
 const DEFAULT_TEXT_COLOR = "#ffffff";
 
 type TextColorProps = {
   target: TextColorTarget;
-  /** The colour the user gave the text, if any. */
+  /** The color the user gave the text, if any. */
   color: string | undefined;
-  /** The colour the design draws it in otherwise. */
+  /** The color the design draws it in otherwise. */
   templateColor: string | undefined;
 };
 
-/** A text's colour swatch. Once the user has picked a colour of their own
+/** A text's color swatch. Once the user has picked a color of their own
  *  the swatch is marked, and its picker offers the way back to the design's
- *  colour: nothing appears beside the swatch, so the row never moves. */
+ *  color: nothing appears beside the swatch, so the row never moves. */
 const TextColor = ({ target, color, templateColor }: TextColorProps) => {
   const { t } = useLinguiMacro();
   const dispatch = useCanvasStore((state) => state.dispatch);
@@ -63,7 +63,7 @@ const TextColor = ({ target, color, templateColor }: TextColorProps) => {
           color ?? templateColor ?? DEFAULT_TEXT_COLOR,
         )}
         onChange={setColor}
-        // Offered only while the text has a colour of its own.
+        // Offered only while the text has a color of its own.
         onReset={color !== undefined ? () => setColor(null) : undefined}
         resetLabel={t`Use the template's color`}
       />

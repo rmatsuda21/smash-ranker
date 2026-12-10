@@ -8,7 +8,7 @@ import type {
 } from "@/types/top8/Design";
 import { resolveColor } from "@/utils/top8/resolveColor";
 
-// A text's colour is its element's `fill` unless the user gave it one of its
+// A text's color is its element's `fill` unless the user gave it one of its
 // own in the Texts tab: per text for the editable texts (`textPalette[id]
 // .color`), per role for what is written on a player's card
 // (`Design.textColors`).
@@ -59,7 +59,7 @@ const getOverride = (
   return role ? design?.textColors?.[role] : undefined;
 };
 
-/** The colour a text element is drawn in. */
+/** The color a text element is drawn in. */
 export const resolveTextFill = (
   element: TextElement,
   design: ColorSources | undefined,
@@ -80,7 +80,7 @@ const walk = (
   }
 };
 
-/** The design's own colour for an editable text: the fill of the first
+/** The design's own color for an editable text: the fill of the first
  *  element that shows it. */
 export const getTemplateTextColor = (
   design: Design,
@@ -99,7 +99,7 @@ export const getTemplateTextColor = (
 };
 
 /** The roles the design's player cards have text for, each with the
- *  design's own colour for it (that of the first such text). */
+ *  design's own color for it (that of the first such text). */
 export const getPlayerTextRoles = (
   design: Design,
 ): { role: TextRole; color: string | undefined }[] => {
@@ -120,7 +120,7 @@ export const getPlayerTextRoles = (
   }));
 };
 
-/** Which text a colour is for: an editable text, or a player text role. */
+/** Which text a color is for: an editable text, or a player text role. */
 export type TextColorTarget = { textId: string } | { role: TextRole };
 
 export const getTextColor = (
@@ -131,8 +131,8 @@ export const getTextColor = (
     ? design.textPalette?.[target.textId]?.color
     : design.textColors?.[target.role];
 
-/** The design with a text's own colour set, or with `null` handed back to
- *  the design's colour. An editable text the design does not have is left
+/** The design with a text's own color set, or with `null` handed back to
+ *  the design's color. An editable text the design does not have is left
  *  alone. */
 export const setTextColor = (
   design: Design,

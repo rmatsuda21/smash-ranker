@@ -236,7 +236,7 @@ export const useCustomImage = ({
   /** Centres the figure sideways on the weight of what is drawn
    *  (`getArtCentre`), not on the file. */
   centreFigure?: boolean;
-  /** Colour treatment baked into the canvas. */
+  /** Color treatment baked into the canvas. */
   tone?: ImageTone;
   /** Backing pixels per design pixel for the baked canvas. Defaults to the
    *  device pixel ratio capped at 2. */

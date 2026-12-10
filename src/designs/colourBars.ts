@@ -7,7 +7,7 @@ import {
 import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
 
-// A test card: eight flat bars of colour side by side, the winner's three
+// A test card: eight flat bars of color side by side, the winner's three
 // times as wide as the rest. Names run down the bars; the tournament sits
 // on a dark strip along the bottom.
 const CANVAS_WIDTH = 1920;
@@ -43,7 +43,7 @@ const BAR_KEYS = [
 
 type Rgb = [number, number, number];
 
-/** A set of colours: one per bar in placement order, and the colour of the
+/** A set of colors: one per bar in placement order, and the color of the
  *  lettering on them, which has to read on all eight. */
 type Colorway = { bars: Rgb[]; text: Rgb };
 
@@ -77,7 +77,7 @@ const WHITE: Rgb = [255, 255, 255];
 const INK: Rgb = [17, 17, 17];
 
 const COLORWAYS = {
-  // Deep, slightly muted colours under white lettering.
+  // Deep, slightly muted colors under white lettering.
   original: {
     bars: [
       [179, 38, 30],
@@ -484,7 +484,7 @@ const tournament: LayerDesign = {
       size: { width: 300, height: LABEL_SIZE + 4 },
       selectable: true,
     },
-    // Icon, name, then the bars' colours as a row of swatches. The name
+    // Icon, name, then the bars' colors as a row of swatches. The name
     // shrinks before it pushes the swatches into the details.
     {
       type: "flexGroup",
@@ -565,18 +565,18 @@ const createColourBarsDesign = (name: string, colors: Colorway): Design => ({
 });
 
 export const colourBarsDesign = createColourBarsDesign(
-  "Colour Bars",
+  "Color Bars",
   COLORWAYS.original,
 );
 export const colourBarsSignalDesign = createColourBarsDesign(
-  "Colour Bars (Signal)",
+  "Color Bars (Signal)",
   COLORWAYS.signal,
 );
 export const colourBarsPastelDesign = createColourBarsDesign(
-  "Colour Bars (Pastel)",
+  "Color Bars (Pastel)",
   COLORWAYS.pastel,
 );
 export const colourBarsMonoDesign = createColourBarsDesign(
-  "Colour Bars (Mono)",
+  "Color Bars (Mono)",
   COLORWAYS.mono,
 );

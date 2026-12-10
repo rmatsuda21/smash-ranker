@@ -200,8 +200,8 @@ const EMBLEMS: Record<RecapTypeId, React.ReactNode> = {
   ),
 };
 
-// A player type's emblem. Drawn in the colours its container sets: the
-// current text colour, `--a` (accent) and `--bg` (the ground behind it).
+// A player type's emblem. Drawn in the colors its container sets: the
+// current text color, `--a` (accent) and `--bg` (the ground behind it).
 export const TypeEmblem = ({ type }: { type: RecapTypeId }) => (
   <svg viewBox="0 0 100 100" aria-hidden="true">
     {EMBLEMS[type]}

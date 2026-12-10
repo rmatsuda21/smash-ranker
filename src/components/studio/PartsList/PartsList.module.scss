@@ -1,0 +1,237 @@
+@use "@/_theme" as *;
+
+.list {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.layer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.layerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.layerTitle {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  padding-inline: var(--space-2);
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding-right: var(--space-1);
+  border-radius: var(--radius-sm);
+  color: var(--fg-1);
+
+  &:hover {
+    background: var(--bg-raised);
+  }
+
+  &.data .icon {
+    color: color-mix(in srgb, var(--studio-data, #8b5cf6) 55%, var(--fg-1));
+  }
+
+  &.hidden .pick {
+    opacity: 0.5;
+  }
+
+  &.selected {
+    background: var(--brand-soft);
+
+    .name {
+      font-weight: 600;
+    }
+  }
+}
+
+.pick {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--fg-3);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-xs);
+}
+
+.eye,
+.rowAction {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--fg-3);
+  cursor: pointer;
+  opacity: 0;
+
+  .row:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:hover {
+    color: var(--fg-1);
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  max-width: 320px;
+}
+
+.menuGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.menuTitle {
+  margin: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.menuItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.item,
+.dataItem {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.dataItem {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--studio-data, #8b5cf6) 16%, transparent);
+  color: color-mix(in srgb, var(--studio-data, #8b5cf6) 55%, var(--fg-1));
+
+  &:hover {
+    border-color: var(--studio-data, #8b5cf6);
+  }
+}
+
+// A hidden part keeps its eye in view, so it can be found again.
+.row.hidden .eye {
+  opacity: 1;
+}
+
+// Duplicate and delete take no room until the row is pointed at, so names
+// keep their width.
+.rowAction {
+  display: none;
+
+  .row:hover &,
+  .row:focus-within & {
+    display: grid;
+  }
+}
+
+// Dragging a row among its siblings changes what is drawn over what.
+.row {
+  position: relative;
+  cursor: grab;
+
+  &.dragging {
+    opacity: 0.4;
+  }
+
+  &.dropFront::before,
+  &.dropBehind::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--brand);
+    pointer-events: none;
+  }
+
+  &.dropFront::before {
+    top: -1px;
+  }
+
+  &.dropBehind::after {
+    bottom: -1px;
+  }
+}

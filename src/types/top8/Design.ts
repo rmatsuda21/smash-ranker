@@ -64,7 +64,7 @@ export interface FlexItemConfig {
 export type Point = { x: number; y: number };
 
 /**
- * Colour treatment baked into an image when it loads, so it costs nothing per
+ * Color treatment baked into an image when it loads, so it costs nothing per
  * frame and has no size limit (unlike `filterEffects`, which the mobile
  * profile skips for large elements). `contrast` and `brightness` are
  * multipliers: 1 leaves the image unchanged.
@@ -421,7 +421,7 @@ export interface Design {
   /** The texts the user can edit in the Texts tab. `color` is one the user
    *  gave that text, in place of its element's `fill`. */
   textPalette?: Record<string, { text: string; name: string; color?: string }>;
-  /** Colours the user gave the text on a player's card, by what the text
+  /** Colors the user gave the text on a player's card, by what the text
    *  is, in place of each element's `fill`. */
   textColors?: Partial<Record<TextRole, string>>;
   /** Gradients the user can edit in the Design tab. A gradient fill draws

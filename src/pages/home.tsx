@@ -117,7 +117,7 @@ export const Home = () => {
             <img src="/favicon.svg" alt="" className={styles.heroLogo} />
           </div>
           <h1 className={styles.title}>
-            <Trans comment="The site's name on the home page; the tagged part is drawn in the accent colour">
+            <Trans comment="The site's name on the home page; the tagged part is drawn in the accent color">
               Smash <span className={styles.accentText}>Ranker</span>
             </Trans>
           </h1>

@@ -8,7 +8,7 @@ import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
 
 // An arcade cabinet's high-score screen: the standings as a table of glowing
-// rows, one colour per placement, with the winner on a card beside it and
+// rows, one color per placement, with the winner on a card beside it and
 // scanlines over the lot.
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
@@ -65,7 +65,7 @@ const playerTable: Design["playerTable"] = {
   ],
 };
 
-// Tied placements share a colour.
+// Tied placements share a color.
 const ROW_COLORS = [
   "rank1",
   "rank2",
@@ -158,7 +158,7 @@ const rowElements = (color: string): ElementConfig[] => {
       column,
       fontSize,
       fill: color,
-      // The font has one weight; a stroke in the fill's colour thickens it.
+      // The font has one weight; a stroke in the fill's color thickens it.
       stroke: color,
       strokeWidth: fontSize / 36,
       verticalAlign: "middle",
@@ -349,7 +349,7 @@ const fullCanvas = {
   size: { width: CANVAS_WIDTH, height: CANVAS_HEIGHT },
 };
 
-// A few stars. [x, y, size, colour]
+// A few stars. [x, y, size, color]
 const STARS: [number, number, number, string][] = [
   [230, 238, 3, "rgb(255, 255, 255)"],
   [1498, 130, 3, "rgb(153, 204, 255)"],

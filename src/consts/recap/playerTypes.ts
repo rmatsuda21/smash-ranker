@@ -6,7 +6,7 @@ import type { RecapTypeId } from "@/types/recap/Recap";
 export type PlayerTypeDefinition = {
   id: RecapTypeId;
   name: MessageDescriptor;
-  // Card ground, ink and accent, as CSS colours.
+  // Card ground, ink and accent, as CSS colors.
   bg: string;
   fg: string;
   accent: string;

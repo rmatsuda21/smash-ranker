@@ -13,13 +13,13 @@ const initials = (label: string) =>
 type Props = {
   label: string;
   url: string | null;
-  // Its place in a row of icons: picks the colour of one with no picture,
+  // Its place in a row of icons: picks the color of one with no picture,
   // and when it pops in.
   index?: number;
   className?: string;
 };
 
-// A tournament's icon, or its initials on a colour of their own when it has
+// A tournament's icon, or its initials on a color of their own when it has
 // none.
 export const TournamentIcon = ({ label, url, index, className }: Props) => (
   <span

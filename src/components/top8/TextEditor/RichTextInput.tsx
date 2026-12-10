@@ -64,9 +64,12 @@ type Props = {
   className?: string;
   placeholder?: string;
   "aria-label"?: string;
-  /** Shown beside the field, level with its first line (the text's colour).
+  /** Shown beside the field, level with its first line (the text's color).
    *  The chips under the field keep the full width. */
   trailing?: React.ReactNode;
+  /** The placeholders offered under the field. The tournament's by default;
+   *  a text on a player's card passes the player's. */
+  chips?: [DesignPlaceholder, string][];
 };
 
 export const RichTextInput = ({
@@ -76,6 +79,7 @@ export const RichTextInput = ({
   placeholder = "Enter text...",
   "aria-label": ariaLabel,
   trailing,
+  chips: chipsProp,
 }: Props) => {
   const { i18n } = useLingui();
   const editorRef = useRef<HTMLDivElement>(null);
@@ -218,7 +222,7 @@ export const RichTextInput = ({
   // the insert row until the click lands. Keep focus where it is.
   const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 
-  const chips = PlaceholderLabel.tournamentEntries();
+  const chips = chipsProp ?? PlaceholderLabel.tournamentEntries();
 
   return (
     <div className={cn(styles.richTextInput, className)}>

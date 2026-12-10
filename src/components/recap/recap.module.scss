@@ -1,5 +1,5 @@
 // The recap is one committed look, apart from the app's themes: a flat
-// ground colour per slide, condensed display numerals, sizes in `cqw` so the
+// ground color per slide, condensed display numerals, sizes in `cqw` so the
 // whole story scales with the phone-shaped stage.
 
 $ink: var(--rc-ink);
@@ -832,7 +832,7 @@ $art-shadow: drop-shadow(3.4cqw 3.4cqw 0 $ink);
   line-height: 1.45;
 }
 // The monthly chart's title on the left and its key on the right: a swatch
-// in each bar's colour holding the character's head, then their share.
+// in each bar's color holding the character's head, then their share.
 .mSub {
   display: flex;
   align-items: center;

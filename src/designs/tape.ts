@@ -36,7 +36,7 @@ const p = (x: number, y: number) => ({ x, y });
 
 type Rgb = [number, number, number];
 
-/** The poster's colours. `ink` has to stand out from `ground` (it is the
+/** The poster's colors. `ink` has to stand out from `ground` (it is the
  *  band, the cards and the title); text on the band and the strips is in
  *  `ground`. */
 type TapeColors = {

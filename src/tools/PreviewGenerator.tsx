@@ -480,14 +480,14 @@ const GOLDEN_ONLY_TEMPLATES: PreviewTemplate[] = [
   },
   {
     id: "colour-bars-cast",
-    name: "Colour Bars, varied cast",
+    name: "Color Bars, varied cast",
     design: colourBarsDesign,
     font: "Noto Sans JP",
     players: castPlayers,
   },
   {
     id: "colour-bars-multi",
-    name: "Colour Bars, multi-character",
+    name: "Color Bars, multi-character",
     design: colourBarsDesign,
     font: "Noto Sans JP",
     players: multiCharacterPlayers,
@@ -495,7 +495,7 @@ const GOLDEN_ONLY_TEMPLATES: PreviewTemplate[] = [
   // A winner whose render is wider than it is tall: it has to fit the bar.
   {
     id: "colour-bars-wide",
-    name: "Colour Bars, wide render",
+    name: "Color Bars, wide render",
     design: colourBarsDesign,
     font: "Noto Sans JP",
     players: castPlayers.map((player, index) =>
@@ -510,7 +510,7 @@ const GOLDEN_ONLY_TEMPLATES: PreviewTemplate[] = [
   // Names that shrink, then cut, down the bars; a long title beside an icon.
   {
     id: "colour-bars-crowded",
-    name: "Colour Bars, long names",
+    name: "Color Bars, long names",
     design: colourBarsDesign,
     font: "Noto Sans JP",
     players: longNamePlayers,

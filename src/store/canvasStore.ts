@@ -63,7 +63,7 @@ export type CanvasAction =
       type: "UPDATE_GRADIENT";
       payload: { id: string; colorStops: GradientColorStop[]; step?: boolean };
     }
-  /** A text's own colour, or `null` to hand it back to the design's. */
+  /** A text's own color, or `null` to hand it back to the design's. */
   | {
       type: "SET_TEXT_COLOR";
       payload: { target: TextColorTarget; color: string | null };
@@ -89,7 +89,7 @@ const getMergeKey = (action: CanvasAction): string | undefined => {
       // A stop added or removed is not more of the drag before it.
       return action.payload.step ? undefined : `gradient:${action.payload.id}`;
     case "SET_TEXT_COLOR":
-      // Handing the colour back to the design is not more of a drag.
+      // Handing the color back to the design is not more of a drag.
       return action.payload.color === null
         ? undefined
         : `textColor:${JSON.stringify(action.payload.target)}`;
@@ -267,7 +267,7 @@ const canvasReducer = (
           ...state.design,
           textPalette: {
             ...state.design.textPalette,
-            // Spread over the entry: it may hold the text's own colour.
+            // Spread over the entry: it may hold the text's own color.
             [action.payload.id]: {
               ...state.design.textPalette?.[action.payload.id],
               ...action.payload.value,
@@ -303,7 +303,7 @@ export const useCanvasStore = create<CanvasStore>()(
           const font = next.font ?? state.font;
 
           if (design !== state.design || font !== state.font) {
-            // An action that changes nothing (the same colour picked again,
+            // An action that changes nothing (the same color picked again,
             // a count already at its limit) is no step and no re-render.
             // Unchanged parts are the same objects, so this compares only
             // what the action rebuilt.

@@ -8,7 +8,7 @@ import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
 
 // Neon signs on a brick wall: each player is a glass-tube frame with glowing
-// lettering, one colour per placement. The winner gets the long sign on top,
+// lettering, one color per placement. The winner gets the long sign on top,
 // second and third share a row, and the rest are small squares.
 const CANVAS_WIDTH = 1920;
 const CANVAS_HEIGHT = 1080;
@@ -23,7 +23,7 @@ type Sign = {
   y: number;
   width: number;
   height: number;
-  /** Palette key of the tube's colour. */
+  /** Palette key of the tube's color. */
   color: string;
   kind: SignKind;
 };
@@ -37,7 +37,7 @@ const SMALL_Y = WIDE_Y + WIDE_HEIGHT + 34;
 const WIDE_WIDTH = (CONTENT_WIDTH - GUTTER) / 2;
 const SMALL_WIDTH = (CONTENT_WIDTH - 4 * GUTTER) / 5;
 
-// Tied placements share a colour.
+// Tied placements share a color.
 const SMALL_COLORS = [
   "neonGreen",
   "neonOrange",
@@ -112,8 +112,8 @@ const glow = (color: string, blur: number) =>
     shadowOpacity: 1,
   }) as const;
 
-/** A lit glass tube bent into a rounded frame: a faint wash of its colour on
- *  the wall, the coloured glow, and the near-white core. */
+/** A lit glass tube bent into a rounded frame: a faint wash of its color on
+ *  the wall, the colored glow, and the near-white core. */
 const tubeFrame = ({ width, height, color }: Sign): ElementConfig[] => {
   const box = { position: p(0, 0), size: { width, height } };
   const cornerRadius = 30;

@@ -40,7 +40,7 @@ const drawVs = (p: Painter, x: number, y: number, size: number) =>
     strokeWidth: size * 0.13,
   });
 
-// Two colours meeting on a slanted line, names in a band across the top and
+// Two colors meeting on a slanted line, names in a band across the top and
 // the event and round in a band across the bottom.
 const split: ThumbnailTemplate = {
   id: "split",
@@ -320,7 +320,7 @@ const banner: ThumbnailTemplate = {
   },
 };
 
-// Dark ground, each side lit in its colour, names large at the bottom.
+// Dark ground, each side lit in its color, names large at the bottom.
 const night: ThumbnailTemplate = {
   id: "night",
   label: msg`Night`,
@@ -333,10 +333,10 @@ const night: ThumbnailTemplate = {
     const { look, match } = scene;
     ctx.fillStyle = NIGHT;
     ctx.fillRect(0, 0, W, H);
-    const light = (x: number, colour: string) => {
+    const light = (x: number, color: string) => {
       const gradient = ctx.createRadialGradient(x, 400, 40, x, 400, 560);
-      gradient.addColorStop(0, withAlpha(colour, 0.7));
-      gradient.addColorStop(1, withAlpha(colour, 0));
+      gradient.addColorStop(0, withAlpha(color, 0.7));
+      gradient.addColorStop(1, withAlpha(color, 0));
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, W, H);
     };
@@ -416,7 +416,7 @@ const night: ThumbnailTemplate = {
   },
 };
 
-// Light ground with the two players on coloured cards.
+// Light ground with the two players on colored cards.
 const card: ThumbnailTemplate = {
   id: "card",
   label: msg`Card`,
@@ -431,14 +431,14 @@ const card: ThumbnailTemplate = {
     ctx.fillStyle = ground;
     ctx.fillRect(0, 0, W, H);
 
-    const panel = (index: 0 | 1, colour: string) => {
+    const panel = (index: 0 | 1, color: string) => {
       const box = card.artBoxes[index];
       const path = () => {
         ctx.beginPath();
         ctx.roundRect(box.x, box.y, box.w, box.h, 28);
       };
       path();
-      ctx.fillStyle = colour;
+      ctx.fillStyle = color;
       ctx.fill();
       drawArt(p, index, box, { clip: path, shadow: "rgba(0, 0, 0, 0.3)" });
     };

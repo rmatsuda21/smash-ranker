@@ -20,7 +20,7 @@ interface EditableStops {
 export interface EditableGradient {
   name: string;
   group?: string;
-  /** Literal colours only, no palette keys. */
+  /** Literal colors only, no palette keys. */
   colorStops: GradientColorStop[];
 }
 

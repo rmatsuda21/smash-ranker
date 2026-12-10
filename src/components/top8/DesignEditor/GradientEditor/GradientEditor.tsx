@@ -27,18 +27,18 @@ type Props = {
   label: string;
   stops: GradientColorStop[];
   /** `settled`: the change is not part of a drag still going on (a stop
-   *  added or removed, a colour the picker has already debounced). */
+   *  added or removed, a color the picker has already debounced). */
   onChange: (stops: GradientColorStop[], settled?: Settled) => void;
 };
 
 /** `step` is a stop added or removed: an undo step of its own. */
 type Settled = "step" | "value";
 
-// How long a drag has to pause before the canvas is redrawn; the colour
+// How long a drag has to pause before the canvas is redrawn; the color
 // picker waits as long.
 const DEBOUNCE_TIME = 100;
 
-/** The stop furthest along: on a fade it is the one that carries the colour. */
+/** The stop furthest along: on a fade it is the one that carries the color. */
 const lastStopIndex = (stops: GradientColorStop[]) =>
   stops.reduce(
     (last, stop, index) =>
@@ -48,7 +48,7 @@ const lastStopIndex = (stops: GradientColorStop[]) =>
 
 /**
  * A gradient's stops on a bar: drag a stop to move it, click the bar to add
- * one, and edit the selected stop (colour, opacity, position, remove) in the
+ * one, and edit the selected stop (color, opacity, position, remove) in the
  * row under it. Stops keep their place in the array while they move, so the
  * selected one stays selected when it passes another.
  */

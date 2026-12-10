@@ -99,7 +99,7 @@
   gap: var(--space-1);
 }
 
-// A colourway: its ground and what sits on it. The ring that marks the one
+// A colorway: its ground and what sits on it. The ring that marks the one
 // shown is drawn inside the dot's own box (border, then a gap), so nothing
 // reaches past the card's edge, where the panel would clip it.
 .swatch {
@@ -125,7 +125,7 @@
 
   &.shown {
     border: 2px solid var(--fg-1);
-    // The gap is the side panel's own colour.
+    // The gap is the side panel's own color.
     box-shadow: inset 0 0 0 2px var(--bg-raised);
   }
 }
