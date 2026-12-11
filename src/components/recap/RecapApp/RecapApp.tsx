@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import cn from "classnames";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useLocation } from "wouter";
 import "@fontsource/big-shoulders-display/latin-800";
 import "@fontsource/big-shoulders-display/latin-900";
@@ -230,6 +230,7 @@ const Status = ({ children }: { children: React.ReactNode }) => (
 export const RecapApp = () => {
   const [, navigate] = useLocation();
   const startLogin = useStartLogin();
+  const { i18n } = useLingui();
   const user = useAuthUser();
   const [fixture] = useState(devFixture);
   const [otherSlug] = useState(devSlug);
@@ -260,6 +261,19 @@ export const RecapApp = () => {
       ? asked
       : pickProfileGame(gameCounts);
   const gameKnown = otherSlug !== null || gameCounts !== null;
+  // A link that asks for a game the player has never entered says so before
+  // it plays the year of the game they do play.
+  const [missingSeen, setMissingSeen] = useState(false);
+  const missingGame =
+    !fixture &&
+    !otherSlug &&
+    !missingSeen &&
+    asked &&
+    asked !== game &&
+    gameCounts &&
+    gameCounts[game] > 0
+      ? asked
+      : null;
 
   const {
     status,
@@ -322,6 +336,32 @@ export const RecapApp = () => {
           onClick={close}
         >
           <Trans>Go to the home page</Trans>
+        </button>
+      </Status>
+    );
+  } else if (missingGame) {
+    const askedName = i18n._(GAMES[missingGame].label);
+    const playedName = i18n._(GAMES[game].label);
+    body = (
+      <Status>
+        <h1>
+          <Trans>No {askedName} recap</Trans>
+        </h1>
+        <p>
+          <Trans>
+            This account has no {askedName} tournaments on start.gg, so there is
+            no {askedName} year to show.
+          </Trans>
+        </p>
+        <button
+          type="button"
+          className={styles.action}
+          onClick={() => setMissingSeen(true)}
+        >
+          <Trans>See your {playedName} recap</Trans>
+        </button>
+        <button type="button" className={styles.actionQuiet} onClick={close}>
+          <Trans>Back</Trans>
         </button>
       </Status>
     );

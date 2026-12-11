@@ -203,7 +203,8 @@ msgstr "五分"
 msgid "Also starring"
 msgstr "共演"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:380
+#: src/components/recap/RecapApp/RecapApp.tsx:364
+#: src/components/recap/RecapApp/RecapApp.tsx:420
 #: src/components/recap/slides/CoverSlide.tsx:412
 msgid "Back"
 msgstr "戻る"
@@ -265,7 +266,7 @@ msgstr "コピーできませんでした"
 msgid "Couldn't make the image. Try again"
 msgstr "画像を作成できませんでした。もう一度お試しください"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:350
+#: src/components/recap/RecapApp/RecapApp.tsx:390
 msgid "Counting your sets"
 msgstr "集計中"
 
@@ -333,7 +334,7 @@ msgstr "ジャイアントキラー"
 msgid "Globe with routes from {home} to the cities you played in"
 msgstr "{home}から出場した各都市へのルートを示す地球儀"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:324
+#: src/components/recap/RecapApp/RecapApp.tsx:338
 msgid "Go to the home page"
 msgstr "ホームへ"
 
@@ -381,11 +382,11 @@ msgstr "直近の対戦（新しい順） · {year}年は全{total}セット"
 msgid "Local Legend"
 msgstr "地元の主"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:316
+#: src/components/recap/RecapApp/RecapApp.tsx:330
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:304
+#: src/components/recap/RecapApp/RecapApp.tsx:318
 msgid "Log in with start.gg to see your year in bracket."
 msgstr "start.ggでログインすると、今年の戦績をふり返れます。"
 
@@ -405,7 +406,11 @@ msgstr "ほかのアップセット（全{upsetCount}回）"
 msgid "My {year} Smash recap: {wins}–{losses} in sets across {tournaments} tournaments. Player type: {typeName}."
 msgstr "{year}年のスマブラまとめ：{tournaments}大会で{wins}勝{losses}敗。タイプは「{typeName}」。"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:374
+#: src/components/recap/RecapApp/RecapApp.tsx:348
+msgid "No {askedName} recap"
+msgstr "{askedName}の振り返りはありません"
+
+#: src/components/recap/RecapApp/RecapApp.tsx:414
 msgid "No tournaments on start.gg for {year}. Enter one and your recap starts here."
 msgstr "{year}年の大会記録がstart.ggにまだありません。大会に出たら、ここに振り返りができます。"
 
@@ -413,7 +418,7 @@ msgstr "{year}年の大会記録がstart.ggにまだありません。大会に�
 msgid "Nobody had that on their bracket."
 msgstr "誰も予想していなかった一戦。"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:371
+#: src/components/recap/RecapApp/RecapApp.tsx:411
 msgid "Nothing yet"
 msgstr "記録なし"
 
@@ -465,11 +470,11 @@ msgstr "同じ大会の参加者"
 msgid "Post on X"
 msgstr "Xにポスト"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:362
+#: src/components/recap/RecapApp/RecapApp.tsx:402
 msgid "Reading every bracket you entered in {year}."
 msgstr "{year}年に出た大会をぜんぶ読み込み中。"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:301
+#: src/components/recap/RecapApp/RecapApp.tsx:315
 msgid "Recap {year}"
 msgstr "{year}年の振り返り"
 
@@ -489,6 +494,10 @@ msgstr "新星"
 #: src/components/recap/slides/CoverSlide.tsx:573
 msgid "Save"
 msgstr "保存"
+
+#: src/components/recap/RecapApp/RecapApp.tsx:361
+msgid "See your {playedName} recap"
+msgstr "{playedName}の振り返りを見る"
 
 #: src/components/recap/slides/UpsetSlide.tsx:135
 msgid "seed {seed} beat seed {opponentSeed}"
@@ -538,7 +547,7 @@ msgstr "撃破"
 msgid "Smash Ranker Recap"
 msgstr "スマッシュランカー 年間振り返り"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:335
+#: src/components/recap/RecapApp/RecapApp.tsx:375
 msgid "start.gg did not answer. Try again in a minute."
 msgstr "start.ggにつながりませんでした。少し待ってからもう一度どうぞ。"
 
@@ -562,11 +571,11 @@ msgstr "タップで次へ · 長押しで一時停止"
 msgid "Ten or more upsets in one year."
 msgstr "1年でアップセットを10回以上起こす。"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:332
+#: src/components/recap/RecapApp/RecapApp.tsx:372
 msgid "That didn't load"
 msgstr "読み込めませんでした"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:357
+#: src/components/recap/RecapApp/RecapApp.tsx:397
 msgid "That's a big year. start.gg only lets us read so fast, so this takes a minute or two."
 msgstr "たくさん出ましたね。start.ggから読める速さに上限があるので、1〜2分かかります。"
 
@@ -593,6 +602,10 @@ msgstr "大会に出はじめて1年目。"
 #: src/components/recap/slides/CoverSlide.tsx:203
 msgid "The year-end issue · {year}"
 msgstr "年間総集編 · {year}"
+
+#: src/components/recap/RecapApp/RecapApp.tsx:351
+msgid "This account has no {askedName} tournaments on start.gg, so there is no {askedName} year to show."
+msgstr "このアカウントにはstart.ggに{askedName}の大会がないため、{askedName}の1年は表示できません。"
 
 #: src/components/recap/slides/TypeSlide.tsx:116
 msgid "Three countries or ten cities in one year."
@@ -634,7 +647,7 @@ msgstr "出場大会"
 msgid "tournaments<0/>entered"
 msgstr "大会に出場"
 
-#: src/components/recap/RecapApp/RecapApp.tsx:342
+#: src/components/recap/RecapApp/RecapApp.tsx:382
 msgid "Try again"
 msgstr "もう一度試す"
 

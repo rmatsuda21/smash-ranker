@@ -367,7 +367,7 @@ msgstr "アニメーション"
 msgid "Animation"
 msgstr "アニメーション"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:128
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:135
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:142
 msgid "Animation preview"
 msgstr "アニメーションのプレビュー"
@@ -433,7 +433,7 @@ msgstr "アイコン"
 msgid "Back"
 msgstr "戻る"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:136
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:143
 msgid "Back to editing"
 msgstr "編集に戻る"
 
@@ -1480,7 +1480,7 @@ msgstr "各セルは行の選手から見たスコアです。"
 msgid "Edit the text content displayed in your graphic."
 msgstr "画像に表示されるテキストを編集できます。"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:131
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:138
 msgid "Editing is paused while you preview."
 msgstr "プレビュー中は編集できません。"
 
@@ -1593,7 +1593,7 @@ msgstr "変更はすぐここに反映されます。隅のボタンでプレビ
 msgid "Export"
 msgstr "エクスポート"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:233
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:240
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 msgid "Export video"
 msgstr "動画を書き出す"
@@ -2897,7 +2897,7 @@ msgstr "パターン"
 msgid "Patterns"
 msgstr "パターン"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:188
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:195
 msgid "Pause"
 msgstr "一時停止"
 
@@ -2987,7 +2987,7 @@ msgstr "順位の縁取り"
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr "試合結果が入ると、順位・TOP8のトーナメント表・アップセットがここに出ます。"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:188
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:195
 msgid "Play"
 msgstr "再生"
 
@@ -3097,7 +3097,7 @@ msgstr "位置"
 msgid "Position and size"
 msgstr "位置とサイズ"
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:199
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:206
 msgid "Position in the loop"
 msgstr "ループ内の位置"
 

@@ -367,7 +367,7 @@ msgstr ""
 msgid "Animation"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:128
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:135
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:142
 msgid "Animation preview"
 msgstr ""
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:136
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:143
 msgid "Back to editing"
 msgstr ""
 
@@ -1480,7 +1480,7 @@ msgstr ""
 msgid "Edit the text content displayed in your graphic."
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:131
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:138
 msgid "Editing is paused while you preview."
 msgstr ""
 
@@ -1593,7 +1593,7 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:233
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:240
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 msgid "Export video"
 msgstr ""
@@ -2897,7 +2897,7 @@ msgstr ""
 msgid "Patterns"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:188
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:195
 msgid "Pause"
 msgstr ""
 
@@ -2987,7 +2987,7 @@ msgstr ""
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:188
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:195
 msgid "Play"
 msgstr ""
 
@@ -3097,7 +3097,7 @@ msgstr ""
 msgid "Position and size"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:199
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:206
 msgid "Position in the loop"
 msgstr ""
 
