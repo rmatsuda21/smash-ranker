@@ -203,8 +203,8 @@ msgstr ""
 msgid "Also starring"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:364
-#: src/components/recap/RecapApp/RecapApp.tsx:420
+#: src/components/recap/RecapApp/RecapApp.tsx:406
+#: src/components/recap/RecapApp/RecapApp.tsx:423
 #: src/components/recap/slides/CoverSlide.tsx:412
 msgid "Back"
 msgstr ""
@@ -266,7 +266,7 @@ msgstr ""
 msgid "Couldn't make the image. Try again"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:390
+#: src/components/recap/RecapApp/RecapApp.tsx:367
 msgid "Counting your sets"
 msgstr ""
 
@@ -334,7 +334,7 @@ msgstr ""
 msgid "Globe with routes from {home} to the cities you played in"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:338
+#: src/components/recap/RecapApp/RecapApp.tsx:341
 msgid "Go to the home page"
 msgstr ""
 
@@ -382,11 +382,11 @@ msgstr ""
 msgid "Local Legend"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:330
+#: src/components/recap/RecapApp/RecapApp.tsx:333
 msgid "Log in with start.gg"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:318
+#: src/components/recap/RecapApp/RecapApp.tsx:321
 msgid "Log in with start.gg to see your year in bracket."
 msgstr ""
 
@@ -406,11 +406,11 @@ msgstr ""
 msgid "My {year} Smash recap: {wins}–{losses} in sets across {tournaments} tournaments. Player type: {typeName}."
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:348
+#: src/components/recap/RecapApp/RecapApp.tsx:390
 msgid "No {askedName} recap"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:414
+#: src/components/recap/RecapApp/RecapApp.tsx:417
 msgid "No tournaments on start.gg for {year}. Enter one and your recap starts here."
 msgstr ""
 
@@ -418,7 +418,7 @@ msgstr ""
 msgid "Nobody had that on their bracket."
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:411
+#: src/components/recap/RecapApp/RecapApp.tsx:414
 msgid "Nothing yet"
 msgstr ""
 
@@ -470,11 +470,11 @@ msgstr ""
 msgid "Post on X"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:402
+#: src/components/recap/RecapApp/RecapApp.tsx:379
 msgid "Reading every bracket you entered in {year}."
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:315
+#: src/components/recap/RecapApp/RecapApp.tsx:318
 msgid "Recap {year}"
 msgstr ""
 
@@ -495,7 +495,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:361
+#: src/components/recap/RecapApp/RecapApp.tsx:403
 msgid "See your {playedName} recap"
 msgstr ""
 
@@ -547,7 +547,7 @@ msgstr ""
 msgid "Smash Ranker Recap"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:375
+#: src/components/recap/RecapApp/RecapApp.tsx:352
 msgid "start.gg did not answer. Try again in a minute."
 msgstr ""
 
@@ -571,11 +571,11 @@ msgstr ""
 msgid "Ten or more upsets in one year."
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:372
+#: src/components/recap/RecapApp/RecapApp.tsx:349
 msgid "That didn't load"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:397
+#: src/components/recap/RecapApp/RecapApp.tsx:374
 msgid "That's a big year. start.gg only lets us read so fast, so this takes a minute or two."
 msgstr ""
 
@@ -603,7 +603,7 @@ msgstr ""
 msgid "The year-end issue · {year}"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:351
+#: src/components/recap/RecapApp/RecapApp.tsx:393
 msgid "This account has no {askedName} tournaments on start.gg, so there is no {askedName} year to show."
 msgstr ""
 
@@ -647,7 +647,7 @@ msgstr ""
 msgid "tournaments<0/>entered"
 msgstr ""
 
-#: src/components/recap/RecapApp/RecapApp.tsx:382
+#: src/components/recap/RecapApp/RecapApp.tsx:359
 msgid "Try again"
 msgstr ""
 

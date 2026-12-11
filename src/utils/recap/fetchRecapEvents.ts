@@ -3,6 +3,7 @@ import { graphql } from "@/gql";
 import type { RecapEventsQuery } from "@/gql/graphql";
 import type { GameId } from "@/types/Game";
 import type { RecapEvent, RecapPlayer } from "@/types/recap/Recap";
+import { reportLoadFailure } from "@/utils/loadError";
 import { startggClient } from "@/utils/startgg/client";
 import { finalPlacement } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
@@ -53,6 +54,48 @@ const RecapEventsQueryDoc = graphql(`
             endAt
             images(type: "profile") {
               url
+            }
+          }
+        }
+      }
+    }
+  }
+`);
+
+// start.gg leaves a tournament its organizer has hidden from listings out of
+// `user.events`, for everyone in it. The player's own standings still name
+// its events, so the newest 20 of the game are read as well.
+const RecapStandingsQueryDoc = graphql(`
+  query RecapStandings($playerId: ID!, $videogameId: ID!, $limit: Int!) {
+    player(id: $playerId) {
+      id
+      recentStandings(videogameId: $videogameId, limit: $limit) {
+        placement
+        isFinal
+        entrant {
+          id
+          initialSeedNum
+        }
+        container {
+          ... on Event {
+            id
+            name
+            type
+            startAt
+            numEntrants
+            isOnline
+            state
+            tournament {
+              id
+              name
+              city
+              countryCode
+              lat
+              lng
+              endAt
+              images(type: "profile") {
+                url
+              }
             }
           }
         }
@@ -115,10 +158,53 @@ const endsBefore = (nodes: EventNode[], from: number): boolean =>
     return end != null && end * 1000 < from;
   });
 
+// start.gg's maximum for `recentStandings`.
+const STANDINGS_LIMIT = 20;
+
+// The events of the player's newest standings in the game, in the shape of
+// `user.events`. Only an addition to that list, so a failure here is no
+// events, not a failed recap.
+const fetchStandingEvents = async (
+  playerId: string,
+  game: GameId,
+): Promise<EventNode[]> => {
+  try {
+    const result = await startggClient
+      .query(RecapStandingsQueryDoc, {
+        playerId,
+        videogameId: GAMES[game].startggVideogameId,
+        limit: STANDINGS_LIMIT,
+      })
+      .toPromise();
+    if (result.error) throw result.error;
+    return (result.data?.player?.recentStandings ?? []).flatMap((standing) => {
+      const event = standing?.container;
+      if (!standing || event?.__typename !== "Event") return [];
+      return [
+        {
+          ...event,
+          userEntrant: {
+            id: standing.entrant?.id ?? null,
+            initialSeedNum: standing.entrant?.initialSeedNum ?? null,
+            standing: {
+              placement: standing.placement,
+              isFinal: standing.isFinal,
+            },
+          },
+        },
+      ];
+    });
+  } catch (err) {
+    reportLoadFailure("recap standings fetch failed", err, { area: "recap" });
+    return [];
+  }
+};
+
 // Every event the player entered in `year` in one game, up to now, read page
-// by page until one holds only tournaments that ended before the year.
+// by page until one holds only tournaments that ended before the year, plus
+// the ones only the player's standings name.
 export const fetchRecapEvents = async (
-  player: Pick<RecapPlayer, "slug" | "userId">,
+  player: Pick<RecapPlayer, "slug" | "userId" | "playerId">,
   game: GameId,
   year: number,
   now: number = Date.now(),
@@ -126,6 +212,10 @@ export const fetchRecapEvents = async (
   const from = new Date(year, 0, 1).getTime();
   const until = Math.min(new Date(year + 1, 0, 1).getTime(), now);
   const events: RecapEvent[] = [];
+  const inYear = (event: RecapEvent) =>
+    event.startAt >= from && event.startAt < until;
+  // Asked for alongside the first page.
+  const standingEvents = fetchStandingEvents(player.playerId, game);
 
   for (let page = 1; page <= MAX_PAGES; page++) {
     const result = await startggClient
@@ -149,7 +239,7 @@ export const fetchRecapEvents = async (
       ...nodes
         .map(toRecapEvent)
         .filter((event): event is RecapEvent => event !== null)
-        .filter((event) => event.startAt >= from && event.startAt < until),
+        .filter(inYear),
     );
 
     if (
@@ -157,6 +247,15 @@ export const fetchRecapEvents = async (
       page >= (connection.pageInfo?.totalPages ?? 1)
     ) {
       break;
+    }
+  }
+
+  const listed = new Set(events.map((event) => event.id));
+  for (const node of await standingEvents) {
+    const event = toRecapEvent(node);
+    if (event && inYear(event) && !listed.has(event.id)) {
+      listed.add(event.id);
+      events.push(event);
     }
   }
 

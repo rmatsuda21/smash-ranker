@@ -255,25 +255,16 @@ export const RecapApp = () => {
   // The recap is about one game: the one the address asks for, when the
   // player has events in it, and otherwise the one the profile opens on.
   const [asked] = useState(askedGame);
+  const [missingSeen, setMissingSeen] = useState(false);
+  const fallbackGame = pickProfileGame(gameCounts);
+  // The asked game is loaded even when start.gg counts no events in it: a
+  // tournament hidden from listings is not counted, and the recap finds it.
   const game = otherSlug
     ? (asked ?? DEFAULT_GAME)
-    : asked && gameCounts && gameCounts[asked] > 0
+    : asked && gameCounts && (gameCounts[asked] > 0 || !missingSeen)
       ? asked
-      : pickProfileGame(gameCounts);
+      : fallbackGame;
   const gameKnown = otherSlug !== null || gameCounts !== null;
-  // A link that asks for a game the player has never entered says so before
-  // it plays the year of the game they do play.
-  const [missingSeen, setMissingSeen] = useState(false);
-  const missingGame =
-    !fixture &&
-    !otherSlug &&
-    !missingSeen &&
-    asked &&
-    asked !== game &&
-    gameCounts &&
-    gameCounts[game] > 0
-      ? asked
-      : null;
 
   const {
     status,
@@ -289,6 +280,18 @@ export const RecapApp = () => {
     [recap],
   );
   const close = () => navigate(user ? "/me" : "/");
+  // A link that asks for a game the player has nothing in says so, with a
+  // way to the year of the game they do play.
+  const missingGame =
+    !otherSlug &&
+    loaded?.tournaments === 0 &&
+    asked === game &&
+    game !== fallbackGame &&
+    gameCounts &&
+    gameCounts[game] === 0 &&
+    gameCounts[fallbackGame] > 0
+      ? game
+      : null;
 
   // Fetched while the year loads, so the globe slide never waits for them.
   // A failure here is reported by the globe itself when it asks again.
@@ -339,32 +342,6 @@ export const RecapApp = () => {
         </button>
       </Status>
     );
-  } else if (missingGame) {
-    const askedName = i18n._(GAMES[missingGame].label);
-    const playedName = i18n._(GAMES[game].label);
-    body = (
-      <Status>
-        <h1>
-          <Trans>No {askedName} recap</Trans>
-        </h1>
-        <p>
-          <Trans>
-            This account has no {askedName} tournaments on start.gg, so there is
-            no {askedName} year to show.
-          </Trans>
-        </p>
-        <button
-          type="button"
-          className={styles.action}
-          onClick={() => setMissingSeen(true)}
-        >
-          <Trans>See your {playedName} recap</Trans>
-        </button>
-        <button type="button" className={styles.actionQuiet} onClick={close}>
-          <Trans>Back</Trans>
-        </button>
-      </Status>
-    );
   } else if (status === "error" || (lookedUp && !lookedUp.player)) {
     body = (
       <Status>
@@ -402,6 +379,32 @@ export const RecapApp = () => {
             <Trans>Reading every bracket you entered in {year}.</Trans>
           )}
         </p>
+      </Status>
+    );
+  } else if (missingGame) {
+    const askedName = i18n._(GAMES[missingGame].label);
+    const playedName = i18n._(GAMES[fallbackGame].label);
+    body = (
+      <Status>
+        <h1>
+          <Trans>No {askedName} recap</Trans>
+        </h1>
+        <p>
+          <Trans>
+            This account has no {askedName} tournaments on start.gg, so there is
+            no {askedName} year to show.
+          </Trans>
+        </p>
+        <button
+          type="button"
+          className={styles.action}
+          onClick={() => setMissingSeen(true)}
+        >
+          <Trans>See your {playedName} recap</Trans>
+        </button>
+        <button type="button" className={styles.actionQuiet} onClick={close}>
+          <Trans>Back</Trans>
+        </button>
       </Status>
     );
   } else if (recap.tournaments === 0) {
