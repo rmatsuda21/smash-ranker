@@ -21,7 +21,7 @@ export type ExportResult = {
   previewBlob: Blob | null;
 };
 
-const releaseCanvas = (canvas: HTMLCanvasElement) => {
+export const releaseCanvas = (canvas: HTMLCanvasElement) => {
   canvas.width = 0;
   canvas.height = 0;
 };
@@ -56,9 +56,7 @@ const renderStage = (stage: Stage, pixelRatio: number): SceneCanvas => {
   const buffer = new SceneCanvas({ width, height, pixelRatio });
 
   try {
-    for (const layer of stage.getLayers()) {
-      Container.prototype.drawScene.call(layer, output, undefined, buffer);
-    }
+    drawStageInto(stage, output, buffer);
   } catch (error) {
     releaseCanvas(output._canvas);
     throw error;
@@ -67,6 +65,26 @@ const renderStage = (stage: Stage, pixelRatio: number): SceneCanvas => {
   }
 
   return output;
+};
+
+/** Draws every layer of the stage onto `output`, over what is there. The
+ *  video export calls it once a frame with the same two canvases. */
+export const drawStageInto = (
+  stage: Stage,
+  output: SceneCanvas,
+  buffer: SceneCanvas,
+) => {
+  for (const layer of stage.getLayers()) {
+    Container.prototype.drawScene.call(layer, output, undefined, buffer);
+  }
+};
+
+/** Takes the selection outlines off the stage before it is captured. */
+export const clearStageSelection = () => {
+  flushSync(() => {
+    usePlayerStore.getState().dispatch({ type: "CLEAR_SELECTED_PLAYER" });
+    useTournamentStore.getState().dispatch({ type: "CLEAR_SELECTED_ELEMENT" });
+  });
 };
 
 const encodePreview = async (
@@ -96,10 +114,7 @@ export const exportCanvas = async ({
   quality = 1,
   previewPixelRatio,
 }: ExportOptions): Promise<ExportResult | null> => {
-  flushSync(() => {
-    usePlayerStore.getState().dispatch({ type: "CLEAR_SELECTED_PLAYER" });
-    useTournamentStore.getState().dispatch({ type: "CLEAR_SELECTED_ELEMENT" });
-  });
+  clearStageSelection();
 
   const canvas = renderStage(stageRef, pixelRatio)._canvas;
 

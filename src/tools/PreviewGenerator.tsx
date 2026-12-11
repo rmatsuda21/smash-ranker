@@ -29,6 +29,7 @@ import { standingsLightDesign, standingsDarkDesign } from "@/designs/standings";
 import { comicBookDesign } from "@/designs/comicBook";
 import { neonSignDesign } from "@/designs/neonSign";
 import { highScoreDesign } from "@/designs/highScore";
+import { marqueeDesign } from "@/designs/marquee";
 import {
   colourBarsDesign,
   colourBarsMonoDesign,
@@ -146,6 +147,12 @@ const BUILT_IN_TEMPLATES: PreviewTemplate[] = [
     font: "M PLUS Rounded 1c",
   },
   {
+    id: "marquee",
+    name: "Original",
+    design: marqueeDesign,
+    font: "RocknRoll One",
+  },
+  {
     id: "high-score",
     name: "Original",
     design: highScoreDesign,
@@ -234,7 +241,7 @@ const sampleTournament = SAMPLE_TOURNAMENT;
 // A name that needs two lines, with an icon beside it.
 const longNameTournament: TournamentInfo = {
   ...sampleTournament,
-  tournamentName: "Yokohama Harbor Clash Championship Series 12: Winter Finals",
+  tournamentName: "Chiba Takibi Championship Series #69: Winter Finals",
   eventName: "Ultimate Singles",
   iconSrc: "/og-default.png",
 };

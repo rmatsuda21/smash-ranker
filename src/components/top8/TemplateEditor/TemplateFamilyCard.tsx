@@ -13,6 +13,8 @@ export type FamilyVariant = DBTemplate & {
   /** What the variant's pill says. */
   label: string;
   swatch?: [string, string];
+  /** The variant's design has moving parts (and the feature is on). */
+  animated?: boolean;
 };
 
 type Props = {
@@ -61,6 +63,7 @@ export const TemplateFamilyCard = ({
       }}
       displayName={name}
       isActive={shown.id === activeTemplateId}
+      isAnimated={shown.animated}
       onClick={() => onLoad(shown.id)}
       isFavorite={favoriteIds.includes(shown.id)}
       onToggleFavorite={() => onToggleFavorite(shown.id)}

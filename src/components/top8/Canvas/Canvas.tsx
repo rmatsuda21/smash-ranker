@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Stage } from "react-konva";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { FaPlay } from "react-icons/fa6";
 import { Stage as KonvaStage } from "konva/lib/Stage";
 import cn from "classnames";
 
@@ -12,6 +13,8 @@ import { TournamentLayer } from "@/components/top8/Canvas/TournamentLayer";
 import { BracketLoader } from "@/components/shared/BracketLoader/BracketLoader";
 import { Slider } from "@/components/shared/Slider/Slider";
 import { Button } from "@/components/shared/Button/Button";
+import { useAnimationStore } from "@/store/animationStore";
+import { useIsAnimatedDesign } from "@/hooks/top8/useIsAnimatedDesign";
 import { useEffectiveCanvasSize } from "@/hooks/top8/useEffectiveCanvasSize";
 import { useFontSwap } from "@/hooks/top8/useFontSwap";
 import { useStageBackingRatio } from "@/hooks/top8/useStageBackingRatio";
@@ -52,6 +55,9 @@ export const Canvas = ({ className }: Props) => {
   const playerDispatch = usePlayerStore((state) => state.dispatch);
   const { selectedFont, isFontLoaded, isFontSwapping } = useFontSwap();
   const bindStageBackingRatio = useStageBackingRatio(displayScale);
+  const { t } = useLingui();
+  const hasAnimation = useIsAnimatedDesign();
+  const setPreviewing = useAnimationStore((state) => state.setPreviewing);
 
   useEffect(() => {
     perfMark("canvasMount");
@@ -227,6 +233,17 @@ export const Canvas = ({ className }: Props) => {
         <Button variant="outline" size="sm" onClick={handleFitToWindow}>
           <Trans>Fit to window</Trans>
         </Button>
+        {hasAnimation && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setPreviewing(true)}
+            aria-label={t`Preview animation`}
+            title={t`Preview animation`}
+          >
+            <FaPlay size={12} />
+          </Button>
+        )}
       </div>
     </div>
   );

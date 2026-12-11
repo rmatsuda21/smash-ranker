@@ -33,7 +33,20 @@ const clampNumber = (
   return next;
 };
 
+/** What the animated export was last made as. Values are checked against
+ *  what is offered when they are read, not here. */
+export interface AnimationExportSettings {
+  /** null until one is picked: the first format the browser can make. */
+  format: "mp4" | "webm" | "gif" | null;
+  videoSide: number;
+  gifSide: number;
+  videoFps: number;
+  gifFps: number;
+}
+
 interface ExportSettingsState {
+  animation: AnimationExportSettings;
+  setAnimation: (value: Partial<AnimationExportSettings>) => void;
   pixelRatio: number;
   mobilePixelRatio: number;
   quality: number;
@@ -45,6 +58,15 @@ interface ExportSettingsState {
 export const useExportSettingsStore = create<ExportSettingsState>()(
   persist(
     (set, get) => ({
+      animation: {
+        format: null,
+        videoSide: 1280,
+        gifSide: 640,
+        videoFps: 30,
+        gifFps: 20,
+      },
+      setAnimation: (value) =>
+        set({ animation: { ...get().animation, ...value } }),
       pixelRatio: PIXEL_RATIO_DEFAULT,
       mobilePixelRatio: PIXEL_RATIO_DEFAULT_MOBILE,
       quality: QUALITY_DEFAULT,

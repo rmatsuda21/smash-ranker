@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Stage, Layer } from "react-konva";
 import { Stage as KonvaStage } from "konva/lib/Stage";
 import cn from "classnames";
-import { FaRegStar, FaStar, FaTrash } from "react-icons/fa6";
+import { FaPlay, FaRegStar, FaStar, FaTrash } from "react-icons/fa6";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
@@ -55,6 +55,8 @@ type Props = {
   displayName?: string;
   /** The template the current design was loaded from. */
   isActive?: boolean;
+  /** An animated template: it can be played and exported as a video. */
+  isAnimated?: boolean;
   /** Shown under the caption: a family's variant controls. */
   footer?: React.ReactNode;
 };
@@ -76,6 +78,7 @@ const PreviewShell = ({
   isLoading,
   displayName,
   isActive = false,
+  isAnimated = false,
   footer,
   offscreen,
   children,
@@ -99,6 +102,13 @@ const PreviewShell = ({
         {isActive && (
           <span className={styles.activeBadge}>
             <Trans>In use</Trans>
+          </span>
+        )}
+
+        {isAnimated && (
+          <span className={styles.animatedBadge}>
+            <FaPlay size={8} aria-hidden="true" />
+            <Trans>Animated</Trans>
           </span>
         )}
 

@@ -19,6 +19,8 @@ import { SidePanel } from "@/components/top8/SidePanel/SidePanel";
 import { Header } from "@/components/top8/Ranker/Header/Header";
 import { BracketLoader } from "@/components/shared/BracketLoader/BracketLoader";
 
+import { useIsAnimatedDesign } from "@/hooks/top8/useIsAnimatedDesign";
+
 import styles from "./Ranker.module.scss";
 
 const Canvas = lazy(() =>
@@ -27,6 +29,11 @@ const Canvas = lazy(() =>
   })),
 );
 
+const AnimationPreview = lazy(() =>
+  import("@/components/top8/AnimationPreview/AnimationPreview").then(
+    (module) => ({ default: module.AnimationPreview }),
+  ),
+);
 const MobileCanvas = lazy(() =>
   import("@/components/top8/Canvas/MobileCanvas/MobileCanvas").then(
     (module) => ({
@@ -64,6 +71,7 @@ export const Ranker = () => {
 
   useRankerTourAutoStart();
   useHistoryShortcuts();
+  const isAnimated = useIsAnimatedDesign();
 
   const isPreviewExpanded = mobile && isCanvasExpanded && !isTyping;
 
@@ -81,6 +89,11 @@ export const Ranker = () => {
       }
     >
       <Header />
+      {isAnimated && (
+        <Suspense fallback={null}>
+          <AnimationPreview />
+        </Suspense>
+      )}
       <div ref={bodyRef} className={styles.body}>
         <SidePanel className={styles.sidePanel} />
         <div className={styles.canvasWrapper} data-tour={TOUR_TARGET.PREVIEW}>

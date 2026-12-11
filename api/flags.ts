@@ -15,6 +15,7 @@ const FLAG_KEYS = [
   "recap-enabled",
   "rivals2-enabled",
   "studio-enabled",
+  "animation-enabled",
 ] as const;
 type FlagKey = (typeof FLAG_KEYS)[number];
 type FlagValues = Record<FlagKey, boolean>;
@@ -25,6 +26,7 @@ const DEFAULTS: FlagValues = {
   "recap-enabled": false,
   "rivals2-enabled": false,
   "studio-enabled": false,
+  "animation-enabled": false,
 };
 
 type DebugEntry = {

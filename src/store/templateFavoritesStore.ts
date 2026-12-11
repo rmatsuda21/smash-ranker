@@ -6,6 +6,7 @@ export const TEMPLATE_FILTERS = [
   "all",
   "singles",
   "doubles",
+  "animated",
   "favorites",
   "saved",
 ] as const;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import cn from "classnames";
-import { FaPlus, FaStar } from "react-icons/fa6";
+import { FaPlay, FaPlus, FaStar } from "react-icons/fa6";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
@@ -32,6 +32,8 @@ import {
   FamilyVariant,
   TemplateFamilyCard,
 } from "@/components/top8/TemplateEditor/TemplateFamilyCard";
+import { useFeatureFlag } from "@/hooks/useFeatureFlags";
+import { hasLoopMotion } from "@/utils/top8/animation/motionNode";
 import { EditorPanel } from "@/components/top8/EditorForm/EditorForm";
 
 import styles from "./TemplateEditor.module.scss";
@@ -50,6 +52,7 @@ const FILTER_LABELS = {
   all: msg`All`,
   singles: msg`Singles`,
   doubles: msg`Doubles`,
+  animated: msg`Animated`,
   favorites: msg`Favorites`,
   saved: msg`Saved`,
 } satisfies Record<TemplateFilter, unknown>;
@@ -82,7 +85,6 @@ export const TemplateEditor = ({ className }: Props) => {
   const removeFavorite = useTemplateFavoritesStore(
     (state) => state.removeFavorite,
   );
-  const filter = useTemplateFavoritesStore((state) => state.filter);
   const setFilter = useTemplateFavoritesStore((state) => state.setFilter);
   const storedActiveId = useTemplateFavoritesStore(
     (state) => state.activeTemplateId,
@@ -91,6 +93,15 @@ export const TemplateEditor = ({ className }: Props) => {
     (state) => state.setActiveTemplateId,
   );
   const designName = useCanvasStore((state) => state.design.name);
+
+  // Animated templates are tagged, and have a filter, only while the
+  // animation feature is on.
+  const hasAnimation = useFeatureFlag("animation-enabled");
+  const storedFilter = useTemplateFavoritesStore((state) => state.filter);
+  const filter: TemplateFilter =
+    storedFilter === "animated" && !hasAnimation ? "all" : storedFilter;
+  const isAnimated = (template: DBTemplate) =>
+    hasAnimation && hasLoopMotion(template.design);
 
   const families = useMemo<Family[]>(
     () =>
@@ -113,10 +124,11 @@ export const TemplateEditor = ({ className }: Props) => {
             font: variant.font,
             mode: variant.mode,
             swatch: variant.swatch,
+            animated: hasAnimation && hasLoopMotion(variant.design),
           };
         }),
       })),
-    [_],
+    [_, hasAnimation],
   );
 
   // The template the design on the canvas came from: the one loaded last,
@@ -143,6 +155,8 @@ export const TemplateEditor = ({ className }: Props) => {
         return favoriteIds.includes(template.id);
       case "saved":
         return false;
+      case "animated":
+        return isAnimated(template);
       default:
         return modeOf(template) === filter;
     }
@@ -310,7 +324,9 @@ export const TemplateEditor = ({ className }: Props) => {
         role="radiogroup"
         aria-label={_(msg`Show`)}
       >
-        {TEMPLATE_FILTERS.map((value) => (
+        {TEMPLATE_FILTERS.filter(
+          (value) => value !== "animated" || hasAnimation,
+        ).map((value) => (
           <button
             key={value}
             type="button"
@@ -322,6 +338,7 @@ export const TemplateEditor = ({ className }: Props) => {
             onClick={() => setFilter(value)}
           >
             {value === "favorites" && <FaStar size={10} />}
+            {value === "animated" && <FaPlay size={8} />}
             {_(FILTER_LABELS[value])}
           </button>
         ))}
@@ -366,6 +383,7 @@ export const TemplateEditor = ({ className }: Props) => {
                 key={template.id}
                 template={template}
                 isActive={template.id === activeTemplateId}
+                isAnimated={isAnimated(template)}
                 onClick={() => selectTemplate(template.id, "saved")}
                 onDelete={() => confirmDeleteTemplate(template.id)}
                 isFavorite={favoriteIds.includes(template.id)}

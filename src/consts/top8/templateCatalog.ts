@@ -7,6 +7,7 @@ import { standingsLightDesign, standingsDarkDesign } from "@/designs/standings";
 import { comicBookDesign } from "@/designs/comicBook";
 import { neonSignDesign } from "@/designs/neonSign";
 import { highScoreDesign } from "@/designs/highScore";
+import { marqueeDesign } from "@/designs/marquee";
 import {
   colourBarsDesign,
   colourBarsMonoDesign,
@@ -244,6 +245,19 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
         name: msg`Original`,
         design: neonSignDesign,
         font: "M PLUS Rounded 1c",
+        mode: "singles",
+      },
+    ],
+  },
+  {
+    id: "marquee",
+    name: msg`Marquee`,
+    variants: [
+      {
+        id: "marquee",
+        name: msg`Original`,
+        design: marqueeDesign,
+        font: "RocknRoll One",
         mode: "singles",
       },
     ],

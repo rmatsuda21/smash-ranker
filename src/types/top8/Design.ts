@@ -75,6 +75,38 @@ export interface ImageTone {
   brightness?: number;
 }
 
+/**
+ * How an element moves in an animated export. Every motion is a loop: it
+ * ends where it began, once every `period` seconds (4 unless given; fitted
+ * so a whole number of them fill the clip). The graphic itself, and every
+ * still made of it, shows the element where the design puts it.
+ * - `scroll`: slides by `x`, `y` and jumps back, so the distance has to be
+ *   one repeat of what is drawn (a pattern's spacing, the pitch of a row of
+ *   copies). With `steps` it moves in that many jumps, not smoothly.
+ * - `rotate`: turns by `degrees` about `pivot` (in the coordinates the
+ *   element is placed in), which has to be an angle the drawing repeats at.
+ * - `pulse`: fades between full strength and `min` and back; `phase` (0–1)
+ *   starts it part of the way through.
+ * - `sway`: drifts `x`, `y` to one side of its place, back through it and as
+ *   far to the other, like something on water.
+ * - `ripple`: grows from `from` to `to` times its size about `pivot`, coming
+ *   into sight as it starts and fading out as it widens, so several of one
+ *   shape `phase` apart are rings spreading from a point.
+ */
+export type LoopMotion =
+  | { type: "scroll"; x?: number; y?: number; period?: number; steps?: number }
+  | { type: "rotate"; degrees: number; pivot: Point; period?: number }
+  | { type: "pulse"; min: number; period?: number; phase?: number }
+  | { type: "sway"; x?: number; y?: number; period?: number; phase?: number }
+  | {
+      type: "ripple";
+      from: number;
+      to: number;
+      pivot: Point;
+      period?: number;
+      phase?: number;
+    };
+
 interface BaseElementConfig {
   id?: string;
   position: { x: number; y: number };
@@ -105,6 +137,9 @@ interface BaseElementConfig {
   filterEffects?: ElementFilterConfig[];
   flex?: FlexItemConfig;
   textTransform?: "uppercase" | "lowercase";
+  /** Movement in an animated export; see `LoopMotion`. Not applied to an
+   *  element under `filterEffects`, whose bitmap is drawn once. */
+  motion?: LoopMotion;
   /**
    * A column of the design's `playerTable`. The element is as wide as the
    * column, its `position.x` counts from the column's left edge, and it is
@@ -236,6 +271,7 @@ export interface PolygonElementConfig extends BaseElementConfig {
   stroke?: string;
   strokeWidth?: number;
   lineJoin?: "miter" | "round" | "bevel";
+  opacity?: number;
 }
 
 /**
@@ -411,6 +447,24 @@ export interface PlayerDesign extends BaseElementConfig {
  *  (`getTextRole`). */
 export type TextRole = "name" | "prefix" | "placement";
 
+/**
+ * What the user changed about how the graphic moves (the Design tab's
+ * Animation card). Everything left out is at its default; see
+ * `resolveAnimation` in `src/consts/top8/animation.ts`.
+ */
+export interface AnimationSettings {
+  /** Multiplies how fast everything moves. Motion still fills the loop a
+   *  whole number of times, so the effect is in steps. */
+  speed?: number;
+  /** How far the character art floats, as a multiple of the usual; 0 keeps
+   *  it still. */
+  float?: number;
+  /** Whether the design's own `motion` plays. */
+  motion?: boolean;
+  /** Seconds one loop lasts, when no animated image needs longer. */
+  loop?: number;
+}
+
 export interface Design {
   canvasSize: { width: number; height: number };
   canvasDisplayScale: number;
@@ -435,6 +489,7 @@ export interface Design {
   /** The user's choice to cut character art at its card's edges where the
    *  design lets it reach past them (the Design tab's checkbox). */
   containCharacters?: boolean;
+  animation?: AnimationSettings;
   background: LayerDesign;
   tournament: LayerDesign;
   basePlayer: PlayerDesign;

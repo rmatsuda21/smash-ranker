@@ -103,7 +103,7 @@ msgstr "ここで{0}大会、全部で{1}都市"
 msgid "{hiddenCount} more"
 msgstr "ほか{hiddenCount}件"
 
-#: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:73
+#: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
 msgid "{name} variants"
 msgstr "{name}のバリエーション"
 
@@ -114,6 +114,10 @@ msgstr "{name}のバリエーション"
 #: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:80
 #~ msgid "{playerCount} Players (Light)"
 #~ msgstr "{playerCount}人用（ライト）"
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:240
+#~ msgid "{value} fps"
+#~ msgstr "{value} fps"
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:367
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:42
@@ -143,7 +147,7 @@ msgstr "0にすると中のパーツを切り抜きません。"
 msgid "0 lets it shrink as far as it has to."
 msgstr "0にすると必要なだけ縮小します。"
 
-#: src/consts/top8/templateCatalog.ts:61
+#: src/consts/top8/templateCatalog.ts:62
 msgid "16 Player Variant"
 msgstr "16人用"
 
@@ -203,6 +207,10 @@ msgstr "組み込みテンプレートはコピーとして開きます。保存
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr "ファンが作った非公式サイトです。任天堂や各大会プラットフォームとは関係ありません。"
 
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:315
+msgid "A GIF plays anywhere, but the file is large and has fewer colors."
+msgstr "GIFはどこでも再生できますが、ファイルが大きく、色数が少なくなります。"
+
 #: src/components/studio/Inspector/ElementInspector.tsx:346
 #~ msgid "A gradient"
 #~ msgstr "グラデーション"
@@ -210,6 +218,10 @@ msgstr "ファンが作った非公式サイトです。任天堂や各大会プ
 #: src/hooks/useDbNotices.ts:21
 msgid "A newer version of Smash Ranker is open in another tab. Reload this tab to keep saving."
 msgstr "別のタブで新しいバージョンのスマッシュランカーが開いています。保存を続けるには、このタブを再読み込みしてください。"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:320
+msgid "A short clip that loops seamlessly."
+msgstr "途切れずにループする短い動画です。"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:394
 msgid "A slot is one player's place in the graphic: slot 1 is the winner."
@@ -255,7 +267,7 @@ msgid "Add the second player's name, character and flag from the Add menu in the
 msgstr "2人目の名前・キャラクター・国旗は、プレイヤーカードのステップの追加メニューから追加できます。"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:128
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:138
 msgid "Add to favorites: {0}"
 msgstr "お気に入りに追加: {0}"
 
@@ -295,7 +307,7 @@ msgstr "上端に揃える"
 msgid "Alignment"
 msgstr "揃え"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:50
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
 msgid "All"
 msgstr "すべて"
 
@@ -337,6 +349,28 @@ msgstr "アンバー"
 #: src/components/studio/Inspector/GradientField.tsx:131
 msgid "Angle"
 msgstr "角度"
+
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:55
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:111
+msgid "Animated"
+msgstr "アニメーション"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:229
+#~ msgid "Animated video"
+#~ msgstr "アニメーション動画"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:229
+#~ msgid "Animated video or GIF"
+#~ msgstr "アニメーション動画・GIF"
+
+#: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:16
+msgid "Animation"
+msgstr "アニメーション"
+
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:116
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:141
+msgid "Animation preview"
+msgstr "アニメーションのプレビュー"
 
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
 msgid "Any current player and tournament data will be overwritten."
@@ -399,6 +433,10 @@ msgstr "アイコン"
 msgid "Back"
 msgstr "戻る"
 
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:124
+msgid "Back to editing"
+msgstr "編集に戻る"
+
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
 #: src/pages/oauthCallback.tsx:101
@@ -427,7 +465,7 @@ msgstr "背景"
 msgid "Background image"
 msgstr "背景画像"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:119
+#: src/components/top8/DesignEditor/DesignEditor.tsx:124
 msgid "Background Image"
 msgstr "背景画像"
 
@@ -544,7 +582,7 @@ msgstr "前面へ"
 msgid "Built in"
 msgstr "組み込み"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:384
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:402
 msgid "Built-in"
 msgstr "標準テンプレ"
 
@@ -698,7 +736,7 @@ msgstr "人数を変更できるようにするには、スロットを等間隔
 msgid "Character"
 msgstr "キャラクター"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:60
+#: src/components/top8/DesignEditor/DesignEditor.tsx:63
 msgid "Character Art"
 msgstr "キャラクターアート"
 
@@ -710,11 +748,15 @@ msgstr "キャラ背景"
 msgid "Character Border"
 msgstr "キャラ枠"
 
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:63
+msgid "Character float"
+msgstr "キャラクターの浮遊"
+
 #: src/consts/top8/colorLabels.ts:27
 msgid "Character Shadow"
 msgstr "キャラの影"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:76
+#: src/components/top8/DesignEditor/DesignEditor.tsx:79
 msgid "Character size"
 msgstr "キャラクターのサイズ"
 
@@ -847,7 +889,7 @@ msgstr "カラー2"
 msgid "Color 3"
 msgstr "カラー3"
 
-#: src/consts/top8/templateCatalog.ts:202
+#: src/consts/top8/templateCatalog.ts:203
 msgid "Color Bars"
 msgstr "カラーバー"
 
@@ -855,7 +897,7 @@ msgstr "カラーバー"
 msgid "Color name"
 msgstr "色の名前"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:157
+#: src/components/top8/DesignEditor/DesignEditor.tsx:162
 msgid "Color Palette"
 msgstr "カラーパレット"
 
@@ -873,7 +915,7 @@ msgstr "カラー"
 msgid "Column"
 msgstr "縦並び"
 
-#: src/consts/top8/templateCatalog.ts:167
+#: src/consts/top8/templateCatalog.ts:168
 msgid "Comic Book"
 msgstr "コミック"
 
@@ -963,11 +1005,11 @@ msgstr "角の丸み"
 msgid "Corners"
 msgstr "角"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:177
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:191
 msgid "Couldn't delete the template. Try again."
 msgstr "テンプレートを削除できませんでした。もう一度お試しください。"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:201
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:215
 msgid "Couldn't load the template. Try again."
 msgstr "テンプレートを読み込めませんでした。もう一度お試しください。"
 
@@ -1026,7 +1068,7 @@ msgid "Couldn't save {0}. Try again."
 msgstr "{0}を保存できませんでした。もう一度お試しください。"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:222
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:257
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:271
 msgid "Couldn't save the template. Try again."
 msgstr "テンプレートを保存できませんでした。もう一度お試しください。"
 
@@ -1113,7 +1155,7 @@ msgstr "カスタムカラー"
 msgid "Custom Flag"
 msgstr "カスタム国旗"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:114
+#: src/components/top8/DesignEditor/DesignEditor.tsx:119
 msgid "Custom Fonts"
 msgstr "カスタムフォント"
 
@@ -1154,8 +1196,8 @@ msgid "Cut with …"
 msgstr "…で省略"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:19
-#: src/consts/top8/templateCatalog.ts:128
-#: src/consts/top8/templateCatalog.ts:184
+#: src/consts/top8/templateCatalog.ts:129
+#: src/consts/top8/templateCatalog.ts:185
 msgid "Dark"
 msgstr "ダーク"
 
@@ -1211,11 +1253,11 @@ msgid "Delete template"
 msgstr "テンプレを削除"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:139
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:149
 msgid "Delete template: {0}"
 msgstr "テンプレを削除: {0}"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:281
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
 msgid "Delete Template?"
 msgstr "テンプレを削除しますか？"
 
@@ -1283,7 +1325,7 @@ msgstr "区切り線"
 msgid "Don't show again"
 msgstr "次回から表示しない"
 
-#: src/components/top8/Ranker/Ranker.tsx:109
+#: src/components/top8/Ranker/Ranker.tsx:122
 #: src/utils/top8/rankerTour.ts:172
 msgid "Done"
 msgstr "完了"
@@ -1303,10 +1345,10 @@ msgid "Double elimination"
 msgstr "ダブルエリミネーション"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:71
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
-#: src/consts/top8/templateCatalog.ts:69
-#: src/consts/top8/templateCatalog.ts:283
-#: src/consts/top8/templateCatalog.ts:296
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
+#: src/consts/top8/templateCatalog.ts:70
+#: src/consts/top8/templateCatalog.ts:297
+#: src/consts/top8/templateCatalog.ts:310
 msgid "Doubles"
 msgstr "ダブルス"
 
@@ -1317,8 +1359,9 @@ msgstr "縦に並べてから横へ"
 #: src/components/predict/ExportBar/ExportBar.tsx:102
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:122
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:232
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:213
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:245
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:199
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:210
 msgid "Download"
 msgstr "ダウンロード"
@@ -1331,7 +1374,7 @@ msgstr "まとめてダウンロード"
 msgid "Download image"
 msgstr "画像をダウンロード"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:144
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:202
 msgid "Download Options"
 msgstr "ダウンロード設定"
 
@@ -1394,7 +1437,7 @@ msgstr "画像をドロップしてアップロード"
 msgid "Drop shadow"
 msgstr "ドロップシャドウ"
 
-#: src/consts/top8/templateCatalog.ts:292
+#: src/consts/top8/templateCatalog.ts:306
 msgid "Duet"
 msgstr "デュエット"
 
@@ -1421,6 +1464,10 @@ msgstr "各セルは行の選手から見たスコアです。"
 msgid "Edit the text content displayed in your graphic."
 msgstr "画像に表示されるテキストを編集できます。"
 
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:119
+msgid "Editing is paused while you preview."
+msgstr "プレビュー中は編集できません。"
+
 #: src/components/studio/StudioApp/StudioApp.tsx:425
 msgid "Editing slot {slotNumber}'s own card"
 msgstr "スロット{slotNumber}の専用カードを編集中"
@@ -1439,7 +1486,7 @@ msgstr "終わり"
 msgid "English"
 msgstr "英語"
 
-#: src/components/top8/Ranker/Ranker.tsx:120
+#: src/components/top8/Ranker/Ranker.tsx:133
 msgid "Enlarge preview"
 msgstr "プレビューを拡大"
 
@@ -1525,10 +1572,15 @@ msgstr "変更はすぐここに反映されます。隅のボタンでプレビ
 #~ msgid "Every slot draws this card. Pick a part to change it, or add one from the list."
 #~ msgstr "すべての枠がこのカードで描かれます。パーツを選んで編集するか、リストから追加してください。"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:85
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:88
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:111
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:114
 msgid "Export"
 msgstr "エクスポート"
+
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:221
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
+msgid "Export video"
+msgstr "動画を書き出す"
 
 #: src/hooks/top8/useFetchChallonge.ts:176
 msgid "Failed to fetch Challonge tournament"
@@ -1576,11 +1628,19 @@ msgstr "画像を作れませんでした"
 msgid "Failed to load more sets"
 msgstr "試合の追加読み込みに失敗しました"
 
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:165
+msgid "Failed to make the animation"
+msgstr "アニメーションの作成に失敗しました"
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:139
+#~ msgid "Failed to make the video"
+#~ msgstr "動画の作成に失敗しました"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:432
 msgid "Familiar faces"
 msgstr "おなじみの相手"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:53
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:56
 msgid "Favorites"
 msgstr "お気に入り"
 
@@ -1600,7 +1660,7 @@ msgstr "キャラの見出し"
 msgid "Figuring out who got sent to losers..."
 msgstr "誰が敗者側に落とされたか調べています..."
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:106
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:160
 msgid "Filename"
 msgstr "ファイル名"
 
@@ -1663,7 +1723,7 @@ msgstr "全体表示"
 msgid "Fit inside"
 msgstr "枠内に収める"
 
-#: src/components/top8/Canvas/Canvas.tsx:228
+#: src/components/top8/Canvas/Canvas.tsx:234
 msgid "Fit to window"
 msgstr "画面に合わせる"
 
@@ -1681,7 +1741,7 @@ msgstr "反転"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:141
-#: src/components/top8/DesignEditor/DesignEditor.tsx:112
+#: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr "フォント"
 
@@ -1697,9 +1757,14 @@ msgstr "文字サイズ"
 msgid "Footer"
 msgstr "フッター"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:124
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:180
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:271
 msgid "Format"
 msgstr "フォーマット"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:297
+msgid "Frame rate"
+msgstr "フレームレート"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:178
 msgid "from the player"
@@ -1862,7 +1927,7 @@ msgstr "非表示"
 msgid "Hide {name}"
 msgstr "{name}を非表示"
 
-#: src/consts/top8/templateCatalog.ts:253
+#: src/consts/top8/templateCatalog.ts:267
 msgid "High Score"
 msgstr "ハイスコア"
 
@@ -1907,12 +1972,13 @@ msgstr "アイコン"
 msgid "if any"
 msgstr "あれば"
 
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:141
 #: src/hooks/studio/useElementTypeLabel.ts:11
 #: src/hooks/studio/useElementTypeLabel.ts:12
 msgid "Image"
 msgstr "画像"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:139
+#: src/components/top8/DesignEditor/DesignEditor.tsx:144
 msgid "Image darkness"
 msgstr "背景画像の暗さ"
 
@@ -1929,7 +1995,7 @@ msgstr "行・列の中での扱い"
 #~ msgstr "このテンプレートでは次の枠が専用のカードを持っていて、スタジオではまだ編集できません：{ownCardSlots}"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:127
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:101
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:104
 msgid "In use"
 msgstr "使用中"
 
@@ -1979,11 +2045,11 @@ msgstr "公式サーバーで情報発信を行なってます！"
 msgid "Jump straight to graphics for your own tournaments"
 msgstr "自分が出た大会の画像をすぐに作れます"
 
-#: src/consts/top8/templateCatalog.ts:49
+#: src/consts/top8/templateCatalog.ts:50
 msgid "Kagaribi"
 msgstr "篝火"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:107
+#: src/components/top8/DesignEditor/DesignEditor.tsx:110
 msgid "Keep characters inside their cards"
 msgstr "キャラクターをカード内に収める"
 
@@ -2067,8 +2133,8 @@ msgid "Lettering"
 msgstr "文字"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:20
-#: src/consts/top8/templateCatalog.ts:136
-#: src/consts/top8/templateCatalog.ts:192
+#: src/consts/top8/templateCatalog.ts:137
+#: src/consts/top8/templateCatalog.ts:193
 msgid "Light"
 msgstr "ライト"
 
@@ -2116,11 +2182,11 @@ msgid "Load older sets"
 msgstr "前の試合を読み込む"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:95
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:98
 msgid "Load template: {0}"
 msgstr "テンプレを読み込む: {0}"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:273
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:287
 msgid "Load Template?"
 msgstr "テンプレを読み込みますか？"
 
@@ -2132,7 +2198,7 @@ msgstr "大会を読み込みますか？"
 msgid "Loading"
 msgstr "読み込み中"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:332
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:349
 msgid "Loading a template replaces your current design."
 msgstr "テンプレを読み込むと、今のデザインは上書きされます。"
 
@@ -2230,6 +2296,10 @@ msgstr "5戦目ラストストックの名場面を探しています..."
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr "「test」で登録した人を探しています..."
 
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:76
+msgid "Loop length"
+msgstr "ループの長さ"
+
 #: src/components/tournament/BracketTab/BracketTab.tsx:67
 msgid "Losers bracket"
 msgstr "ルーザーズ側"
@@ -2242,7 +2312,7 @@ msgstr "ルーザーズファイナル"
 msgid "Love Smash Ranker? Support the project!"
 msgstr "応援クラファン実施中です。"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:191
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:253
 msgid "Lower values reduce file size at the cost of detail."
 msgstr "値を下げるとファイルが軽くなりますが、画質は落ちます。"
 
@@ -2291,6 +2361,10 @@ msgstr "素材管理"
 msgid "Many cups of coffee were consumed during development 👀"
 msgstr "珈琲一杯分から！"
 
+#: src/consts/top8/templateCatalog.ts:254
+msgid "Marquee"
+msgstr "マーキー"
+
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:126
 msgid "Match"
 msgstr "対戦情報"
@@ -2327,7 +2401,7 @@ msgstr "DXの立ち絵・アイコン（Efisio、Cjag、Cahalan、Radzo73）"
 msgid "Middle"
 msgstr "中央"
 
-#: src/consts/top8/templateCatalog.ts:180
+#: src/consts/top8/templateCatalog.ts:181
 msgid "Minimal"
 msgstr "ミニマル"
 
@@ -2335,7 +2409,7 @@ msgstr "ミニマル"
 msgid "Minimalist"
 msgstr "ミニマル"
 
-#: src/consts/top8/templateCatalog.ts:90
+#: src/consts/top8/templateCatalog.ts:91
 msgid "Mint"
 msgstr "ミント"
 
@@ -2347,7 +2421,7 @@ msgstr "画像が見つかりません"
 msgid "Mode"
 msgstr "モード"
 
-#: src/consts/top8/templateCatalog.ts:230
+#: src/consts/top8/templateCatalog.ts:231
 msgid "Mono"
 msgstr "モノクロ"
 
@@ -2387,7 +2461,7 @@ msgstr "淡色"
 msgid "My recap"
 msgstr "自分の戦績"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:360
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:377
 msgid "My Templates"
 msgstr "マイテンプレ"
 
@@ -2415,7 +2489,7 @@ msgstr "天敵"
 msgid "Neon"
 msgstr "ネオン"
 
-#: src/consts/top8/templateCatalog.ts:240
+#: src/consts/top8/templateCatalog.ts:241
 msgid "Neon Sign"
 msgstr "ネオンサイン"
 
@@ -2432,7 +2506,7 @@ msgstr "次へ"
 msgid "Next: {0}"
 msgstr "次へ：{0}"
 
-#: src/consts/top8/templateCatalog.ts:114
+#: src/consts/top8/templateCatalog.ts:115
 #: src/utils/thumbnail/templates.ts:326
 msgid "Night"
 msgstr "ナイト"
@@ -2559,6 +2633,10 @@ msgstr "の参加者より上の順位（平均）"
 msgid "off"
 msgstr "オフ"
 
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:65
+msgid "Off"
+msgstr "オフ"
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:129
 msgid "on"
 msgstr "オン"
@@ -2635,14 +2713,15 @@ msgstr "プレイヤーカードを開く"
 msgid "Organizer"
 msgstr "主催者"
 
-#: src/consts/top8/templateCatalog.ts:53
-#: src/consts/top8/templateCatalog.ts:82
-#: src/consts/top8/templateCatalog.ts:150
-#: src/consts/top8/templateCatalog.ts:171
-#: src/consts/top8/templateCatalog.ts:206
-#: src/consts/top8/templateCatalog.ts:244
-#: src/consts/top8/templateCatalog.ts:257
-#: src/consts/top8/templateCatalog.ts:270
+#: src/consts/top8/templateCatalog.ts:54
+#: src/consts/top8/templateCatalog.ts:83
+#: src/consts/top8/templateCatalog.ts:151
+#: src/consts/top8/templateCatalog.ts:172
+#: src/consts/top8/templateCatalog.ts:207
+#: src/consts/top8/templateCatalog.ts:245
+#: src/consts/top8/templateCatalog.ts:258
+#: src/consts/top8/templateCatalog.ts:271
+#: src/consts/top8/templateCatalog.ts:284
 msgid "Original"
 msgstr "オリジナル"
 
@@ -2669,9 +2748,13 @@ msgstr "縁取り"
 msgid "Outline width"
 msgstr "縁取りの太さ"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:169
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:229
 msgid "Output: {outputWidth} × {outputHeight} px"
 msgstr "出力: {outputWidth} × {outputHeight} px"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:309
+msgid "Output: {videoWidth} × {videoHeight} px"
+msgstr "出力: {videoWidth} × {videoHeight} px"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:47
 msgid "Overview"
@@ -2762,7 +2845,7 @@ msgstr "大会URLを貼って順位を予想、そのままシェアしよう。
 msgid "Paste URL"
 msgstr "大会URL"
 
-#: src/consts/top8/templateCatalog.ts:222
+#: src/consts/top8/templateCatalog.ts:223
 msgid "Pastel"
 msgstr "パステル"
 
@@ -2782,6 +2865,14 @@ msgstr "パターン"
 #: src/components/studio/PartsList/AddMenu.tsx:89
 msgid "Patterns"
 msgstr "パターン"
+
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:176
+msgid "Pause"
+msgstr "一時停止"
+
+#: src/components/top8/Canvas/Canvas.tsx:243
+#~ msgid "Pause animation"
+#~ msgstr "アニメーションを一時停止"
 
 #: src/components/tournament/BracketTab/BracketTab.tsx:565
 #: src/components/tournament/BracketTab/BracketTab.tsx:581
@@ -2825,11 +2916,11 @@ msgid "Picture"
 msgstr "画像"
 
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:24
-#: src/consts/top8/templateCatalog.ts:106
+#: src/consts/top8/templateCatalog.ts:107
 msgid "Pink"
 msgstr "ピンク"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:156
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:216
 msgid "Pixel Ratio"
 msgstr "ピクセル比"
 
@@ -2864,6 +2955,18 @@ msgstr "順位の縁取り"
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:255
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr "試合結果が入ると、順位・TOP8のトーナメント表・アップセットがここに出ます。"
+
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:176
+msgid "Play"
+msgstr "再生"
+
+#: src/components/top8/Canvas/Canvas.tsx:243
+#~ msgid "Play animation"
+#~ msgstr "アニメーションを再生"
+
+#: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:62
+#~ msgid "Play on canvas"
+#~ msgstr "キャンバスで再生"
 
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
@@ -2939,7 +3042,7 @@ msgstr "選手テキストの色"
 msgid "Players"
 msgstr "選手情報"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:195
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:257
 msgid "PNG is lossless, quality only applies to JPEG and WebP."
 msgstr "品質が効くのはJPEGとWebPだけ。PNGは劣化しません。"
 
@@ -2962,6 +3065,10 @@ msgstr "位置"
 #: src/components/studio/Inspector/ElementInspector.tsx:241
 msgid "Position and size"
 msgstr "位置とサイズ"
+
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:187
+msgid "Position in the loop"
+msgstr "ループ内の位置"
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:433
 msgid "Post"
@@ -3005,6 +3112,12 @@ msgstr "所属"
 msgid "Preview"
 msgstr "プレビュー"
 
+#: src/components/top8/Canvas/Canvas.tsx:241
+#: src/components/top8/Canvas/Canvas.tsx:242
+#: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:30
+msgid "Preview animation"
+msgstr "アニメーションをプレビュー"
+
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:137
 #~ msgid "Preview of your saved template"
 #~ msgstr ""
@@ -3029,7 +3142,7 @@ msgstr "パープル"
 msgid "Put parts in it with \"Inside\" on the part. Their X and Y then nudge them from where the layout puts them."
 msgstr "パーツ側の「入れ先」でここに入れます。入れたパーツのXとYは、レイアウトが決めた位置からのずれになります。"
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:178
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:238
 msgid "Quality"
 msgstr "品質"
 
@@ -3158,7 +3271,7 @@ msgid "Remove color"
 msgstr "色を削除"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:127
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:137
 msgid "Remove from favorites: {0}"
 msgstr "お気に入りから削除: {0}"
 
@@ -3178,6 +3291,18 @@ msgstr "相方を外す"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:202
 msgid "Remove Teammate?"
 msgstr "相方を外しますか？"
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:119
+#~ msgid "Rendering video... {0}%"
+#~ msgstr ""
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:122
+#~ msgid "Rendering video... {percent}%"
+#~ msgstr "動画を作成中... {percent}%"
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:148
+msgid "Rendering... {percent}%"
+msgstr "作成中... {percent}%"
 
 #: src/components/studio/Inspector/LayoutCards.tsx:377
 msgid "Renders"
@@ -3200,6 +3325,10 @@ msgstr "ツアーをもう一度見る"
 msgid "Reset"
 msgstr "リセット"
 
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:97
+msgid "Reset animation"
+msgstr "アニメーションをリセット"
+
 #: src/components/ErrorBoundary.tsx:136
 msgid "Reset app data"
 msgstr "アプリデータをリセット"
@@ -3209,13 +3338,17 @@ msgstr "アプリデータをリセット"
 msgid "Reset application state"
 msgstr "アプリ初期化"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:94
+#: src/components/top8/DesignEditor/DesignEditor.tsx:97
 msgid "Reset size"
 msgstr "サイズをリセット"
 
 #: src/components/ErrorBoundary.tsx:140
 msgid "Resetting…"
 msgstr "リセット中…"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:284
+msgid "Resolution"
+msgstr "解像度"
 
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:62
 msgid "Results"
@@ -3289,7 +3422,7 @@ msgstr "罫線"
 msgid "Save"
 msgstr "保存"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:340
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:357
 msgid "Save Design"
 msgstr "デザインを保存"
 
@@ -3315,11 +3448,11 @@ msgstr "テンプレートを保存"
 msgid "Save Template"
 msgstr "テンプレを保存"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:349
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:366
 msgid "Save your current design as a template to reuse it later."
 msgstr "今のデザインをテンプレにしておけば、あとで使い回せます。"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:57
 msgid "Saved"
 msgstr "保存済み"
 
@@ -3499,7 +3632,7 @@ msgstr "シードを調整中..."
 #: src/components/studio/Inspector/ElementInspector.tsx:215
 #: src/components/studio/Inspector/ElementInspector.tsx:967
 #: src/components/studio/PartsList/PartsList.tsx:213
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:311
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:325
 msgid "Show"
 msgstr "表示"
 
@@ -3536,7 +3669,7 @@ msgstr "表示するスロット"
 msgid "Show the whole graphic larger"
 msgstr "グラフィック全体を大きく表示"
 
-#: src/components/top8/Ranker/Ranker.tsx:119
+#: src/components/top8/Ranker/Ranker.tsx:132
 msgid "Shrink preview"
 msgstr "プレビューを縮小"
 
@@ -3548,7 +3681,7 @@ msgstr "縮小して収める"
 #~ msgid "Shrinking the tag that's way too long..."
 #~ msgstr "長すぎるタグを縮めています..."
 
-#: src/consts/top8/templateCatalog.ts:214
+#: src/consts/top8/templateCatalog.ts:215
 msgid "Signal"
 msgstr "シグナル"
 
@@ -3556,7 +3689,7 @@ msgstr "シグナル"
 msgid "Single elimination"
 msgstr "シングルエリミネーション"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:51
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:53
 msgid "Singles"
 msgstr "シングルス"
 
@@ -3574,7 +3707,7 @@ msgstr "容量"
 msgid "Skip tour"
 msgstr "スキップ"
 
-#: src/consts/top8/templateCatalog.ts:98
+#: src/consts/top8/templateCatalog.ts:99
 msgid "Sky"
 msgstr "スカイ"
 
@@ -3587,7 +3720,7 @@ msgid "Slash"
 msgstr "スラッシュ"
 
 #: src/consts/top8/colorLabels.ts:63
-#: src/consts/top8/templateCatalog.ts:266
+#: src/consts/top8/templateCatalog.ts:280
 msgid "Sleeve"
 msgstr "スリーブ"
 
@@ -3681,6 +3814,10 @@ msgstr "パーツ同士の間隔"
 msgid "Spacing"
 msgstr "間隔"
 
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:48
+msgid "Speed"
+msgstr "速度"
+
 #: src/utils/thumbnail/templates.ts:47
 msgid "Split"
 msgstr "スプリット"
@@ -3698,11 +3835,11 @@ msgstr "特色"
 msgid "Spread"
 msgstr "均等"
 
-#: src/consts/top8/templateCatalog.ts:158
+#: src/consts/top8/templateCatalog.ts:159
 msgid "Square"
 msgstr "スクエア"
 
-#: src/consts/top8/templateCatalog.ts:157
+#: src/consts/top8/templateCatalog.ts:158
 msgid "Square Variant"
 msgstr "正方形版"
 
@@ -3715,7 +3852,7 @@ msgid "Standard"
 msgstr "標準"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:48
-#: src/consts/top8/templateCatalog.ts:124
+#: src/consts/top8/templateCatalog.ts:125
 msgid "Standings"
 msgstr "順位表"
 
@@ -3723,7 +3860,7 @@ msgstr "順位表"
 msgid "Star"
 msgstr "星"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:347
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
 msgid "Star a template to keep it here."
 msgstr "テンプレに星を付けるとここに表示されます。"
 
@@ -3826,7 +3963,7 @@ msgstr "ステップ"
 msgid "Stock icons"
 msgstr "ストックアイコン"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:255
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:269
 #: src/hooks/useAssetUpload.ts:49
 #: src/hooks/useCustomFonts.ts:106
 msgid "Storage for Smash Ranker is full in this browser. Remove some saved images, fonts or templates and try again."
@@ -3876,7 +4013,7 @@ msgstr "テンプレを切り替えますか？"
 msgid "Switching templates will replace what you've typed. Continue?"
 msgstr "テンプレを切り替えると、入力した内容は上書きされます。切り替えますか？"
 
-#: src/consts/top8/templateCatalog.ts:279
+#: src/consts/top8/templateCatalog.ts:293
 msgid "Tag Team"
 msgstr "タッグチーム"
 
@@ -3910,7 +4047,7 @@ msgid "Tap the card, then tilt your phone"
 msgstr "カードをタップして、スマホを傾けてみよう"
 
 #: src/consts/top8/colorLabels.ts:67
-#: src/consts/top8/templateCatalog.ts:78
+#: src/consts/top8/templateCatalog.ts:79
 msgid "Tape"
 msgstr "テープ"
 
@@ -3965,6 +4102,10 @@ msgstr "テンプレ"
 #: src/components/top8/InfoPanel/InfoPanel.tsx:121
 msgid "Template design inspiration"
 msgstr "テンプレデザインの着想元"
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:88
+msgid "Template motion"
+msgstr "テンプレートの動き"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:269
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:393
@@ -4110,6 +4251,14 @@ msgstr "すべての選手に適用されます。"
 msgid "These are the colors people can change when they use the template in the Ranker."
 msgstr "Rankerでこのテンプレートを使う人が変更できる色です。"
 
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:155
+msgid "This browser cannot make this kind of video. Try another format."
+msgstr "このブラウザではこの形式の動画を作成できません。別のフォーマットをお試しください。"
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:129
+#~ msgid "This browser cannot make videos. Try a current version of Chrome, Edge or Safari."
+#~ msgstr "このブラウザでは動画を作成できません。最新のChrome、Edge、Safariでお試しください。"
+
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:26
 msgid "This didn't load."
 msgstr "読み込めませんでした。"
@@ -4167,8 +4316,12 @@ msgstr "これは大会のリンクで、イベントのリンクではありま
 #~ msgid "This shape is filled with a gradient."
 #~ msgstr "この図形はグラデーションで塗られています。"
 
+#: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:18
+msgid "This template moves. Preview it to adjust the speed and loop, then export it as a video or GIF."
+msgstr "このテンプレートは動きます。プレビューで速度やループを調整し、動画やGIFとして書き出せます。"
+
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:35
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:282
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:296
 msgid "This template will be permanently deleted."
 msgstr "このテンプレは完全に削除されます。"
 
@@ -4332,7 +4485,7 @@ msgstr "右上テキスト"
 msgid "Top to bottom"
 msgstr "上下"
 
-#: src/consts/top8/templateCatalog.ts:146
+#: src/consts/top8/templateCatalog.ts:147
 msgid "Top8er"
 msgstr "Top8er"
 
@@ -4473,6 +4626,10 @@ msgstr "もう一度試す"
 msgid "Try it with"
 msgstr "データを切り替え"
 
+#: src/consts/top8/templateCatalog.ts:268
+#~ msgid "Tsukimi"
+#~ msgstr "月見"
+
 #: src/utils/top8/rankerTour.ts:52
 msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
 msgstr "大会の結果から、投稿できるTOP8画像を作れます。このツアーは1分もかかりません。"
@@ -4601,6 +4758,14 @@ msgstr "バージョン"
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:37
 msgid "Versus"
 msgstr "VS"
+
+#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:150
+msgid "Video"
+msgstr "動画"
+
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:115
+#~ msgid "Video preview"
+#~ msgstr "動画プレビュー"
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:201
 msgid "Video title"
@@ -4771,7 +4936,7 @@ msgstr "はい"
 msgid "Your browser is blocking this site's storage, which logging in needs. Allow cookies and site data for this site, then try again."
 msgstr "ブラウザがこのサイトのデータ保存をブロックしているため、ログインできません。このサイトの Cookie とサイトデータを許可してから、もう一度お試しください。"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:274
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:288
 msgid "Your current design will be overwritten!"
 msgstr "今のデザインは上書きされます！"
 

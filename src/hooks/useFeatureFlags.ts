@@ -5,7 +5,8 @@ export type FeatureFlagKey =
   | "results-enabled"
   | "recap-enabled"
   | "rivals2-enabled"
-  | "studio-enabled";
+  | "studio-enabled"
+  | "animation-enabled";
 export type FeatureFlags = Record<FeatureFlagKey, boolean>;
 
 export const DEFAULT_FLAGS: FeatureFlags = {
@@ -14,6 +15,7 @@ export const DEFAULT_FLAGS: FeatureFlags = {
   "recap-enabled": import.meta.env.DEV,
   "rivals2-enabled": import.meta.env.DEV,
   "studio-enabled": import.meta.env.DEV,
+  "animation-enabled": import.meta.env.DEV,
 };
 
 export const FlagsContext = createContext<FeatureFlags>(DEFAULT_FLAGS);

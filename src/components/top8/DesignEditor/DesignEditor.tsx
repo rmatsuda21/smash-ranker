@@ -9,6 +9,8 @@ import { GAMES } from "@/consts/games";
 import { RenderStyleSwitch } from "@/components/shared/RenderStyleSwitch/RenderStyleSwitch";
 import { ColorPaletteEditor } from "@/components/top8/DesignEditor/ColorPaletteEditor/ColorPaletteEditor";
 import { GradientPaletteEditor } from "@/components/top8/DesignEditor/GradientEditor/GradientEditor";
+import { AnimationCard } from "@/components/top8/DesignEditor/AnimationCard/AnimationCard";
+import { useIsAnimatedDesign } from "@/hooks/top8/useIsAnimatedDesign";
 import { AssetSelector } from "@/components/top8/AssetSelector/AssetSelector";
 import { Slider } from "@/components/shared/Slider/Slider";
 import { Button } from "@/components/shared/Button/Button";
@@ -50,6 +52,7 @@ export const DesignEditor = ({ className }: Props) => {
   const canContain = useCanvasStore((state) =>
     hasCharacterOverflow(state.design),
   );
+  const hasAnimation = useIsAnimatedDesign();
   const darknessPercent = Math.round(bgImageDarkness * 100);
   const characterPercent = Math.round(characterScale * 100);
   const setCharacterScale = (scale: number) =>
@@ -108,6 +111,8 @@ export const DesignEditor = ({ className }: Props) => {
           />
         )}
       </EditorCard>
+
+      {hasAnimation && <AnimationCard />}
 
       <EditorCard title={<Trans>Font</Trans>}>
         <FontSelect />

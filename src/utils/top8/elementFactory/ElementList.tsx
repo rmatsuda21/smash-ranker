@@ -18,6 +18,10 @@ import { SelectableElement } from "@/components/top8/Canvas/SelectableElement";
 import { FilteredElement } from "@/components/top8/Canvas/FilteredElement";
 import { perfMeasure } from "@/utils/top8/renderPerf";
 import { getClipOffset } from "@/utils/top8/characterOverflow";
+import {
+  LOOP_MOTION_ATTR,
+  LOOP_MOTION_NAME,
+} from "@/utils/top8/animation/motionNode";
 import { elementCreators } from "./creators";
 import { getElementKey } from "./elementKey";
 
@@ -116,7 +120,22 @@ const renderElement = (
   index: number,
   context: ElementFactoryContext,
 ): ReactNode => {
-  const node = renderNode(element, index, context);
+  const drawn = renderNode(element, index, context);
+  // An animated export moves this group and nothing inside it, so a clip
+  // on the element moves with it: to move something behind a fixed clip,
+  // put it in a clipped group.
+  const node =
+    drawn && element.motion ? (
+      <Group
+        key={getElementKey(element, index)}
+        name={LOOP_MOTION_NAME}
+        {...{ [LOOP_MOTION_ATTR]: element.motion }}
+      >
+        {drawn}
+      </Group>
+    ) : (
+      drawn
+    );
   if (!node || !context.options?.tagIds || !element.id) return node;
   // A group with no transform of its own draws nothing differently.
   return (

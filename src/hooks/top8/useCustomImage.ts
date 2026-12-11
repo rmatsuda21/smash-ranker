@@ -8,6 +8,10 @@ import { LRUCache } from "@/utils/LRUCache";
 import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
 import type { ImageTone } from "@/types/top8/Design";
 import { logWarning } from "@/utils/observability/log";
+import {
+  registerLiveImage,
+  type LiveImage,
+} from "@/utils/top8/animation/animatedImages";
 
 // Decoded sources are kept so interactive edits (resize, crop, template
 // switch) re-bake instantly. Profiles that opt out keep none: character art
@@ -260,11 +264,15 @@ export const useCustomImage = ({
 
   useEffect(() => {
     let cancelled = false;
+    let unregister: (() => void) | undefined;
 
     const bake = (sourceImage: HTMLImageElement) => {
       if (cancelled) return;
 
-      const fitImage = (ctx: CanvasRenderingContext2D) => {
+      // Where the image goes in its box. Worked out once, while the source
+      // is still decoded: an animated image's other frames are drawn in the
+      // same place later, when the source may have been let go.
+      const placeImage = () => {
         const imageAspectRatio = sourceImage.width / sourceImage.height;
         const containerAspectRatio = width / height;
 
@@ -337,14 +345,14 @@ export const useCustomImage = ({
           cropOffsetY * scaledHeight +
           alignShift;
 
-        ctx.drawImage(
-          sourceImage,
-          cropX + offsetX,
-          cropY + offsetY,
-          scaledWidth,
-          scaledHeight,
-        );
+        return {
+          x: cropX + offsetX,
+          y: cropY + offsetY,
+          width: scaledWidth,
+          height: scaledHeight,
+        };
       };
+      const placement = placeImage();
 
       const canvas = document.createElement("canvas");
       canvas.width = width * scale;
@@ -353,11 +361,6 @@ export const useCustomImage = ({
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      ctx.scale(scale, scale);
-      if (flipX) {
-        ctx.translate(width, 0);
-        ctx.scale(-1, 1);
-      }
       const bakedTone: ImageTone | undefined =
         toneGrayscale ||
         toneContrast !== undefined ||
@@ -368,13 +371,75 @@ export const useCustomImage = ({
               brightness: toneBrightness,
             }
           : undefined;
-      if (bakedTone && SUPPORTS_CANVAS_FILTER) {
-        ctx.filter = toneToCssFilter(bakedTone);
-      }
-      fitImage(ctx);
-      if (bakedTone && !SUPPORTS_CANVAS_FILTER) {
-        applyToneToPixels(ctx, canvas, bakedTone);
-      }
+      // Draws `frame` in the image's place on a canvas of the box's width,
+      // `offsetY` lower than it sits in the still.
+      const drawOn = (
+        target: HTMLCanvasElement,
+        targetCtx: CanvasRenderingContext2D,
+        frame: CanvasImageSource,
+        offsetY: number,
+      ) => {
+        targetCtx.setTransform(1, 0, 0, 1, 0, 0);
+        targetCtx.clearRect(0, 0, target.width, target.height);
+        targetCtx.scale(scale, scale);
+        if (flipX) {
+          targetCtx.translate(width, 0);
+          targetCtx.scale(-1, 1);
+        }
+        if (bakedTone && SUPPORTS_CANVAS_FILTER) {
+          targetCtx.filter = toneToCssFilter(bakedTone);
+        }
+        targetCtx.drawImage(
+          frame,
+          placement.x,
+          placement.y + offsetY,
+          placement.width,
+          placement.height,
+        );
+        if (bakedTone && !SUPPORTS_CANVAS_FILTER) {
+          applyToneToPixels(targetCtx, target, bakedTone);
+        }
+      };
+      const paint = (frame: CanvasImageSource, offsetY = 0) =>
+        drawOn(canvas, ctx, frame, offsetY);
+      paint(sourceImage);
+
+      // Playback moves the image inside its box: the box is what the bake
+      // cropped it to, so moving the node would move that cut edge too. The
+      // image is baked once more with `margin` of what lies above and below
+      // the box, and that is copied in at an offset every frame, with no
+      // need for the source (which may have been let go) or the tone again.
+      const makeFloat = async (margin: number) => {
+        const source = await loadSource(imageSrc);
+        // Whole pixels, so the copy at no offset is the still exactly.
+        const marginPx = Math.ceil(margin * scale);
+        const tall = document.createElement("canvas");
+        tall.width = canvas.width;
+        tall.height = canvas.height + marginPx * 2;
+        const tallCtx = tall.getContext("2d");
+        if (!tallCtx) return null;
+        // Synchronous from here: a source that is not kept is still decoded.
+        drawOn(tall, tallCtx, source, marginPx / scale);
+        return {
+          paint: (offsetY: number) => {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.filter = "none";
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(tall, 0, offsetY * scale - marginPx);
+          },
+          release: () => releaseCanvas(tall),
+        };
+      };
+
+      // An animated export repaints this canvas with the image's frames,
+      // and with the first of them again when it is done.
+      const live: LiveImage = {
+        src: imageSrc,
+        getNode: () => ref.current,
+        paint,
+        makeFloat,
+      };
+      unregister = registerLiveImage(live);
 
       setFinalImage(canvas);
       onReadyRef.current?.();
@@ -397,6 +462,7 @@ export const useCustomImage = ({
 
     return () => {
       cancelled = true;
+      unregister?.();
     };
   }, [
     imageSrc,

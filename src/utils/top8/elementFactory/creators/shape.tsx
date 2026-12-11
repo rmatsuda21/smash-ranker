@@ -120,6 +120,7 @@ export const createPolygonElement: ElementCreator<PolygonElementConfig> = ({
       stroke={resolveColor(element.stroke, palette)}
       strokeWidth={element.strokeWidth}
       lineJoin={element.lineJoin ?? "miter"}
+      opacity={element.opacity}
       perfectDrawEnabled={context.perfectDraw}
     />
   );

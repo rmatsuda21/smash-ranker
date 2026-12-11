@@ -1,0 +1,11 @@
+.hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+
+// As wide as its content, not the card.
+.play {
+  align-self: flex-start;
+}

@@ -3,7 +3,12 @@ import isEqual from "lodash/isEqual";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { Stage } from "konva/lib/Stage";
 
-import { ElementConfig, Design, PlayerDesign } from "@/types/top8/Design";
+import {
+  AnimationSettings,
+  ElementConfig,
+  Design,
+  PlayerDesign,
+} from "@/types/top8/Design";
 import type { GradientColorStop } from "@/types/top8/Gradient";
 import { kagaribiDesign } from "@/designs/kagaribi";
 import { useHistoryStore, registerHistoryScope } from "@/store/historyStore";
@@ -50,6 +55,8 @@ export type CanvasAction =
   | { type: "SET_BACKGROUND_IMAGE_DARKNESS"; payload: number }
   /** Every player's render size, as a multiple of the design's own. */
   | { type: "SET_CHARACTER_SCALE"; payload: number }
+  /** Changes to how the graphic moves; `null` puts the defaults back. */
+  | { type: "SET_ANIMATION"; payload: AnimationSettings | null }
   /** Cut character art at its card's edges. */
   | { type: "SET_CONTAIN_CHARACTERS"; payload: boolean }
   | {
@@ -83,6 +90,11 @@ const getMergeKey = (action: CanvasAction): string | undefined => {
     case "SET_CHARACTER_SCALE":
     case "SET_BACKGROUND_IMAGE_DARKNESS":
       return action.type;
+    case "SET_ANIMATION":
+      // One step per setting dragged; a reset is its own.
+      return action.payload
+        ? `animation:${Object.keys(action.payload).join()}`
+        : undefined;
     case "UPDATE_COLOR_PALETTE":
       return `color:${action.payload.id}`;
     case "UPDATE_GRADIENT":
@@ -226,6 +238,15 @@ const canvasReducer = (
         design: {
           ...state.design,
           characterScale: clampCharacterScale(action.payload),
+        },
+      };
+    case "SET_ANIMATION":
+      return {
+        design: {
+          ...state.design,
+          animation: action.payload
+            ? { ...state.design.animation, ...action.payload }
+            : undefined,
         },
       };
     case "SET_CONTAIN_CHARACTERS":

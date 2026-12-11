@@ -49,6 +49,9 @@ const DESCRIPTIONS = {
   "studio-enabled": {
     description: "Enables the Top 8 template studio at /studio",
   },
+  "animation-enabled": {
+    description: "Offers the animated video export in the Top 8 editor",
+  },
 };
 
 // VERCEL_PROJECT_ID is one of the system environment variables Vercel sets on
