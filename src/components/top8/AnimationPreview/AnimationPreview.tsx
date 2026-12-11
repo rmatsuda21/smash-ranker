@@ -21,7 +21,7 @@ import { useCanvasStore } from "@/store/canvasStore";
 import { useFontStore } from "@/store/fontStore";
 import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
-import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
+import { getPlaybackProfile } from "@/utils/top8/renderProfile";
 import {
   applyBackingRatio,
   computeBackingRatio,
@@ -74,6 +74,13 @@ const PreviewBody = ({ onClose }: { onClose: () => void }) => {
       });
     }
   }, [stage, scale]);
+
+  // Bitmaps as dense as the stage is shown, and no denser.
+  const backingRatio = scale === null ? null : computeBackingRatio(scale);
+  const profile = useMemo(
+    () => getPlaybackProfile(backingRatio ?? 1),
+    [backingRatio],
+  );
 
   // The transport follows playback without a render per frame.
   const scrubRef = useRef<HTMLInputElement>(null);
@@ -158,7 +165,7 @@ const PreviewBody = ({ onClose }: { onClose: () => void }) => {
                     height={canvasSize.height}
                     listening={false}
                   >
-                    <RenderProfileContext value={getDeviceRenderProfile()}>
+                    <RenderProfileContext value={profile}>
                       <Layer listening={false}>
                         <StaticScene
                           design={design}

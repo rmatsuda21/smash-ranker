@@ -1,4 +1,7 @@
+import Konva from "konva";
+import type { Container } from "konva/lib/Container";
 import type { Node } from "konva/lib/Node";
+import type { Shape } from "konva/lib/Shape";
 import type { Image as KonvaImage } from "konva/lib/shapes/Image";
 import type { Stage } from "konva/lib/Stage";
 
@@ -83,6 +86,29 @@ const place = (
   });
 };
 
+export type StageAnimationOptions = {
+  /**
+   * Draw each moving group that glows (has a blurred shadow in it) from a
+   * bitmap of itself, at this many pixels per design pixel: a blur is by far
+   * the dearest thing to draw, and such a group is moved, turned or faded as
+   * one piece, so its inside never changes. For playback on the stage's own
+   * canvas, at that canvas's density; an export draws at its own size and
+   * leaves this out.
+   */
+  glowCacheRatio?: number;
+};
+
+/** Whether anything under `node` is drawn with a blurred shadow. */
+const hasGlow = (node: Container): boolean =>
+  node
+    .find<Shape>("Shape")
+    .some(
+      (shape) =>
+        shape.shadowEnabled() &&
+        shape.shadowBlur() > 0 &&
+        shape.shadowOpacity() > 0,
+    );
+
 /**
  * Takes hold of what moves on a stage, so it can be placed at any moment of
  * the loop: elements move as their design's `motion` says, the character art
@@ -95,6 +121,7 @@ const place = (
 export const createStageAnimation = async (
   stage: Stage,
   settings?: AnimationSettings,
+  { glowCacheRatio }: StageAnimationOptions = {},
 ): Promise<StageAnimation> => {
   const {
     speed,
@@ -146,6 +173,22 @@ export const createStageAnimation = async (
       if (cached) node.clearCache();
     }),
   );
+
+  // Moving groups that glow, drawn from a bitmap while playing. Not one
+  // whose inside changes too: another moving group, or an image that is
+  // repainted.
+  const repainted = new Set<Node>(playing.map((entry) => entry.node));
+  const flattened: Node[] = [];
+  if (glowCacheRatio) {
+    for (const { node } of moving) {
+      if (!(node instanceof Konva.Container) || node.isCached()) continue;
+      if (node.find(`.${LOOP_MOTION_NAME}`).length) continue;
+      if (node.find("Image").some((image) => repainted.has(image))) continue;
+      if (!hasGlow(node)) continue;
+      node.cache({ pixelRatio: glowCacheRatio });
+      flattened.push(node);
+    }
+  }
 
   const duration = getLoopDuration(
     playing.flatMap((p) => (p.animated ? [p.animated.duration] : [])),
@@ -205,6 +248,7 @@ export const createStageAnimation = async (
       }
     },
     restore: () => {
+      for (const node of flattened) node.clearCache();
       for (const element of moving) place(element, MOTION_AT_REST);
       for (const entry of playing) {
         // The first frame is the still the image is on the canvas.

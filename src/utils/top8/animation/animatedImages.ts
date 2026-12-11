@@ -28,10 +28,17 @@ export type FloatingImage = {
 };
 
 const liveImages = new Set<LiveImage>();
+let bakes = 0;
+
+/** How many images have been baked so far: a change means some image on
+ *  some stage has a new canvas, which whoever is repainting the old one
+ *  (playback) has to pick up. */
+export const getBakeCount = (): number => bakes;
 
 /** Returns the function that takes the image off the list again. */
 export const registerLiveImage = (image: LiveImage): (() => void) => {
   liveImages.add(image);
+  bakes += 1;
   return () => {
     liveImages.delete(image);
   };

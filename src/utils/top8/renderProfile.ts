@@ -36,6 +36,14 @@ export type RenderProfile = {
    */
   bitmapsFollowScreenDensity: boolean;
 
+  /**
+   * Backing pixels per design pixel for this stage's bitmaps, when it is
+   * known: a stage that is only ever looked at, at one size, and never
+   * exported from (the animation preview). Takes the place of the screen's
+   * and the export's density.
+   */
+  bitmapScale?: number;
+
   /** Pre-rasterize shadowed images so redraws skip the shadow blur. */
   cacheShadowedImages: boolean;
 
@@ -110,6 +118,26 @@ export const OFFSCREEN_PROFILE: RenderProfile = {
   perfectDraw: false,
 };
 
+/** Bitmap densities a playback stage is given: steps, so resizing the
+ *  window does not bake every image again for each pixel of change. */
+const PLAYBACK_BITMAP_STEP = 0.25;
+const PLAYBACK_BITMAP_MIN = 0.5;
+
+/**
+ * The profile for a stage that plays the graphic and is never edited or
+ * exported from (the animation preview), shown at `backingRatio` canvas
+ * pixels per design pixel. Its bitmaps are only as dense as what is shown:
+ * the editor's are two to four times the pixels, all of which playback
+ * would repaint every frame. No perfect-draw buffering either.
+ */
+export const getPlaybackProfile = (backingRatio: number): RenderProfile => ({
+  ...OFFSCREEN_PROFILE,
+  bitmapScale: Math.max(
+    PLAYBACK_BITMAP_MIN,
+    Math.ceil(backingRatio / PLAYBACK_BITMAP_STEP) * PLAYBACK_BITMAP_STEP,
+  ),
+});
+
 let deviceProfile: RenderProfile | undefined;
 
 /**
@@ -134,6 +162,9 @@ export const computeBitmapScale = (
   profile: RenderProfile,
   exportPixelRatio: number,
 ): number => {
+  if (profile.bitmapScale !== undefined) {
+    return Math.min(MAX_BITMAP_SCALE, profile.bitmapScale);
+  }
   const screen = profile.bitmapsFollowScreenDensity
     ? window.devicePixelRatio || 1
     : 1;

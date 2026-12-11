@@ -1,7 +1,10 @@
 import type { Stage } from "konva/lib/Stage";
 
 import type { AnimationSettings } from "@/types/top8/Design";
-import { getLiveImages } from "@/utils/top8/animation/animatedImages";
+import {
+  getBakeCount,
+  getLiveImages,
+} from "@/utils/top8/animation/animatedImages";
 import { LOOP_MOTION_NAME } from "@/utils/top8/animation/motionNode";
 import {
   createStageAnimation,
@@ -12,13 +15,21 @@ import {
  *  (art that has loaded since), in frames. */
 const RESCAN_EVERY = 45;
 
+/** The least time between two frames drawn: 60 a second on a 120 Hz display,
+ *  every frame on a 60 or 90 Hz one. */
+const MIN_FRAME_SECONDS = 0.0095;
+
 /** What on the stage can move, as a count: a change means the animation
  *  holds nodes that are gone or lacks ones that came. */
 const countMovable = (stage: Stage) =>
-  stage.find("#character").length +
-  stage.find(`.${LOOP_MOTION_NAME}`).length +
-  getLiveImages().filter((image) => image.getNode()?.getStage() === stage)
-    .length;
+  [
+    stage.find("#character").length,
+    stage.find(`.${LOOP_MOTION_NAME}`).length,
+    getLiveImages().filter((image) => image.getNode()?.getStage() === stage)
+      .length,
+    // An image baked again (the window resized) is a new canvas to paint.
+    getBakeCount(),
+  ].join();
 
 type Options = {
   settings: AnimationSettings | undefined;
@@ -53,10 +64,11 @@ export const createStagePlayer = (
   let building = false;
   let rebuild = false;
   let frame = 0;
-  let movable = 0;
+  let movable = "";
   let request = 0;
   let time = 0;
   let last: number | null = null;
+  let sinceDraw = 0;
 
   const draw = () => {
     if (!animation) return;
@@ -76,7 +88,11 @@ export const createStagePlayer = (
     // restore would undo what the new one set up (a dropped shadow cache).
     animation?.restore();
     animation = null;
-    const built = await createStageAnimation(stage, settings);
+    // At the density of the stage's own canvas, which is what is looked at.
+    const canvas = stage.getLayers()[0]?.getCanvas();
+    const built = await createStageAnimation(stage, settings, {
+      glowCacheRatio: canvas?.getPixelRatio(),
+    });
     building = false;
     if (stopped) {
       built.restore();
@@ -106,6 +122,11 @@ export const createStagePlayer = (
     if (paused) return;
     // A tab that was in the background comes back with one long frame.
     time += Math.min(elapsed, 0.25);
+    // A fast display asks for frames twice as often as the clip has them:
+    // every frame repaints the whole stage, so the extra ones are skipped.
+    sinceDraw += elapsed;
+    if (sinceDraw < MIN_FRAME_SECONDS) return;
+    sinceDraw = 0;
     draw();
   };
 
