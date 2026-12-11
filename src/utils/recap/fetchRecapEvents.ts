@@ -62,42 +62,70 @@ const RecapEventsQueryDoc = graphql(`
   }
 `);
 
-// start.gg leaves a tournament its organizer has hidden from listings out of
-// `user.events`, for everyone in it. The player's own standings still name
-// its events, so the newest 20 of the game are read as well.
-const RecapStandingsQueryDoc = graphql(`
-  query RecapStandings($playerId: ID!, $videogameId: ID!, $limit: Int!) {
+// start.gg leaves some events out of `user.events` for everyone in them: the
+// events of a tournament its organizer hid from listings, and an event that
+// was never marked complete. The player's sets still name them, so the year's
+// sets are read for their events alone. One object a set and one more for
+// its event: 400 sets is about 800 of the 1000-object budget.
+const RecapSetEventsQueryDoc = graphql(`
+  query RecapSetEvents(
+    $playerId: ID!
+    $page: Int!
+    $perPage: Int!
+    $updatedAfter: Timestamp!
+  ) {
     player(id: $playerId) {
       id
-      recentStandings(videogameId: $videogameId, limit: $limit) {
-        placement
-        isFinal
-        entrant {
-          id
-          initialSeedNum
+      sets(
+        page: $page
+        perPage: $perPage
+        filters: { updatedAfter: $updatedAfter }
+      ) {
+        pageInfo {
+          totalPages
         }
-        container {
-          ... on Event {
+        nodes {
+          event {
             id
-            name
-            type
-            startAt
-            numEntrants
-            isOnline
-            state
-            tournament {
+            videogame {
               id
-              name
-              city
-              countryCode
-              lat
-              lng
-              endAt
-              images(type: "profile") {
-                url
-              }
             }
           }
+        }
+      }
+    }
+  }
+`);
+
+// One event with the player's entry, as `user.events` gives it.
+const RecapEventQueryDoc = graphql(`
+  query RecapEvent($eventId: ID!, $userId: ID!) {
+    event(id: $eventId) {
+      id
+      name
+      type
+      startAt
+      numEntrants
+      isOnline
+      state
+      userEntrant(userId: $userId) {
+        id
+        initialSeedNum
+        standing {
+          placement
+          isFinal
+        }
+      }
+      tournament {
+        id
+        name
+        city
+        countryCode
+        lat
+        lng
+        endAt
+        images(type: "profile") {
+          url
         }
       }
     }
@@ -158,51 +186,86 @@ const endsBefore = (nodes: EventNode[], from: number): boolean =>
     return end != null && end * 1000 < from;
   });
 
-// start.gg's maximum for `recentStandings`.
-const STANDINGS_LIMIT = 20;
+const SET_EVENTS_PER_PAGE = 400;
+// 8,000 sets, far past anyone's year.
+const MAX_SET_EVENT_PAGES = 20;
 
-// The events of the player's newest standings in the game, in the shape of
-// `user.events`. Only an addition to that list, so a failure here is no
-// events, not a failed recap.
-const fetchStandingEvents = async (
+// The ids of every event of the game the player has a set in since `from`.
+const fetchPlayedEventIds = async (
   playerId: string,
   game: GameId,
-): Promise<EventNode[]> => {
-  try {
+  from: number,
+): Promise<Set<string>> => {
+  const videogameId = GAMES[game].startggVideogameId;
+  const ids = new Set<string>();
+  const readPage = async (page: number): Promise<number> => {
     const result = await startggClient
-      .query(RecapStandingsQueryDoc, {
+      .query(RecapSetEventsQueryDoc, {
         playerId,
-        videogameId: GAMES[game].startggVideogameId,
-        limit: STANDINGS_LIMIT,
+        page,
+        perPage: SET_EVENTS_PER_PAGE,
+        updatedAfter: Math.floor(from / 1000),
       })
       .toPromise();
-    if (result.error) throw result.error;
-    return (result.data?.player?.recentStandings ?? []).flatMap((standing) => {
-      const event = standing?.container;
-      if (!standing || event?.__typename !== "Event") return [];
-      return [
-        {
-          ...event,
-          userEntrant: {
-            id: standing.entrant?.id ?? null,
-            initialSeedNum: standing.entrant?.initialSeedNum ?? null,
-            standing: {
-              placement: standing.placement,
-              isFinal: standing.isFinal,
-            },
-          },
-        },
-      ];
-    });
+    const sets = result.data?.player?.sets;
+    if (result.error || !sets) {
+      throw startggLoadError(result.error, "Could not load sets");
+    }
+    for (const set of sets.nodes ?? []) {
+      const event = set?.event;
+      if (event?.id && String(event.videogame?.id) === videogameId) {
+        ids.add(String(event.id));
+      }
+    }
+    return sets.pageInfo?.totalPages ?? 1;
+  };
+
+  const pages = Math.min(await readPage(1), MAX_SET_EVENT_PAGES);
+  await Promise.all(
+    Array.from({ length: Math.max(pages - 1, 0) }, (_, index) =>
+      readPage(index + 2),
+    ),
+  );
+  return ids;
+};
+
+const fetchEventById = async (
+  eventId: string,
+  userId: string,
+): Promise<EventNode | null> => {
+  const result = await startggClient
+    .query(RecapEventQueryDoc, { eventId, userId })
+    .toPromise();
+  if (result.error) {
+    throw startggLoadError(result.error, "Could not load an event");
+  }
+  return result.data?.event ?? null;
+};
+
+// The played events `user.events` did not list. Only an addition to that
+// list, so a failure here is no events, not a failed recap.
+const fetchUnlistedEvents = async (
+  played: Promise<Set<string>>,
+  listed: Set<string>,
+  userId: string,
+): Promise<EventNode[]> => {
+  try {
+    const missing = [...(await played)].filter((id) => !listed.has(id));
+    const events = await Promise.all(
+      missing.map((id) => fetchEventById(id, userId)),
+    );
+    return events.filter((event): event is EventNode => event !== null);
   } catch (err) {
-    reportLoadFailure("recap standings fetch failed", err, { area: "recap" });
+    reportLoadFailure("recap unlisted events fetch failed", err, {
+      area: "recap",
+    });
     return [];
   }
 };
 
 // Every event the player entered in `year` in one game, up to now, read page
 // by page until one holds only tournaments that ended before the year, plus
-// the ones only the player's standings name.
+// the ones only the player's sets name.
 export const fetchRecapEvents = async (
   player: Pick<RecapPlayer, "slug" | "userId" | "playerId">,
   game: GameId,
@@ -212,10 +275,13 @@ export const fetchRecapEvents = async (
   const from = new Date(year, 0, 1).getTime();
   const until = Math.min(new Date(year + 1, 0, 1).getTime(), now);
   const events: RecapEvent[] = [];
+  const listedIds = new Set<string>();
   const inYear = (event: RecapEvent) =>
     event.startAt >= from && event.startAt < until;
   // Asked for alongside the first page.
-  const standingEvents = fetchStandingEvents(player.playerId, game);
+  const played = fetchPlayedEventIds(player.playerId, game, from);
+  // Reported with the unlisted events, once the listed ones are in.
+  played.catch(() => {});
 
   for (let page = 1; page <= MAX_PAGES; page++) {
     const result = await startggClient
@@ -235,6 +301,7 @@ export const fetchRecapEvents = async (
     const nodes = (connection.nodes ?? []).filter(
       (node): node is EventNode => node !== null,
     );
+    for (const node of nodes) listedIds.add(String(node.id));
     events.push(
       ...nodes
         .map(toRecapEvent)
@@ -250,13 +317,14 @@ export const fetchRecapEvents = async (
     }
   }
 
-  const listed = new Set(events.map((event) => event.id));
-  for (const node of await standingEvents) {
+  // Every listed event, the ones outside the year too: those need no lookup.
+  for (const node of await fetchUnlistedEvents(
+    played,
+    listedIds,
+    player.userId,
+  )) {
     const event = toRecapEvent(node);
-    if (event && inYear(event) && !listed.has(event.id)) {
-      listed.add(event.id);
-      events.push(event);
-    }
+    if (event && inYear(event)) events.push(event);
   }
 
   return events.sort((a, b) => a.startAt - b.startAt);
