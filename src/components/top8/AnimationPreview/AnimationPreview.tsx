@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Layer, Stage } from "react-konva";
 import type { Stage as KonvaStage } from "konva/lib/Stage";
 import { FaFilm, FaPause, FaPlay, FaXmark } from "react-icons/fa6";
@@ -10,7 +10,10 @@ import { Spinner } from "@/components/shared/Spinner/Spinner";
 import { AnimationSettingsFields } from "@/components/top8/AnimationPreview/AnimationSettingsFields";
 import { RenderProfileContext } from "@/components/top8/Canvas/RenderProfileContext";
 import { StaticScene } from "@/components/top8/Canvas/scene/StaticScene";
-import { resolveAnimation } from "@/consts/top8/animation";
+import {
+  getAnimationSettings,
+  resolveAnimation,
+} from "@/consts/top8/animation";
 import { useEffectiveCanvasSize } from "@/hooks/top8/useEffectiveCanvasSize";
 import { useStagePlayer } from "@/hooks/top8/useStagePlayer";
 import { useAnimationStore } from "@/store/animationStore";
@@ -75,7 +78,16 @@ const PreviewBody = ({ onClose }: { onClose: () => void }) => {
   // The transport follows playback without a render per frame.
   const scrubRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
-  const durationRef = useRef(resolveAnimation(design.animation).loop);
+  // The same object until a setting changes: playback is rebuilt on a new one.
+  const settings = useMemo(
+    () =>
+      getAnimationSettings({
+        animation: design.animation,
+        animationDefaults: design.animationDefaults,
+      }),
+    [design.animation, design.animationDefaults],
+  );
+  const durationRef = useRef(resolveAnimation(settings).loop);
   const scrubbing = useRef(false);
   const onFrame = useCallback((time: number, duration: number) => {
     durationRef.current = duration;
@@ -91,7 +103,7 @@ const PreviewBody = ({ onClose }: { onClose: () => void }) => {
 
   const { paused, setPaused, seek } = useStagePlayer({
     stage: isReady ? stage : null,
-    settings: design.animation,
+    settings,
     onFrame,
   });
 

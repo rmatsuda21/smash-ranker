@@ -32,7 +32,7 @@ import {
   FamilyVariant,
   TemplateFamilyCard,
 } from "@/components/top8/TemplateEditor/TemplateFamilyCard";
-import { useFeatureFlag } from "@/hooks/useFeatureFlags";
+import { useAnimationAvailable } from "@/hooks/top8/useAnimationAvailable";
 import { hasLoopMotion } from "@/utils/top8/animation/motionNode";
 import { EditorPanel } from "@/components/top8/EditorForm/EditorForm";
 
@@ -96,7 +96,7 @@ export const TemplateEditor = ({ className }: Props) => {
 
   // Animated templates are tagged, and have a filter, only while the
   // animation feature is on.
-  const hasAnimation = useFeatureFlag("animation-enabled");
+  const hasAnimation = useAnimationAvailable();
   const storedFilter = useTemplateFavoritesStore((state) => state.filter);
   const filter: TemplateFilter =
     storedFilter === "animated" && !hasAnimation ? "all" : storedFilter;

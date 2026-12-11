@@ -7,6 +7,7 @@ import { assetIdFromSrc, isIdbImageSrc } from "@/utils/assetSrc";
 import { LRUCache } from "@/utils/LRUCache";
 import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
 import type { ImageTone } from "@/types/top8/Design";
+import type { ArtPose } from "@/utils/top8/animation/loopMotion";
 import { logWarning } from "@/utils/observability/log";
 import {
   registerLiveImage,
@@ -203,6 +204,41 @@ const loadSource = (imageSrc: string): Promise<HTMLImageElement> => {
   return promise;
 };
 
+/** How wide the band of light is, as a share of the box's width, and how
+ *  far it leans, as a share of the box's height. */
+const SWEEP_WIDTH = 0.42;
+const SWEEP_LEAN = 0.3;
+const SWEEP_STRENGTH = 0.34;
+
+/**
+ * Lays a leaning band of light over what is drawn on `canvas`, and only on
+ * that (the art, not the empty part of its box). `at` is where the band is
+ * on its way across: 0 just off the left, 1 just off the right.
+ */
+const paintSweep = (
+  ctx: CanvasRenderingContext2D,
+  canvas: HTMLCanvasElement,
+  at: number,
+) => {
+  const band = canvas.width * SWEEP_WIDTH;
+  const lean = canvas.height * SWEEP_LEAN;
+  // Eased, so the light gathers pace and slows as it leaves.
+  const eased = at * at * (3 - 2 * at);
+  const left = -band - lean + eased * (canvas.width + band + lean * 2);
+  const gradient = ctx.createLinearGradient(left, 0, left + band, 0);
+  gradient.addColorStop(0, "rgba(255, 255, 255, 0)");
+  gradient.addColorStop(0.5, `rgba(255, 255, 255, ${SWEEP_STRENGTH})`);
+  gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // Leaning to the right at the top.
+  ctx.transform(1, 0, -lean / canvas.height, 1, lean, 0);
+  ctx.globalCompositeOperation = "source-atop";
+  ctx.fillStyle = gradient;
+  ctx.fillRect(left - lean, 0, band + lean * 2, canvas.height);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+};
+
 // The most of its box a fitted figure may cover. Renders cover 36% of the
 // Tape template's winner box on average, in every art set, and a round body
 // that fills its file (Jigglypuff, Kirby, King Dedede) up to 68%.
@@ -371,16 +407,19 @@ export const useCustomImage = ({
               brightness: toneBrightness,
             }
           : undefined;
-      // Draws `frame` in the image's place on a canvas of the box's width,
-      // `offsetY` lower than it sits in the still.
+      // Draws `frame` in the image's place on a canvas whose top left is
+      // (`shiftX`, `shiftY`) pixels up and left of the box's.
       const drawOn = (
         target: HTMLCanvasElement,
         targetCtx: CanvasRenderingContext2D,
         frame: CanvasImageSource,
-        offsetY: number,
+        shiftX: number,
+        shiftY: number,
       ) => {
         targetCtx.setTransform(1, 0, 0, 1, 0, 0);
+        targetCtx.globalCompositeOperation = "source-over";
         targetCtx.clearRect(0, 0, target.width, target.height);
+        targetCtx.translate(shiftX, shiftY);
         targetCtx.scale(scale, scale);
         if (flipX) {
           targetCtx.translate(width, 0);
@@ -392,7 +431,7 @@ export const useCustomImage = ({
         targetCtx.drawImage(
           frame,
           placement.x,
-          placement.y + offsetY,
+          placement.y,
           placement.width,
           placement.height,
         );
@@ -401,33 +440,42 @@ export const useCustomImage = ({
         }
       };
       const paint = (frame: CanvasImageSource, offsetY = 0) =>
-        drawOn(canvas, ctx, frame, offsetY);
+        drawOn(canvas, ctx, frame, 0, offsetY * scale);
       paint(sourceImage);
 
-      // Playback moves the image inside its box: the box is what the bake
+      // Playback poses the image inside its box: the box is what the bake
       // cropped it to, so moving the node would move that cut edge too. The
-      // image is baked once more with `margin` of what lies above and below
-      // the box, and that is copied in at an offset every frame, with no
-      // need for the source (which may have been let go) or the tone again.
+      // image is baked once more with `margin` of what lies round the box,
+      // and that is copied in, moved, swollen or tilted, every frame, with
+      // no need for the source (which may have been let go) or the tone
+      // again.
       const makeFloat = async (margin: number) => {
         const source = await loadSource(imageSrc);
-        // Whole pixels, so the copy at no offset is the still exactly.
+        // Whole pixels, so the copy at rest is the still exactly.
         const marginPx = Math.ceil(margin * scale);
-        const tall = document.createElement("canvas");
-        tall.width = canvas.width;
-        tall.height = canvas.height + marginPx * 2;
-        const tallCtx = tall.getContext("2d");
-        if (!tallCtx) return null;
+        const roomy = document.createElement("canvas");
+        roomy.width = canvas.width + marginPx * 2;
+        roomy.height = canvas.height + marginPx * 2;
+        const roomyCtx = roomy.getContext("2d");
+        if (!roomyCtx) return null;
         // Synchronous from here: a source that is not kept is still decoded.
-        drawOn(tall, tallCtx, source, marginPx / scale);
+        drawOn(roomy, roomyCtx, source, marginPx, marginPx);
+        // The swell and the tilt are about the foot of the box.
+        const footX = canvas.width / 2;
+        const footY = canvas.height;
         return {
-          paint: (offsetY: number) => {
+          paint: (pose: ArtPose) => {
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.filter = "none";
+            ctx.globalCompositeOperation = "source-over";
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(tall, 0, offsetY * scale - marginPx);
+            ctx.translate(footX + pose.x * scale, footY + pose.y * scale);
+            ctx.rotate((pose.rotation * Math.PI) / 180);
+            ctx.scale(pose.scale, pose.scale);
+            ctx.drawImage(roomy, -footX - marginPx, -footY - marginPx);
+            if (pose.sweep !== null) paintSweep(ctx, canvas, pose.sweep);
           },
-          release: () => releaseCanvas(tall),
+          release: () => releaseCanvas(roomy),
         };
       };
 

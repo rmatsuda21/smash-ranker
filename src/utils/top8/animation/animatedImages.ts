@@ -2,6 +2,7 @@ import type { Image as KonvaImage } from "konva/lib/shapes/Image";
 
 import { assetRepository } from "@/db/repository";
 import { assetIdFromSrc } from "@/utils/assetSrc";
+import type { ArtPose } from "@/utils/top8/animation/loopMotion";
 
 // Animated images (GIF, animated WebP, APNG) in the graphic. On the canvas
 // an image is one still, baked by `useCustomImage`; an animated export asks
@@ -15,14 +16,14 @@ export type LiveImage = {
   /** Redraws the baked canvas with `frame` in the image's place, or
    *  `offsetY` below it. The box the image was cropped to stays put. */
   paint: (frame: CanvasImageSource, offsetY?: number) => void;
-  /** Gets the still ready to be moved up to `margin` either way inside its
-   *  box. Null when it cannot be. */
+  /** Gets the still ready to be posed inside its box, with `margin` of
+   *  what lies round the box to draw from. Null when it cannot be. */
   makeFloat: (margin: number) => Promise<FloatingImage | null>;
 };
 
-/** A still that can be redrawn moved up or down inside its box. */
+/** A still that can be redrawn in another pose inside its box. */
 export type FloatingImage = {
-  paint: (offsetY: number) => void;
+  paint: (pose: ArtPose) => void;
   release: () => void;
 };
 

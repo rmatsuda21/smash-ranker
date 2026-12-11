@@ -8,6 +8,9 @@ import { comicBookDesign } from "@/designs/comicBook";
 import { neonSignDesign } from "@/designs/neonSign";
 import { highScoreDesign } from "@/designs/highScore";
 import { marqueeDesign } from "@/designs/marquee";
+import { risoDesign } from "@/designs/riso";
+import { contourDesign } from "@/designs/contour";
+import { swissDesign } from "@/designs/swiss";
 import {
   colourBarsDesign,
   colourBarsMonoDesign,
@@ -258,6 +261,45 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
         name: msg`Original`,
         design: marqueeDesign,
         font: "RocknRoll One",
+        mode: "singles",
+      },
+    ],
+  },
+  {
+    id: "swiss",
+    name: msg`Swiss Grid`,
+    variants: [
+      {
+        id: "swiss",
+        name: msg`Original`,
+        design: swissDesign,
+        font: "Zen Kaku Gothic New",
+        mode: "singles",
+      },
+    ],
+  },
+  {
+    id: "contour",
+    name: msg`Contour`,
+    variants: [
+      {
+        id: "contour",
+        name: msg`Original`,
+        design: contourDesign,
+        font: "M PLUS 1 Code",
+        mode: "singles",
+      },
+    ],
+  },
+  {
+    id: "riso",
+    name: msg`Riso`,
+    variants: [
+      {
+        id: "riso",
+        name: msg`Original`,
+        design: risoDesign,
+        font: "Dela Gothic One",
         mode: "singles",
       },
     ],

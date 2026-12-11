@@ -115,7 +115,8 @@ export const createPolygonElement: ElementCreator<PolygonElementConfig> = ({
       x={element.position.x}
       y={element.position.y}
       points={element.points.flatMap((point) => [point.x, point.y])}
-      closed
+      closed={element.closed ?? true}
+      tension={element.tension}
       fill={resolveColor(element.fill, palette)}
       stroke={resolveColor(element.stroke, palette)}
       strokeWidth={element.strokeWidth}

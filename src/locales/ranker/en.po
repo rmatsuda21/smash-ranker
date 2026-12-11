@@ -147,7 +147,7 @@ msgstr ""
 msgid "0 lets it shrink as far as it has to."
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:62
+#: src/consts/top8/templateCatalog.ts:65
 msgid "16 Player Variant"
 msgstr ""
 
@@ -367,8 +367,8 @@ msgstr ""
 msgid "Animation"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:116
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:141
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:128
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:142
 msgid "Animation preview"
 msgstr ""
 
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:124
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:136
 msgid "Back to editing"
 msgstr ""
 
@@ -561,6 +561,10 @@ msgstr ""
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:178
 msgid "Bracket company"
+msgstr ""
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:44
+msgid "Breathe"
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:690
@@ -749,7 +753,11 @@ msgid "Character Border"
 msgstr ""
 
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:63
-msgid "Character float"
+#~ msgid "Character float"
+#~ msgstr ""
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:76
+msgid "Character motion"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:27
@@ -889,7 +897,7 @@ msgstr ""
 msgid "Color 3"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:203
+#: src/consts/top8/templateCatalog.ts:206
 msgid "Color Bars"
 msgstr ""
 
@@ -915,7 +923,7 @@ msgstr ""
 msgid "Column"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:168
+#: src/consts/top8/templateCatalog.ts:171
 msgid "Comic Book"
 msgstr ""
 
@@ -950,6 +958,10 @@ msgstr ""
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:57
 msgid "Consulting Master Hand..."
+msgstr ""
+
+#: src/consts/top8/templateCatalog.ts:283
+msgid "Contour"
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:850
@@ -1196,8 +1208,8 @@ msgid "Cut with …"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:19
-#: src/consts/top8/templateCatalog.ts:129
-#: src/consts/top8/templateCatalog.ts:185
+#: src/consts/top8/templateCatalog.ts:132
+#: src/consts/top8/templateCatalog.ts:188
 msgid "Dark"
 msgstr ""
 
@@ -1346,9 +1358,9 @@ msgstr ""
 
 #: src/components/studio/StudioApp/StudioApp.tsx:71
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
-#: src/consts/top8/templateCatalog.ts:70
-#: src/consts/top8/templateCatalog.ts:297
-#: src/consts/top8/templateCatalog.ts:310
+#: src/consts/top8/templateCatalog.ts:73
+#: src/consts/top8/templateCatalog.ts:339
+#: src/consts/top8/templateCatalog.ts:352
 msgid "Doubles"
 msgstr ""
 
@@ -1361,7 +1373,7 @@ msgstr ""
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:232
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:245
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:199
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:200
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:210
 msgid "Download"
 msgstr ""
@@ -1425,6 +1437,10 @@ msgstr ""
 msgid "Drawn as"
 msgstr ""
 
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:45
+msgid "Drift"
+msgstr ""
+
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:53
 msgid "Drop images here, or upload them. Up to 2MB each."
 msgstr ""
@@ -1437,7 +1453,7 @@ msgstr ""
 msgid "Drop shadow"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:306
+#: src/consts/top8/templateCatalog.ts:348
 msgid "Duet"
 msgstr ""
 
@@ -1464,7 +1480,7 @@ msgstr ""
 msgid "Edit the text content displayed in your graphic."
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:119
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:131
 msgid "Editing is paused while you preview."
 msgstr ""
 
@@ -1577,7 +1593,7 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:221
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:233
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 msgid "Export video"
 msgstr ""
@@ -1628,7 +1644,7 @@ msgstr ""
 msgid "Failed to load more sets"
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:165
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:166
 msgid "Failed to make the animation"
 msgstr ""
 
@@ -1737,6 +1753,10 @@ msgstr ""
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:108
 msgid "Flip"
+msgstr ""
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:46
+msgid "Float"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
@@ -1927,7 +1947,7 @@ msgstr ""
 msgid "Hide {name}"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:267
+#: src/consts/top8/templateCatalog.ts:309
 msgid "High Score"
 msgstr ""
 
@@ -2045,7 +2065,7 @@ msgstr ""
 msgid "Jump straight to graphics for your own tournaments"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:50
+#: src/consts/top8/templateCatalog.ts:53
 msgid "Kagaribi"
 msgstr ""
 
@@ -2133,9 +2153,13 @@ msgid "Lettering"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:20
-#: src/consts/top8/templateCatalog.ts:137
-#: src/consts/top8/templateCatalog.ts:193
+#: src/consts/top8/templateCatalog.ts:140
+#: src/consts/top8/templateCatalog.ts:196
 msgid "Light"
+msgstr ""
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:48
+msgid "Light sweep"
 msgstr ""
 
 #: src/components/studio/Inspector/GradientField.tsx:106
@@ -2296,7 +2320,7 @@ msgstr ""
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:76
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:106
 msgid "Loop length"
 msgstr ""
 
@@ -2361,7 +2385,7 @@ msgstr ""
 msgid "Many cups of coffee were consumed during development 👀"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:254
+#: src/consts/top8/templateCatalog.ts:257
 msgid "Marquee"
 msgstr ""
 
@@ -2401,7 +2425,7 @@ msgstr ""
 msgid "Middle"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:181
+#: src/consts/top8/templateCatalog.ts:184
 msgid "Minimal"
 msgstr ""
 
@@ -2409,7 +2433,7 @@ msgstr ""
 msgid "Minimalist"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:91
+#: src/consts/top8/templateCatalog.ts:94
 msgid "Mint"
 msgstr ""
 
@@ -2421,7 +2445,7 @@ msgstr ""
 msgid "Mode"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:231
+#: src/consts/top8/templateCatalog.ts:234
 msgid "Mono"
 msgstr ""
 
@@ -2431,6 +2455,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:253
 msgid "Most players"
+msgstr ""
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:93
+msgid "Motion strength"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:20
@@ -2489,7 +2517,7 @@ msgstr ""
 msgid "Neon"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:241
+#: src/consts/top8/templateCatalog.ts:244
 msgid "Neon Sign"
 msgstr ""
 
@@ -2506,7 +2534,7 @@ msgstr ""
 msgid "Next: {0}"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:115
+#: src/consts/top8/templateCatalog.ts:118
 #: src/utils/thumbnail/templates.ts:326
 msgid "Night"
 msgstr ""
@@ -2633,7 +2661,7 @@ msgstr ""
 msgid "off"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:65
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:95
 msgid "Off"
 msgstr ""
 
@@ -2713,15 +2741,18 @@ msgstr ""
 msgid "Organizer"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:54
-#: src/consts/top8/templateCatalog.ts:83
-#: src/consts/top8/templateCatalog.ts:151
-#: src/consts/top8/templateCatalog.ts:172
-#: src/consts/top8/templateCatalog.ts:207
-#: src/consts/top8/templateCatalog.ts:245
-#: src/consts/top8/templateCatalog.ts:258
-#: src/consts/top8/templateCatalog.ts:271
-#: src/consts/top8/templateCatalog.ts:284
+#: src/consts/top8/templateCatalog.ts:57
+#: src/consts/top8/templateCatalog.ts:86
+#: src/consts/top8/templateCatalog.ts:154
+#: src/consts/top8/templateCatalog.ts:175
+#: src/consts/top8/templateCatalog.ts:210
+#: src/consts/top8/templateCatalog.ts:248
+#: src/consts/top8/templateCatalog.ts:261
+#: src/consts/top8/templateCatalog.ts:274
+#: src/consts/top8/templateCatalog.ts:287
+#: src/consts/top8/templateCatalog.ts:300
+#: src/consts/top8/templateCatalog.ts:313
+#: src/consts/top8/templateCatalog.ts:326
 msgid "Original"
 msgstr ""
 
@@ -2845,7 +2876,7 @@ msgstr ""
 msgid "Paste URL"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:223
+#: src/consts/top8/templateCatalog.ts:226
 msgid "Pastel"
 msgstr ""
 
@@ -2866,7 +2897,7 @@ msgstr ""
 msgid "Patterns"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:176
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:188
 msgid "Pause"
 msgstr ""
 
@@ -2916,7 +2947,7 @@ msgid "Picture"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:24
-#: src/consts/top8/templateCatalog.ts:107
+#: src/consts/top8/templateCatalog.ts:110
 msgid "Pink"
 msgstr ""
 
@@ -2956,7 +2987,7 @@ msgstr ""
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:176
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:188
 msgid "Play"
 msgstr ""
 
@@ -3066,7 +3097,7 @@ msgstr ""
 msgid "Position and size"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationPreview.tsx:187
+#: src/components/top8/AnimationPreview/AnimationPreview.tsx:199
 msgid "Position in the loop"
 msgstr ""
 
@@ -3300,7 +3331,7 @@ msgstr ""
 #~ msgid "Rendering video... {percent}%"
 #~ msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:148
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:149
 msgid "Rendering... {percent}%"
 msgstr ""
 
@@ -3325,7 +3356,7 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:97
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:127
 msgid "Reset animation"
 msgstr ""
 
@@ -3368,6 +3399,10 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+#: src/consts/top8/templateCatalog.ts:296
+msgid "Riso"
+msgstr ""
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:437
 msgid "Rival"
 msgstr ""
@@ -3386,6 +3421,10 @@ msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:188
 msgid "Rivals of Aether II characters & official renders, from the press kit"
+msgstr ""
+
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:47
+msgid "Rock"
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:295
@@ -3681,7 +3720,7 @@ msgstr ""
 #~ msgid "Shrinking the tag that's way too long..."
 #~ msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:215
+#: src/consts/top8/templateCatalog.ts:218
 msgid "Signal"
 msgstr ""
 
@@ -3707,7 +3746,7 @@ msgstr ""
 msgid "Skip tour"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:99
+#: src/consts/top8/templateCatalog.ts:102
 msgid "Sky"
 msgstr ""
 
@@ -3720,7 +3759,7 @@ msgid "Slash"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:63
-#: src/consts/top8/templateCatalog.ts:280
+#: src/consts/top8/templateCatalog.ts:322
 msgid "Sleeve"
 msgstr ""
 
@@ -3814,7 +3853,7 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:48
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:65
 msgid "Speed"
 msgstr ""
 
@@ -3835,11 +3874,11 @@ msgstr ""
 msgid "Spread"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:159
+#: src/consts/top8/templateCatalog.ts:162
 msgid "Square"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:158
+#: src/consts/top8/templateCatalog.ts:161
 msgid "Square Variant"
 msgstr ""
 
@@ -3852,7 +3891,7 @@ msgid "Standard"
 msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:48
-#: src/consts/top8/templateCatalog.ts:125
+#: src/consts/top8/templateCatalog.ts:128
 msgid "Standings"
 msgstr ""
 
@@ -4005,6 +4044,10 @@ msgstr ""
 msgid "Swiss"
 msgstr ""
 
+#: src/consts/top8/templateCatalog.ts:270
+msgid "Swiss Grid"
+msgstr ""
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:443
 msgid "Switch template?"
 msgstr ""
@@ -4013,7 +4056,7 @@ msgstr ""
 msgid "Switching templates will replace what you've typed. Continue?"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:293
+#: src/consts/top8/templateCatalog.ts:335
 msgid "Tag Team"
 msgstr ""
 
@@ -4047,7 +4090,7 @@ msgid "Tap the card, then tilt your phone"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:67
-#: src/consts/top8/templateCatalog.ts:79
+#: src/consts/top8/templateCatalog.ts:82
 msgid "Tape"
 msgstr ""
 
@@ -4103,7 +4146,7 @@ msgstr ""
 msgid "Template design inspiration"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:88
+#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:118
 msgid "Template motion"
 msgstr ""
 
@@ -4251,7 +4294,7 @@ msgstr ""
 msgid "These are the colors people can change when they use the template in the Ranker."
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:155
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:156
 msgid "This browser cannot make this kind of video. Try another format."
 msgstr ""
 
@@ -4485,7 +4528,7 @@ msgstr ""
 msgid "Top to bottom"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:147
+#: src/consts/top8/templateCatalog.ts:150
 msgid "Top8er"
 msgstr ""
 

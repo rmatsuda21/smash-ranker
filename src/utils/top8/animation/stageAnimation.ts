@@ -13,8 +13,10 @@ import {
 import { resolveAnimation } from "@/consts/top8/animation";
 import type { AnimationSettings, LoopMotion } from "@/types/top8/Design";
 import {
-  getFloatOffset,
-  getFloatReach,
+  ART_AT_REST,
+  getArtMargin,
+  getArtPose,
+  type ArtPose,
   getImageTime,
   getLoopDuration,
   getMotionState,
@@ -47,7 +49,7 @@ type PlayingImage = {
    *  showing one frame: dropped while playing, made again after. */
   cachePixelRatio: number | null;
   shown: ImageBitmap | null;
-  shownOffset: number;
+  shownPose: ArtPose;
 };
 
 export type StageAnimation = {
@@ -68,7 +70,7 @@ const place = (
   { node, motion }: MovingElement,
   { x, y, rotation, scale, opacity }: MotionState,
 ) => {
-  const pivot = "pivot" in motion ? motion.pivot : { x: 0, y: 0 };
+  const pivot = ("pivot" in motion && motion.pivot) || { x: 0, y: 0 };
   node.setAttrs({
     x: pivot.x + x,
     y: pivot.y + y,
@@ -96,7 +98,8 @@ export const createStageAnimation = async (
 ): Promise<StageAnimation> => {
   const {
     speed,
-    float: floatAmount,
+    float: artAmount,
+    art: artLayers,
     motion,
     loop,
   } = resolveAnimation(settings);
@@ -109,10 +112,9 @@ export const createStageAnimation = async (
     : [];
 
   const canvasHeight = stage.height();
-  // The art floats inside its box, repainted there: the box is the crop the
+  // The art moves inside its box, repainted there: the box is the crop the
   // design gave it, and moving the node would carry that cut edge along.
-  const art = floatAmount ? stage.find(CHARACTER_ART) : [];
-  const floatReach = getFloatReach(canvasHeight) * floatAmount;
+  const art = artAmount && artLayers.length ? stage.find(CHARACTER_ART) : [];
 
   const playing: PlayingImage[] = [];
   await Promise.all(
@@ -122,7 +124,11 @@ export const createStageAnimation = async (
       const order = art.indexOf(node);
       const animated = await loadAnimatedFrames(image.src);
       const floating =
-        order >= 0 && !animated ? await image.makeFloat(floatReach) : null;
+        order >= 0 && !animated
+          ? await image.makeFloat(
+              getArtMargin(artLayers, node.size(), canvasHeight, artAmount),
+            )
+          : null;
       if (!animated && !floating) return;
       const cached = node.isCached();
       playing.push({
@@ -135,7 +141,7 @@ export const createStageAnimation = async (
           ? (node.image() as HTMLCanvasElement).width / node.width()
           : null,
         shown: null,
-        shownOffset: 0,
+        shownPose: ART_AT_REST,
       });
       if (cached) node.clearCache();
     }),
@@ -149,13 +155,25 @@ export const createStageAnimation = async (
   const show = (
     entry: PlayingImage,
     frame: ImageBitmap | null,
-    offset: number,
+    pose: ArtPose,
   ) => {
-    if (entry.shown === frame && entry.shownOffset === offset) return;
-    if (frame) entry.image.paint(frame, offset);
-    else entry.floating?.paint(offset);
+    const was = entry.shownPose;
+    if (
+      entry.shown === frame &&
+      was.x === pose.x &&
+      was.y === pose.y &&
+      was.scale === pose.scale &&
+      was.rotation === pose.rotation &&
+      was.sweep === pose.sweep
+    ) {
+      return;
+    }
+    // An animated image is only moved up and down: its frames are painted
+    // straight from the file, with nothing round the box to draw from.
+    if (frame) entry.image.paint(frame, pose.y);
+    else entry.floating?.paint(pose);
     entry.shown = frame;
-    entry.shownOffset = offset;
+    entry.shownPose = pose;
   };
 
   return {
@@ -165,30 +183,36 @@ export const createStageAnimation = async (
         place(element, getMotionState(element.motion, time, duration, speed));
       }
       for (const entry of playing) {
-        const offset =
+        const pose =
           entry.floatOrder === null
-            ? 0
-            : getFloatOffset(
+            ? ART_AT_REST
+            : getArtPose(
+                artLayers,
                 time,
                 duration,
                 entry.floatOrder,
                 canvasHeight,
                 speed,
-              ) * floatAmount;
+                artAmount,
+              );
         const frame = entry.animated
           ? frameAt(
               entry.animated,
               getImageTime(time, duration, entry.animated.duration),
             )
           : null;
-        show(entry, frame, offset);
+        show(entry, frame, pose);
       }
     },
     restore: () => {
       for (const element of moving) place(element, MOTION_AT_REST);
       for (const entry of playing) {
         // The first frame is the still the image is on the canvas.
-        show(entry, entry.animated ? entry.animated.frames[0] : null, 0);
+        show(
+          entry,
+          entry.animated ? entry.animated.frames[0] : null,
+          ART_AT_REST,
+        );
         entry.floating?.release();
         if (entry.cachePixelRatio !== null) {
           entry.node.cache({ pixelRatio: entry.cachePixelRatio });

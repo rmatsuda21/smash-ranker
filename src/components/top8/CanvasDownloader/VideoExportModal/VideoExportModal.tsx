@@ -5,6 +5,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@/components/shared/Button/Button";
 import { Modal } from "@/components/shared/Modal/Modal";
 import { Spinner } from "@/components/shared/Spinner/Spinner";
+import { getAnimationSettings } from "@/consts/top8/animation";
 import { useCanvasStore } from "@/store/canvasStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import {
@@ -79,7 +80,7 @@ export const VideoExportModal = ({
       format,
       maxSide: side,
       fps,
-      settings: useCanvasStore.getState().design.animation,
+      settings: getAnimationSettings(useCanvasStore.getState().design),
       signal: controller.signal,
       onProgress: (progress) => setState({ status: "loading", progress }),
     })

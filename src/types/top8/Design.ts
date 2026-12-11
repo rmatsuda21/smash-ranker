@@ -88,7 +88,13 @@ export interface ImageTone {
  * - `pulse`: fades between full strength and `min` and back; `phase` (0–1)
  *   starts it part of the way through.
  * - `sway`: drifts `x`, `y` to one side of its place, back through it and as
- *   far to the other, like something on water.
+ *   far to the other, like something on water. With `steps` it holds that many
+ *   places a cycle and jumps between them, like a print out of register.
+ * - `drift`: floats round its place on an oval `x` wide and `y` tall either
+ *   way, never stopping to turn back, and rocks by `turn` degrees either way
+ *   about `pivot`. Elements given different `phase`s float out of step.
+ * - `breathe`: swells to `scale` times its size about `pivot`, back through
+ *   its own size and as far under it.
  * - `ripple`: grows from `from` to `to` times its size about `pivot`, coming
  *   into sight as it starts and fading out as it widens, so several of one
  *   shape `phase` apart are rings spreading from a point.
@@ -97,7 +103,30 @@ export type LoopMotion =
   | { type: "scroll"; x?: number; y?: number; period?: number; steps?: number }
   | { type: "rotate"; degrees: number; pivot: Point; period?: number }
   | { type: "pulse"; min: number; period?: number; phase?: number }
-  | { type: "sway"; x?: number; y?: number; period?: number; phase?: number }
+  | {
+      type: "sway";
+      x?: number;
+      y?: number;
+      period?: number;
+      phase?: number;
+      steps?: number;
+    }
+  | {
+      type: "drift";
+      x?: number;
+      y?: number;
+      turn?: number;
+      pivot?: Point;
+      period?: number;
+      phase?: number;
+    }
+  | {
+      type: "breathe";
+      scale: number;
+      pivot: Point;
+      period?: number;
+      phase?: number;
+    }
   | {
       type: "ripple";
       from: number;
@@ -272,6 +301,11 @@ export interface PolygonElementConfig extends BaseElementConfig {
   strokeWidth?: number;
   lineJoin?: "miter" | "round" | "bevel";
   opacity?: number;
+  /** `false` draws the line through the points without joining the last to
+   *  the first. */
+  closed?: boolean;
+  /** Over 0, the line curves through its points (Konva's `tension`). */
+  tension?: number;
 }
 
 /**
@@ -452,13 +486,26 @@ export type TextRole = "name" | "prefix" | "placement";
  * Animation card). Everything left out is at its default; see
  * `resolveAnimation` in `src/consts/top8/animation.ts`.
  */
+/**
+ * One way the character art moves in an animated export. They layer: the
+ * art does every one that is chosen at once.
+ * - `breathe`: swells a little from its feet and settles back.
+ * - `drift`: floats round its place on a small oval, never stopping.
+ * - `float`: rises and falls.
+ * - `rock`: tilts a little either way about its feet.
+ * - `sweep`: a band of light crosses it, one card after another.
+ */
+export type CharacterMotion = "breathe" | "drift" | "float" | "rock" | "sweep";
+
 export interface AnimationSettings {
   /** Multiplies how fast everything moves. Motion still fills the loop a
    *  whole number of times, so the effect is in steps. */
   speed?: number;
-  /** How far the character art floats, as a multiple of the usual; 0 keeps
-   *  it still. */
+  /** How strongly the character art moves, as a multiple of the usual; 0
+   *  keeps it still. (Named for the one motion there was at first.) */
   float?: number;
+  /** How the character art moves: every motion listed, at once. */
+  art?: CharacterMotion[];
   /** Whether the design's own `motion` plays. */
   motion?: boolean;
   /** Seconds one loop lasts, when no animated image needs longer. */
@@ -490,6 +537,10 @@ export interface Design {
    *  design lets it reach past them (the Design tab's checkbox). */
   containCharacters?: boolean;
   animation?: AnimationSettings;
+  /** What this design's animation is before the user changes anything, where
+   *  it differs from the usual: what "Reset animation" goes back to. Read
+   *  both through `getAnimationSettings`. */
+  animationDefaults?: AnimationSettings;
   background: LayerDesign;
   tournament: LayerDesign;
   basePlayer: PlayerDesign;

@@ -10,6 +10,9 @@ import standings_light from "./standings-light.webp";
 import comic_book from "./comic-book.webp";
 import neon_sign from "./neon-sign.webp";
 import marquee from "./marquee.webp";
+import swiss from "./swiss.webp";
+import contour from "./contour.webp";
+import riso from "./riso.webp";
 import high_score from "./high-score.webp";
 import tape from "./tape.webp";
 import tape_mint from "./tape-mint.webp";
@@ -37,6 +40,9 @@ export const defaultPreviews: Record<string, string> = {
   "comic-book": comic_book,
   "neon-sign": neon_sign,
   "marquee": marquee,
+  "swiss": swiss,
+  "contour": contour,
+  "riso": riso,
   "high-score": high_score,
   "tape": tape,
   "tape-mint": tape_mint,

@@ -30,6 +30,9 @@ import { comicBookDesign } from "@/designs/comicBook";
 import { neonSignDesign } from "@/designs/neonSign";
 import { highScoreDesign } from "@/designs/highScore";
 import { marqueeDesign } from "@/designs/marquee";
+import { risoDesign } from "@/designs/riso";
+import { contourDesign } from "@/designs/contour";
+import { swissDesign } from "@/designs/swiss";
 import {
   colourBarsDesign,
   colourBarsMonoDesign,
@@ -151,6 +154,24 @@ const BUILT_IN_TEMPLATES: PreviewTemplate[] = [
     name: "Original",
     design: marqueeDesign,
     font: "RocknRoll One",
+  },
+  {
+    id: "swiss",
+    name: "Original",
+    design: swissDesign,
+    font: "Zen Kaku Gothic New",
+  },
+  {
+    id: "contour",
+    name: "Original",
+    design: contourDesign,
+    font: "M PLUS 1 Code",
+  },
+  {
+    id: "riso",
+    name: "Original",
+    design: risoDesign,
+    font: "Dela Gothic One",
   },
   {
     id: "high-score",
