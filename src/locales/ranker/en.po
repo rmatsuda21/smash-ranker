@@ -412,7 +412,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:41
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:315
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:365
 msgid "Asking very nicely..."
 msgstr ""
 
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Avatar"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:171
+#: src/utils/tour/runTour.ts:122
 msgid "Back"
 msgstr ""
 
@@ -731,7 +731,7 @@ msgstr ""
 msgid "Champion: {champion}"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:80
+#: src/utils/top8/rankerTour.ts:65
 msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
 msgstr ""
 
@@ -824,7 +824,11 @@ msgstr ""
 msgid "Chevron"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:74
+#: src/utils/thumbnail/thumbnailTour.ts:82
+msgid "Choose a layout. Your match and colors carry over, so try as many as you like."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:59
 msgid "Choose a layout. Your players and tournament carry over, so try as many as you like."
 msgstr ""
 
@@ -882,7 +886,7 @@ msgstr ""
 msgid "Close event"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:173
+#: src/utils/tour/runTour.ts:124
 msgid "Close tour"
 msgstr ""
 
@@ -1303,7 +1307,7 @@ msgid "Deselect All"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:28
-#: src/utils/top8/rankerTour.ts:79
+#: src/utils/top8/rankerTour.ts:64
 msgid "Design"
 msgstr ""
 
@@ -1355,7 +1359,7 @@ msgid "Don't show again"
 msgstr ""
 
 #: src/components/top8/Ranker/Ranker.tsx:122
-#: src/utils/top8/rankerTour.ts:172
+#: src/utils/tour/runTour.ts:123
 msgid "Done"
 msgstr ""
 
@@ -1407,7 +1411,11 @@ msgstr ""
 msgid "Download Options"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:85
+#: src/utils/thumbnail/thumbnailTour.ts:93
+msgid "Download or copy the finished image. With an event loaded you can save every ticked set at once."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:70
 msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
 msgstr ""
 
@@ -1420,7 +1428,7 @@ msgstr ""
 msgid "DQ"
 msgstr ""
 
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:65
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:69
 msgid "Drag a character or the logo to move it, scroll over it to resize it. Click a text to style it."
 msgstr ""
 
@@ -1440,7 +1448,7 @@ msgstr ""
 msgid "Drag a stop to move it."
 msgstr ""
 
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:60
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
 msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely."
 msgstr ""
 
@@ -1610,16 +1618,28 @@ msgctxt "tournament page"
 msgid "Events"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:46
+#: src/utils/top8/rankerTour.ts:31
 msgid "Every change shows up here right away."
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:40
+#: src/utils/top8/rankerTour.ts:25
 msgid "Every change shows up here right away. Click a player on the graphic to edit them."
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:44
+#: src/utils/thumbnail/thumbnailTour.ts:25
+msgid "Every change shows up here right away. Drag a character or the logo to move it, and tap a text to style it."
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:26
+msgid "Every change shows up here right away. Drag a character or the logo to move it, scroll over it to resize it, and click a text to style it."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:29
 msgid "Every change shows up here right away. The button in its corner enlarges the preview."
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:54
+msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:121
@@ -1926,7 +1946,7 @@ msgstr ""
 msgid "Green"
 msgstr ""
 
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:50
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:54
 #: src/hooks/studio/useElementTypeLabel.ts:17
 msgid "Grid"
 msgstr ""
@@ -2239,8 +2259,8 @@ msgstr ""
 msgid "Live"
 msgstr ""
 
-#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:124
-#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:150
+#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:128
+#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:154
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
 msgid "Load"
 msgstr ""
@@ -2298,7 +2318,7 @@ msgstr ""
 msgid "Loading results"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:314
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:364
 msgid "Loading sets"
 msgstr ""
 
@@ -2311,6 +2331,7 @@ msgstr ""
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:80
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:86
+#: src/utils/tour/runTour.ts:159
 msgid "Loading…"
 msgstr ""
 
@@ -2364,7 +2385,8 @@ msgstr ""
 msgid "Long names"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:159
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:177
+#: src/utils/thumbnail/thumbnailTour.ts:87
 msgid "Look"
 msgstr ""
 
@@ -2398,6 +2420,10 @@ msgstr ""
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:460
 msgid "Mains"
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:38
+msgid "Make a \"Player A vs Player B\" thumbnail for a match video. This tour takes less than a minute."
 msgstr ""
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:58
@@ -2445,7 +2471,8 @@ msgstr ""
 msgid "Marquee"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:155
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:173
+#: src/utils/thumbnail/thumbnailTour.ts:73
 msgid "Match"
 msgstr ""
 
@@ -2521,8 +2548,12 @@ msgstr ""
 msgid "Move it by 10"
 msgstr ""
 
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:41
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:45
 msgid "Move text"
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:67
+msgid "Move text and grid"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:19
@@ -2589,7 +2620,7 @@ msgstr ""
 msgid "Never lost to"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:170
+#: src/utils/tour/runTour.ts:121
 msgid "Next"
 msgstr ""
 
@@ -2931,15 +2962,24 @@ msgstr ""
 #~ msgid "Paste a start.gg event URL, pick a player, and generate a shareable recap of their run."
 #~ msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:227
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:246
 msgid "Paste a start.gg or Hivee event link to fill in its matches"
+msgstr ""
+
+#. placeholder {0}: THUMBNAIL_TOUR_SAMPLE.name
+#: src/utils/thumbnail/thumbnailTour.ts:44
+msgid "Paste a start.gg or Hivee event link to list its sets, each with its players, characters and round filled in. To show you how, this tour loads {0} as an example."
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:45
+msgid "Paste a start.gg or Hivee event link to list its sets, each with its players, characters and round filled in. You can also skip this and type a match in yourself."
 msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:199
 #~ msgid "Paste a start.gg or Hivee event URL, pick a player, and generate a shareable recap of their run."
 #~ msgstr ""
 
-#: src/utils/top8/rankerTour.ts:57
+#: src/utils/top8/rankerTour.ts:42
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr ""
 
@@ -2953,7 +2993,7 @@ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:151
 #: src/components/results/ResultsApp/ResultsApp.tsx:258
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:225
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:244
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
 msgstr ""
@@ -3009,7 +3049,7 @@ msgstr ""
 msgid "Pick a player"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:68
+#: src/utils/top8/rankerTour.ts:53
 msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
 msgstr ""
 
@@ -3152,7 +3192,7 @@ msgid "Player Text Colors"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
-#: src/utils/top8/rankerTour.ts:67
+#: src/utils/top8/rankerTour.ts:52
 msgid "Players"
 msgstr ""
 
@@ -3338,7 +3378,7 @@ msgstr ""
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:26
 #: src/components/studio/StudioApp/StudioApp.tsx:308
 #: src/components/studio/StudioApp/StudioApp.tsx:309
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:246
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:265
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
 msgstr ""
@@ -3429,6 +3469,10 @@ msgstr ""
 #~ msgid "Replace"
 #~ msgstr ""
 
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:275
+msgid "Replay tour"
+msgstr ""
+
 #: src/components/top8/SettingsPanel/TourReplayButton.tsx:27
 msgid "Replay Tour"
 msgstr ""
@@ -3457,7 +3501,7 @@ msgstr ""
 msgid "Reset application state"
 msgstr ""
 
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:54
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:58
 msgid "Reset positions"
 msgstr ""
 
@@ -3555,6 +3599,7 @@ msgid "Rules"
 msgstr ""
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:407
+#: src/utils/thumbnail/thumbnailTour.ts:92
 msgid "Save"
 msgstr ""
 
@@ -3566,11 +3611,11 @@ msgstr ""
 msgid "Save Design as Template"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:255
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:287
 msgid "Save image"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:84
+#: src/utils/top8/rankerTour.ts:69
 msgid "Save or share"
 msgstr ""
 
@@ -3705,8 +3750,12 @@ msgstr ""
 msgid "server"
 msgstr ""
 
+#: src/utils/thumbnail/thumbnailTour.ts:88
+msgid "Set the two side colors, the logo and the font, and give each text its own color, outline and size."
+msgstr ""
+
 #: src/components/results/SetList/SetList.tsx:72
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:153
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:171
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:372
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:55
 msgid "Sets"
@@ -3853,7 +3902,7 @@ msgstr ""
 #~ msgid "Sizes and colors are kept for each template."
 #~ msgstr ""
 
-#: src/utils/top8/rankerTour.ts:191
+#: src/utils/tour/runTour.ts:180
 msgid "Skip tour"
 msgstr ""
 
@@ -4029,7 +4078,7 @@ msgstr ""
 msgid "Start a new line when it is full"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:153
+#: src/utils/tour/runTour.ts:100
 msgid "Start tour"
 msgstr ""
 
@@ -4037,7 +4086,11 @@ msgstr ""
 msgid "Start with the main character"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:56
+#: src/utils/thumbnail/thumbnailTour.ts:42
+msgid "Start with your event"
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:41
 msgid "Start with your tournament"
 msgstr ""
 
@@ -4251,8 +4304,8 @@ msgid "Teammate Twitter Handle"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:185
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:158
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:283
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:176
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:325
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:51
 msgid "Template"
 msgstr ""
@@ -4290,7 +4343,8 @@ msgid "Template Studio"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:36
-#: src/utils/top8/rankerTour.ts:73
+#: src/utils/thumbnail/thumbnailTour.ts:81
+#: src/utils/top8/rankerTour.ts:58
 msgid "Templates"
 msgstr ""
 
@@ -4346,6 +4400,10 @@ msgstr ""
 #~ msgid "That file could not be read as an image."
 #~ msgstr ""
 
+#: src/utils/thumbnail/thumbnailTour.ts:51
+msgid "The event's sets"
+msgstr ""
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:408
 msgid "The graphic tools don't cover {gameName} yet."
 msgstr ""
@@ -4394,6 +4452,10 @@ msgstr ""
 #~ msgid "The top 8 hasn't been played yet."
 #~ msgstr ""
 
+#: src/utils/thumbnail/thumbnailTour.ts:74
+msgid "The two players: names, sponsors, characters and costumes, and the round they played."
+msgstr ""
+
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:43
 #: src/consts/top8/colorLabels.ts:72
 msgid "Theme"
@@ -4417,6 +4479,11 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:339
 msgid "These are the colors people can change when they use the template in the Ranker."
+msgstr ""
+
+#. placeholder {0}: THUMBNAIL_TOUR_SAMPLE.name
+#: src/utils/thumbnail/thumbnailTour.ts:53
+msgid "These are the sets of {0}. Pick one to fill in the match, and tick the ones you want to save all at once. Close event, in the list, takes the example away."
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:186
@@ -4521,7 +4588,7 @@ msgstr ""
 msgid "Throws away this slot's own card and draws the shared one again."
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:212
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:230
 msgid "Thumbnail"
 msgstr ""
 
@@ -4536,7 +4603,7 @@ msgstr ""
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:439
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:443
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr ""
 
@@ -4760,8 +4827,8 @@ msgstr ""
 msgid "Tournament State"
 msgstr ""
 
-#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:102
-#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:140
+#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:106
+#: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:144
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
 #: src/consts/top8/placeholders.ts:46
@@ -4802,7 +4869,11 @@ msgstr ""
 #~ msgid "Tsukimi"
 #~ msgstr ""
 
-#: src/utils/top8/rankerTour.ts:52
+#: src/utils/thumbnail/thumbnailTour.ts:68
+msgid "Turn on Move text to drag the names, the round and the event name where you want them. Grid shows lines to place things by."
+msgstr ""
+
+#: src/utils/top8/rankerTour.ts:37
 msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
 msgstr ""
 
@@ -4837,7 +4908,7 @@ msgstr ""
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
 #: src/components/studio/StudioApp/StudioApp.tsx:298
 #: src/components/studio/StudioApp/StudioApp.tsx:299
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:236
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:255
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr ""
@@ -4984,8 +5055,12 @@ msgstr ""
 msgid "weeks in a row with a tournament, at your longest"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:51
+#: src/utils/top8/rankerTour.ts:36
 msgid "Welcome to the Ranker"
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:37
+msgid "Welcome to the Thumbnail Maker"
 msgstr ""
 
 #. placeholder {0}: setStats.longestWinStreak
@@ -5128,7 +5203,7 @@ msgstr ""
 msgid "Your first bracket is still ahead of you"
 msgstr ""
 
-#: src/utils/top8/rankerTour.ts:61
+#: src/utils/top8/rankerTour.ts:46
 msgid "Your graphic"
 msgstr ""
 
@@ -5150,6 +5225,10 @@ msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:381
 msgid "Your stats"
+msgstr ""
+
+#: src/utils/thumbnail/thumbnailTour.ts:62
+msgid "Your thumbnail"
 msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournamentsShell.tsx:27

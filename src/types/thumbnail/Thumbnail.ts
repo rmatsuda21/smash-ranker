@@ -58,6 +58,10 @@ export type ThumbnailTextStyles = Partial<
   Record<ThumbnailTextRole, ThumbnailTextStyle>
 >;
 
+// The thumbnail maker's tabs. Sets and Template are tabs only on a narrow
+// screen.
+export type ThumbnailTab = "sets" | "match" | "template" | "look";
+
 // A text that can be moved on its own: each player's name (its sponsor
 // goes with it), the round, the event and the VS.
 export type ThumbnailTextSlot = "name0" | "name1" | "round" | "event" | "vs";

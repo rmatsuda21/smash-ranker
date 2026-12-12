@@ -32,6 +32,8 @@ type Props = {
   // the icon, the URL and the Load action, with no label above it.
   variant?: "labeled" | "pill";
   className?: string;
+  // Marks the field for a walkthrough to point at (`data-tour`).
+  tourTarget?: string;
 };
 
 export const TournamentUrlInput = ({
@@ -43,6 +45,7 @@ export const TournamentUrlInput = ({
   placeholder = "https://start.gg/tournament/.../event/...",
   variant = "labeled",
   className,
+  tourTarget,
 }: Props) => {
   const { _ } = useLingui();
   const [url, setUrl] = useState("");
@@ -81,6 +84,7 @@ export const TournamentUrlInput = ({
   if (variant === "pill") {
     return (
       <div
+        data-tour={tourTarget}
         className={cn(styles.pill, className, {
           [styles.valid]: hasInput && isValid,
           [styles.error]: hasInput && !isValid,
@@ -130,7 +134,7 @@ export const TournamentUrlInput = ({
   }
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(styles.root, className)} data-tour={tourTarget}>
       <div className={styles.inputRow}>
         <Input
           className={cn({

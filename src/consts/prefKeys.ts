@@ -18,5 +18,6 @@ export const PREF_KEYS = {
   RECAP_COVER_ALT: "recap-cover-alt",
   // Set once the ranker's walkthrough has been shown.
   RANKER_TOUR_SEEN: "ranker-tour-seen",
+  THUMBNAIL_TOUR_SEEN: "thumbnail-tour-seen",
   STUDIO_WELCOME_SEEN: "studio-welcome-seen",
 };

@@ -8,6 +8,7 @@ import {
   THUMBNAIL_HEIGHT,
   THUMBNAIL_WIDTH,
 } from "@/consts/thumbnail/thumbnail";
+import { THUMBNAIL_TOUR_TARGET } from "@/consts/thumbnail/tour";
 import { useLatestCallback } from "@/hooks/useLatestCallback";
 import { selectCurrentMatch, useThumbnailStore } from "@/store/thumbnailStore";
 import { drawThumbnail } from "@/utils/thumbnail/drawThumbnail";
@@ -428,7 +429,10 @@ export const ThumbnailPreview = ({
   const percentY = (y: number) => `${(y / THUMBNAIL_HEIGHT) * 100}%`;
 
   return (
-    <div className={cn(styles.preview, className)}>
+    <div
+      className={cn(styles.preview, className)}
+      data-tour={THUMBNAIL_TOUR_TARGET.PREVIEW}
+    >
       <canvas
         ref={canvasRef}
         className={styles.canvas}

@@ -3,7 +3,12 @@ import cn from "classnames";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import { FaDownload, FaRotateLeft, FaRotateRight } from "react-icons/fa6";
+import {
+  FaDownload,
+  FaRotateLeft,
+  FaRotateRight,
+  FaRoute,
+} from "react-icons/fa6";
 
 import { Button } from "@/components/shared/Button/Button";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
@@ -23,9 +28,15 @@ import { ThumbnailPreview } from "@/components/thumbnail/ThumbnailPreview/Thumbn
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useLoadThumbnailEvent } from "@/hooks/thumbnail/useLoadThumbnailEvent";
 import { useThumbnailAssets } from "@/hooks/thumbnail/useThumbnailAssets";
+import { useThumbnailTour } from "@/hooks/thumbnail/useThumbnailTour";
+import {
+  THUMBNAIL_TOUR_TARGET,
+  THUMBNAIL_WIDE_QUERY,
+} from "@/consts/thumbnail/tour";
 import { selectCurrentMatch, useThumbnailStore } from "@/store/thumbnailStore";
 import type {
   ThumbnailMatch,
+  ThumbnailTab,
   ThumbnailTextRole,
 } from "@/types/thumbnail/Thumbnail";
 import type { ThumbnailScene } from "@/utils/thumbnail/painter";
@@ -42,9 +53,6 @@ import styles from "./ThumbnailApp.module.scss";
 const EVENT_PLATFORMS = ["startgg", "hivee"] as const;
 
 // Matches the `wide` mixin: room for the panes side by side.
-const WIDE_QUERY = "(min-width: 1024px)";
-
-type Tab = "sets" | "match" | "template" | "look";
 
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
@@ -53,7 +61,7 @@ const isTyping = (target: EventTarget | null) =>
 
 export const ThumbnailApp = () => {
   const { _, i18n } = useLingui();
-  const isWide = useMediaQuery(WIDE_QUERY);
+  const isWide = useMediaQuery(THUMBNAIL_WIDE_QUERY);
   const isNarrow = useMediaQuery("(max-width: 768px)");
 
   const match = useThumbnailStore(selectCurrentMatch);
@@ -74,7 +82,7 @@ export const ThumbnailApp = () => {
   );
   const { assets } = useThumbnailAssets(scene);
 
-  const [tab, setTab] = useState<Tab>("match");
+  const [tab, setTab] = useState<ThumbnailTab>("match");
   const [exporting, setExporting] = useState<ThumbnailScene[] | null>(null);
 
   // A text clicked on the thumbnail opens its controls.
@@ -101,6 +109,16 @@ export const ThumbnailApp = () => {
       onGrid={setGrid}
     />
   );
+
+  // The walkthrough opens the tab each step is about.
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  const replayTour = useThumbnailTour({
+    getTab: () => tabRef.current,
+    setTab,
+    hasEvent: () => !!useThumbnailStore.getState().event,
+    loadEvent,
+  });
 
   const save = (matches: ThumbnailMatch[]) =>
     setExporting(matches.map((item) => ({ match: item, look, logoSrc })));
@@ -148,7 +166,7 @@ export const ThumbnailApp = () => {
     );
   }, [event?.date, i18n.locale]);
 
-  const tabs: RadioGroupOption<Tab>[] = [
+  const tabs: RadioGroupOption<ThumbnailTab>[] = [
     ...(event && !isWide
       ? [{ value: "sets" as const, label: _(msg`Sets`) }]
       : []),
@@ -219,6 +237,7 @@ export const ThumbnailApp = () => {
           inputId="thumbnail-event-url"
           variant="pill"
           surface="thumbnail"
+          tourTarget={THUMBNAIL_TOUR_TARGET.URL}
           platforms={EVENT_PLATFORMS}
           placeholder={
             isNarrow
@@ -249,7 +268,20 @@ export const ThumbnailApp = () => {
           >
             <FaRotateRight />
           </Button>
-          <Button size="sm" onClick={() => save([match])}>
+          <Button
+            className={styles.history}
+            variant="ghost"
+            size="sm"
+            tooltip={_(msg`Replay tour`)}
+            onClick={replayTour}
+          >
+            <FaRoute />
+          </Button>
+          <Button
+            size="sm"
+            data-tour={THUMBNAIL_TOUR_TARGET.SAVE}
+            onClick={() => save([match])}
+          >
             <FaDownload />
             <span className={styles.saveLabel}>
               <Trans>Save image</Trans>
@@ -263,7 +295,14 @@ export const ThumbnailApp = () => {
       <div className={styles.workspace} aria-busy={fetching}>
         {isWide ? (
           <>
-            {event && <aside className={styles.sets}>{setList}</aside>}
+            {event && (
+              <aside
+                className={styles.sets}
+                data-tour={THUMBNAIL_TOUR_TARGET.SETS}
+              >
+                {setList}
+              </aside>
+            )}
             <main className={styles.stage}>
               <div className={styles.stageInner}>
                 <div className={styles.previewArea}>
@@ -278,7 +317,10 @@ export const ThumbnailApp = () => {
                   />
                   {arrangeBar}
                 </div>
-                <div className={styles.strip}>
+                <div
+                  className={styles.strip}
+                  data-tour={THUMBNAIL_TOUR_TARGET.TEMPLATES}
+                >
                   <h2 className={styles.stripTitle}>
                     <Trans>Template</Trans>
                   </h2>
@@ -286,7 +328,10 @@ export const ThumbnailApp = () => {
                 </div>
               </div>
             </main>
-            <aside className={styles.panel}>
+            <aside
+              className={styles.panel}
+              data-tour={THUMBNAIL_TOUR_TARGET.PANEL}
+            >
               {tabBar}
               {tabBody}
             </aside>
@@ -304,7 +349,12 @@ export const ThumbnailApp = () => {
             />
             {arrangeBar}
             {tabBar}
-            <div className={styles.tabScroll}>{tabBody}</div>
+            <div
+              className={styles.tabScroll}
+              data-tour={THUMBNAIL_TOUR_TARGET.PANEL}
+            >
+              {tabBody}
+            </div>
           </>
         )}
 

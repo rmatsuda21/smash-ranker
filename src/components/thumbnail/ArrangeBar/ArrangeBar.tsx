@@ -3,6 +3,7 @@ import cn from "classnames";
 import { FaArrowsUpDownLeftRight, FaBorderAll } from "react-icons/fa6";
 
 import { Button } from "@/components/shared/Button/Button";
+import { THUMBNAIL_TOUR_TARGET } from "@/consts/thumbnail/tour";
 import { useThumbnailStore } from "@/store/thumbnailStore";
 import { isLayoutMoved } from "@/utils/thumbnail/textPlace";
 
@@ -30,7 +31,10 @@ export const ArrangeBar = ({
 
   return (
     <div className={cn(styles.bar, className)}>
-      <div className={styles.switches}>
+      <div
+        className={styles.switches}
+        data-tour={THUMBNAIL_TOUR_TARGET.ARRANGE}
+      >
         <button
           type="button"
           className={styles.switch}

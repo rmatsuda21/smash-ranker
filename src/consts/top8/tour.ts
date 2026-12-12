@@ -9,11 +9,3 @@ export const TOUR_TARGET = {
 } as const;
 
 export type TourTarget = (typeof TOUR_TARGET)[keyof typeof TOUR_TARGET];
-
-export const tourSelector = (target: TourTarget): string =>
-  `[data-tour="${target}"]`;
-
-// The class the walkthrough's popover carries; styled in Ranker.module.scss.
-export const TOUR_POPOVER_CLASS = "ranker-tour";
-// The skip button the tour adds to that popover's footer.
-export const TOUR_SKIP_CLASS = "ranker-tour-skip";
