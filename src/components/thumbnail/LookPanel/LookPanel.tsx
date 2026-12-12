@@ -1,4 +1,5 @@
 import { useId, useRef } from "react";
+import cn from "classnames";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
@@ -9,6 +10,7 @@ import { ColorInput } from "@/components/shared/ColorInput/ColorInput";
 import { Input } from "@/components/shared/Input/Input";
 import { TextFontSelect } from "@/components/shared/TextFontSelect/TextFontSelect";
 import { useToast } from "@/components/Toast/useToast";
+import { useLogoColors } from "@/hooks/thumbnail/useLogoColors";
 import { useThumbnailStore } from "@/store/thumbnailStore";
 import { readLogoFile } from "@/utils/thumbnail/readLogoFile";
 
@@ -30,6 +32,7 @@ export const LookPanel = () => {
   const updateLook = useThumbnailStore((s) => s.updateLook);
 
   const logo = look.logo ?? eventIcon;
+  const suggestions = useLogoColors(logo);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.currentTarget.files?.[0];
@@ -79,6 +82,28 @@ export const LookPanel = () => {
             </span>
           </div>
         </div>
+        {suggestions.length > 0 && (
+          <div className={styles.suggestions}>
+            <span className={styles.suggestionsLabel}>
+              <Trans>From the logo</Trans>
+            </span>
+            {suggestions.map(([left, right]) => (
+              <button
+                key={`${left}${right}`}
+                type="button"
+                className={cn(
+                  styles.pair,
+                  look.left === left && look.right === right && styles.picked,
+                )}
+                style={{
+                  background: `linear-gradient(105deg, ${left} 50%, ${right} 50%)`,
+                }}
+                aria-label={_(msg`Use ${left} and ${right}`)}
+                onClick={() => updateLook({ left, right }, "")}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className={styles.section}>

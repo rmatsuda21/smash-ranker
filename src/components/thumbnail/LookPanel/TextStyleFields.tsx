@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
+import cn from "classnames";
 import { Trans } from "@lingui/react/macro";
 
 import { Button } from "@/components/shared/Button/Button";
@@ -35,6 +36,36 @@ const ROLES: { value: ThumbnailTextRole; label: MessageDescriptor }[] = [
   { value: "event", label: msg`Event` },
   { value: "vs", label: msg`VS` },
 ];
+
+type Chip = { color: string; label: string };
+
+// One-click colors beside a swatch: the ones a thumbnail already uses.
+const ColorChips = ({
+  chips,
+  value,
+  onPick,
+}: {
+  chips: Chip[];
+  value: string;
+  onPick: (color: string) => void;
+}) => (
+  <div className={styles.chips}>
+    {chips.map(({ color, label }) => (
+      <button
+        key={label}
+        type="button"
+        className={cn(
+          styles.chip,
+          color.toLowerCase() === value.toLowerCase() && styles.picked,
+        )}
+        style={{ background: color }}
+        aria-label={label}
+        title={label}
+        onClick={() => onPick(color)}
+      />
+    ))}
+  </div>
+);
 
 // The outline a text gets when it is given a color before a width.
 const STARTING_STROKE = 8;
@@ -73,6 +104,20 @@ export const TextStyleFields = () => {
   // takes the name's outline and size.
   const full = role !== "sponsor";
 
+  const chips: Chip[] = [
+    { color: "#ffffff", label: _(msg`White`) },
+    { color: "#0b0b10", label: _(msg`Black`) },
+    { color: look.left, label: _(msg`Left color`) },
+    { color: look.right, label: _(msg`Right color`) },
+  ];
+  // A color with no width would show nothing.
+  const setStroke = (stroke: string, key: string) =>
+    updateTextStyle(
+      role,
+      strokeWidth === 0 ? { stroke, strokeWidth: STARTING_STROKE } : { stroke },
+      key,
+    );
+
   const options: RadioGroupOption<ThumbnailTextRole>[] = ROLES.map((item) => ({
     value: item.value,
     label: _(item.label),
@@ -110,7 +155,11 @@ export const TextStyleFields = () => {
             color={ink.fill}
             onChange={(color) => updateTextStyle(role, { color }, "color")}
           />
-          <span className={styles.textHex}>{ink.fill.slice(0, 7)}</span>
+          <ColorChips
+            chips={chips}
+            value={ink.fill}
+            onPick={(color) => updateTextStyle(role, { color }, "")}
+          />
         </div>
 
         {full && (
@@ -121,17 +170,21 @@ export const TextStyleFields = () => {
             <ColorInput
               className={strokeWidth === 0 ? styles.unused : undefined}
               color={ink.stroke}
-              onChange={(stroke) =>
-                updateTextStyle(
-                  role,
-                  // A color with no width would show nothing.
-                  strokeWidth === 0
-                    ? { stroke, strokeWidth: STARTING_STROKE }
-                    : { stroke },
-                  "stroke",
-                )
-              }
+              onChange={(stroke) => setStroke(stroke, "stroke")}
             />
+            <ColorChips
+              chips={chips}
+              value={strokeWidth === 0 ? "" : ink.stroke}
+              onPick={(stroke) => setStroke(stroke, "")}
+            />
+          </div>
+        )}
+
+        {full && (
+          <div className={styles.text}>
+            <span className={styles.textLabel}>
+              <Trans>Thickness</Trans>
+            </span>
             <Slider
               className={styles.textSlider}
               id={`${id}-stroke`}
@@ -140,7 +193,7 @@ export const TextStyleFields = () => {
               max={MAX_TEXT_STROKE}
               step={1}
               value={strokeWidth}
-              aria-label={_(msg`Outline width`)}
+              aria-label={_(msg`Outline thickness`)}
               onValueChange={(value) =>
                 updateTextStyle(role, { strokeWidth: value }, "stroke-width")
               }

@@ -61,6 +61,9 @@ const loadImage = (
   return promise;
 };
 
+// The logo as an image a canvas may read, the copy the painter draws.
+export const loadLogoImage = (src: string) => loadImage(src, true);
+
 export const hasCharacter = (side: ThumbnailSide): boolean =>
   !!side.characterId && isKnownCharacter(side.characterId);
 

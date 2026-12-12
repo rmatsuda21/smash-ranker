@@ -511,6 +511,10 @@ msgstr ""
 msgid "Biggest upsets"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:109
+msgid "Black"
+msgstr ""
+
 #: src/components/studio/Inspector/ElementInspector.tsx:793
 msgid "Black and white"
 msgstr ""
@@ -856,7 +860,7 @@ msgstr ""
 msgid "Clear Predictions?"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:179
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:232
 msgid "Click a text on the thumbnail to pick it. Styles are kept for each template."
 msgstr ""
 
@@ -926,7 +930,7 @@ msgid "Color stop"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:50
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:53
 msgid "Colors"
 msgstr ""
 
@@ -1570,12 +1574,12 @@ msgid "Error code"
 msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:60
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:35
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:36
 #: src/consts/top8/textLabels.ts:20
 msgid "Event"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:87
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:112
 msgid "Event name"
 msgstr ""
 
@@ -1704,7 +1708,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:631
 #: src/components/studio/Inspector/ElementInspector.tsx:673
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:107
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:152
 msgid "Fill"
 msgstr ""
 
@@ -1783,7 +1787,7 @@ msgid "Float"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:142
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:167
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr ""
@@ -1807,6 +1811,10 @@ msgstr ""
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:297
 msgid "Frame rate"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:88
+msgid "From the logo"
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:178
@@ -2148,12 +2156,16 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:59
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:62
 msgid "Left"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:41
 msgid "Left Border"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:110
+msgid "Left color"
 msgstr ""
 
 #: src/components/studio/Inspector/LayoutCards.tsx:137
@@ -2327,11 +2339,11 @@ msgstr ""
 msgid "Logging you in with start.gg..."
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:98
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:123
 msgid "Logo"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:129
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:154
 msgid "Logo image"
 msgstr ""
 
@@ -2540,7 +2552,7 @@ msgstr ""
 msgid "Name Header"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:32
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:33
 msgid "Names"
 msgstr ""
 
@@ -2704,7 +2716,7 @@ msgstr ""
 msgid "off"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:149
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:202
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:95
 msgid "Off"
 msgstr ""
@@ -2820,12 +2832,15 @@ msgid "Other characters"
 msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:67
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:119
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:168
 msgid "Outline"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:196
+msgid "Outline thickness"
+msgstr ""
+
 #: src/components/studio/Inspector/EffectCards.tsx:87
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:143
 msgid "Outline width"
 msgstr ""
 
@@ -3338,7 +3353,7 @@ msgid "remembered"
 msgstr ""
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:126
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:145
 msgid "Remove"
 msgstr ""
 
@@ -3394,7 +3409,7 @@ msgstr ""
 msgid "Renders"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:109
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:134
 msgid "Replace"
 msgstr ""
 
@@ -3407,7 +3422,7 @@ msgstr ""
 #~ msgid "Replaying the bracket..."
 #~ msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:93
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:138
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:120
 msgid "Reset"
 msgstr ""
@@ -3451,8 +3466,12 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:78
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:81
 msgid "Right"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:111
+msgid "Right color"
 msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:296
@@ -3488,7 +3507,7 @@ msgid "Rotation"
 msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:104
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:34
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:35
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:180
 msgid "Round"
 msgstr ""
@@ -3803,7 +3822,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:149
 #: src/components/studio/Inspector/ElementInspector.tsx:765
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:157
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:210
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
 msgstr ""
@@ -3932,7 +3951,7 @@ msgid "Split"
 msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:33
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:33
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:34
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:59
 msgid "Sponsor"
 msgstr ""
@@ -4107,7 +4126,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:65
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:68
 msgid "Swap colors"
 msgstr ""
 
@@ -4266,7 +4285,7 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:310
 #: src/components/studio/Inspector/ElementInspector.tsx:565
 #: src/components/studio/PartsList/AddMenu.tsx:71
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:85
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:130
 #: src/consts/top8/colorLabels.ts:68
 #: src/hooks/studio/useElementTypeLabel.ts:9
 #: src/hooks/studio/useElementTypeLabel.ts:10
@@ -4289,7 +4308,7 @@ msgstr ""
 msgid "Text Shadow"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:167
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:220
 msgid "Text size"
 msgstr ""
 
@@ -4301,7 +4320,7 @@ msgstr ""
 msgid "Texts"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:41
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:44
 msgid "That file could not be read as an image."
 msgstr ""
 
@@ -4325,7 +4344,7 @@ msgstr ""
 msgid "The player's"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:184
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:237
 msgid "The sponsor takes its name's outline and size."
 msgstr ""
 
@@ -4376,6 +4395,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:339
 msgid "These are the colors people can change when they use the template in the Ranker."
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:186
+msgid "Thickness"
 msgstr ""
 
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:156
@@ -4824,7 +4847,7 @@ msgstr ""
 msgid "Upload"
 msgstr "Upload"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:111
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:136
 msgid "Upload a logo"
 msgstr ""
 
@@ -4854,6 +4877,10 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:101
+msgid "Use {left} and {right}"
+msgstr ""
+
 #: src/components/studio/StudioApp/StudioApp.tsx:445
 msgid "Use the shared card"
 msgstr ""
@@ -4870,7 +4897,7 @@ msgstr ""
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:135
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:160
 msgid "Using the tournament's icon."
 msgstr ""
 
@@ -4906,7 +4933,7 @@ msgstr ""
 msgid "vs"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:36
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:37
 msgid "VS"
 msgstr ""
 
@@ -4982,6 +5009,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:208
 msgid "Where cards overlap, earlier slots go on top"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:108
+msgid "White"
 msgstr ""
 
 #: src/components/studio/Inspector/Inspector.tsx:38
