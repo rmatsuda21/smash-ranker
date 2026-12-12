@@ -9,6 +9,10 @@ import type {
 } from "@/types/thumbnail/Thumbnail";
 import { getArtBounds } from "@/utils/artBounds";
 import { pickWeight } from "@/utils/fonts/fontLoader";
+import {
+  getCharacterCrop,
+  type CharacterCrop,
+} from "@/utils/top8/getCharacterCrop";
 
 // What one thumbnail shows. `logoSrc` is the uploaded logo or, without one,
 // the event's icon.
@@ -185,9 +189,122 @@ type ArtOptions = {
   glow?: string;
 };
 
-// A player's character in its box: the figure itself (not the file it comes
-// in) about as tall as the box, or wider than it by a quarter when the pose
-// is a broad one, then moved and resized as the player's settings say.
+// Where a character's art goes in its box: the file's scale and the point of
+// the file that lands on the box's anchor.
+export type ArtPlacement = {
+  scale: number;
+  // The box point the art is hung from, before the player's own offset.
+  anchor: { x: number; y: number };
+  // The file point (in its own pixels) drawn on the anchor.
+  origin: { x: number; y: number };
+  // The face frame in file pixels, for the audit sheet.
+  face: Rect;
+};
+
+// The figure may be this much taller than its box, and this much wider.
+const FIGURE_MAX_HEIGHT = 1.04;
+const FIGURE_MAX_WIDTH = 1.12;
+// The face frame (the ranker's crop: head and shoulders) is at most this
+// share of the box's height, so a character whose render is mostly head is
+// not far bigger than the rest.
+const FACE_MAX_HEIGHT = 0.7;
+// The figure's middle sits a little under the box's, as long as that leaves
+// the face between these two heights (shares of the box, from its top).
+const FIGURE_CENTRE_Y = 0.52;
+const FACE_TOP = 0.28;
+const FACE_BOTTOM = 0.44;
+// How far past the box's sides, and past its top and bottom, the figure may
+// be pushed to bring the face there, as shares of the box.
+const OVERFLOW_X = 0.14;
+const OVERFLOW_Y = 0.04;
+// The face is never lower than this, whatever the figure then loses at the
+// top: a pose with the head at its foot (Melee's Sheik) would otherwise have
+// its face under the names.
+const FACE_LOWEST = 0.56;
+
+const clamp = (value: number, low: number, high: number) =>
+  Math.min(high, Math.max(low, value));
+
+// Where the middle of something `size` long goes so that `wanted` holds, kept
+// inside `from`..`to` widened by `spill` at each end. Something longer than
+// that room is centred in it.
+const settle = (
+  wanted: number,
+  size: number,
+  from: number,
+  to: number,
+  spill: number,
+): number => {
+  const low = from - spill + size / 2;
+  const high = to + spill - size / 2;
+  return low > high ? (from + to) / 2 : clamp(wanted, low, high);
+};
+
+// A character in its box, before the player moves or resizes it. The figure
+// (not the file it comes in) is fitted to the box, and then moved so the face
+// sits across the middle of the box, and in its upper half, as far as the
+// figure can go without leaving it: a pose that throws an arm or a weapon far to one side has its face well
+// away from the middle of what is drawn. The face is where the ranker's crop
+// for the character points.
+export const placeArt = (
+  image: HTMLImageElement,
+  crop: CharacterCrop,
+  box: Rect,
+  mirrored = false,
+): ArtPlacement => {
+  const figure = getArtBounds(image);
+  const faceSide = Math.max(image.width, image.height) / crop.scale;
+  const faceX = (0.5 - crop.offset.x) * image.width;
+  const faceY = (0.5 - crop.offset.y) * image.height;
+
+  const scale = Math.min(
+    (box.h * FIGURE_MAX_HEIGHT) / figure.h,
+    (box.w * FIGURE_MAX_WIDTH) / figure.w,
+    (box.h * FACE_MAX_HEIGHT) / faceSide,
+  );
+
+  // Distances from the figure's middle to the face, as drawn. Mirroring
+  // turns the art about the anchor, so the face is on the other side.
+  const flip = mirrored ? -1 : 1;
+  const faceDx = (faceX - (figure.x + figure.w / 2)) * scale * flip;
+  const faceDy = (faceY - (figure.y + figure.h / 2)) * scale;
+
+  const figureX = settle(
+    box.x + box.w / 2 - faceDx,
+    figure.w * scale,
+    box.x,
+    box.x + box.w,
+    box.w * OVERFLOW_X,
+  );
+  // Up and down the figure stays where it is centred unless that leaves the
+  // face too high or too low.
+  const faceAt = clamp(FIGURE_CENTRE_Y + faceDy / box.h, FACE_TOP, FACE_BOTTOM);
+  const figureY = Math.min(
+    settle(
+      box.y + box.h * faceAt - faceDy,
+      figure.h * scale,
+      box.y,
+      box.y + box.h,
+      box.h * OVERFLOW_Y,
+    ),
+    box.y + box.h * FACE_LOWEST - faceDy,
+  );
+
+  return {
+    scale,
+    anchor: { x: figureX, y: figureY },
+    origin: { x: figure.x + figure.w / 2, y: figure.y + figure.h / 2 },
+    face: {
+      x: faceX - faceSide / 2,
+      y: faceY - faceSide / 2,
+      w: faceSide,
+      h: faceSide,
+    },
+  };
+};
+
+// A player's character in its box, placed by `placeArt` and then moved and
+// resized as the player's settings say.
 export const drawArt = (
   p: Painter,
   index: 0 | 1,
@@ -207,14 +324,11 @@ export const drawArt = (
   }
   ctx.clip();
 
-  const cx = box.x + box.w * (0.5 + side.offset.x);
-  const cy = box.y + box.h * (0.54 + side.offset.y);
-
   if (!image) {
     // No art to draw: an unknown character, or art that failed to load.
     ctx.globalAlpha = 0.35;
     drawText(p, "?", {
-      x: cx,
+      x: box.x + box.w * (0.5 + side.offset.x),
       y: box.y + box.h * (0.5 + side.offset.y),
       maxWidth: box.w,
       size: box.h * 0.6 * side.zoom,
@@ -224,16 +338,20 @@ export const drawArt = (
     return;
   }
 
-  const figure = getArtBounds(image);
-  const scale =
-    Math.min((box.h * 1.04) / figure.h, (box.w * 1.25) / figure.w) * side.zoom;
-  // The figure's middle goes on the point, not the file's.
-  const dx = -(figure.x + figure.w / 2) * scale;
-  const dy = -(figure.y + figure.h / 2) * scale;
   // Both sides are drawn as the art comes; a side is mirrored only when asked.
   const mirrored = side.flip;
+  const placed = placeArt(
+    image,
+    getCharacterCrop(side.characterId, side.alt),
+    box,
+    mirrored,
+  );
+  const scale = placed.scale * side.zoom;
 
-  ctx.translate(cx, cy);
+  ctx.translate(
+    placed.anchor.x + box.w * side.offset.x,
+    placed.anchor.y + box.h * side.offset.y,
+  );
   if (mirrored) ctx.scale(-1, 1);
   if (options.shadow) {
     ctx.shadowColor = options.shadow;
@@ -243,7 +361,13 @@ export const drawArt = (
     ctx.shadowColor = options.glow;
     ctx.shadowBlur = 48 * p.scale;
   }
-  ctx.drawImage(image, dx, dy, image.width * scale, image.height * scale);
+  ctx.drawImage(
+    image,
+    -placed.origin.x * scale,
+    -placed.origin.y * scale,
+    image.width * scale,
+    image.height * scale,
+  );
   ctx.restore();
 };
 

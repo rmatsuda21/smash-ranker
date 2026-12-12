@@ -371,6 +371,8 @@ const night: ThumbnailTemplate = {
       size: 66,
       fill: PAPER,
       sponsorFill: QUIET,
+      stroke: NIGHT,
+      strokeWidth: 12,
     };
     drawName(p, match.sides[0], { ...name, x: 56, align: "left" });
     drawName(p, match.sides[1], { ...name, x: W - 56, align: "right" });
@@ -382,19 +384,27 @@ const night: ThumbnailTemplate = {
     const hasLogo = !!p.assets.logo;
     drawLogo(p, 640, 76, 104);
     const top = hasLogo ? 162 : 56;
+    // Wide poses reach the middle, and light text over a white glove or a
+    // blond head cannot be read: every text here carries a dark edge, as the
+    // VS does.
     drawText(p, match.round, {
       x: 640,
       y: top,
       maxWidth: 520,
       size: 40,
       fill: PAPER,
+      stroke: NIGHT,
+      strokeWidth: 10,
     });
     drawText(p, look.eventText, {
       x: 640,
       y: top + 44,
       maxWidth: 520,
       size: 24,
-      fill: QUIET,
+      // Opaque: a see-through fill over its own dark edge turns grey.
+      fill: "#dcdce6",
+      stroke: NIGHT,
+      strokeWidth: 6,
     });
 
     // An outline in white alone disappears over light art, so it sits on a
