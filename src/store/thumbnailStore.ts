@@ -11,6 +11,8 @@ import type {
   ThumbnailSet,
   ThumbnailSetFilter,
   ThumbnailSide,
+  ThumbnailTextRole,
+  ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getCharacterGame } from "@/utils/top8/characterCatalog";
 import {
@@ -40,6 +42,10 @@ type State = Snapshot & {
   event: ThumbnailEvent | null;
   past: Snapshot[];
   future: Snapshot[];
+  // The text being styled in the Look panel, and how many times one was
+  // picked on the preview. Neither is saved.
+  textRole: ThumbnailTextRole;
+  textPicks: number;
 };
 
 type Actions = {
@@ -54,6 +60,18 @@ type Actions = {
   swapSides: () => void;
   setGame: (game: GameId) => void;
   updateLook: (patch: Partial<ThumbnailLook>, key: string) => void;
+  // Changes one text's size or color for the current template; a value of
+  // `undefined` hands it back to the template.
+  updateTextStyle: (
+    role: ThumbnailTextRole,
+    patch: ThumbnailTextStyle,
+    key: string,
+  ) => void;
+  // Gives a text of the current template back the template's own style.
+  resetTextStyle: (role: ThumbnailTextRole) => void;
+  // The text the Look panel is styling; `fromPreview` when it was clicked
+  // on the thumbnail, which brings its controls into view.
+  selectText: (role: ThumbnailTextRole, fromPreview?: boolean) => void;
   selectSet: (id: string) => void;
   setFilter: (filter: ThumbnailSetFilter) => void;
   setIncluded: (ids: string[], included: boolean) => void;
@@ -145,6 +163,8 @@ export const useThumbnailStore = create<State & Actions>()(
         event: null,
         past: [],
         future: [],
+        textRole: "name",
+        textPicks: 0,
 
         updateSide: (index, patch, key) =>
           edit(`side-${index}-${key}`, (state) =>
@@ -190,6 +210,39 @@ export const useThumbnailStore = create<State & Actions>()(
         updateLook: (patch, key) =>
           edit(`look-${key}`, (state) => ({
             look: { ...state.look, ...patch },
+          })),
+
+        updateTextStyle: (role, patch, key) =>
+          edit(`text-${role}-${key}`, (state) => {
+            const { templateId, text } = state.look;
+            const styles = text?.[templateId] ?? {};
+            const style = Object.fromEntries(
+              Object.entries({ ...styles[role], ...patch }).filter(
+                ([, value]) => value !== undefined,
+              ),
+            );
+            return {
+              look: {
+                ...state.look,
+                text: { ...text, [templateId]: { ...styles, [role]: style } },
+              },
+            };
+          }),
+
+        resetTextStyle: (role) =>
+          edit("", (state) => {
+            const { templateId, text } = state.look;
+            const styles = { ...text?.[templateId] };
+            delete styles[role];
+            return {
+              look: { ...state.look, text: { ...text, [templateId]: styles } },
+            };
+          }),
+
+        selectText: (role, fromPreview = false) =>
+          set((state) => ({
+            textRole: role,
+            textPicks: state.textPicks + (fromPreview ? 1 : 0),
           })),
 
         selectSet: (id) => set({ selectedSetId: id }),

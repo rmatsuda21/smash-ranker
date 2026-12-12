@@ -93,6 +93,10 @@ msgstr "{1}試合中{0}試合を選択"
 msgid "{0} selected"
 msgstr "{0}件選択中"
 
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:219
+#~ msgid "{0} size"
+#~ msgstr "{0}のサイズ"
+
 #. placeholder {0}: career.homeTurf.count
 #. placeholder {1}: career.cityCount
 #: src/components/user/StatsBoard/StatsBoard.tsx:207
@@ -408,7 +412,7 @@ msgstr "イラスト"
 #~ msgstr "start.ggに丁寧にお願いしています..."
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:41
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:281
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:294
 msgid "Asking very nicely..."
 msgstr "丁寧にお願いしています..."
 
@@ -473,7 +477,7 @@ msgstr "背景画像"
 msgid "Badge"
 msgstr "バッジ"
 
-#: src/utils/thumbnail/templates.ts:246
+#: src/utils/thumbnail/templates.ts:297
 msgid "Banner"
 msgstr "バナー"
 
@@ -641,7 +645,7 @@ msgid "Canvas width"
 msgstr "キャンバスの幅"
 
 #: src/consts/top8/colorLabels.ts:21
-#: src/utils/thumbnail/templates.ts:422
+#: src/utils/thumbnail/templates.ts:521
 msgid "Card"
 msgstr "カード"
 
@@ -852,6 +856,10 @@ msgstr "選手をリセットしますか？"
 msgid "Clear Predictions?"
 msgstr "予想をクリアしますか？"
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:179
+msgid "Click a text on the thumbnail to pick it. Styles are kept for each template."
+msgstr "サムネイル上のテキストをクリックして選べます。スタイルはテンプレートごとに保存されます。"
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:105
 msgid "Client ID"
 msgstr "クライアントID"
@@ -918,7 +926,7 @@ msgid "Color stop"
 msgstr "色の位置"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:49
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:50
 msgid "Colors"
 msgstr "カラー"
 
@@ -1408,9 +1416,13 @@ msgstr "保存完了"
 msgid "DQ"
 msgstr "DQ"
 
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
+msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
+msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小。テキストをクリックするとスタイルを変更できます。"
+
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:247
-msgid "Drag a character to move it. Scroll over it to resize it."
-msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小できます。"
+#~ msgid "Drag a character to move it. Scroll over it to resize it."
+#~ msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小できます。"
 
 #: src/components/studio/PartsList/SlotList.tsx:51
 msgid "Drag a slot to move it, pull a corner to resize it. Slot 1 is the winner."
@@ -1558,11 +1570,12 @@ msgid "Error code"
 msgstr "エラーコード"
 
 #: src/components/studio/PartsList/AddMenu.tsx:60
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:35
 #: src/consts/top8/textLabels.ts:20
 msgid "Event"
 msgstr "イベント"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:86
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:87
 msgid "Event name"
 msgstr "大会名"
 
@@ -1691,6 +1704,7 @@ msgstr "ファイル名"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:631
 #: src/components/studio/Inspector/ElementInspector.tsx:673
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:107
 msgid "Fill"
 msgstr "塗り"
 
@@ -1769,7 +1783,7 @@ msgid "Float"
 msgstr "上下"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:141
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:142
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr "フォント"
@@ -2134,7 +2148,7 @@ msgstr "レイアウト"
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:58
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:59
 msgid "Left"
 msgstr "左"
 
@@ -2259,7 +2273,7 @@ msgstr "start.ggから続きを読み込み中..."
 msgid "Loading results"
 msgstr "リザルト読み込み中"
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:280
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:293
 msgid "Loading sets"
 msgstr "試合を読み込み中"
 
@@ -2313,11 +2327,11 @@ msgstr "ログアウト"
 msgid "Logging you in with start.gg..."
 msgstr "start.ggでログイン中..."
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:97
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:98
 msgid "Logo"
 msgstr "ロゴ"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:128
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:129
 msgid "Logo image"
 msgstr "ロゴ画像"
 
@@ -2325,7 +2339,7 @@ msgstr "ロゴ画像"
 msgid "Long names"
 msgstr "長い名前"
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:130
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:140
 msgid "Look"
 msgstr "デザイン"
 
@@ -2406,7 +2420,7 @@ msgstr "珈琲一杯分から！"
 msgid "Marquee"
 msgstr "マーキー"
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:126
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:136
 msgid "Match"
 msgstr "対戦情報"
 
@@ -2526,6 +2540,10 @@ msgstr "名前"
 msgid "Name Header"
 msgstr "名前の見出し"
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:32
+msgid "Names"
+msgstr "名前"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:443
 msgid "Nemesis"
 msgstr "天敵"
@@ -2552,7 +2570,7 @@ msgid "Next: {0}"
 msgstr "次へ：{0}"
 
 #: src/consts/top8/templateCatalog.ts:118
-#: src/utils/thumbnail/templates.ts:326
+#: src/utils/thumbnail/templates.ts:397
 msgid "Night"
 msgstr "ナイト"
 
@@ -2686,6 +2704,7 @@ msgstr "の参加者より上の順位（平均）"
 msgid "off"
 msgstr "オフ"
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:149
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:95
 msgid "Off"
 msgstr "オフ"
@@ -2801,10 +2820,12 @@ msgid "Other characters"
 msgstr "サブキャラクター"
 
 #: src/components/studio/Inspector/EffectCards.tsx:67
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:119
 msgid "Outline"
 msgstr "縁取り"
 
 #: src/components/studio/Inspector/EffectCards.tsx:87
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:143
 msgid "Outline width"
 msgstr "縁取りの太さ"
 
@@ -2878,7 +2899,7 @@ msgstr "上へのはみ出し"
 #~ msgid "Paste a start.gg event URL, pick a player, and generate a shareable recap of their run."
 #~ msgstr "start.ggのイベントURLを貼って選手を選ぶだけ。シェアできるリザルト画像が作れます。"
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:198
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:208
 msgid "Paste a start.gg or Hivee event link to fill in its matches"
 msgstr "start.ggかHiveeのイベントURLを貼ると試合を読み込めます"
 
@@ -2900,7 +2921,7 @@ msgstr "大会URLを貼り付け"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:151
 #: src/components/results/ResultsApp/ResultsApp.tsx:258
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:196
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:206
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
 msgstr "大会URL"
@@ -3285,7 +3306,7 @@ msgstr "レッド"
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:26
 #: src/components/studio/StudioApp/StudioApp.tsx:308
 #: src/components/studio/StudioApp/StudioApp.tsx:309
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:217
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:227
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
 msgstr "やり直す"
@@ -3317,7 +3338,7 @@ msgid "remembered"
 msgstr "保存済み"
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:126
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:119
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
 msgid "Remove"
 msgstr "削除"
 
@@ -3373,7 +3394,7 @@ msgstr "作成中... {percent}%"
 msgid "Renders"
 msgstr "立ち絵"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:108
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:109
 msgid "Replace"
 msgstr "変更"
 
@@ -3386,6 +3407,7 @@ msgstr "ツアーをもう一度見る"
 #~ msgid "Replaying the bracket..."
 #~ msgstr "ブラケットを再生中..."
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:93
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:120
 msgid "Reset"
 msgstr "リセット"
@@ -3429,7 +3451,7 @@ msgstr "全セットを2倍速で見返しています..."
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:77
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:78
 msgid "Right"
 msgstr "右"
 
@@ -3466,6 +3488,7 @@ msgid "Rotation"
 msgstr "回転"
 
 #: src/components/studio/Inspector/EffectCards.tsx:104
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:34
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:180
 msgid "Round"
 msgstr "ラウンド"
@@ -3503,7 +3526,7 @@ msgstr "デザインを保存"
 msgid "Save Design as Template"
 msgstr "デザインをテンプレとして保存"
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:226
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:236
 msgid "Save image"
 msgstr "画像を保存"
 
@@ -3643,7 +3666,7 @@ msgid "server"
 msgstr "サーバー"
 
 #: src/components/results/SetList/SetList.tsx:72
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:124
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:134
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:372
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:55
 msgid "Sets"
@@ -3780,9 +3803,14 @@ msgstr "配置"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:149
 #: src/components/studio/Inspector/ElementInspector.tsx:765
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:157
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
 msgstr "容量"
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:236
+#~ msgid "Sizes and colors are kept for each template."
+#~ msgstr "サイズと色はテンプレートごとに保存されます。"
 
 #: src/utils/top8/rankerTour.ts:191
 msgid "Skip tour"
@@ -3796,7 +3824,7 @@ msgstr "スカイ"
 msgid "Slanted bar"
 msgstr "斜めのバー"
 
-#: src/utils/thumbnail/templates.ts:153
+#: src/utils/thumbnail/templates.ts:192
 msgid "Slash"
 msgstr "スラッシュ"
 
@@ -3899,14 +3927,19 @@ msgstr "間隔"
 msgid "Speed"
 msgstr "速度"
 
-#: src/utils/thumbnail/templates.ts:47
+#: src/utils/thumbnail/templates.ts:74
 msgid "Split"
 msgstr "スプリット"
 
 #: src/components/studio/PartsList/AddMenu.tsx:33
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:33
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:59
 msgid "Sponsor"
 msgstr "スポンサー"
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:41
+#~ msgid "Sponsors"
+#~ msgstr "スポンサー"
 
 #: src/consts/top8/colorLabels.ts:65
 msgid "Spot Color"
@@ -4074,7 +4107,7 @@ msgstr "帯"
 msgid "Support"
 msgstr "サポート"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:64
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:65
 msgid "Swap colors"
 msgstr "カラーを入れ替え"
 
@@ -4177,8 +4210,8 @@ msgid "Teammate Twitter Handle"
 msgstr "相方のX ID"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:185
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:129
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:254
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:139
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:266
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:51
 msgid "Template"
 msgstr "テンプレ"
@@ -4233,6 +4266,7 @@ msgstr "利用規約"
 #: src/components/studio/Inspector/ElementInspector.tsx:310
 #: src/components/studio/Inspector/ElementInspector.tsx:565
 #: src/components/studio/PartsList/AddMenu.tsx:71
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:85
 #: src/consts/top8/colorLabels.ts:68
 #: src/hooks/studio/useElementTypeLabel.ts:9
 #: src/hooks/studio/useElementTypeLabel.ts:10
@@ -4255,6 +4289,10 @@ msgstr "アクセント上の文字"
 msgid "Text Shadow"
 msgstr "文字の影"
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:167
+msgid "Text size"
+msgstr "文字サイズ"
+
 #: src/consts/top8/colorLabels.ts:70
 msgid "Text Stroke"
 msgstr "文字の縁取り"
@@ -4263,7 +4301,7 @@ msgstr "文字の縁取り"
 msgid "Texts"
 msgstr "テキスト"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:40
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:41
 msgid "That file could not be read as an image."
 msgstr "このファイルは画像として読み込めませんでした。"
 
@@ -4286,6 +4324,10 @@ msgstr "続きの順位を読み込めませんでした。"
 #: src/components/studio/Inspector/LayoutCards.tsx:413
 msgid "The player's"
 msgstr "プレイヤー"
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:184
+msgid "The sponsor takes its name's outline and size."
+msgstr "スポンサーの縁取りとサイズは名前と同じになります。"
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:448
 msgid "The standings in a template"
@@ -4434,7 +4476,7 @@ msgstr "3キャラ"
 msgid "Throws away this slot's own card and draws the shared one again."
 msgstr "このスロットの専用カードを破棄し、共通カードに戻します。"
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:183
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:193
 msgid "Thumbnail"
 msgstr "サムネイル"
 
@@ -4449,7 +4491,7 @@ msgstr "サムネイルのプレビュー"
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:141
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:183
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr "サムネイルのプレビュー：{0} vs {1}"
 
@@ -4750,7 +4792,7 @@ msgstr "SP"
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
 #: src/components/studio/StudioApp/StudioApp.tsx:298
 #: src/components/studio/StudioApp/StudioApp.tsx:299
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:207
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:217
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr "元に戻す"
@@ -4782,7 +4824,7 @@ msgstr "更新: {0}"
 msgid "Upload"
 msgstr "アップロード"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:110
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:111
 msgid "Upload a logo"
 msgstr "ロゴをアップロード"
 
@@ -4828,7 +4870,7 @@ msgstr "この画像を使う"
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr "start.ggの大会アイコンを使用中です。"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:134
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:135
 msgid "Using the tournament's icon."
 msgstr "大会アイコンを使用中です。"
 
@@ -4863,6 +4905,10 @@ msgstr "VOD"
 #: src/components/results/SetList/SetRow.tsx:258
 msgid "vs"
 msgstr "vs"
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:36
+msgid "VS"
+msgstr "VS"
 
 #: src/components/results/SetList/SetRow.tsx:237
 msgid "W"

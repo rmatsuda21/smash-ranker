@@ -93,6 +93,10 @@ msgstr ""
 msgid "{0} selected"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:219
+#~ msgid "{0} size"
+#~ msgstr ""
+
 #. placeholder {0}: career.homeTurf.count
 #. placeholder {1}: career.cityCount
 #: src/components/user/StatsBoard/StatsBoard.tsx:207
@@ -408,7 +412,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:41
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:281
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:294
 msgid "Asking very nicely..."
 msgstr ""
 
@@ -473,7 +477,7 @@ msgstr ""
 msgid "Badge"
 msgstr ""
 
-#: src/utils/thumbnail/templates.ts:246
+#: src/utils/thumbnail/templates.ts:297
 msgid "Banner"
 msgstr ""
 
@@ -641,7 +645,7 @@ msgid "Canvas width"
 msgstr ""
 
 #: src/consts/top8/colorLabels.ts:21
-#: src/utils/thumbnail/templates.ts:422
+#: src/utils/thumbnail/templates.ts:521
 msgid "Card"
 msgstr ""
 
@@ -852,6 +856,10 @@ msgstr ""
 msgid "Clear Predictions?"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:179
+msgid "Click a text on the thumbnail to pick it. Styles are kept for each template."
+msgstr ""
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:105
 msgid "Client ID"
 msgstr ""
@@ -918,7 +926,7 @@ msgid "Color stop"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:49
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:50
 msgid "Colors"
 msgstr ""
 
@@ -1408,9 +1416,13 @@ msgstr ""
 msgid "DQ"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:247
-msgid "Drag a character to move it. Scroll over it to resize it."
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
+msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
 msgstr ""
+
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:247
+#~ msgid "Drag a character to move it. Scroll over it to resize it."
+#~ msgstr ""
 
 #: src/components/studio/PartsList/SlotList.tsx:51
 msgid "Drag a slot to move it, pull a corner to resize it. Slot 1 is the winner."
@@ -1558,11 +1570,12 @@ msgid "Error code"
 msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:60
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:35
 #: src/consts/top8/textLabels.ts:20
 msgid "Event"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:86
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:87
 msgid "Event name"
 msgstr ""
 
@@ -1691,6 +1704,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:631
 #: src/components/studio/Inspector/ElementInspector.tsx:673
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:107
 msgid "Fill"
 msgstr ""
 
@@ -1769,7 +1783,7 @@ msgid "Float"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:141
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:142
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr ""
@@ -2134,7 +2148,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:58
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:59
 msgid "Left"
 msgstr ""
 
@@ -2259,7 +2273,7 @@ msgstr ""
 msgid "Loading results"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:280
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:293
 msgid "Loading sets"
 msgstr ""
 
@@ -2313,11 +2327,11 @@ msgstr ""
 msgid "Logging you in with start.gg..."
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:97
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:98
 msgid "Logo"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:128
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:129
 msgid "Logo image"
 msgstr ""
 
@@ -2325,7 +2339,7 @@ msgstr ""
 msgid "Long names"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:130
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:140
 msgid "Look"
 msgstr ""
 
@@ -2406,7 +2420,7 @@ msgstr ""
 msgid "Marquee"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:126
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:136
 msgid "Match"
 msgstr ""
 
@@ -2526,6 +2540,10 @@ msgstr ""
 msgid "Name Header"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:32
+msgid "Names"
+msgstr ""
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:443
 msgid "Nemesis"
 msgstr ""
@@ -2552,7 +2570,7 @@ msgid "Next: {0}"
 msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:118
-#: src/utils/thumbnail/templates.ts:326
+#: src/utils/thumbnail/templates.ts:397
 msgid "Night"
 msgstr ""
 
@@ -2686,6 +2704,7 @@ msgstr ""
 msgid "off"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:149
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:95
 msgid "Off"
 msgstr ""
@@ -2801,10 +2820,12 @@ msgid "Other characters"
 msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:67
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:119
 msgid "Outline"
 msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:87
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:143
 msgid "Outline width"
 msgstr ""
 
@@ -2878,7 +2899,7 @@ msgstr ""
 #~ msgid "Paste a start.gg event URL, pick a player, and generate a shareable recap of their run."
 #~ msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:198
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:208
 msgid "Paste a start.gg or Hivee event link to fill in its matches"
 msgstr ""
 
@@ -2900,7 +2921,7 @@ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:151
 #: src/components/results/ResultsApp/ResultsApp.tsx:258
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:196
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:206
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
 msgstr ""
@@ -3285,7 +3306,7 @@ msgstr ""
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:26
 #: src/components/studio/StudioApp/StudioApp.tsx:308
 #: src/components/studio/StudioApp/StudioApp.tsx:309
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:217
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:227
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
 msgstr ""
@@ -3317,7 +3338,7 @@ msgid "remembered"
 msgstr ""
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:126
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:119
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
 msgid "Remove"
 msgstr ""
 
@@ -3373,7 +3394,7 @@ msgstr ""
 msgid "Renders"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:108
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:109
 msgid "Replace"
 msgstr ""
 
@@ -3386,6 +3407,7 @@ msgstr ""
 #~ msgid "Replaying the bracket..."
 #~ msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:93
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:120
 msgid "Reset"
 msgstr ""
@@ -3429,7 +3451,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:77
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:78
 msgid "Right"
 msgstr ""
 
@@ -3466,6 +3488,7 @@ msgid "Rotation"
 msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:104
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:34
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:180
 msgid "Round"
 msgstr ""
@@ -3503,7 +3526,7 @@ msgstr ""
 msgid "Save Design as Template"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:226
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:236
 msgid "Save image"
 msgstr ""
 
@@ -3643,7 +3666,7 @@ msgid "server"
 msgstr ""
 
 #: src/components/results/SetList/SetList.tsx:72
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:124
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:134
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:372
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:55
 msgid "Sets"
@@ -3780,9 +3803,14 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:149
 #: src/components/studio/Inspector/ElementInspector.tsx:765
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:157
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
 msgstr ""
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:236
+#~ msgid "Sizes and colors are kept for each template."
+#~ msgstr ""
 
 #: src/utils/top8/rankerTour.ts:191
 msgid "Skip tour"
@@ -3796,7 +3824,7 @@ msgstr ""
 msgid "Slanted bar"
 msgstr ""
 
-#: src/utils/thumbnail/templates.ts:153
+#: src/utils/thumbnail/templates.ts:192
 msgid "Slash"
 msgstr ""
 
@@ -3899,14 +3927,19 @@ msgstr ""
 msgid "Speed"
 msgstr ""
 
-#: src/utils/thumbnail/templates.ts:47
+#: src/utils/thumbnail/templates.ts:74
 msgid "Split"
 msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:33
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:33
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:59
 msgid "Sponsor"
 msgstr ""
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:41
+#~ msgid "Sponsors"
+#~ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:65
 msgid "Spot Color"
@@ -4074,7 +4107,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:64
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:65
 msgid "Swap colors"
 msgstr ""
 
@@ -4177,8 +4210,8 @@ msgid "Teammate Twitter Handle"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:185
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:129
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:254
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:139
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:266
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:51
 msgid "Template"
 msgstr ""
@@ -4233,6 +4266,7 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:310
 #: src/components/studio/Inspector/ElementInspector.tsx:565
 #: src/components/studio/PartsList/AddMenu.tsx:71
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:85
 #: src/consts/top8/colorLabels.ts:68
 #: src/hooks/studio/useElementTypeLabel.ts:9
 #: src/hooks/studio/useElementTypeLabel.ts:10
@@ -4255,6 +4289,10 @@ msgstr ""
 msgid "Text Shadow"
 msgstr ""
 
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:167
+msgid "Text size"
+msgstr ""
+
 #: src/consts/top8/colorLabels.ts:70
 msgid "Text Stroke"
 msgstr ""
@@ -4263,7 +4301,7 @@ msgstr ""
 msgid "Texts"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:40
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:41
 msgid "That file could not be read as an image."
 msgstr ""
 
@@ -4285,6 +4323,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/LayoutCards.tsx:413
 msgid "The player's"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:184
+msgid "The sponsor takes its name's outline and size."
 msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:448
@@ -4434,7 +4476,7 @@ msgstr ""
 msgid "Throws away this slot's own card and draws the shared one again."
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:183
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:193
 msgid "Thumbnail"
 msgstr ""
 
@@ -4449,7 +4491,7 @@ msgstr ""
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:141
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:183
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr ""
 
@@ -4750,7 +4792,7 @@ msgstr ""
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
 #: src/components/studio/StudioApp/StudioApp.tsx:298
 #: src/components/studio/StudioApp/StudioApp.tsx:299
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:207
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:217
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr ""
@@ -4782,7 +4824,7 @@ msgstr ""
 msgid "Upload"
 msgstr "Upload"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:110
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:111
 msgid "Upload a logo"
 msgstr ""
 
@@ -4828,7 +4870,7 @@ msgstr ""
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:134
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:135
 msgid "Using the tournament's icon."
 msgstr ""
 
@@ -4862,6 +4904,10 @@ msgstr ""
 
 #: src/components/results/SetList/SetRow.tsx:258
 msgid "vs"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/TextStyleFields.tsx:36
+msgid "VS"
 msgstr ""
 
 #: src/components/results/SetList/SetRow.tsx:237

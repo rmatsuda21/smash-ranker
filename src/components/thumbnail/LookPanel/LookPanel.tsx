@@ -13,6 +13,7 @@ import { useThumbnailStore } from "@/store/thumbnailStore";
 import { readLogoFile } from "@/utils/thumbnail/readLogoFile";
 
 import styles from "./LookPanel.module.scss";
+import { TextStyleFields } from "./TextStyleFields";
 
 // The lettering is drawn at the heaviest weight a font has.
 const FONT_WEIGHTS = [900];
@@ -146,6 +147,8 @@ export const LookPanel = () => {
           onChange={(font) => updateLook({ font }, "")}
         />
       </section>
+
+      <TextStyleFields />
     </div>
   );
 };

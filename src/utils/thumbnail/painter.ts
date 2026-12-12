@@ -6,9 +6,17 @@ import type {
   ThumbnailLook,
   ThumbnailMatch,
   ThumbnailSide,
+  ThumbnailTextInk,
+  ThumbnailTextRole,
+  ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getArtBounds } from "@/utils/artBounds";
 import { pickWeight } from "@/utils/fonts/fontLoader";
+import {
+  getTextColor,
+  getTextScale,
+  getTextStyles,
+} from "@/utils/thumbnail/textStyle";
 import {
   getCharacterCrop,
   type CharacterCrop,
@@ -29,6 +37,9 @@ export type ThumbnailAssets = {
 
 export type Rect = { x: number; y: number; w: number; h: number };
 
+// Where a text was drawn, in template pixels: what the preview picks by.
+export type TextHit = { role: ThumbnailTextRole; rect: Rect };
+
 // Handed to a template: the canvas, already scaled so that the template
 // draws in 1280×720 whatever the canvas's real size.
 export type Painter = {
@@ -40,6 +51,8 @@ export type Painter = {
   scale: number;
   family: string;
   weight: number;
+  // Filled in as texts with a role are drawn.
+  hits: TextHit[];
 };
 
 export const W = THUMBNAIL_WIDTH;
@@ -121,10 +134,124 @@ export type TextOptions = {
   strokeWidth?: number;
   // Draws the outline only.
   hollow?: boolean;
+  // Which of the user's text styles applies: its size multiplies `size`,
+  // its color takes the place of `fill` (of `stroke` for a hollow text) and
+  // its outline the place of `stroke` and `strokeWidth`.
+  role?: ThumbnailTextRole;
+  // With `role`: takes the size only, for a text whose colors the template
+  // works out itself.
+  ownColors?: boolean;
+};
+
+// The size a text of the role is drawn at, and the color the user gave it.
+export const textScale = (p: Painter, role: ThumbnailTextRole): number =>
+  getTextScale(p.scene.look, role);
+export const textColor = (
+  p: Painter,
+  role: ThumbnailTextRole,
+): string | undefined => getTextColor(p.scene.look, role);
+
+export const textStyle = (
+  p: Painter,
+  role: ThumbnailTextRole,
+): ThumbnailTextStyle => getTextStyles(p.scene.look)[role] ?? {};
+
+// What a text is drawn in: the template's ink with the user's style over
+// it. An outline nobody picked a color for keeps its job under a new fill:
+// it is whichever of dark and white reads against it.
+export const resolveTextInk = (
+  ink: ThumbnailTextInk,
+  style: ThumbnailTextStyle = {},
+): Required<ThumbnailTextInk> => {
+  const fill = style.color ?? ink.fill;
+  return {
+    fill,
+    stroke:
+      style.stroke ??
+      (style.color && ink.stroke ? inkOn(style.color) : ink.stroke) ??
+      inkOn(fill),
+    strokeWidth: Math.max(0, style.strokeWidth ?? ink.strokeWidth ?? 0),
+  };
+};
+
+// The options with the user's style for the role worked in.
+const styled = <T extends TextOptions>(p: Painter, o: T): T => {
+  if (!o.role) return o;
+  const scale = textScale(p, o.role);
+  const width = o.stroke ? (o.strokeWidth ?? 12) : 0;
+  const sized = {
+    ...o,
+    role: undefined,
+    size: o.size * scale,
+    strokeWidth: width * scale,
+    // The VS is fitted to a width that follows its size.
+    maxWidth: o.role === "vs" ? o.maxWidth * scale : o.maxWidth,
+  };
+  if (o.ownColors) return sized;
+  const style = textStyle(p, o.role);
+  if (o.hollow) return { ...sized, stroke: style.color ?? o.stroke };
+  const ink = resolveTextInk(
+    { fill: o.fill, stroke: o.stroke, strokeWidth: width },
+    style,
+  );
+  return {
+    ...sized,
+    fill: ink.fill,
+    stroke: ink.strokeWidth > 0 ? ink.stroke : undefined,
+    strokeWidth: ink.strokeWidth * scale,
+  };
+};
+
+// Notes where a text ended up, whatever the canvas is turned or scaled by.
+const noteHit = (
+  p: Painter,
+  role: ThumbnailTextRole,
+  o: TextOptions,
+  width: number,
+  size: number,
+) => {
+  const align = o.align ?? "center";
+  const left =
+    align === "center"
+      ? o.x - width / 2
+      : align === "right"
+        ? o.x - width
+        : o.x;
+  const matrix = p.ctx.getTransform();
+  const corners = [
+    [left, o.y - size / 2],
+    [left + width, o.y - size / 2],
+    [left, o.y + size / 2],
+    [left + width, o.y + size / 2],
+  ].map(([x, y]) => [
+    (matrix.a * x + matrix.c * y + matrix.e) / p.scale,
+    (matrix.b * x + matrix.d * y + matrix.f) / p.scale,
+  ]);
+  const xs = corners.map(([x]) => x);
+  const ys = corners.map(([, y]) => y);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  p.hits.push({
+    role,
+    rect: { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y },
+  });
 };
 
 // One line, shrunk to fit; past `minSize` it is squeezed instead.
-export const drawText = (p: Painter, text: string, o: TextOptions): number => {
+export const drawText = (
+  p: Painter,
+  text: string,
+  options: TextOptions,
+): number => paint(p, text, styled(p, options), options.role);
+
+// Draws a text whose style is already worked in; `role` is what a click on
+// it picks.
+const paint = (
+  p: Painter,
+  text: string,
+  o: TextOptions,
+  role?: ThumbnailTextRole,
+): number => {
   if (!text) return 0;
   const { ctx } = p;
   const size = fitSize(p, text, o.maxWidth, o.size, o.minSize ?? 20);
@@ -141,6 +268,10 @@ export const drawText = (p: Painter, text: string, o: TextOptions): number => {
     ctx.fillStyle = o.fill;
     ctx.fillText(text, o.x, o.y, o.maxWidth);
   }
+  if (role) {
+    const width = Math.min(ctx.measureText(text).width, o.maxWidth);
+    noteHit(p, role, o, width, size);
+  }
   return size;
 };
 
@@ -148,13 +279,21 @@ export const drawText = (p: Painter, text: string, o: TextOptions): number => {
 export const drawName = (
   p: Painter,
   side: ThumbnailSide,
-  o: TextOptions & { sponsorFill: string },
+  options: TextOptions & { sponsorFill: string },
 ) => {
   const { ctx } = p;
+  const nameColor = options.role && textColor(p, options.role);
+  const o = {
+    ...styled(p, options),
+    // A sponsor with no color of its own follows a recolored name.
+    sponsorFill:
+      textColor(p, "sponsor") ??
+      (nameColor ? withAlpha(nameColor, 0.62) : options.sponsorFill),
+  };
   const name = side.name.trim();
   const sponsor = side.sponsor.trim();
   if (!sponsor) {
-    drawText(p, name, o);
+    paint(p, name, o, options.role);
     return;
   }
 
@@ -164,7 +303,7 @@ export const drawName = (
   const fullWidth = ctx.measureText(full).width;
   // Still too wide at the smallest size: the name alone, squeezed.
   if (fullWidth > o.maxWidth) {
-    drawText(p, name, o);
+    paint(p, name, o, options.role);
     return;
   }
   const lead = ctx.measureText(`${sponsor} `).width;
@@ -176,8 +315,13 @@ export const drawName = (
         ? o.x - fullWidth
         : o.x;
   const scaled = { ...o, size, align: "left" as const, maxWidth: fullWidth };
-  drawText(p, sponsor, { ...scaled, x: start, fill: o.sponsorFill });
-  drawText(p, name, { ...scaled, x: start + lead });
+  paint(
+    p,
+    sponsor,
+    { ...scaled, x: start, fill: o.sponsorFill },
+    options.role && "sponsor",
+  );
+  paint(p, name, { ...scaled, x: start + lead }, options.role);
 };
 
 type ArtOptions = {

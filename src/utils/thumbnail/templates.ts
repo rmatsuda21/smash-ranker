@@ -1,7 +1,11 @@
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
 
-import type { ThumbnailTemplateId } from "@/types/thumbnail/Thumbnail";
+import type {
+  ThumbnailTemplateId,
+  ThumbnailTextInk,
+  ThumbnailTextRole,
+} from "@/types/thumbnail/Thumbnail";
 import {
   drawArt,
   drawLogo,
@@ -13,6 +17,9 @@ import {
   NIGHT,
   PAPER,
   poly,
+  resolveTextInk,
+  textScale,
+  textStyle,
   W,
   withAlpha,
   type Painter,
@@ -24,10 +31,31 @@ export type ThumbnailTemplate = {
   label: MessageDescriptor;
   // Where each player's art sits, for dragging it on the preview.
   artBoxes: [Rect, Rect];
+  // What each text is drawn in until the user changes it (colors as hex):
+  // the Look panel shows these on its controls.
+  ink: Record<ThumbnailTextRole, ThumbnailTextInk>;
   draw: (p: Painter) => void;
 };
 
-const QUIET = "rgba(255, 255, 255, 0.62)";
+// White and dark at 62%, for a sponsor beside its name.
+const QUIET = "#ffffff9e";
+const QUIET_DARK = "#0b0b109e";
+
+// White lettering on dark bands, dark lettering on the white foot.
+// The outlined VS of the templates that draw it over the art.
+const vsInk = (size: number): ThumbnailTextInk => ({
+  fill: PAPER,
+  stroke: NIGHT,
+  strokeWidth: Math.round(size * 0.13),
+});
+
+const bandInk = (vsSize: number): ThumbnailTemplate["ink"] => ({
+  name: { fill: PAPER },
+  sponsor: { fill: QUIET },
+  round: { fill: NIGHT },
+  event: { fill: NIGHT },
+  vs: vsInk(vsSize),
+});
 
 const drawVs = (p: Painter, x: number, y: number, size: number) =>
   drawText(p, "VS", {
@@ -35,9 +63,8 @@ const drawVs = (p: Painter, x: number, y: number, size: number) =>
     y,
     maxWidth: size * 2,
     size,
-    fill: PAPER,
-    stroke: NIGHT,
-    strokeWidth: size * 0.13,
+    ...vsInk(size),
+    role: "vs",
   });
 
 // Two colors meeting on a slanted line, names in a band across the top and
@@ -49,6 +76,7 @@ const split: ThumbnailTemplate = {
     { x: 0, y: 104, w: 640, h: 528 },
     { x: 640, y: 104, w: 640, h: 528 },
   ],
+  ink: bandInk(150),
   draw: (p) => {
     const { ctx, scene } = p;
     const { look, match } = scene;
@@ -113,6 +141,7 @@ const split: ThumbnailTemplate = {
       size: 62,
       fill: PAPER,
       sponsorFill: QUIET,
+      role: "name" as const,
     };
     drawName(p, match.sides[0], { ...name, x: 320 });
     drawName(p, match.sides[1], { ...name, x: 960 });
@@ -126,8 +155,18 @@ const split: ThumbnailTemplate = {
       size: 40,
       fill: NIGHT,
     };
-    drawText(p, look.eventText, { ...foot, x: 40, align: "left" });
-    drawText(p, match.round, { ...foot, x: W - 40, align: "right" });
+    drawText(p, look.eventText, {
+      ...foot,
+      x: 40,
+      align: "left",
+      role: "event",
+    });
+    drawText(p, match.round, {
+      ...foot,
+      x: W - 40,
+      align: "right",
+      role: "round",
+    });
     drawLogo(p, 640, 638, 136);
 
     drawVs(p, 640, 360, 150);
@@ -155,6 +194,7 @@ const slash: ThumbnailTemplate = {
     { x: 0, y: 30, w: 640, h: 630 },
     { x: 640, y: 30, w: 640, h: 630 },
   ],
+  ink: bandInk(136),
   draw: (p) => {
     const { ctx, scene } = p;
     const { look, match } = scene;
@@ -220,6 +260,7 @@ const slash: ThumbnailTemplate = {
       size: 62,
       fill: PAPER,
       sponsorFill: QUIET,
+      role: "name" as const,
     };
     drawName(p, match.sides[0], { ...name, x: 36, align: "left" });
     drawName(p, match.sides[1], { ...name, x: W - 36, align: "right" });
@@ -227,8 +268,18 @@ const slash: ThumbnailTemplate = {
     ctx.fillStyle = PAPER;
     ctx.fillRect(0, SLASH_BAND_BOTTOM, W, H - SLASH_BAND_BOTTOM);
     const foot = { y: 690, maxWidth: 560, size: 32, fill: NIGHT };
-    drawText(p, look.eventText, { ...foot, x: 36, align: "left" });
-    drawText(p, match.round, { ...foot, x: W - 36, align: "right" });
+    drawText(p, look.eventText, {
+      ...foot,
+      x: 36,
+      align: "left",
+      role: "event",
+    });
+    drawText(p, match.round, {
+      ...foot,
+      x: W - 36,
+      align: "right",
+      role: "round",
+    });
 
     drawLogo(p, 104, 104, 132);
     drawVs(p, W / 2, H / 2, 136);
@@ -248,6 +299,13 @@ const banner: ThumbnailTemplate = {
     { x: 0, y: 124, w: 640, h: 596 },
     { x: 640, y: 124, w: 640, h: 596 },
   ],
+  ink: {
+    name: { fill: PAPER },
+    sponsor: { fill: QUIET },
+    round: { fill: PAPER },
+    event: { fill: PAPER },
+    vs: vsInk(168),
+  },
   draw: (p) => {
     const { ctx, scene } = p;
     const { look, match } = scene;
@@ -297,9 +355,12 @@ const banner: ThumbnailTemplate = {
       size: 60,
       fill: PAPER,
       sponsorFill: QUIET,
+      role: "name" as const,
     };
-    block(0, 82, 88, () => drawName(p, match.sides[0], name));
-    block(1, 82, 88, () => drawName(p, match.sides[1], name));
+    // A block is its text's height plus padding, whatever size the text is.
+    const nameBlock = 28 + 60 * textScale(p, "name");
+    block(0, 82, nameBlock, () => drawName(p, match.sides[0], name));
+    block(1, 82, nameBlock, () => drawName(p, match.sides[1], name));
 
     const hasLogo = !!p.assets.logo;
     const foot = {
@@ -308,11 +369,21 @@ const banner: ThumbnailTemplate = {
       size: 38,
       fill: PAPER,
     };
-    block(0, H - 66, 62, () =>
-      drawText(p, look.eventText, { ...foot, x: -284, align: "left" }),
+    block(0, H - 66, 24 + 38 * textScale(p, "event"), () =>
+      drawText(p, look.eventText, {
+        ...foot,
+        x: -284,
+        align: "left",
+        role: "event",
+      }),
     );
-    block(1, H - 66, 62, () =>
-      drawText(p, match.round, { ...foot, x: 284, align: "right" }),
+    block(1, H - 66, 24 + 38 * textScale(p, "round"), () =>
+      drawText(p, match.round, {
+        ...foot,
+        x: 284,
+        align: "right",
+        role: "round",
+      }),
     );
     drawLogo(p, W / 2, H - 84, 140);
 
@@ -328,6 +399,17 @@ const night: ThumbnailTemplate = {
     { x: 30, y: 96, w: 590, h: 624 },
     { x: 660, y: 96, w: 590, h: 624 },
   ],
+  // The sponsor and the event are opaque: a see-through fill over its own
+  // dark edge turns grey.
+  ink: {
+    name: { fill: PAPER, stroke: NIGHT, strokeWidth: 12 },
+    sponsor: { fill: "#c4c4d0" },
+    round: { fill: PAPER, stroke: NIGHT, strokeWidth: 10 },
+    event: { fill: "#dcdce6", stroke: NIGHT, strokeWidth: 6 },
+    // The fill is the hollow letters' line, the outline the dark copy
+    // under it.
+    vs: { fill: PAPER, stroke: NIGHT, strokeWidth: 18 },
+  },
   draw: (p) => {
     const { ctx, scene } = p;
     const { look, match } = scene;
@@ -369,10 +451,9 @@ const night: ThumbnailTemplate = {
       y: 628,
       maxWidth: 540,
       size: 66,
-      fill: PAPER,
-      sponsorFill: QUIET,
-      stroke: NIGHT,
-      strokeWidth: 12,
+      ...night.ink.name,
+      sponsorFill: night.ink.sponsor.fill,
+      role: "name" as const,
     };
     drawName(p, match.sides[0], { ...name, x: 56, align: "left" });
     drawName(p, match.sides[1], { ...name, x: W - 56, align: "right" });
@@ -392,30 +473,38 @@ const night: ThumbnailTemplate = {
       y: top,
       maxWidth: 520,
       size: 40,
-      fill: PAPER,
-      stroke: NIGHT,
-      strokeWidth: 10,
+      ...night.ink.round,
+      role: "round",
     });
     drawText(p, look.eventText, {
       x: 640,
-      y: top + 44,
+      // Under the round, whatever size either is.
+      y: top + 12 + 20 * textScale(p, "round") + 12 * textScale(p, "event"),
       maxWidth: 520,
       size: 24,
-      // Opaque: a see-through fill over its own dark edge turns grey.
-      fill: "#dcdce6",
-      stroke: NIGHT,
-      strokeWidth: 6,
+      ...night.ink.event,
+      role: "event",
     });
 
     // An outline in white alone disappears over light art, so it sits on a
     // dark copy of itself: a thick dark edge and a dark, see-through fill.
-    const vs = { x: 640, y: 400, maxWidth: 260, size: 120 };
-    drawText(p, "VS", {
-      ...vs,
-      fill: withAlpha(NIGHT, 0.6),
-      stroke: NIGHT,
-      strokeWidth: 18,
-    });
+    const vs = {
+      x: 640,
+      y: 400,
+      maxWidth: 260,
+      size: 120,
+      role: "vs" as const,
+    };
+    const backing = resolveTextInk(night.ink.vs, textStyle(p, "vs"));
+    if (backing.strokeWidth > 0) {
+      drawText(p, "VS", {
+        ...vs,
+        fill: withAlpha(backing.stroke, 0.6),
+        stroke: backing.stroke,
+        strokeWidth: backing.strokeWidth,
+        ownColors: true,
+      });
+    }
     drawText(p, "VS", {
       ...vs,
       fill: PAPER,
@@ -434,6 +523,13 @@ const card: ThumbnailTemplate = {
     { x: 56, y: 124, w: 540, h: 440 },
     { x: 684, y: 124, w: 540, h: 440 },
   ],
+  ink: {
+    name: { fill: NIGHT },
+    sponsor: { fill: QUIET_DARK },
+    round: { fill: NIGHT },
+    event: { fill: NIGHT },
+    vs: { fill: PAPER },
+  },
   draw: (p) => {
     const { ctx, scene } = p;
     const { look, match } = scene;
@@ -460,7 +556,8 @@ const card: ThumbnailTemplate = {
       maxWidth: 540,
       size: 58,
       fill: NIGHT,
-      sponsorFill: "rgba(11, 11, 16, 0.62)",
+      sponsorFill: QUIET_DARK,
+      role: "name" as const,
     };
     drawName(p, match.sides[0], { ...name, x: 326 });
     drawName(p, match.sides[1], { ...name, x: 954 });
@@ -472,12 +569,22 @@ const card: ThumbnailTemplate = {
       size: 36,
       fill: NIGHT,
     };
-    drawText(p, look.eventText, { ...head, x: 56, align: "left" });
-    drawText(p, match.round, { ...head, x: W - 56, align: "right" });
+    drawText(p, look.eventText, {
+      ...head,
+      x: 56,
+      align: "left",
+      role: "event",
+    });
+    drawText(p, match.round, {
+      ...head,
+      x: W - 56,
+      align: "right",
+      role: "round",
+    });
     drawLogo(p, 640, 62, 110);
 
     ctx.beginPath();
-    ctx.arc(640, 344, 70, 0, Math.PI * 2);
+    ctx.arc(640, 344, 70 * textScale(p, "vs"), 0, Math.PI * 2);
     ctx.fillStyle = NIGHT;
     ctx.fill();
     drawText(p, "VS", {
@@ -486,6 +593,7 @@ const card: ThumbnailTemplate = {
       maxWidth: 110,
       size: 62,
       fill: inkOn(NIGHT),
+      role: "vs",
     });
   },
 };

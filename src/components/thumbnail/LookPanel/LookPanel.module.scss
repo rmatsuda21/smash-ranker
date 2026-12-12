@@ -76,3 +76,68 @@
   color: var(--fg-3);
   font-size: var(--font-size-sm);
 }
+
+.headingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  // A row with no Reset button is as tall as one with it.
+  min-height: 32px;
+}
+
+.textRoles {
+  width: 100%;
+
+  button {
+    flex: 1;
+    padding-inline: 0;
+  }
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.text {
+  display: grid;
+  grid-template-columns: 4.5em auto minmax(0, 1fr) 3em;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  font-size: var(--font-size-sm);
+}
+
+.textLabel {
+  overflow: hidden;
+  color: var(--fg-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// A slider with no swatch before it runs from the swatch's column.
+.textLabel + .textSlider {
+  grid-column: 2 / span 2;
+}
+
+.textSlider {
+  min-width: 0;
+}
+
+.textHex {
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.textValue {
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+// An outline color with no width: there, but not drawn.
+.unused {
+  opacity: 0.45;
+}

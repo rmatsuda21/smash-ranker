@@ -11,7 +11,9 @@ import {
 import { useLatestCallback } from "@/hooks/useLatestCallback";
 import { selectCurrentMatch, useThumbnailStore } from "@/store/thumbnailStore";
 import { drawThumbnail } from "@/utils/thumbnail/drawThumbnail";
+import type { ThumbnailTextRole } from "@/types/thumbnail/Thumbnail";
 import type {
+  TextHit,
   ThumbnailAssets,
   ThumbnailScene,
 } from "@/utils/thumbnail/painter";
@@ -23,7 +25,14 @@ type Props = {
   scene: ThumbnailScene;
   assets: ThumbnailAssets;
   className?: string;
+  // A text was clicked (not dragged from).
+  onPickText?: (role: ThumbnailTextRole) => void;
 };
+
+// A press that moves less than this, in screen pixels, is a click.
+const CLICK_SLOP = 4;
+// How far outside a text's box a click still picks it, in template pixels.
+const HIT_MARGIN = 10;
 
 // Sharper than the saved image on a dense screen, where the preview is
 // shown larger than 1280 device pixels.
@@ -41,14 +50,22 @@ type Drag = {
 
 // The live thumbnail. Each character can be dragged around its half and
 // resized with the wheel.
-export const ThumbnailPreview = ({ scene, assets, className }: Props) => {
+export const ThumbnailPreview = ({
+  scene,
+  assets,
+  className,
+  onPickText,
+}: Props) => {
   const { t } = useLingui();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<Drag | null>(null);
+  const hitsRef = useRef<TextHit[]>([]);
   const updateSide = useThumbnailStore((s) => s.updateSide);
 
   useLayoutEffect(() => {
-    if (canvasRef.current) drawThumbnail(canvasRef.current, scene, assets);
+    if (canvasRef.current) {
+      hitsRef.current = drawThumbnail(canvasRef.current, scene, assets);
+    }
   }, [scene, assets]);
 
   // Which player's art is under a point of the screen.
@@ -108,8 +125,33 @@ export const ThumbnailPreview = ({ scene, assets, className }: Props) => {
     );
   };
 
+  // The text under a point of the screen: the last drawn is on top.
+  const textAt = (clientX: number, clientY: number) => {
+    const rect = canvasRef.current!.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * THUMBNAIL_WIDTH;
+    const y = ((clientY - rect.top) / rect.height) * THUMBNAIL_HEIGHT;
+    return [...hitsRef.current]
+      .reverse()
+      .find(
+        ({ rect: box }) =>
+          x >= box.x - HIT_MARGIN &&
+          x <= box.x + box.w + HIT_MARGIN &&
+          y >= box.y - HIT_MARGIN &&
+          y <= box.y + box.h + HIT_MARGIN,
+      )?.role;
+  };
+
   const endDrag = () => {
     dragRef.current = null;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const drag = dragRef.current;
+    endDrag();
+    if (!drag || !onPickText) return;
+    const moved = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
+    const role = moved < CLICK_SLOP && textAt(e.clientX, e.clientY);
+    if (role) onPickText(role);
   };
 
   // React's wheel listener is passive; this one has to stop the page
@@ -141,7 +183,7 @@ export const ThumbnailPreview = ({ scene, assets, className }: Props) => {
       aria-label={t`Thumbnail preview: ${scene.match.sides[0].name} vs ${scene.match.sides[1].name}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={endDrag}
+      onPointerUp={handlePointerUp}
       onPointerCancel={endDrag}
     />
   );

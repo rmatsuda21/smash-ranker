@@ -32,6 +32,32 @@ export type ThumbnailSet = ThumbnailMatch & {
   top8: boolean;
 };
 
+// The texts of a thumbnail a user can restyle. The sponsor shares its line
+// with the name, so it has a color of its own but takes the name's size.
+export type ThumbnailTextRole = "name" | "sponsor" | "round" | "event" | "vs";
+
+// What the user changed about one text: `size` multiplies the template's
+// own size, `color` (hex, alpha allowed) is its fill, `stroke` its outline's
+// color and `strokeWidth` the outline's width in template pixels at the
+// template's own size (0 is no outline).
+export type ThumbnailTextStyle = {
+  size?: number;
+  color?: string;
+  stroke?: string;
+  strokeWidth?: number;
+};
+
+// What a template draws a text in until the user changes it.
+export type ThumbnailTextInk = {
+  fill: string;
+  stroke?: string;
+  strokeWidth?: number;
+};
+
+export type ThumbnailTextStyles = Partial<
+  Record<ThumbnailTextRole, ThumbnailTextStyle>
+>;
+
 // Everything that stays the same from one match of an event to the next.
 export type ThumbnailLook = {
   templateId: ThumbnailTemplateId;
@@ -41,6 +67,9 @@ export type ThumbnailLook = {
   // An uploaded logo as a data URL. Without one the event's icon is used.
   logo: string | null;
   eventText: string;
+  // Text sizes and colors the user changed, per template: a color picked
+  // against one template's ground would be wrong on another's.
+  text?: Partial<Record<ThumbnailTemplateId, ThumbnailTextStyles>>;
 };
 
 export type ThumbnailEvent = {

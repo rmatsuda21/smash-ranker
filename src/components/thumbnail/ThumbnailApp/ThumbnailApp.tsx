@@ -23,7 +23,10 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useLoadThumbnailEvent } from "@/hooks/thumbnail/useLoadThumbnailEvent";
 import { useThumbnailAssets } from "@/hooks/thumbnail/useThumbnailAssets";
 import { selectCurrentMatch, useThumbnailStore } from "@/store/thumbnailStore";
-import type { ThumbnailMatch } from "@/types/thumbnail/Thumbnail";
+import type {
+  ThumbnailMatch,
+  ThumbnailTextRole,
+} from "@/types/thumbnail/Thumbnail";
 import type { ThumbnailScene } from "@/utils/thumbnail/painter";
 import {
   clearToolLink,
@@ -72,6 +75,13 @@ export const ThumbnailApp = () => {
 
   const [tab, setTab] = useState<Tab>("match");
   const [exporting, setExporting] = useState<ThumbnailScene[] | null>(null);
+
+  // A text clicked on the thumbnail opens its controls.
+  const selectText = useThumbnailStore((s) => s.selectText);
+  const pickText = (role: ThumbnailTextRole) => {
+    selectText(role, true);
+    setTab("look");
+  };
 
   const save = (matches: ThumbnailMatch[]) =>
     setExporting(matches.map((item) => ({ match: item, look, logoSrc })));
@@ -242,10 +252,12 @@ export const ThumbnailApp = () => {
                     className={styles.preview}
                     scene={scene}
                     assets={assets}
+                    onPickText={pickText}
                   />
                   <p className={styles.hint}>
                     <Trans>
-                      Drag a character to move it. Scroll over it to resize it.
+                      Drag a character to move it, scroll over it to resize it.
+                      Click a text to style it.
                     </Trans>
                   </p>
                 </div>
@@ -268,6 +280,7 @@ export const ThumbnailApp = () => {
               className={styles.preview}
               scene={scene}
               assets={assets}
+              onPickText={pickText}
             />
             {tabBar}
             <div className={styles.tabScroll}>{tabBody}</div>

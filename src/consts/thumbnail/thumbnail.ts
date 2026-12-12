@@ -5,6 +5,12 @@ export const THUMBNAIL_HEIGHT = 720;
 
 export const DEFAULT_THUMBNAIL_FONT = "Dela Gothic One";
 
+// How far a text's size can be moved from the template's own.
+export const MIN_TEXT_SCALE = 0.6;
+export const MAX_TEXT_SCALE = 1.4;
+// The widest outline a text can be given, in template pixels.
+export const MAX_TEXT_STROKE = 30;
+
 export const MIN_ART_ZOOM = 0.4;
 export const MAX_ART_ZOOM = 3;
 
