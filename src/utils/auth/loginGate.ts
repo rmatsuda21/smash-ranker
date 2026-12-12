@@ -1,7 +1,8 @@
 import { isLoginAvailable } from "@/utils/auth/oauth";
 
-// Whether the tools and tournament pages are open only to someone logged in
-// with start.gg (see `LoginGate`). Set to false to open them to everyone
+// Whether the tools (all but the ranker, which is open to everyone) and
+// tournament pages are open only to someone logged in with start.gg (see
+// `LoginGate`). Set to false to open them to everyone
 // again.
 const LOGIN_REQUIRED = true;
 

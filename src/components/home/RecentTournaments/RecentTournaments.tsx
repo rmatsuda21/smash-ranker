@@ -14,7 +14,7 @@ import {
   TournamentLink,
 } from "@/components/user/EventRow/EventRow";
 import { useEventMeta } from "@/hooks/user/useEventMeta";
-import { RECENT_LIST_LENGTH } from "@/consts/home";
+import { RECENT_EVENTS_FETCHED, RECENT_LIST_LENGTH } from "@/consts/home";
 import { useUserEvents } from "@/hooks/user/useUserEvents";
 import type { UserEvent } from "@/types/user/UserEvent";
 import { observeTournamentsHeight } from "@/utils/home/tournamentsHeight";
@@ -22,10 +22,6 @@ import { expectedPlacement } from "@/utils/user/careerStats";
 import { formatOrdinal } from "@/utils/user/ordinal";
 
 import styles from "./RecentTournaments.module.scss";
-
-// Enough to find the latest finished event past a few upcoming
-// registrations, and still show a short list under it.
-const RECENT_COUNT = 8;
 
 // The featured tournament's result in numbers. Desktop only: there the card
 // is as tall as the list beside it and has the room.
@@ -91,7 +87,7 @@ const FeaturedStats = ({ event }: { event: UserEvent }) => {
 // graphic, and the few before it.
 export const RecentTournaments = () => {
   const { events, status } = useUserEvents({
-    perPage: RECENT_COUNT,
+    perPage: RECENT_EVENTS_FETCHED,
     maxPages: 1,
   });
   const eventMeta = useEventMeta();

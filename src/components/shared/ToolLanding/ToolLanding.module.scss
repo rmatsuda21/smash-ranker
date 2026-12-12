@@ -1,0 +1,348 @@
+@use "@/_theme" as *;
+
+$icon: 36px;
+
+.root {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  padding: var(--space-10) var(--space-5);
+
+  @include mobile {
+    padding: var(--space-5) var(--space-4) var(--space-8);
+  }
+}
+
+// One centred column, or two once there are tournaments to start from.
+.inner {
+  width: 100%;
+  max-width: 480px;
+  // Centred while it fits, scrolled from its top when it does not.
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+
+  &.split {
+    @include wide {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+      grid-template-areas:
+        "hero side"
+        "steps side";
+      align-items: center;
+      gap: var(--space-6) var(--space-10);
+
+      .hero {
+        grid-area: hero;
+        align-self: end;
+      }
+
+      .steps {
+        grid-area: steps;
+        align-self: start;
+      }
+
+      .side {
+        grid-area: side;
+      }
+    }
+  }
+}
+
+.hero {
+  // The URL field reads its height from here.
+  --toolbar-h: 40px;
+
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+
+  .split & {
+    @include wide {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+}
+
+.art {
+  width: 100%;
+  max-width: 280px;
+  margin-bottom: var(--space-2);
+
+  @include mobile {
+    max-width: 160px;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--fg-1);
+
+  @include mobile {
+    font-size: var(--title-size);
+  }
+}
+
+.description {
+  margin: 0;
+  max-width: 420px;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+
+.load {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.platforms {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  color: var(--fg-4);
+
+  span + span::before {
+    content: "·";
+    margin: 0 var(--space-2);
+  }
+}
+
+// What comes next, in the order the tool's panes are used.
+.steps {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  text-align: left;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+  color: var(--fg-2);
+
+  @include mobile {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-softer);
+  color: var(--brand-text);
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.groupTitle {
+  margin: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--fg-3);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--brand-outline);
+
+      .rowArrow {
+        color: var(--brand);
+        translate: 2px 0;
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  // A load is under way: the rows can be read, not picked.
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.recentIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: $icon;
+  height: $icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--brand-softer);
+  color: var(--brand);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Two lines each before anything is cut: weeklies share a name, and the
+// date that tells them apart is at the end of the line under it.
+.rowName,
+.rowMeta {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.rowName {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fg-1);
+}
+
+.rowMeta {
+  font-size: var(--font-size-sm);
+  line-height: 1.25;
+  color: var(--fg-3);
+}
+
+.rowArrow {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--fg-4);
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    translate var(--duration-base) var(--ease-standard);
+}
+
+.note {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--fg-3);
+}
+
+// As tall as a row, so the list does not move when it arrives.
+.skeletonRow {
+  height: 56px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface) 30%,
+    var(--bg-raised) 50%,
+    var(--bg-surface) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

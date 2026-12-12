@@ -481,11 +481,11 @@ msgstr ""
 msgid "Bars"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:64
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:60
 msgid "Beat your seed"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:68
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:64
 msgid "Below your seed"
 msgstr ""
 
@@ -608,6 +608,10 @@ msgstr ""
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:60
 msgid "Calculating upset odds..."
+msgstr ""
+
+#: src/components/predict/PredictApp/PredictApp.tsx:96
+msgid "Call the bracket before it's played: rank who you think places where, and share your picks."
 msgstr ""
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:62
@@ -1057,7 +1061,8 @@ msgstr ""
 #~ msgid "Couldn't reach start.gg"
 #~ msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:121
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:117
+#: src/components/shared/ToolLanding/ToolLanding.tsx:218
 #: src/components/user/UserPage/UserPage.tsx:310
 msgid "Couldn't reach start.gg for your tournaments. Try again in a bit."
 msgstr ""
@@ -1093,7 +1098,7 @@ msgstr ""
 #~ msgid "Counting stocks..."
 #~ msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:32
+#: src/components/predict/PredictApp/PredictApp.tsx:35
 msgid "Counting the contenders..."
 msgstr ""
 
@@ -1415,6 +1420,10 @@ msgstr ""
 msgid "Drag a stop to move it."
 msgstr ""
 
+#: src/components/predict/PredictApp/PredictApp.tsx:103
+msgid "Drag entrants into your predicted order"
+msgstr ""
+
 #: src/components/studio/Inspector/EffectCards.tsx:72
 msgid "Draw an outline"
 msgstr ""
@@ -1713,7 +1722,7 @@ msgstr ""
 msgid "Finding everyone who showed up..."
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:76
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:72
 msgid "Finish"
 msgstr ""
 
@@ -1727,7 +1736,7 @@ msgstr ""
 msgid "Finished above your seed in <0>{0}</0> of {1} brackets"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:66
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:62
 msgid "Finished on seed"
 msgstr ""
 
@@ -1976,11 +1985,11 @@ msgstr ""
 msgid "How far it may reach past each edge"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:212
+#: src/components/results/ResultsApp/ResultsApp.tsx:224
 msgid "https://start.gg/tournament/.../event/..."
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:30
+#: src/components/predict/PredictApp/PredictApp.tsx:33
 msgid "Hyping up the bracket..."
 msgstr ""
 
@@ -2111,7 +2120,7 @@ msgstr ""
 msgid "Last-game sets"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:148
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:144
 msgid "Latest"
 msgstr ""
 
@@ -2197,8 +2206,16 @@ msgstr ""
 msgid "Load"
 msgstr ""
 
+#: src/components/predict/PredictApp/PredictApp.tsx:102
+msgid "Load a tournament"
+msgstr ""
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:319
 msgid "Load a tournament to compose a post."
+msgstr ""
+
+#: src/components/results/ResultsApp/ResultsApp.tsx:201
+msgid "Load an event"
 msgstr ""
 
 #: src/components/thumbnail/SetList/SetList.tsx:179
@@ -2246,10 +2263,10 @@ msgstr ""
 msgid "Loading sets"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:115
-#: src/components/predict/PredictApp/PredictApp.tsx:168
-#: src/components/results/ResultsApp/ResultsApp.tsx:220
-#: src/components/results/ResultsApp/ResultsApp.tsx:279
+#: src/components/predict/PredictApp/PredictApp.tsx:124
+#: src/components/predict/PredictApp/PredictApp.tsx:167
+#: src/components/results/ResultsApp/ResultsApp.tsx:230
+#: src/components/results/ResultsApp/ResultsApp.tsx:283
 msgid "Loading tournament"
 msgstr ""
 
@@ -2557,6 +2574,10 @@ msgstr ""
 msgid "No completed sets found for this player."
 msgstr ""
 
+#: src/components/shared/ToolLanding/ToolLanding.tsx:228
+msgid "No finished tournaments on your start.gg account yet. Paste any event's link to recap a player's run."
+msgstr ""
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:219
 msgid "No in-person tournaments yet"
 msgstr ""
@@ -2615,7 +2636,7 @@ msgstr ""
 #~ msgid "No tournaments on your start.gg account yet."
 #~ msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:129
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:125
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr ""
 
@@ -2632,6 +2653,10 @@ msgstr ""
 msgid "Not started yet"
 msgstr ""
 
+#: src/components/shared/ToolLanding/ToolLanding.tsx:223
+msgid "Nothing coming up on your start.gg account. Paste any tournament's link to predict it."
+msgstr ""
+
 #: src/components/studio/PartsList/PartsList.tsx:114
 msgid "Nothing here yet."
 msgstr ""
@@ -2645,11 +2670,11 @@ msgstr ""
 msgid "of {0}"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:52
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:48
 msgid "of {numEntrants} entrants"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:82
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:78
 msgid "of the bracket"
 msgstr ""
 
@@ -2679,6 +2704,10 @@ msgstr ""
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:48
 msgid "One line per set, tap a set for details"
+msgstr ""
+
+#: src/components/results/ResultsApp/ResultsApp.tsx:195
+msgid "One player's run through an event as a shareable graphic: placement, record and every set they played."
 msgstr ""
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:42
@@ -2854,8 +2883,8 @@ msgid "Paste a start.gg or Hivee event link to fill in its matches"
 msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:199
-msgid "Paste a start.gg or Hivee event URL, pick a player, and generate a shareable recap of their run."
-msgstr ""
+#~ msgid "Paste a start.gg or Hivee event URL, pick a player, and generate a shareable recap of their run."
+#~ msgstr ""
 
 #: src/utils/top8/rankerTour.ts:57
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
@@ -2866,11 +2895,11 @@ msgid "Paste a tournament URL"
 msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:97
-msgid "Paste a tournament URL to predict placements and share your picks."
-msgstr ""
+#~ msgid "Paste a tournament URL to predict placements and share your picks."
+#~ msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:152
-#: src/components/results/ResultsApp/ResultsApp.tsx:254
+#: src/components/predict/PredictApp/PredictApp.tsx:151
+#: src/components/results/ResultsApp/ResultsApp.tsx:258
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:196
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
@@ -2923,6 +2952,7 @@ msgid "Pick a part to change it, or add one from the list."
 msgstr ""
 
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
+#: src/components/results/ResultsApp/ResultsApp.tsx:202
 msgid "Pick a player"
 msgstr ""
 
@@ -2963,7 +2993,7 @@ msgstr ""
 msgid "Place a card for every player on the canvas. Drag a slot to move it and pull a corner to resize it."
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:47
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:43
 #: src/components/studio/PartsList/AddMenu.tsx:34
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:314
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:315
@@ -3136,8 +3166,8 @@ msgstr ""
 msgid "Prefix"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:177
-#: src/components/results/ResultsApp/ResultsApp.tsx:288
+#: src/components/predict/PredictApp/PredictApp.tsx:176
+#: src/components/results/ResultsApp/ResultsApp.tsx:292
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:253
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:212
 msgid "Preview"
@@ -3161,7 +3191,7 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:28
+#: src/components/predict/PredictApp/PredictApp.tsx:31
 msgid "Pulling entrants..."
 msgstr ""
 
@@ -3233,6 +3263,10 @@ msgstr ""
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:76
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:89
 msgid "Recent tournaments"
+msgstr ""
+
+#: src/components/shared/ToolLanding/ToolLanding.tsx:241
+msgid "Recently loaded"
 msgstr ""
 
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:56
@@ -3440,7 +3474,7 @@ msgstr ""
 msgid "Round robin"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:31
+#: src/components/predict/PredictApp/PredictApp.tsx:34
 msgid "Rounding up the squad..."
 msgstr ""
 
@@ -3549,7 +3583,7 @@ msgstr ""
 msgid "seed"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:59
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:55
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:380
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:45
 msgid "Seed"
@@ -3653,6 +3687,14 @@ msgstr ""
 msgid "Share invite"
 msgstr ""
 
+#: src/components/predict/PredictApp/PredictApp.tsx:104
+msgid "Share the graphic, or invite friends to predict"
+msgstr ""
+
+#: src/components/results/ResultsApp/ResultsApp.tsx:203
+msgid "Share their run, set by set"
+msgstr ""
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:305
 #: src/components/top8/SocialShareButton/SocialShareButton.tsx:47
 #: src/components/top8/SocialShareButton/SocialShareButton.tsx:56
@@ -3663,7 +3705,7 @@ msgstr ""
 msgid "Sharp"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:29
+#: src/components/predict/PredictApp/PredictApp.tsx:32
 msgid "Sharpening the seeds..."
 msgstr ""
 
@@ -3926,8 +3968,8 @@ msgid "Start with your tournament"
 msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:227
-msgid "start.gg and Hivee"
-msgstr ""
+#~ msgid "start.gg and Hivee"
+#~ msgstr ""
 
 #: src/components/tournament/BracketTab/BracketTab.tsx:359
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:225
@@ -4064,7 +4106,7 @@ msgstr ""
 msgid "Takes the room left over"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:27
+#: src/components/predict/PredictApp/PredictApp.tsx:30
 msgid "Talking to the bracket gods..."
 msgstr ""
 
@@ -4452,7 +4494,7 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:79
+#: src/components/home/RecentTournaments/RecentTournaments.tsx:75
 msgid "Top {topPercent}%"
 msgstr ""
 
@@ -4611,7 +4653,7 @@ msgstr ""
 msgid "Tournament page"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:196
+#: src/components/results/ResultsApp/ResultsApp.tsx:193
 msgid "Tournament Recap"
 msgstr ""
 
@@ -4991,6 +5033,10 @@ msgstr ""
 msgid "Your graphic"
 msgstr ""
 
+#: src/components/shared/ToolLanding/ToolLanding.tsx:173
+msgid "Your latest tournaments"
+msgstr ""
+
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:156
 msgid "Your player card"
 msgstr ""
@@ -5014,6 +5060,10 @@ msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:154
 msgid "Your tournaments, in one place"
+msgstr ""
+
+#: src/components/shared/ToolLanding/ToolLanding.tsx:171
+msgid "Your upcoming tournaments"
 msgstr ""
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:153

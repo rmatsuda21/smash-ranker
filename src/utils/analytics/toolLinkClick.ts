@@ -1,7 +1,7 @@
 import { logEvent } from "@/utils/observability/log";
 
 export type ToolLinkTool = "ranker" | "recap" | "predict" | "tournament";
-export type ToolLinkSource = "home" | "profile" | "tournament";
+export type ToolLinkSource = "home" | "profile" | "tournament" | "landing";
 
 // For a tool link's onClick: which tool was opened, and from where. Kept
 // apart from the links themselves (`utils/user/toolLinks.ts`), which the

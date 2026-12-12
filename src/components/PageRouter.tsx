@@ -25,20 +25,18 @@ export const PageRouter = () => {
   const [location] = useLocation();
 
   // A page that fails to render or load is contained here, under the header,
-  // and cleared when the user navigates somewhere else. The tools and
-  // the tournament page sit behind `LoginGate`; the profile and the recap ask
-  // for a login themselves. Pages behind a feature flag sit behind
+  // and cleared when the user navigates somewhere else. The ranker is
+  // open to everyone; the other tools and the tournament page sit behind
+  // `LoginGate`; the profile and the recap ask for a login themselves. Pages behind a feature flag sit behind
   // `FlagGate`, the only place that waits for the flags.
   return (
     <ErrorBoundary variant="page" resetKey={location}>
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/ranker">
-          <LoginGate>
-            <Suspense>
-              <RankerPage />
-            </Suspense>
-          </LoginGate>
+          <Suspense>
+            <RankerPage />
+          </Suspense>
         </Route>
         <Route path="/tier">
           <LoginGate>

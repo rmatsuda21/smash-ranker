@@ -4,10 +4,10 @@ import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { type MessageDescriptor } from "@lingui/core";
-import { FaChartLine } from "react-icons/fa6";
 
 import { Modal } from "@/components/shared/Modal/Modal";
 import { TournamentUrlInput } from "@/components/shared/TournamentUrlInput/TournamentUrlInput";
+import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { TournamentIdentity } from "@/components/shared/TournamentIdentity/TournamentIdentity";
 import { useResultsStore } from "@/store/resultsStore";
@@ -187,47 +187,51 @@ export const ResultsApp = () => {
 
   if (!hasData) {
     return (
-      <div className={cn(styles.root, styles.landing)}>
-        <div className={styles.emptyState}>
-          <div className={styles.emptyIcon}>
-            <FaChartLine />
-          </div>
-          <h2 className={styles.emptyTitle}>
-            <Trans>Tournament Recap</Trans>
-          </h2>
-          <p className={styles.emptyDescription}>
+      <div className={styles.root}>
+        <ToolLanding
+          art="recap"
+          title={<Trans>Tournament Recap</Trans>}
+          description={
             <Trans>
-              Paste a start.gg or Hivee event URL, pick a player, and generate a
-              shareable recap of their run.
+              One player's run through an event as a shareable graphic:
+              placement, record and every set they played.
             </Trans>
-          </p>
-          <div className={styles.emptyInput}>
-            <TournamentUrlInput
-              onLoad={fetchEntrants}
-              isFetching={fetchingPool}
-              inputId="results-tournament-url"
-              variant="pill"
-              surface="results"
-              platforms={EVENT_PLATFORMS}
-              placeholder={_(msg`https://start.gg/tournament/.../event/...`)}
-            />
-          </div>
+          }
+          steps={[
+            <Trans>Load an event</Trans>,
+            <Trans>Pick a player</Trans>,
+            <Trans>Share their run, set by set</Trans>,
+          ]}
+          platforms={EVENT_PLATFORMS}
+          events="past"
+          tool="recap"
+          surface="results"
+          fetching={fetchingPool}
+          // One of the user's own events opens on their own run.
+          onLoad={(url, event) =>
+            void fetchEntrants(url, {
+              selectEntrantId: event?.entrantId ?? undefined,
+            })
+          }
+        >
+          <TournamentUrlInput
+            onLoad={fetchEntrants}
+            isFetching={fetchingPool}
+            inputId="results-tournament-url"
+            variant="pill"
+            surface="results"
+            platforms={EVENT_PLATFORMS}
+            placeholder={_(msg`https://start.gg/tournament/.../event/...`)}
+          />
           {error && <p className={styles.error}>{error}</p>}
           {fetchingPool && (
-            <div className={styles.emptyFetching}>
-              <FetchingState
-                mode="inline"
-                heading={<Trans>Loading tournament</Trans>}
-                taglines={POOL_TAGLINES}
-              />
-            </div>
+            <FetchingState
+              mode="inline"
+              heading={<Trans>Loading tournament</Trans>}
+              taglines={POOL_TAGLINES}
+            />
           )}
-          <div className={styles.supportedPlatforms}>
-            <span>
-              <Trans>start.gg and Hivee</Trans>
-            </span>
-          </div>
-        </div>
+        </ToolLanding>
       </div>
     );
   }

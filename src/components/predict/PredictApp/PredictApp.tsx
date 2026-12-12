@@ -4,11 +4,11 @@ import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { type MessageDescriptor } from "@lingui/core";
-import { FaListOl } from "react-icons/fa6";
 
 import { Modal } from "@/components/shared/Modal/Modal";
 import { TournamentUrlInput } from "@/components/shared/TournamentUrlInput/TournamentUrlInput";
 import { TournamentIdentity } from "@/components/shared/TournamentIdentity/TournamentIdentity";
+import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { usePredictionStore } from "@/store/predictionStore";
 import { useFetchPredictionEntrants } from "@/hooks/predict/useFetchPredictionEntrants";
@@ -22,6 +22,9 @@ import {
 } from "@/components/predict/PredictionPreview/PredictionPreview";
 
 import styles from "./PredictApp.module.scss";
+
+// Every platform, in the order the landing screen names them.
+const PREDICT_PLATFORMS = ["startgg", "challonge", "tonamel", "hivee"] as const;
 
 const PREDICT_TAGLINES: MessageDescriptor[] = [
   msg`Talking to the bracket gods...`,
@@ -85,48 +88,44 @@ export const PredictApp = () => {
 
   if (!hasData) {
     return (
-      <div className={cn(styles.root, styles.landing)}>
-        <div className={styles.emptyState}>
-          <div className={styles.emptyIcon}>
-            <FaListOl />
-          </div>
-          <h2 className={styles.emptyTitle}>
-            <Trans>Predictions</Trans>
-          </h2>
-          <p className={styles.emptyDescription}>
+      <div className={styles.root}>
+        <ToolLanding
+          art="predict"
+          title={<Trans>Predictions</Trans>}
+          description={
             <Trans>
-              Paste a tournament URL to predict placements and share your picks.
+              Call the bracket before it's played: rank who you think places
+              where, and share your picks.
             </Trans>
-          </p>
-          <div className={styles.emptyInput}>
-            <TournamentUrlInput
-              onLoad={fetchEntrants}
-              isFetching={fetching}
-              inputId="predict-tournament-url"
-              variant="pill"
-              surface="predict"
-            />
-          </div>
+          }
+          steps={[
+            <Trans>Load a tournament</Trans>,
+            <Trans>Drag entrants into your predicted order</Trans>,
+            <Trans>Share the graphic, or invite friends to predict</Trans>,
+          ]}
+          platforms={PREDICT_PLATFORMS}
+          events="upcoming"
+          tool="predict"
+          surface="predict"
+          fetching={fetching}
+          onLoad={(url) => fetchEntrants(url)}
+        >
+          <TournamentUrlInput
+            onLoad={fetchEntrants}
+            isFetching={fetching}
+            inputId="predict-tournament-url"
+            variant="pill"
+            surface="predict"
+          />
           {error && <p className={styles.error}>{error}</p>}
           {fetching && (
-            <div className={styles.emptyFetching}>
-              <FetchingState
-                mode="inline"
-                heading={<Trans>Loading tournament</Trans>}
-                taglines={PREDICT_TAGLINES}
-              />
-            </div>
+            <FetchingState
+              mode="inline"
+              heading={<Trans>Loading tournament</Trans>}
+              taglines={PREDICT_TAGLINES}
+            />
           )}
-          <div className={styles.supportedPlatforms}>
-            <span>start.gg</span>
-            <span className={styles.dot} />
-            <span>Challonge</span>
-            <span className={styles.dot} />
-            <span>Tonamel</span>
-            <span className={styles.dot} />
-            <span>Hivee</span>
-          </div>
-        </div>
+        </ToolLanding>
       </div>
     );
   }
