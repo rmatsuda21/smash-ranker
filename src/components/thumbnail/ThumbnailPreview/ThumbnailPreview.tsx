@@ -74,10 +74,12 @@ const BACKING_SCALE = Math.min(window.devicePixelRatio || 1, 1.5);
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-// What a press took hold of: a player's art (by its side) or the logo.
-// `origin` is the offset it had; `centre` is where the logo's middle was.
+// What a press took hold of: a player's art (by its side), the logo, or a
+// text, which does not move: the press is a click on it, and never drags
+// the art behind it. `origin` is the offset it had; `centre` is where the
+// logo's middle was.
 type Drag = {
-  target: 0 | 1 | "logo";
+  target: 0 | 1 | "logo" | "text";
   startX: number;
   startY: number;
   origin: { x: number; y: number };
@@ -165,6 +167,13 @@ export const ThumbnailPreview = ({
         origin: { x, y },
         centre: { x: logo.x + logo.w / 2, y: logo.y + logo.h / 2 },
       };
+    } else if (onPickText && textAt(e.clientX, e.clientY)) {
+      dragRef.current = {
+        ...start,
+        target: "text",
+        origin: { x: 0, y: 0 },
+        centre: { x: 0, y: 0 },
+      };
     } else {
       const index = sideAt(e.clientX, e.clientY);
       dragRef.current = {
@@ -194,7 +203,7 @@ export const ThumbnailPreview = ({
       }
       return;
     }
-    // A press that has not moved may still be a click on a text.
+    if (drag.target === "text") return;
     if (
       Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) >= CLICK_SLOP
     ) {
@@ -272,7 +281,7 @@ export const ThumbnailPreview = ({
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const drag = dragRef.current;
     endDrag();
-    if (!drag || drag.target === "logo" || !onPickText) return;
+    if (!drag || drag.target !== "text" || !onPickText) return;
     const moved = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
     const role = moved < CLICK_SLOP && textAt(e.clientX, e.clientY);
     if (role) onPickText(role);
@@ -290,6 +299,8 @@ export const ThumbnailPreview = ({
       );
       return;
     }
+    // Over a text the wheel is the text's too: the art behind stays as it is.
+    if (onPickText && textAt(e.clientX, e.clientY)) return;
     const index = sideAt(e.clientX, e.clientY);
     const zoom = currentSide(index).zoom * step;
     updateSide(
