@@ -16,6 +16,7 @@ import {
   type ThumbnailEventMeta,
 } from "@/utils/thumbnail/fetchEventSets";
 import { fetchHiveeThumbnailEvent } from "@/utils/thumbnail/fetchHiveeSets";
+import { saveEventIcon } from "@/utils/thumbnail/saveEventIcon";
 import { LoadError, reportLoadFailure } from "@/utils/loadError";
 import { loadPolicy, noteLoaded } from "@/utils/startgg/loadCache";
 
@@ -91,6 +92,18 @@ export const useLoadThumbnailEvent = () => {
         },
         sets: firstPages.sets,
         game: meta.game,
+      });
+      // The icon goes into the image library, as a ranker load's does, and
+      // becomes the logo. In the background: the sets do not wait for it.
+      void saveEventIcon({
+        platform: detected.platform,
+        iconUrl: meta.iconUrl,
+        iconKey: meta.iconKey,
+        tournamentName: meta.tournamentName,
+      }).then((src) => {
+        if (src && request === requestRef.current) {
+          useThumbnailStore.getState().setEventLogo(detected.slug, src);
+        }
       });
       logEvent("tournament_load", {
         tournament_platform: detected.platform,

@@ -930,7 +930,7 @@ msgid "Color stop"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:53
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:85
 msgid "Colors"
 msgstr ""
 
@@ -1579,7 +1579,7 @@ msgstr ""
 msgid "Event"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:112
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:144
 msgid "Event name"
 msgstr ""
 
@@ -1787,7 +1787,7 @@ msgid "Float"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:167
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:172
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr ""
@@ -1813,7 +1813,7 @@ msgstr ""
 msgid "Frame rate"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:88
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
 msgid "From the logo"
 msgstr ""
 
@@ -2156,7 +2156,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:62
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:94
 msgid "Left"
 msgstr ""
 
@@ -2339,13 +2339,13 @@ msgstr ""
 msgid "Logging you in with start.gg..."
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:123
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:155
 msgid "Logo"
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:154
-msgid "Logo image"
-msgstr ""
+#~ msgid "Logo image"
+#~ msgstr ""
 
 #: src/components/studio/StudioApp/StudioApp.tsx:68
 msgid "Long names"
@@ -3353,7 +3353,6 @@ msgid "remembered"
 msgstr ""
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:126
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:145
 msgid "Remove"
 msgstr ""
 
@@ -3410,8 +3409,8 @@ msgid "Renders"
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:134
-msgid "Replace"
-msgstr ""
+#~ msgid "Replace"
+#~ msgstr ""
 
 #: src/components/top8/SettingsPanel/TourReplayButton.tsx:27
 msgid "Replay Tour"
@@ -3466,7 +3465,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:81
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:113
 msgid "Right"
 msgstr ""
 
@@ -4126,7 +4125,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:68
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:100
 msgid "Swap colors"
 msgstr ""
 
@@ -4321,8 +4320,8 @@ msgid "Texts"
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:44
-msgid "That file could not be read as an image."
-msgstr ""
+#~ msgid "That file could not be read as an image."
+#~ msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:408
 msgid "The graphic tools don't cover {gameName} yet."
@@ -4848,8 +4847,8 @@ msgid "Upload"
 msgstr "Upload"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:136
-msgid "Upload a logo"
-msgstr ""
+#~ msgid "Upload a logo"
+#~ msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:249
 #~ msgid "Upload Assets"
@@ -4877,7 +4876,7 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:101
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:133
 msgid "Use {left} and {right}"
 msgstr ""
 
@@ -4897,7 +4896,7 @@ msgstr ""
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:160
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:165
 msgid "Using the tournament's icon."
 msgstr ""
 

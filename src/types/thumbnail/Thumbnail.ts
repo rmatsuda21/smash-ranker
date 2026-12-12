@@ -64,7 +64,9 @@ export type ThumbnailLook = {
   left: string;
   right: string;
   font: string;
-  // An uploaded logo as a data URL. Without one the event's icon is used.
+  // The logo: the address of an image in the image library (a data URL in
+  // looks saved before the library was used). Without one the event's icon
+  // is used.
   logo: string | null;
   eventText: string;
   // Text sizes and colors the user changed, per template: a color picked

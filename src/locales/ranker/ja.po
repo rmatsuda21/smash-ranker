@@ -930,7 +930,7 @@ msgid "Color stop"
 msgstr "色の位置"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:53
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:85
 msgid "Colors"
 msgstr "カラー"
 
@@ -1579,7 +1579,7 @@ msgstr "エラーコード"
 msgid "Event"
 msgstr "イベント"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:112
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:144
 msgid "Event name"
 msgstr "大会名"
 
@@ -1787,7 +1787,7 @@ msgid "Float"
 msgstr "上下"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:167
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:172
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr "フォント"
@@ -1813,7 +1813,7 @@ msgstr "フォーマット"
 msgid "Frame rate"
 msgstr "フレームレート"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:88
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
 msgid "From the logo"
 msgstr "ロゴから"
 
@@ -2156,7 +2156,7 @@ msgstr "レイアウト"
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:62
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:94
 msgid "Left"
 msgstr "左"
 
@@ -2339,13 +2339,13 @@ msgstr "ログアウト"
 msgid "Logging you in with start.gg..."
 msgstr "start.ggでログイン中..."
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:123
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:155
 msgid "Logo"
 msgstr "ロゴ"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:154
-msgid "Logo image"
-msgstr "ロゴ画像"
+#~ msgid "Logo image"
+#~ msgstr "ロゴ画像"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:68
 msgid "Long names"
@@ -3353,7 +3353,6 @@ msgid "remembered"
 msgstr "保存済み"
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:126
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:145
 msgid "Remove"
 msgstr "削除"
 
@@ -3410,8 +3409,8 @@ msgid "Renders"
 msgstr "立ち絵"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:134
-msgid "Replace"
-msgstr "変更"
+#~ msgid "Replace"
+#~ msgstr "変更"
 
 #: src/components/top8/SettingsPanel/TourReplayButton.tsx:27
 msgid "Replay Tour"
@@ -3466,7 +3465,7 @@ msgstr "全セットを2倍速で見返しています..."
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:81
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:113
 msgid "Right"
 msgstr "右"
 
@@ -4126,7 +4125,7 @@ msgstr "帯"
 msgid "Support"
 msgstr "サポート"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:68
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:100
 msgid "Swap colors"
 msgstr "カラーを入れ替え"
 
@@ -4321,8 +4320,8 @@ msgid "Texts"
 msgstr "テキスト"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:44
-msgid "That file could not be read as an image."
-msgstr "このファイルは画像として読み込めませんでした。"
+#~ msgid "That file could not be read as an image."
+#~ msgstr "このファイルは画像として読み込めませんでした。"
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:408
 msgid "The graphic tools don't cover {gameName} yet."
@@ -4848,8 +4847,8 @@ msgid "Upload"
 msgstr "アップロード"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:136
-msgid "Upload a logo"
-msgstr "ロゴをアップロード"
+#~ msgid "Upload a logo"
+#~ msgstr "ロゴをアップロード"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:249
 #~ msgid "Upload Assets"
@@ -4877,7 +4876,7 @@ msgstr "UF {upsetFactor}"
 msgid "URL"
 msgstr "URL"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:101
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:133
 msgid "Use {left} and {right}"
 msgstr "{left} と {right} を使う"
 
@@ -4897,7 +4896,7 @@ msgstr "この画像を使う"
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr "start.ggの大会アイコンを使用中です。"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:160
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:165
 msgid "Using the tournament's icon."
 msgstr "大会アイコンを使用中です。"
 

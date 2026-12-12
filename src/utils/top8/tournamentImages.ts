@@ -1,9 +1,11 @@
+import { THUMBNAIL_STORAGE_KEY } from "@/consts/thumbnail/thumbnail";
 import { assetRepository, templateRepository } from "@/db/repository";
 import { useCanvasStore } from "@/store/canvasStore";
 import { getHistoryValues } from "@/store/historyStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import { assetSrc } from "@/utils/assetSrc";
 import { logWarning } from "@/utils/observability/log";
+import { safeLocalStorage } from "@/utils/safeStorage";
 
 // Every tournament loaded saves its images, and nobody goes back to delete
 // them: without a limit they fill the image library and the site's storage.
@@ -33,6 +35,11 @@ const NAMES_BY_TYPE: Record<string, string> = {
 export const tournamentImageName = (owner: string, type: string): string =>
   [owner.trim(), NAMES_BY_TYPE[type] ?? type].filter(Boolean).join(" ");
 
+// Whether an address is a tournament's saved image (not one the user
+// uploaded).
+export const isTournamentImageSrc = (src: string): boolean =>
+  src.startsWith(assetSrc(TOURNAMENT_ID_PREFIX));
+
 // The id goes into the image's address, so the key (often a URL) is hashed.
 const hashKey = async (key: string): Promise<string> => {
   const digest = await crypto.subtle.digest(
@@ -45,8 +52,8 @@ const hashKey = async (key: string): Promise<string> => {
 };
 
 // Everything that can show a stored image, as text to look addresses up in:
-// the graphic on screen and its undo history, the loaded tournament, and
-// the designs of saved templates.
+// the graphic on screen and its undo history, the loaded tournament, the
+// designs of saved templates and the thumbnail maker.
 const referencedText = async (): Promise<string> => {
   const templates = await templateRepository.getAll();
   return JSON.stringify([
@@ -55,6 +62,8 @@ const referencedText = async (): Promise<string> => {
     // Each design, player and tournament the history keeps, once.
     getHistoryValues(),
     templates.map((template) => template.design),
+    // The thumbnail maker's logo, as saved: its store is not loaded here.
+    safeLocalStorage.getItem(THUMBNAIL_STORAGE_KEY),
   ]);
 };
 

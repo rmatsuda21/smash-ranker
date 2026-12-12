@@ -2,7 +2,10 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { DEFAULT_GAME, GAMES } from "@/consts/games";
-import { DEFAULT_THUMBNAIL_FONT } from "@/consts/thumbnail/thumbnail";
+import {
+  DEFAULT_THUMBNAIL_FONT,
+  THUMBNAIL_STORAGE_KEY,
+} from "@/consts/thumbnail/thumbnail";
 import type { GameId } from "@/types/Game";
 import type {
   ThumbnailEvent,
@@ -15,6 +18,7 @@ import type {
   ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getCharacterGame } from "@/utils/top8/characterCatalog";
+import { canReplaceLogo } from "@/utils/thumbnail/saveEventIcon";
 import {
   filterSets,
   makeSampleMatch,
@@ -81,6 +85,9 @@ type Actions = {
     game: GameId | null;
   }) => void;
   appendSets: (sets: ThumbnailSet[], loadedPages: number) => void;
+  // The loaded event's icon, once saved to the image library, becomes the
+  // logo unless the user has a logo of their own. Not an undo step.
+  setEventLogo: (slug: string, src: string) => void;
   clearEvent: () => void;
   undo: () => void;
   redo: () => void;
@@ -288,6 +295,14 @@ export const useThumbnailStore = create<State & Actions>()(
           });
         },
 
+        setEventLogo: (slug, src) => {
+          const state = get();
+          if (state.event?.slug !== slug || !canReplaceLogo(state.look.logo)) {
+            return;
+          }
+          set({ look: { ...state.look, logo: src } });
+        },
+
         clearEvent: () =>
           set({
             event: null,
@@ -326,7 +341,7 @@ export const useThumbnailStore = create<State & Actions>()(
     {
       // A new key: the first editor kept a design tree under
       // "thumbnail-store" that this one cannot read.
-      name: "thumbnail-maker",
+      name: THUMBNAIL_STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => safeLocalStorage),
       merge: mergePersisted<State>({

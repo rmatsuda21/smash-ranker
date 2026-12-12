@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useEffect, useId } from "react";
 import cn from "classnames";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
@@ -9,10 +9,11 @@ import { Button } from "@/components/shared/Button/Button";
 import { ColorInput } from "@/components/shared/ColorInput/ColorInput";
 import { Input } from "@/components/shared/Input/Input";
 import { TextFontSelect } from "@/components/shared/TextFontSelect/TextFontSelect";
-import { useToast } from "@/components/Toast/useToast";
+import { AssetSelector } from "@/components/top8/AssetSelector/AssetSelector";
+import { assetRepository } from "@/db/repository";
 import { useLogoColors } from "@/hooks/thumbnail/useLogoColors";
 import { useThumbnailStore } from "@/store/thumbnailStore";
-import { readLogoFile } from "@/utils/thumbnail/readLogoFile";
+import { assetSrc } from "@/utils/assetSrc";
 
 import styles from "./LookPanel.module.scss";
 import { TextStyleFields } from "./TextStyleFields";
@@ -20,13 +21,40 @@ import { TextStyleFields } from "./TextStyleFields";
 // The lettering is drawn at the heaviest weight a font has.
 const FONT_WEIGHTS = [900];
 
+// Logos being moved into the image library, so one is never stored twice.
+const storing = new Map<string, Promise<string | null>>();
+
+// Saves a data URL logo to the image library and returns its address there,
+// or null when it cannot be stored (it stays a data URL, which still draws).
+const storeLegacyLogo = (dataUrl: string): Promise<string | null> => {
+  const known = storing.get(dataUrl);
+  if (known) return known;
+  const promise = (async () => {
+    try {
+      const data = await (await fetch(dataUrl)).blob();
+      const id = crypto.randomUUID();
+      const src = assetSrc(id);
+      await assetRepository.put({
+        id,
+        src,
+        fileName: "logo.png",
+        data,
+        date: new Date(),
+      });
+      return src;
+    } catch {
+      return null;
+    }
+  })();
+  storing.set(dataUrl, promise);
+  return promise;
+};
+
 // Everything that stays the same across an event's thumbnails: colors,
 // the event's name, the logo and the font.
 export const LookPanel = () => {
   const { _ } = useLingui();
   const id = useId();
-  const { showToast } = useToast();
-  const fileRef = useRef<HTMLInputElement>(null);
   const look = useThumbnailStore((s) => s.look);
   const eventIcon = useThumbnailStore((s) => s.event?.iconUrl || null);
   const updateLook = useThumbnailStore((s) => s.updateLook);
@@ -34,17 +62,21 @@ export const LookPanel = () => {
   const logo = look.logo ?? eventIcon;
   const suggestions = useLogoColors(logo);
 
-  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.currentTarget.files?.[0];
-    e.currentTarget.value = "";
-    if (!file) return;
-    const dataUrl = await readLogoFile(file);
-    if (dataUrl) updateLook({ logo: dataUrl }, "");
-    else
-      showToast(_(msg`That file could not be read as an image.`), {
-        variant: "error",
-      });
-  };
+  // A logo from before the image library was used here is a data URL kept
+  // with the look: it moves into the library, where the selector finds it.
+  // Not an undo step: nothing about the thumbnail changes.
+  const legacyLogo = look.logo?.startsWith("data:") ? look.logo : null;
+  useEffect(() => {
+    if (!legacyLogo) return;
+    void storeLegacyLogo(legacyLogo).then((src) => {
+      if (!src) return;
+      useThumbnailStore.setState((state) =>
+        state.look.logo === legacyLogo
+          ? { look: { ...state.look, logo: src } }
+          : {},
+      );
+    });
+  }, [legacyLogo]);
 
   return (
     <div className={styles.root}>
@@ -122,41 +154,14 @@ export const LookPanel = () => {
         <h3 className={styles.heading}>
           <Trans>Logo</Trans>
         </h3>
-        <div className={styles.logoRow}>
-          <div className={styles.logo}>{logo && <img src={logo} alt="" />}</div>
-          <div className={styles.logoActions}>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => fileRef.current?.click()}
-            >
-              {look.logo ? (
-                <Trans>Replace</Trans>
-              ) : (
-                <Trans>Upload a logo</Trans>
-              )}
-            </Button>
-            {look.logo && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => updateLook({ logo: null }, "")}
-              >
-                <Trans>Remove</Trans>
-              </Button>
-            )}
-          </div>
-          <input
-            ref={fileRef}
-            className={styles.file}
-            type="file"
-            accept="image/*"
-            aria-label={_(msg`Logo image`)}
-            onChange={handleFile}
-          />
-        </div>
+        <AssetSelector
+          selectedSrc={look.logo ?? undefined}
+          onSelect={(src) => updateLook({ logo: src }, "")}
+          onClear={() => updateLook({ logo: null }, "")}
+        />
         {!look.logo && eventIcon && (
-          <p className={styles.note}>
+          <p className={styles.eventIcon}>
+            <img src={eventIcon} alt="" />
             <Trans>Using the tournament's icon.</Trans>
           </p>
         )}

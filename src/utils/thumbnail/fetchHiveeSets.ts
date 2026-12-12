@@ -110,6 +110,7 @@ export const fetchHiveeThumbnailEvent = async (
       eventName: program.title,
       date: hiveeEventDate(event),
       iconUrl: event.community.icon_url ?? event.cover_image_url ?? "",
+      iconKey: event.community.icon_url ?? event.cover_image_url ?? "",
       game: getGameForHiveeContent(program.content)?.id ?? null,
       // Hivee loads are not kept (loadCache.ts is start.gg's).
       finished: false,

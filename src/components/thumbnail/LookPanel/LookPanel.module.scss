@@ -37,38 +37,22 @@
   font-size: var(--font-size-sm);
 }
 
-.logoRow {
+// The tournament's icon, shown while no logo is chosen.
+.eventIcon {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-}
-
-.logo {
-  @include checkerboard(10px);
-
-  flex-shrink: 0;
-  width: 64px;
-  height: 64px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
 
   img {
-    display: block;
-    width: 100%;
-    height: 100%;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
     object-fit: contain;
   }
-}
-
-.logoActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.file {
-  display: none;
 }
 
 .note {

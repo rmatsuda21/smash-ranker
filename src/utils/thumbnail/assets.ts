@@ -1,4 +1,6 @@
+import { assetRepository } from "@/db/repository";
 import type { ThumbnailSide } from "@/types/thumbnail/Thumbnail";
+import { assetIdFromSrc } from "@/utils/assetSrc";
 import { loadFamily } from "@/utils/fonts/fontLoader";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
@@ -40,6 +42,22 @@ const readImageAfresh = async (
   }
 };
 
+// A stored image (one picked from the image library), read straight from
+// the database: the service worker that answers its address is not there in
+// every browser.
+const readStoredImage = async (
+  id: string,
+): Promise<HTMLImageElement | null> => {
+  try {
+    const asset = await assetRepository.get(id);
+    return asset?.data
+      ? await readImage(URL.createObjectURL(asset.data))
+      : null;
+  } catch {
+    return null;
+  }
+};
+
 // `afresh` is for files another part of the page may have loaded already
 // without CORS (the logo).
 const loadImage = (
@@ -50,8 +68,13 @@ const loadImage = (
   const inflight = pending.get(src);
   if (inflight) return inflight;
 
+  const storedId = assetIdFromSrc(src);
   const promise = (
-    afresh && src.startsWith("http") ? readImageAfresh(src) : readImage(src)
+    storedId
+      ? readStoredImage(storedId)
+      : afresh && src.startsWith("http")
+        ? readImageAfresh(src)
+        : readImage(src)
   ).then((image) => {
     loaded.set(src, image);
     pending.delete(src);

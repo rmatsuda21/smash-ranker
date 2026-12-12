@@ -20,3 +20,6 @@ export const SETS_PER_PAGE = 18;
 // Pages read at a time, newest sets first: three cover a top 8 and the
 // streamed sets before it.
 export const SET_PAGES_PER_LOAD = 3;
+
+// Where the thumbnail maker's state is kept in localStorage.
+export const THUMBNAIL_STORAGE_KEY = "thumbnail-maker";

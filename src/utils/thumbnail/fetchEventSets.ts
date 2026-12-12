@@ -26,6 +26,7 @@ const ThumbnailEventMetaQueryDoc = graphql(`
         id
         name
         images {
+          id
           url
           type
         }
@@ -155,6 +156,9 @@ export type ThumbnailEventMeta = {
   eventName: string;
   date: string;
   iconUrl: string;
+  // What tells the icon apart from every other on its platform, the same
+  // key the ranker saves it under: start.gg's image id, Hivee's URL.
+  iconKey: string;
   game: GameId | null;
   // Whether the event is over: how long its load may be reused.
   finished: boolean;
@@ -172,15 +176,16 @@ export const fetchThumbnailEventMeta = async (
   if (result.error) throw startggLoadError(result.error, "");
   const event = result.data?.event;
   if (!event) return null;
+  const icon = event.tournament?.images?.find(
+    (image) => image?.type === "profile",
+  );
   return {
     tournamentId: event.tournament?.id ? String(event.tournament.id) : "",
     tournamentName: event.tournament?.name ?? "",
     eventName: event.name ?? "",
     date: event.startAt ? new Date(event.startAt * 1000).toISOString() : "",
-    iconUrl:
-      event.tournament?.images
-        ?.find((image) => image?.type === "profile")
-        ?.url?.replace("http://", "https://") ?? "",
+    iconUrl: icon?.url?.replace("http://", "https://") ?? "",
+    iconKey: icon?.id ?? "",
     game: getGameForStartggVideogame(event.videogame?.id)?.id ?? null,
     finished: isEventCompleted(event.state),
   };
