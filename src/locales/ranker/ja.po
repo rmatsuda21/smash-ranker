@@ -930,7 +930,7 @@ msgid "Color stop"
 msgstr "色の位置"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:85
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:90
 msgid "Colors"
 msgstr "カラー"
 
@@ -1421,8 +1421,12 @@ msgid "DQ"
 msgstr "DQ"
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
-msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
-msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小。テキストをクリックするとスタイルを変更できます。"
+msgid "Drag a character or the logo to move it, scroll over it to resize it. Click a text to style it."
+msgstr "キャラクターやロゴをドラッグで移動、スクロールで拡大・縮小。テキストをクリックするとスタイルを変更できます。"
+
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
+#~ msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
+#~ msgstr "キャラクターをドラッグで移動、スクロールで拡大・縮小。テキストをクリックするとスタイルを変更できます。"
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:247
 #~ msgid "Drag a character to move it. Scroll over it to resize it."
@@ -1439,6 +1443,10 @@ msgstr "つまみをドラッグで移動できます。"
 #: src/components/predict/PredictApp/PredictApp.tsx:103
 msgid "Drag entrants into your predicted order"
 msgstr "参加者を予想順に並べる"
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:195
+msgid "Drag the logo on the thumbnail to move it."
+msgstr "サムネイル上のロゴをドラッグして移動できます。"
 
 #: src/components/studio/Inspector/EffectCards.tsx:72
 msgid "Draw an outline"
@@ -1579,7 +1587,7 @@ msgstr "エラーコード"
 msgid "Event"
 msgstr "イベント"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:144
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:149
 msgid "Event name"
 msgstr "大会名"
 
@@ -1649,7 +1657,7 @@ msgstr "Tonamelの大会を取得できませんでした"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:357
 #: src/hooks/results/useFetchResultsEntrantPool.ts:263
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:111
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:124
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
@@ -1666,7 +1674,7 @@ msgstr "大会データを取得できませんでした"
 msgid "Failed to generate image"
 msgstr "画像を作れませんでした"
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:150
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:163
 msgid "Failed to load more sets"
 msgstr "試合の追加読み込みに失敗しました"
 
@@ -1787,7 +1795,7 @@ msgid "Float"
 msgstr "上下"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:172
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:208
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr "フォント"
@@ -1813,7 +1821,7 @@ msgstr "フォーマット"
 msgid "Frame rate"
 msgstr "フレームレート"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:125
 msgid "From the logo"
 msgstr "ロゴから"
 
@@ -2156,7 +2164,7 @@ msgstr "レイアウト"
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:94
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:99
 msgid "Left"
 msgstr "左"
 
@@ -2339,7 +2347,7 @@ msgstr "ログアウト"
 msgid "Logging you in with start.gg..."
 msgstr "start.ggでログイン中..."
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:155
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:160
 msgid "Logo"
 msgstr "ロゴ"
 
@@ -3421,6 +3429,7 @@ msgstr "ツアーをもう一度見る"
 #~ msgid "Replaying the bracket..."
 #~ msgstr "ブラケットを再生中..."
 
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:189
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:138
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:120
 msgid "Reset"
@@ -3465,7 +3474,7 @@ msgstr "全セットを2倍速で見返しています..."
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:113
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:118
 msgid "Right"
 msgstr "右"
 
@@ -3821,6 +3830,7 @@ msgstr "配置"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:149
 #: src/components/studio/Inspector/ElementInspector.tsx:765
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:172
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:210
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
@@ -4125,7 +4135,7 @@ msgstr "帯"
 msgid "Support"
 msgstr "サポート"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:100
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:105
 msgid "Swap colors"
 msgstr "カラーを入れ替え"
 
@@ -4441,7 +4451,7 @@ msgstr "まだ結果がないため、エントリー順に並べています。
 msgid "This event has no results yet. Players are in seed order: load it again once it's played."
 msgstr "まだ結果がないため、シード順に並べています。終了後にもう一度読み込んでください。"
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:71
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:72
 msgid "This event has no sets with players yet."
 msgstr "このイベントにはまだ対戦カードの決まった試合がありません。"
 
@@ -4513,7 +4523,7 @@ msgstr "サムネイルのプレビュー"
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:183
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:253
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr "サムネイルのプレビュー：{0} vs {1}"
 
@@ -4521,7 +4531,7 @@ msgstr "サムネイルのプレビュー：{0} vs {1}"
 msgid "Thumbnails"
 msgstr "サムネ"
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:36
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:37
 msgid "Thumbnails load matches from start.gg and Hivee only for now. You can still fill in the match by hand."
 msgstr "試合の読み込みは現在start.ggとHiveeのみ対応しています。手入力でも作成できます。"
 
@@ -4705,7 +4715,7 @@ msgstr "大会名"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:128
 #: src/hooks/results/useFetchResultsEntrantPool.ts:82
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:68
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
 #: src/hooks/top8/useFetchResult.ts:811
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
@@ -4876,7 +4886,7 @@ msgstr "UF {upsetFactor}"
 msgid "URL"
 msgstr "URL"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:133
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:138
 msgid "Use {left} and {right}"
 msgstr "{left} と {right} を使う"
 
@@ -4896,7 +4906,7 @@ msgstr "この画像を使う"
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr "start.ggの大会アイコンを使用中です。"
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:165
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:201
 msgid "Using the tournament's icon."
 msgstr "大会アイコンを使用中です。"
 

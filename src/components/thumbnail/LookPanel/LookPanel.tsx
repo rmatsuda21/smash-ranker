@@ -8,12 +8,15 @@ import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import { Button } from "@/components/shared/Button/Button";
 import { ColorInput } from "@/components/shared/ColorInput/ColorInput";
 import { Input } from "@/components/shared/Input/Input";
+import { Slider } from "@/components/shared/Slider/Slider";
 import { TextFontSelect } from "@/components/shared/TextFontSelect/TextFontSelect";
 import { AssetSelector } from "@/components/top8/AssetSelector/AssetSelector";
 import { assetRepository } from "@/db/repository";
 import { useLogoColors } from "@/hooks/thumbnail/useLogoColors";
 import { useThumbnailStore } from "@/store/thumbnailStore";
+import { MAX_LOGO_SCALE, MIN_LOGO_SCALE } from "@/consts/thumbnail/thumbnail";
 import { assetSrc } from "@/utils/assetSrc";
+import { getLogoPlace, isLogoMoved } from "@/utils/thumbnail/logoPlace";
 
 import styles from "./LookPanel.module.scss";
 import { TextStyleFields } from "./TextStyleFields";
@@ -58,6 +61,8 @@ export const LookPanel = () => {
   const look = useThumbnailStore((s) => s.look);
   const eventIcon = useThumbnailStore((s) => s.event?.iconUrl || null);
   const updateLook = useThumbnailStore((s) => s.updateLook);
+  const updateLogoPlace = useThumbnailStore((s) => s.updateLogoPlace);
+  const resetLogoPlace = useThumbnailStore((s) => s.resetLogoPlace);
 
   const logo = look.logo ?? eventIcon;
   const suggestions = useLogoColors(logo);
@@ -159,6 +164,37 @@ export const LookPanel = () => {
           onSelect={(src) => updateLook({ logo: src }, "")}
           onClear={() => updateLook({ logo: null }, "")}
         />
+        {logo && (
+          <div className={styles.logoSize}>
+            <Slider
+              className={styles.logoSlider}
+              id={`${id}-logo-size`}
+              label={_(msg`Size`)}
+              labelInLine
+              size="sm"
+              min={MIN_LOGO_SCALE * 100}
+              max={MAX_LOGO_SCALE * 100}
+              step={5}
+              value={Math.round(getLogoPlace(look).scale * 100)}
+              onValueChange={(value) =>
+                updateLogoPlace({ scale: value / 100 }, "scale")
+              }
+            />
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!isLogoMoved(look)}
+              onClick={resetLogoPlace}
+            >
+              <Trans>Reset</Trans>
+            </Button>
+          </div>
+        )}
+        {logo && (
+          <p className={styles.note}>
+            <Trans>Drag the logo on the thumbnail to move it.</Trans>
+          </p>
+        )}
         {!look.logo && eventIcon && (
           <p className={styles.eventIcon}>
             <img src={eventIcon} alt="" />

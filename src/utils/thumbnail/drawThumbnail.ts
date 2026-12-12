@@ -3,7 +3,7 @@ import {
   H,
   thumbnailFont,
   W,
-  type TextHit,
+  type ThumbnailHit,
   type ThumbnailAssets,
   type ThumbnailScene,
 } from "@/utils/thumbnail/painter";
@@ -15,7 +15,7 @@ export const drawThumbnail = (
   canvas: HTMLCanvasElement,
   scene: ThumbnailScene,
   assets: ThumbnailAssets,
-): TextHit[] => {
+): ThumbnailHit[] => {
   const ctx = canvas.getContext("2d");
   if (!ctx) return [];
   const scale = canvas.width / THUMBNAIL_WIDTH;
@@ -26,7 +26,7 @@ export const drawThumbnail = (
   ctx.beginPath();
   ctx.rect(0, 0, W, H);
   ctx.clip();
-  const hits: TextHit[] = [];
+  const hits: ThumbnailHit[] = [];
   getThumbnailTemplate(scene.look.templateId).draw({
     ctx,
     scene,
@@ -36,6 +36,6 @@ export const drawThumbnail = (
     ...thumbnailFont(scene.look.font),
   });
   ctx.restore();
-  // Where each text was drawn, for picking one on the preview.
+  // Where each text and the logo were drawn, for the preview to pick by.
   return hits;
 };

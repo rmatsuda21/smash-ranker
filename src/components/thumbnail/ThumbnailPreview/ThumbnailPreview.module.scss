@@ -1,3 +1,9 @@
+.preview {
+  position: relative;
+  // Outlines stop at the thumbnail's edge, rounded corners included.
+  overflow: hidden;
+}
+
 .canvas {
   display: block;
   width: 100%;
@@ -8,8 +14,40 @@
   // Dragging moves the art, not the page.
   touch-action: none;
   user-select: none;
+}
 
-  &:active {
-    cursor: grabbing;
+// A frame over something on the thumbnail: under the pointer by default.
+// White with a dark hairline round it, so it shows on any ground.
+.outline {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 30%);
+  pointer-events: none;
+  animation: outlineIn 120ms ease-out;
+}
+
+// The text whose controls are open.
+.selected {
+  border: 1.5px solid var(--accent-9);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 30%);
+}
+
+// What a drag is moving.
+.dragging {
+  border: 1.5px solid var(--accent-9);
+  background: color-mix(in srgb, var(--accent-9) 8%, transparent);
+}
+
+@keyframes outlineIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline {
+    animation: none;
   }
 }

@@ -11,6 +11,9 @@ export const MAX_TEXT_SCALE = 1.4;
 // The widest outline a text can be given, in template pixels.
 export const MAX_TEXT_STROKE = 30;
 
+export const MIN_LOGO_SCALE = 0.4;
+export const MAX_LOGO_SCALE = 3;
+
 export const MIN_ART_ZOOM = 0.4;
 export const MAX_ART_ZOOM = 3;
 

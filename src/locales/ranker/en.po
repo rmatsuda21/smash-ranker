@@ -930,7 +930,7 @@ msgid "Color stop"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:306
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:85
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:90
 msgid "Colors"
 msgstr ""
 
@@ -1421,8 +1421,12 @@ msgid "DQ"
 msgstr ""
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
-msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
+msgid "Drag a character or the logo to move it, scroll over it to resize it. Click a text to style it."
 msgstr ""
+
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
+#~ msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
+#~ msgstr ""
 
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:247
 #~ msgid "Drag a character to move it. Scroll over it to resize it."
@@ -1438,6 +1442,10 @@ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:103
 msgid "Drag entrants into your predicted order"
+msgstr ""
+
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:195
+msgid "Drag the logo on the thumbnail to move it."
 msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:72
@@ -1579,7 +1587,7 @@ msgstr ""
 msgid "Event"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:144
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:149
 msgid "Event name"
 msgstr ""
 
@@ -1649,7 +1657,7 @@ msgstr ""
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:357
 #: src/hooks/results/useFetchResultsEntrantPool.ts:263
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:111
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:124
 msgid "Failed to fetch tournament"
 msgstr ""
 
@@ -1666,7 +1674,7 @@ msgstr ""
 msgid "Failed to generate image"
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:150
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:163
 msgid "Failed to load more sets"
 msgstr ""
 
@@ -1787,7 +1795,7 @@ msgid "Float"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:172
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:208
 #: src/components/top8/DesignEditor/DesignEditor.tsx:117
 msgid "Font"
 msgstr ""
@@ -1813,7 +1821,7 @@ msgstr ""
 msgid "Frame rate"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:120
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:125
 msgid "From the logo"
 msgstr ""
 
@@ -2156,7 +2164,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:268
 #: src/components/studio/Inspector/ElementInspector.tsx:349
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:94
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:99
 msgid "Left"
 msgstr ""
 
@@ -2339,7 +2347,7 @@ msgstr ""
 msgid "Logging you in with start.gg..."
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:155
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:160
 msgid "Logo"
 msgstr ""
 
@@ -3421,6 +3429,7 @@ msgstr ""
 #~ msgid "Replaying the bracket..."
 #~ msgstr ""
 
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:189
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:138
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:120
 msgid "Reset"
@@ -3465,7 +3474,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/EffectCards.tsx:272
 #: src/components/studio/Inspector/ElementInspector.tsx:351
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:113
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:118
 msgid "Right"
 msgstr ""
 
@@ -3821,6 +3830,7 @@ msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:149
 #: src/components/studio/Inspector/ElementInspector.tsx:765
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:172
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:210
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:185
 msgid "Size"
@@ -4125,7 +4135,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:100
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:105
 msgid "Swap colors"
 msgstr ""
 
@@ -4441,7 +4451,7 @@ msgstr ""
 msgid "This event has no results yet. Players are in seed order: load it again once it's played."
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:71
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:72
 msgid "This event has no sets with players yet."
 msgstr ""
 
@@ -4513,7 +4523,7 @@ msgstr ""
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:183
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:253
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr ""
 
@@ -4521,7 +4531,7 @@ msgstr ""
 msgid "Thumbnails"
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:36
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:37
 msgid "Thumbnails load matches from start.gg and Hivee only for now. You can still fill in the match by hand."
 msgstr ""
 
@@ -4705,7 +4715,7 @@ msgstr ""
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:128
 #: src/hooks/results/useFetchResultsEntrantPool.ts:82
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:68
+#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
 #: src/hooks/top8/useFetchResult.ts:811
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
@@ -4876,7 +4886,7 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:133
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:138
 msgid "Use {left} and {right}"
 msgstr ""
 
@@ -4896,7 +4906,7 @@ msgstr ""
 #~ msgid "Using the tournament's icon from start.gg."
 #~ msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:165
+#: src/components/thumbnail/LookPanel/LookPanel.tsx:201
 msgid "Using the tournament's icon."
 msgstr ""
 

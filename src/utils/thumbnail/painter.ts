@@ -12,6 +12,7 @@ import type {
 } from "@/types/thumbnail/Thumbnail";
 import { getArtBounds } from "@/utils/artBounds";
 import { pickWeight } from "@/utils/fonts/fontLoader";
+import { getLogoPlace } from "@/utils/thumbnail/logoPlace";
 import {
   getTextColor,
   getTextScale,
@@ -37,8 +38,12 @@ export type ThumbnailAssets = {
 
 export type Rect = { x: number; y: number; w: number; h: number };
 
-// Where a text was drawn, in template pixels: what the preview picks by.
-export type TextHit = { role: ThumbnailTextRole; rect: Rect };
+// Where a text, the logo or a player's figure was drawn, in template
+// pixels: what the preview picks, drags and outlines by.
+export type ThumbnailHit = {
+  role: ThumbnailTextRole | "logo" | "art0" | "art1";
+  rect: Rect;
+};
 
 // Handed to a template: the canvas, already scaled so that the template
 // draws in 1280×720 whatever the canvas's real size.
@@ -51,8 +56,8 @@ export type Painter = {
   scale: number;
   family: string;
   weight: number;
-  // Filled in as texts with a role are drawn.
-  hits: TextHit[];
+  // Filled in as texts with a role, and the logo, are drawn.
+  hits: ThumbnailHit[];
 };
 
 export const W = THUMBNAIL_WIDTH;
@@ -470,6 +475,7 @@ export const drawArt = (
 
   if (!image) {
     // No art to draw: an unknown character, or art that failed to load.
+    p.hits.push({ role: index === 0 ? "art0" : "art1", rect: box });
     ctx.globalAlpha = 0.35;
     drawText(p, "?", {
       x: box.x + box.w * (0.5 + side.offset.x),
@@ -491,11 +497,20 @@ export const drawArt = (
     mirrored,
   );
   const scale = placed.scale * side.zoom;
+  const cx = placed.anchor.x + box.w * side.offset.x;
+  const cy = placed.anchor.y + box.h * side.offset.y;
+  const figure = getArtBounds(image);
+  p.hits.push({
+    role: index === 0 ? "art0" : "art1",
+    rect: {
+      x: cx - (figure.w * scale) / 2,
+      y: cy - (figure.h * scale) / 2,
+      w: figure.w * scale,
+      h: figure.h * scale,
+    },
+  });
 
-  ctx.translate(
-    placed.anchor.x + box.w * side.offset.x,
-    placed.anchor.y + box.h * side.offset.y,
-  );
+  ctx.translate(cx, cy);
   if (mirrored) ctx.scale(-1, 1);
   if (options.shadow) {
     ctx.shadowColor = options.shadow;
@@ -518,11 +533,17 @@ export const drawArt = (
 // The logo, fitted inside a square of `size` centred on the point, with its
 // corners rounded. Nothing is drawn behind it, so a logo that is not square
 // keeps its own shape.
-export const drawLogo = (p: Painter, cx: number, cy: number, size: number) => {
+// The logo in a square of `size` about a point, moved and resized by what
+// the user set for the template.
+export const drawLogo = (p: Painter, x: number, y: number, size: number) => {
   const { ctx } = p;
   const { logo } = p.assets;
   if (!logo) return;
-  const scale = Math.min(size / logo.width, size / logo.height);
+  const place = getLogoPlace(p.scene.look);
+  const cx = x + place.x;
+  const cy = y + place.y;
+  const side = size * place.scale;
+  const scale = Math.min(side / logo.width, side / logo.height);
   const w = logo.width * scale;
   const h = logo.height * scale;
   ctx.save();
@@ -531,6 +552,7 @@ export const drawLogo = (p: Painter, cx: number, cy: number, size: number) => {
   ctx.clip();
   ctx.drawImage(logo, cx - w / 2, cy - h / 2, w, h);
   ctx.restore();
+  p.hits.push({ role: "logo", rect: { x: cx - w / 2, y: cy - h / 2, w, h } });
 };
 
 // The lettering's font: the chosen family at the heaviest weight it ships.

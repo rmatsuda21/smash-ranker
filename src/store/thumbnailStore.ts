@@ -9,6 +9,7 @@ import {
 import type { GameId } from "@/types/Game";
 import type {
   ThumbnailEvent,
+  ThumbnailLogoPlace,
   ThumbnailLook,
   ThumbnailMatch,
   ThumbnailSet,
@@ -18,6 +19,7 @@ import type {
   ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getCharacterGame } from "@/utils/top8/characterCatalog";
+import { getLogoPlace } from "@/utils/thumbnail/logoPlace";
 import { canReplaceLogo } from "@/utils/thumbnail/saveEventIcon";
 import {
   filterSets,
@@ -71,6 +73,10 @@ type Actions = {
     patch: ThumbnailTextStyle,
     key: string,
   ) => void;
+  // Moves or resizes the logo in the current template.
+  updateLogoPlace: (patch: Partial<ThumbnailLogoPlace>, key: string) => void;
+  // Puts the logo back where the current template has it.
+  resetLogoPlace: () => void;
   // Gives a text of the current template back the template's own style.
   resetTextStyle: (role: ThumbnailTextRole) => void;
   // The text the Look panel is styling; `fromPreview` when it was clicked
@@ -234,6 +240,27 @@ export const useThumbnailStore = create<State & Actions>()(
                 text: { ...text, [templateId]: { ...styles, [role]: style } },
               },
             };
+          }),
+
+        updateLogoPlace: (patch, key) =>
+          edit(`logo-${key}`, (state) => ({
+            look: {
+              ...state.look,
+              logoPlace: {
+                ...state.look.logoPlace,
+                [state.look.templateId]: {
+                  ...getLogoPlace(state.look),
+                  ...patch,
+                },
+              },
+            },
+          })),
+
+        resetLogoPlace: () =>
+          edit("", (state) => {
+            const logoPlace = { ...state.look.logoPlace };
+            delete logoPlace[state.look.templateId];
+            return { look: { ...state.look, logoPlace } };
           }),
 
         resetTextStyle: (role) =>

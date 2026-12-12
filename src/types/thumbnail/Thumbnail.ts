@@ -58,6 +58,10 @@ export type ThumbnailTextStyles = Partial<
   Record<ThumbnailTextRole, ThumbnailTextStyle>
 >;
 
+// Where the user put the logo: an offset from the template's own spot, in
+// template pixels, and a multiple of the template's own size.
+export type ThumbnailLogoPlace = { x: number; y: number; scale: number };
+
 // Everything that stays the same from one match of an event to the next.
 export type ThumbnailLook = {
   templateId: ThumbnailTemplateId;
@@ -72,6 +76,9 @@ export type ThumbnailLook = {
   // Text sizes and colors the user changed, per template: a color picked
   // against one template's ground would be wrong on another's.
   text?: Partial<Record<ThumbnailTemplateId, ThumbnailTextStyles>>;
+  // The logo's position and size where the user changed them, per template
+  // too: each template has its own spot for it.
+  logoPlace?: Partial<Record<ThumbnailTemplateId, ThumbnailLogoPlace>>;
 };
 
 export type ThumbnailEvent = {

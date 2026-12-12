@@ -82,6 +82,10 @@ export const ThumbnailApp = () => {
     selectText(role, true);
     setTab("look");
   };
+  // The text being styled is outlined on the thumbnail while its controls
+  // are on screen.
+  const textRole = useThumbnailStore((s) => s.textRole);
+  const selectedText = tab === "look" ? textRole : null;
 
   const save = (matches: ThumbnailMatch[]) =>
     setExporting(matches.map((item) => ({ match: item, look, logoSrc })));
@@ -253,11 +257,12 @@ export const ThumbnailApp = () => {
                     scene={scene}
                     assets={assets}
                     onPickText={pickText}
+                    selectedText={selectedText}
                   />
                   <p className={styles.hint}>
                     <Trans>
-                      Drag a character to move it, scroll over it to resize it.
-                      Click a text to style it.
+                      Drag a character or the logo to move it, scroll over it to
+                      resize it. Click a text to style it.
                     </Trans>
                   </p>
                 </div>
@@ -281,6 +286,7 @@ export const ThumbnailApp = () => {
               scene={scene}
               assets={assets}
               onPickText={pickText}
+              selectedText={selectedText}
             />
             {tabBar}
             <div className={styles.tabScroll}>{tabBody}</div>
