@@ -15,6 +15,7 @@ import { TournamentIdentity } from "@/components/shared/TournamentIdentity/Tourn
 import { TournamentUrlInput } from "@/components/shared/TournamentUrlInput/TournamentUrlInput";
 import { LookPanel } from "@/components/thumbnail/LookPanel/LookPanel";
 import { MatchForm } from "@/components/thumbnail/MatchForm/MatchForm";
+import { ArrangeBar } from "@/components/thumbnail/ArrangeBar/ArrangeBar";
 import { SetList } from "@/components/thumbnail/SetList/SetList";
 import { TemplatePicker } from "@/components/thumbnail/TemplatePicker/TemplatePicker";
 import { ThumbnailExportModal } from "@/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal";
@@ -86,6 +87,20 @@ export const ThumbnailApp = () => {
   // are on screen.
   const textRole = useThumbnailStore((s) => s.textRole);
   const selectedText = tab === "look" ? textRole : null;
+
+  // Whether texts are dragged (off, a press on one picks it) and whether
+  // the grid shows.
+  const [moveText, setMoveText] = useState(false);
+  const [grid, setGrid] = useState(false);
+  const arrangeBar = (
+    <ArrangeBar
+      className={styles.arrange}
+      moveText={moveText}
+      onMoveText={setMoveText}
+      grid={grid}
+      onGrid={setGrid}
+    />
+  );
 
   const save = (matches: ThumbnailMatch[]) =>
     setExporting(matches.map((item) => ({ match: item, look, logoSrc })));
@@ -258,13 +273,10 @@ export const ThumbnailApp = () => {
                     assets={assets}
                     onPickText={pickText}
                     selectedText={selectedText}
+                    moveText={moveText}
+                    grid={grid}
                   />
-                  <p className={styles.hint}>
-                    <Trans>
-                      Drag a character or the logo to move it, scroll over it to
-                      resize it. Click a text to style it.
-                    </Trans>
-                  </p>
+                  {arrangeBar}
                 </div>
                 <div className={styles.strip}>
                   <h2 className={styles.stripTitle}>
@@ -287,7 +299,10 @@ export const ThumbnailApp = () => {
               assets={assets}
               onPickText={pickText}
               selectedText={selectedText}
+              moveText={moveText}
+              grid={grid}
             />
+            {arrangeBar}
             {tabBar}
             <div className={styles.tabScroll}>{tabBody}</div>
           </>

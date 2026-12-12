@@ -11,11 +11,13 @@ import type {
   ThumbnailEvent,
   ThumbnailLogoPlace,
   ThumbnailLook,
+  ThumbnailOffset,
   ThumbnailMatch,
   ThumbnailSet,
   ThumbnailSetFilter,
   ThumbnailSide,
   ThumbnailTextRole,
+  ThumbnailTextSlot,
   ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getCharacterGame } from "@/utils/top8/characterCatalog";
@@ -77,6 +79,15 @@ type Actions = {
   updateLogoPlace: (patch: Partial<ThumbnailLogoPlace>, key: string) => void;
   // Puts the logo back where the current template has it.
   resetLogoPlace: () => void;
+  // Moves a text of the current template: its distance from where the
+  // template draws it.
+  updateTextPlace: (
+    slot: ThumbnailTextSlot,
+    place: ThumbnailOffset,
+    key: string,
+  ) => void;
+  // Puts every text and the logo back where the current template has them.
+  resetLayout: () => void;
   // Gives a text of the current template back the template's own style.
   resetTextStyle: (role: ThumbnailTextRole) => void;
   // The text the Look panel is styling; `fromPreview` when it was clicked
@@ -261,6 +272,29 @@ export const useThumbnailStore = create<State & Actions>()(
             const logoPlace = { ...state.look.logoPlace };
             delete logoPlace[state.look.templateId];
             return { look: { ...state.look, logoPlace } };
+          }),
+
+        updateTextPlace: (slot, place, key) =>
+          edit(`place-${slot}-${key}`, (state) => {
+            const { templateId, textPlace } = state.look;
+            return {
+              look: {
+                ...state.look,
+                textPlace: {
+                  ...textPlace,
+                  [templateId]: { ...textPlace?.[templateId], [slot]: place },
+                },
+              },
+            };
+          }),
+
+        resetLayout: () =>
+          edit("", (state) => {
+            const textPlace = { ...state.look.textPlace };
+            const logoPlace = { ...state.look.logoPlace };
+            delete textPlace[state.look.templateId];
+            delete logoPlace[state.look.templateId];
+            return { look: { ...state.look, textPlace, logoPlace } };
           }),
 
         resetTextStyle: (role) =>

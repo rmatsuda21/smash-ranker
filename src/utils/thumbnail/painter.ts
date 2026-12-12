@@ -8,11 +8,13 @@ import type {
   ThumbnailSide,
   ThumbnailTextInk,
   ThumbnailTextRole,
+  ThumbnailTextSlot,
   ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getArtBounds } from "@/utils/artBounds";
 import { pickWeight } from "@/utils/fonts/fontLoader";
 import { getLogoPlace } from "@/utils/thumbnail/logoPlace";
+import { getTextPlace } from "@/utils/thumbnail/textPlace";
 import {
   getTextColor,
   getTextScale,
@@ -43,6 +45,8 @@ export type Rect = { x: number; y: number; w: number; h: number };
 export type ThumbnailHit = {
   role: ThumbnailTextRole | "logo" | "art0" | "art1";
   rect: Rect;
+  // For a text: what moves with it when it is dragged.
+  slot?: ThumbnailTextSlot;
 };
 
 // Handed to a template: the canvas, already scaled so that the template
@@ -211,6 +215,7 @@ const styled = <T extends TextOptions>(p: Painter, o: T): T => {
 const noteHit = (
   p: Painter,
   role: ThumbnailTextRole,
+  slot: ThumbnailTextSlot,
   o: TextOptions,
   width: number,
   size: number,
@@ -238,6 +243,7 @@ const noteHit = (
   const y = Math.min(...ys);
   p.hits.push({
     role,
+    slot,
     rect: { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y },
   });
 };
@@ -250,14 +256,48 @@ export const drawText = (
 ): number => paint(p, text, styled(p, options), options.role);
 
 // Draws a text whose style is already worked in; `role` is what a click on
-// it picks.
+// it picks and `slot` what it moves with (a role that is one text is its
+// own slot). The user's offset for the slot is applied across the screen,
+// whatever the canvas is turned by.
 const paint = (
   p: Painter,
   text: string,
   o: TextOptions,
   role?: ThumbnailTextRole,
+  slot: ThumbnailTextSlot | undefined = role === "round" ||
+  role === "event" ||
+  role === "vs"
+    ? role
+    : undefined,
 ): number => {
   if (!text) return 0;
+  const { ctx } = p;
+  const moved = slot ? getTextPlace(p.scene.look, slot) : null;
+  if (moved && (moved.x !== 0 || moved.y !== 0)) {
+    const m = ctx.getTransform();
+    ctx.save();
+    ctx.setTransform(
+      m.a,
+      m.b,
+      m.c,
+      m.d,
+      m.e + moved.x * p.scale,
+      m.f + moved.y * p.scale,
+    );
+    const size = paintInPlace(p, text, o, role, slot);
+    ctx.restore();
+    return size;
+  }
+  return paintInPlace(p, text, o, role, slot);
+};
+
+const paintInPlace = (
+  p: Painter,
+  text: string,
+  o: TextOptions,
+  role?: ThumbnailTextRole,
+  slot?: ThumbnailTextSlot,
+): number => {
   const { ctx } = p;
   const size = fitSize(p, text, o.maxWidth, o.size, o.minSize ?? 20);
   setFont(p, size);
@@ -273,9 +313,9 @@ const paint = (
     ctx.fillStyle = o.fill;
     ctx.fillText(text, o.x, o.y, o.maxWidth);
   }
-  if (role) {
+  if (role && slot) {
     const width = Math.min(ctx.measureText(text).width, o.maxWidth);
-    noteHit(p, role, o, width, size);
+    noteHit(p, role, slot, o, width, size);
   }
   return size;
 };
@@ -297,8 +337,9 @@ export const drawName = (
   };
   const name = side.name.trim();
   const sponsor = side.sponsor.trim();
+  const slot = p.scene.match.sides[1] === side ? "name1" : "name0";
   if (!sponsor) {
-    paint(p, name, o, options.role);
+    paint(p, name, o, options.role, slot);
     return;
   }
 
@@ -308,7 +349,7 @@ export const drawName = (
   const fullWidth = ctx.measureText(full).width;
   // Still too wide at the smallest size: the name alone, squeezed.
   if (fullWidth > o.maxWidth) {
-    paint(p, name, o, options.role);
+    paint(p, name, o, options.role, slot);
     return;
   }
   const lead = ctx.measureText(`${sponsor} `).width;
@@ -325,8 +366,9 @@ export const drawName = (
     sponsor,
     { ...scaled, x: start, fill: o.sponsorFill },
     options.role && "sponsor",
+    slot,
   );
-  paint(p, name, { ...scaled, x: start + lead }, options.role);
+  paint(p, name, { ...scaled, x: start + lead }, options.role, slot);
 };
 
 type ArtOptions = {

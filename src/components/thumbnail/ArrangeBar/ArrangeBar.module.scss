@@ -1,0 +1,70 @@
+@use "@/_theme" as *;
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.switches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+// A switch that stays pressed while it is on.
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition:
+    background 120ms,
+    border-color 120ms,
+    color 120ms;
+
+  &:hover {
+    color: var(--fg-1);
+    background: var(--bg-raised);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-9);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--accent-9);
+    background: color-mix(in srgb, var(--accent-9) 16%, transparent);
+    color: var(--fg-1);
+  }
+
+  @media (pointer: coarse) {
+    min-height: 40px;
+  }
+}
+
+// On a phone the switches are enough: the room goes to the tabs.
+.hint {
+  display: none;
+  margin: 0;
+
+  @include wide {
+    display: block;
+  }
+
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}

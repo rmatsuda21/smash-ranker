@@ -58,6 +58,13 @@ export type ThumbnailTextStyles = Partial<
   Record<ThumbnailTextRole, ThumbnailTextStyle>
 >;
 
+// A text that can be moved on its own: each player's name (its sponsor
+// goes with it), the round, the event and the VS.
+export type ThumbnailTextSlot = "name0" | "name1" | "round" | "event" | "vs";
+
+// A distance in template pixels.
+export type ThumbnailOffset = { x: number; y: number };
+
 // Where the user put the logo: an offset from the template's own spot, in
 // template pixels, and a multiple of the template's own size.
 export type ThumbnailLogoPlace = { x: number; y: number; scale: number };
@@ -79,6 +86,14 @@ export type ThumbnailLook = {
   // The logo's position and size where the user changed them, per template
   // too: each template has its own spot for it.
   logoPlace?: Partial<Record<ThumbnailTemplateId, ThumbnailLogoPlace>>;
+  // How far each text was moved from where the template draws it, per
+  // template as well.
+  textPlace?: Partial<
+    Record<
+      ThumbnailTemplateId,
+      Partial<Record<ThumbnailTextSlot, ThumbnailOffset>>
+    >
+  >;
 };
 
 export type ThumbnailEvent = {

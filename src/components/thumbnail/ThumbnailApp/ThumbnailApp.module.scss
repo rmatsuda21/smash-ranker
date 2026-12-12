@@ -159,11 +159,9 @@
   }
 }
 
-.hint {
-  margin: var(--space-2) 0 0;
-  color: var(--fg-3);
-  font-size: var(--font-size-sm);
-  text-align: center;
+.arrange {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-3) 0;
 }
 
 .stripTitle {

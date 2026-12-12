@@ -412,7 +412,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:41
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:294
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:315
 msgid "Asking very nicely..."
 msgstr ""
 
@@ -1420,7 +1420,7 @@ msgstr ""
 msgid "DQ"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:65
 msgid "Drag a character or the logo to move it, scroll over it to resize it. Click a text to style it."
 msgstr ""
 
@@ -1438,6 +1438,10 @@ msgstr ""
 
 #: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:245
 msgid "Drag a stop to move it."
+msgstr ""
+
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:60
+msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely."
 msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:103
@@ -1922,6 +1926,7 @@ msgstr ""
 msgid "Green"
 msgstr ""
 
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:50
 #: src/hooks/studio/useElementTypeLabel.ts:17
 msgid "Grid"
 msgstr ""
@@ -2293,7 +2298,7 @@ msgstr ""
 msgid "Loading results"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:293
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:314
 msgid "Loading sets"
 msgstr ""
 
@@ -2359,7 +2364,7 @@ msgstr ""
 msgid "Long names"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:140
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:159
 msgid "Look"
 msgstr ""
 
@@ -2440,7 +2445,7 @@ msgstr ""
 msgid "Marquee"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:136
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:155
 msgid "Match"
 msgstr ""
 
@@ -2514,6 +2519,10 @@ msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:20
 msgid "Move it by 10"
+msgstr ""
+
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:41
+msgid "Move text"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:19
@@ -2922,7 +2931,7 @@ msgstr ""
 #~ msgid "Paste a start.gg event URL, pick a player, and generate a shareable recap of their run."
 #~ msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:208
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:227
 msgid "Paste a start.gg or Hivee event link to fill in its matches"
 msgstr ""
 
@@ -2944,7 +2953,7 @@ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:151
 #: src/components/results/ResultsApp/ResultsApp.tsx:258
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:206
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:225
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
 msgstr ""
@@ -3329,7 +3338,7 @@ msgstr ""
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:26
 #: src/components/studio/StudioApp/StudioApp.tsx:308
 #: src/components/studio/StudioApp/StudioApp.tsx:309
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:227
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:246
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
 msgstr ""
@@ -3448,6 +3457,10 @@ msgstr ""
 msgid "Reset application state"
 msgstr ""
 
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:54
+msgid "Reset positions"
+msgstr ""
+
 #: src/components/top8/DesignEditor/DesignEditor.tsx:97
 msgid "Reset size"
 msgstr ""
@@ -3553,7 +3566,7 @@ msgstr ""
 msgid "Save Design as Template"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:236
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:255
 msgid "Save image"
 msgstr ""
 
@@ -3693,7 +3706,7 @@ msgid "server"
 msgstr ""
 
 #: src/components/results/SetList/SetList.tsx:72
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:134
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:153
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:372
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:55
 msgid "Sets"
@@ -4238,8 +4251,8 @@ msgid "Teammate Twitter Handle"
 msgstr ""
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:185
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:139
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:266
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:158
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:283
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:51
 msgid "Template"
 msgstr ""
@@ -4508,7 +4521,7 @@ msgstr ""
 msgid "Throws away this slot's own card and draws the shared one again."
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:193
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:212
 msgid "Thumbnail"
 msgstr ""
 
@@ -4523,7 +4536,7 @@ msgstr ""
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:253
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:439
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr ""
 
@@ -4824,7 +4837,7 @@ msgstr ""
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
 #: src/components/studio/StudioApp/StudioApp.tsx:298
 #: src/components/studio/StudioApp/StudioApp.tsx:299
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:217
+#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:236
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr ""

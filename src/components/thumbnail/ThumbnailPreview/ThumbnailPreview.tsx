@@ -11,14 +11,20 @@ import {
 import { useLatestCallback } from "@/hooks/useLatestCallback";
 import { selectCurrentMatch, useThumbnailStore } from "@/store/thumbnailStore";
 import { drawThumbnail } from "@/utils/thumbnail/drawThumbnail";
-import type { ThumbnailTextRole } from "@/types/thumbnail/Thumbnail";
 import type {
+  ThumbnailTextRole,
+  ThumbnailTextSlot,
+} from "@/types/thumbnail/Thumbnail";
+import type {
+  Rect,
   ThumbnailHit,
   ThumbnailAssets,
   ThumbnailScene,
 } from "@/utils/thumbnail/painter";
 import { clampLogoScale, getLogoPlace } from "@/utils/thumbnail/logoPlace";
+import { snapBox, snapLines, type SnapGuide } from "@/utils/thumbnail/snap";
 import { getThumbnailTemplate } from "@/utils/thumbnail/templates";
+import { getTextPlace } from "@/utils/thumbnail/textPlace";
 
 import styles from "./ThumbnailPreview.module.scss";
 
@@ -30,23 +36,54 @@ type Props = {
   onPickText?: (role: ThumbnailTextRole) => void;
   // The text being styled, outlined while its controls are open.
   selectedText?: ThumbnailTextRole | null;
+  // Whether texts can be dragged to move them; off, a press on a text only
+  // picks it.
+  moveText?: boolean;
+  // Whether the grid is shown (and snapped to).
+  grid?: boolean;
 };
 
-// Something on the thumbnail the pointer can be over or hold: a text (by
-// its role), the logo or a player's art.
-type Target = ThumbnailHit["role"];
+// Something on the thumbnail the pointer can be over or hold: the logo, a
+// player's art, or a text, by its role (every text styled together) or,
+// when texts can be moved, by its slot (what moves together).
+type Target = ThumbnailHit["role"] | ThumbnailTextSlot;
 
 const isArt = (target: Target): target is "art0" | "art1" =>
   target === "art0" || target === "art1";
+
+// The grid: thirds, which the middle lines are added to.
+const GRID_X = [THUMBNAIL_WIDTH / 3, (THUMBNAIL_WIDTH * 2) / 3];
+const GRID_Y = [THUMBNAIL_HEIGHT / 3, (THUMBNAIL_HEIGHT * 2) / 3];
+// How near a line, in screen pixels, a dragged text or logo is pulled to it.
+const SNAP_REACH = 6;
+
+// The box round several: a name with its sponsor.
+const union = (rects: Rect[]): Rect => {
+  const x = Math.min(...rects.map((r) => r.x));
+  const y = Math.min(...rects.map((r) => r.y));
+  return {
+    x,
+    y,
+    w: Math.max(...rects.map((r) => r.x + r.w)) - x,
+    h: Math.max(...rects.map((r) => r.y + r.h)) - y,
+  };
+};
 
 // Room between a text and its outline, in template pixels.
 const TEXT_PAD = 8;
 
 // A target's boxes as CSS positions over the canvas, cut to the thumbnail.
-const outlineBoxes = (hits: ThumbnailHit[], target: Target | null) =>
-  hits.flatMap(({ role, rect }) => {
-    if (role !== target) return [];
-    const pad = isArt(role) || role === "logo" ? 0 : TEXT_PAD;
+// What moves together shares one box.
+const outlineBoxes = (hits: ThumbnailHit[], target: Target | null) => {
+  const groups = new Map<string, Rect[]>();
+  for (const hit of hits) {
+    if (hit.role !== target && hit.slot !== target) continue;
+    const key = hit.slot ?? hit.role;
+    groups.set(key, [...(groups.get(key) ?? []), hit.rect]);
+  }
+  return [...groups.values()].flatMap((rects) => {
+    const rect = union(rects);
+    const pad = target === "logo" || (target && isArt(target)) ? 0 : TEXT_PAD;
     const left = Math.max(0, rect.x - pad);
     const top = Math.max(0, rect.y - pad);
     const right = Math.min(THUMBNAIL_WIDTH, rect.x + rect.w + pad);
@@ -61,6 +98,17 @@ const outlineBoxes = (hits: ThumbnailHit[], target: Target | null) =>
       },
     ];
   });
+};
+
+// Every hit's box under what it moves with.
+const groupBoxes = (hits: ThumbnailHit[]) => {
+  const groups = new Map<string, Rect[]>();
+  for (const hit of hits) {
+    const key = hit.slot ?? hit.role;
+    groups.set(key, [...(groups.get(key) ?? []), hit.rect]);
+  }
+  return groups;
+};
 
 // A press that moves less than this, in screen pixels, is a click.
 const CLICK_SLOP = 4;
@@ -75,25 +123,31 @@ const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
 // What a press took hold of: a player's art (by its side), the logo, or a
-// text, which does not move: the press is a click on it, and never drags
-// the art behind it. `origin` is the offset it had; `centre` is where the
-// logo's middle was.
+// text. A press on a text never drags the art behind it: it is a click on
+// the text, or moves the text when texts can be moved. `origin` is the
+// offset it had; `box` is where the logo or the text was.
 type Drag = {
   target: 0 | 1 | "logo" | "text";
+  slot?: ThumbnailTextSlot;
   startX: number;
   startY: number;
   origin: { x: number; y: number };
-  centre: { x: number; y: number };
+  box: Rect;
 };
 
+const NO_BOX: Rect = { x: 0, y: 0, w: 0, h: 0 };
+
 // The live thumbnail. Each character can be dragged around its half and
-// resized with the wheel, and so can the logo.
+// resized with the wheel, and so can the logo; texts are dragged when
+// `moveText` is on. A dragged text or logo snaps, with a guide line.
 export const ThumbnailPreview = ({
   scene,
   assets,
   className,
   onPickText,
   selectedText = null,
+  moveText = false,
+  grid = false,
 }: Props) => {
   const { t } = useLingui();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -106,6 +160,9 @@ export const ThumbnailPreview = ({
   const [dragging, setDragging] = useState<Target | null>(null);
   const updateSide = useThumbnailStore((s) => s.updateSide);
   const updateLogoPlace = useThumbnailStore((s) => s.updateLogoPlace);
+  const updateTextPlace = useThumbnailStore((s) => s.updateTextPlace);
+  // The lines a dragged text or logo is sitting on.
+  const [guides, setGuides] = useState<SnapGuide[]>([]);
 
   const pointAt = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
@@ -159,20 +216,27 @@ export const ThumbnailPreview = ({
     const start = { startX: e.clientX, startY: e.clientY };
     // The logo is drawn over the art, so it is what a press on it takes.
     const logo = logoAt(e.clientX, e.clientY);
+    const text = !logo && onPickText ? textHitAt(e.clientX, e.clientY) : null;
     if (logo) {
       const { x, y } = currentLogoPlace();
       dragRef.current = {
         ...start,
         target: "logo",
         origin: { x, y },
-        centre: { x: logo.x + logo.w / 2, y: logo.y + logo.h / 2 },
+        box: logo,
       };
-    } else if (onPickText && textAt(e.clientX, e.clientY)) {
+    } else if (text) {
+      const slot = text.slot;
       dragRef.current = {
         ...start,
         target: "text",
-        origin: { x: 0, y: 0 },
-        centre: { x: 0, y: 0 },
+        slot,
+        origin: slot
+          ? getTextPlace(useThumbnailStore.getState().look, slot)
+          : { x: 0, y: 0 },
+        box: union(
+          hits.filter((hit) => hit.slot === slot).map((hit) => hit.rect),
+        ),
       };
     } else {
       const index = sideAt(e.clientX, e.clientY);
@@ -180,7 +244,7 @@ export const ThumbnailPreview = ({
         ...start,
         target: index,
         origin: currentSide(index).offset,
-        centre: { x: 0, y: 0 },
+        box: NO_BOX,
       };
     }
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -189,8 +253,8 @@ export const ThumbnailPreview = ({
   // What a press at a point of the screen would act on.
   const targetAt = (clientX: number, clientY: number): Target => {
     if (logoAt(clientX, clientY)) return "logo";
-    const text = onPickText && textAt(clientX, clientY);
-    if (text) return text;
+    const text = onPickText && textHitAt(clientX, clientY);
+    if (text) return (moveText && text.slot) || text.role;
     return sideAt(clientX, clientY) === 0 ? "art0" : "art1";
   };
 
@@ -203,35 +267,66 @@ export const ThumbnailPreview = ({
       }
       return;
     }
-    if (drag.target === "text") return;
-    if (
-      Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) >= CLICK_SLOP
-    ) {
+    const text = drag.target === "text";
+    if (text && !(moveText && drag.slot)) return;
+    const moving =
+      Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) >=
+      CLICK_SLOP;
+    // A press on a text that has not moved yet may still be a click.
+    if (text && !moving && !dragging) return;
+    if (moving) {
       setDragging(
-        drag.target === "logo" ? "logo" : drag.target === 0 ? "art0" : "art1",
+        text
+          ? drag.slot!
+          : drag.target === "logo"
+            ? "logo"
+            : drag.target === 0
+              ? "art0"
+              : "art1",
       );
     }
     const rect = e.currentTarget.getBoundingClientRect();
     const perPixel = THUMBNAIL_WIDTH / rect.width;
-    if (drag.target === "logo") {
+    if (drag.target === "logo" || text) {
       // Its middle stays on the thumbnail, so it can always be found again.
-      const dx = (e.clientX - drag.startX) * perPixel;
-      const dy = (e.clientY - drag.startY) * perPixel;
-      updateLogoPlace(
-        {
-          x:
-            drag.origin.x +
-            clamp(drag.centre.x + dx, 0, THUMBNAIL_WIDTH) -
-            drag.centre.x,
-          y:
-            drag.origin.y +
-            clamp(drag.centre.y + dy, 0, THUMBNAIL_HEIGHT) -
-            drag.centre.y,
-        },
-        "move",
-      );
+      const { box } = drag;
+      const cx = box.x + box.w / 2;
+      const cy = box.y + box.h / 2;
+      let dx =
+        clamp(cx + (e.clientX - drag.startX) * perPixel, 0, THUMBNAIL_WIDTH) -
+        cx;
+      let dy =
+        clamp(cy + (e.clientY - drag.startY) * perPixel, 0, THUMBNAIL_HEIGHT) -
+        cy;
+      // Pulled onto the middle, the edges, the grid and the other texts and
+      // the logo, unless Alt is held.
+      if (e.altKey) {
+        setGuides([]);
+      } else {
+        const own = text ? drag.slot : "logo";
+        const others = [...groupBoxes(hits).entries()]
+          .filter(([key]) => key !== own && key !== "art0" && key !== "art1")
+          .map(([, rects]) => union(rects));
+        const snapped = snapBox(
+          { ...box, x: box.x + dx, y: box.y + dy },
+          snapLines(
+            THUMBNAIL_WIDTH,
+            THUMBNAIL_HEIGHT,
+            others,
+            grid ? { x: GRID_X, y: GRID_Y } : null,
+          ),
+          SNAP_REACH * perPixel,
+        );
+        dx += snapped.dx;
+        dy += snapped.dy;
+        setGuides(snapped.guides);
+      }
+      const place = { x: drag.origin.x + dx, y: drag.origin.y + dy };
+      if (text) updateTextPlace(drag.slot!, place, "move");
+      else updateLogoPlace(place, "move");
       return;
     }
+    if (drag.target === "text") return;
     const box = getThumbnailTemplate(scene.look.templateId).artBoxes[
       drag.target
     ];
@@ -256,9 +351,10 @@ export const ThumbnailPreview = ({
   };
 
   // The text under a point of the screen: the last drawn is on top.
-  const textAt = (clientX: number, clientY: number) => {
+  const textHitAt = (clientX: number, clientY: number) => {
     const { x, y } = pointAt(clientX, clientY);
-    for (const { role, rect: box } of [...hits].reverse()) {
+    for (const hit of [...hits].reverse()) {
+      const { role, rect: box } = hit;
       if (
         role !== "logo" &&
         !isArt(role) &&
@@ -267,15 +363,18 @@ export const ThumbnailPreview = ({
         y >= box.y - HIT_MARGIN &&
         y <= box.y + box.h + HIT_MARGIN
       ) {
-        return role;
+        return hit as ThumbnailHit & { role: ThumbnailTextRole };
       }
     }
     return null;
   };
+  const textAt = (clientX: number, clientY: number) =>
+    textHitAt(clientX, clientY)?.role ?? null;
 
   const endDrag = () => {
     dragRef.current = null;
     setDragging(null);
+    setGuides([]);
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -321,9 +420,12 @@ export const ThumbnailPreview = ({
   const active = dragging ?? (hovered !== selectedText ? hovered : null);
   const cursor = dragging
     ? "grabbing"
-    : hovered && hovered !== "logo" && !isArt(hovered)
+    : hovered && hovered !== "logo" && !isArt(hovered) && !moveText
       ? "pointer"
       : "grab";
+
+  const percentX = (x: number) => `${(x / THUMBNAIL_WIDTH) * 100}%`;
+  const percentY = (y: number) => `${(y / THUMBNAIL_HEIGHT) * 100}%`;
 
   return (
     <div className={cn(styles.preview, className)}>
@@ -341,6 +443,42 @@ export const ThumbnailPreview = ({
         onPointerCancel={endDrag}
         onPointerLeave={() => setHovered(null)}
       />
+      {grid && (
+        <div className={styles.grid} aria-hidden>
+          {[...GRID_X, THUMBNAIL_WIDTH / 2].map((x) => (
+            <span
+              key={`x${x}`}
+              className={cn(
+                styles.gridLine,
+                styles.vertical,
+                x === THUMBNAIL_WIDTH / 2 && styles.middle,
+              )}
+              style={{ left: percentX(x) }}
+            />
+          ))}
+          {[...GRID_Y, THUMBNAIL_HEIGHT / 2].map((y) => (
+            <span
+              key={`y${y}`}
+              className={cn(
+                styles.gridLine,
+                styles.horizontal,
+                y === THUMBNAIL_HEIGHT / 2 && styles.middle,
+              )}
+              style={{ top: percentY(y) }}
+            />
+          ))}
+        </div>
+      )}
+      {guides.map(({ axis, at }) => (
+        <span
+          key={`${axis}${at}`}
+          className={cn(
+            styles.guide,
+            axis === "x" ? styles.vertical : styles.horizontal,
+          )}
+          style={axis === "x" ? { left: percentX(at) } : { top: percentY(at) }}
+        />
+      ))}
       {outlineBoxes(hits, selectedText).map((box, index) => (
         <span
           key={`selected-${index}`}
