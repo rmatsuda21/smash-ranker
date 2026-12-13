@@ -33,7 +33,7 @@ type Tool = {
   title: MessageDescriptor;
   // A few words at most: the drawing does the explaining.
   caption: MessageDescriptor;
-  flag?: "thumbnail-enabled" | "results-enabled";
+  flag?: "results-enabled";
 };
 
 const TOOLS: Tool[] = [
@@ -61,7 +61,6 @@ const TOOLS: Tool[] = [
     art: "thumbnail",
     title: msg`Thumbnail Maker`,
     caption: msg`Video thumbnails`,
-    flag: "thumbnail-enabled",
   },
   {
     to: "/predict",
@@ -75,7 +74,6 @@ export const Home = () => {
   const { _ } = useLingui();
   const orb1Ref = useRef<HTMLDivElement>(null);
   const orb2Ref = useRef<HTMLDivElement>(null);
-  const thumbnailEnabled = useFeatureFlag("thumbnail-enabled");
   const resultsEnabled = useFeatureFlag("results-enabled");
   // Which tools are listed depends on the flags, so the cards wait for them.
   // Until then they are placeholders, as many as the remembered flags list,
@@ -83,11 +81,7 @@ export const Home = () => {
   const flagsLoading = useFeatureFlagsLoading();
   const user = useAuthUser();
   const gamerTag = user?.gamerTag;
-  const tools = TOOLS.filter(
-    (tool) =>
-      !tool.flag ||
-      (tool.flag === "results-enabled" ? resultsEnabled : thumbnailEnabled),
-  );
+  const tools = TOOLS.filter((tool) => !tool.flag || resultsEnabled);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const { clientWidth, clientHeight } = e.currentTarget;

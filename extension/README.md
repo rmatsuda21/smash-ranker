@@ -132,5 +132,5 @@ own steps are in [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md).
 Installed extensions update on their own schedule, so **the site must keep
 accepting every link format a published version hands out.**
 
-Tools behind a feature flag (Recap, Thumbnails) are offered whatever the flag
+Tools behind a feature flag (Recap) are offered whatever the flag
 says; while a flag is off the link reaches the site's "not found" page.

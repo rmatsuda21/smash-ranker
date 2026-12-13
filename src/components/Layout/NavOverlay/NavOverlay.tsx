@@ -30,11 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   { label: msg`Recap ${recapYear}`, href: "/recap", flag: "recap-enabled" },
   { label: msg`Tier List`, href: "/tier" },
-  {
-    label: msg`Thumbnail Maker`,
-    href: "/thumbnail",
-    flag: "thumbnail-enabled",
-  },
+  { label: msg`Thumbnail Maker`, href: "/thumbnail" },
   { label: msg`Predictions`, href: "/predict" },
 ];
 

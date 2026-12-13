@@ -62,13 +62,11 @@ export const PageRouter = () => {
           </FlagGate>
         </Route>
         <Route path="/thumbnail">
-          <FlagGate flag="thumbnail-enabled">
-            <LoginGate>
-              <Suspense>
-                <ThumbnailPage />
-              </Suspense>
-            </LoginGate>
-          </FlagGate>
+          <LoginGate>
+            <Suspense>
+              <ThumbnailPage />
+            </Suspense>
+          </LoginGate>
         </Route>
         <Route path="/studio">
           <FlagGate flag="studio-enabled">

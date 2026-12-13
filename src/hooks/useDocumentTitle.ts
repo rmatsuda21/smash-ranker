@@ -25,7 +25,7 @@ const PAGE_NAMES: Record<string, PageName | null> = {
   "/predict": { name: msg`Predictions` },
   "/results": { name: msg`Recap`, flag: "results-enabled" },
   "/recap": { name: msg`Recap ${recapYear}`, flag: "recap-enabled" },
-  "/thumbnail": { name: msg`Thumbnail Maker`, flag: "thumbnail-enabled" },
+  "/thumbnail": { name: msg`Thumbnail Maker` },
   "/studio": { name: msg`Template Studio`, flag: "studio-enabled" },
   "/me": { name: msg`Profile` },
   "/tos": { name: msg`Terms of Service` },

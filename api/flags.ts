@@ -10,7 +10,6 @@ import { captureFnException, withLogging } from "./_lib/withLogging.js";
 
 // Catalogue of flags exposed to the client. Add new keys here.
 const FLAG_KEYS = [
-  "thumbnail-enabled",
   "results-enabled",
   "recap-enabled",
   "studio-enabled",
@@ -19,7 +18,6 @@ type FlagKey = (typeof FLAG_KEYS)[number];
 type FlagValues = Record<FlagKey, boolean>;
 
 const DEFAULTS: FlagValues = {
-  "thumbnail-enabled": false,
   "results-enabled": false,
   "recap-enabled": false,
   "studio-enabled": false,
