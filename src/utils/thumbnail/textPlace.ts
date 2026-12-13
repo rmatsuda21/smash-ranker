@@ -18,9 +18,8 @@ export const getTextPlace = (
     : NO_OFFSET;
 };
 
-// Whether a text or the logo of the current template is somewhere the
-// user put it.
+// Whether the user has moved a text or the logo of the current template.
+// One moved back to where it started still counts: nothing is compared.
 export const isLayoutMoved = (look: ThumbnailLook): boolean =>
-  Object.values(look.textPlace?.[look.templateId] ?? {}).some(
-    (place) => place && (place.x !== 0 || place.y !== 0),
-  ) || !!look.logoPlace?.[look.templateId];
+  Object.keys(look.textPlace?.[look.templateId] ?? {}).length > 0 ||
+  !!look.logoPlace?.[look.templateId];

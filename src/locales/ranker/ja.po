@@ -995,7 +995,7 @@ msgstr "コピー完了"
 #: src/components/predict/ExportBar/ExportBar.tsx:107
 #: src/components/predict/InviteShareButton/InviteShareButton.tsx:42
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:127
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:209
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:210
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:238
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:250
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:422
@@ -1005,7 +1005,7 @@ msgstr "コピー完了"
 
 #: src/components/predict/ExportBar/ExportBar.tsx:106
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:126
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:208
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:209
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:237
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:249
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:215
@@ -1014,7 +1014,7 @@ msgstr "コピー"
 
 #: src/components/predict/ExportBar/ExportBar.tsx:108
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:128
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:210
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:211
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:239
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:251
 msgid "Copy failed"
@@ -1428,7 +1428,7 @@ msgstr "保存完了"
 msgid "DQ"
 msgstr "DQ"
 
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:69
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:70
 msgid "Drag a character or the logo to move it, scroll over it to resize it. Click a text to style it."
 msgstr "キャラクターやロゴをドラッグで移動、スクロールで拡大・縮小。テキストをクリックするとスタイルを変更できます。"
 
@@ -1449,8 +1449,12 @@ msgid "Drag a stop to move it."
 msgstr "つまみをドラッグで移動できます。"
 
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
-msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely."
-msgstr "テキスト、キャラクター、ロゴをドラッグして移動できます。ガイドに吸着します。Altキーを押している間は自由に配置できます。"
+#~ msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely."
+#~ msgstr "テキスト、キャラクター、ロゴをドラッグして移動できます。ガイドに吸着します。Altキーを押している間は自由に配置できます。"
+
+#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
+msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely. The arrow keys nudge the text you clicked last."
+msgstr "テキスト、キャラクター、ロゴをドラッグして移動できます。ガイドに吸着します。Altキーを押している間は自由に配置できます。最後にクリックしたテキストは矢印キーで少しずつ動かせます。"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:103
 msgid "Drag entrants into your predicted order"
@@ -1810,7 +1814,7 @@ msgstr "フラグ{number}"
 msgid "Flags for you"
 msgstr "あなた向けの判定"
 
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:108
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:109
 msgid "Flip"
 msgstr "反転"
 
@@ -2590,7 +2594,7 @@ msgstr "マイテンプレ"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:187
 #: src/components/studio/PartsList/AddMenu.tsx:32
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:68
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:69
 #: src/components/top8/TextEditor/TextEditor.tsx:31
 #: src/consts/top8/colorLabels.ts:46
 msgid "Name"
@@ -3484,7 +3488,7 @@ msgstr "ツアーをもう一度見る"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:189
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:138
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:120
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:121
 msgid "Reset"
 msgstr "リセット"
 
@@ -3573,7 +3577,7 @@ msgstr "回転"
 
 #: src/components/studio/Inspector/EffectCards.tsx:104
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:35
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:180
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:181
 msgid "Round"
 msgstr "ラウンド"
 
@@ -4023,7 +4027,7 @@ msgstr "スプリット"
 
 #: src/components/studio/PartsList/AddMenu.tsx:33
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:34
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:59
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:60
 msgid "Sponsor"
 msgstr "スポンサー"
 
@@ -4205,7 +4209,7 @@ msgstr "サポート"
 msgid "Swap colors"
 msgstr "カラーを入れ替え"
 
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:173
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:174
 msgid "Swap sides"
 msgstr "左右を入れ替え"
 
@@ -4603,7 +4607,7 @@ msgstr "サムネイルのプレビュー"
 
 #. placeholder {0}: scene.match.sides[0].name
 #. placeholder {1}: scene.match.sides[1].name
-#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:443
+#: src/components/thumbnail/ThumbnailPreview/ThumbnailPreview.tsx:511
 msgid "Thumbnail preview: {0} vs {1}"
 msgstr "サムネイルのプレビュー：{0} vs {1}"
 
@@ -5014,7 +5018,7 @@ msgstr "動画"
 #~ msgid "Video preview"
 #~ msgstr "動画プレビュー"
 
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:201
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:202
 msgid "Video title"
 msgstr "動画タイトル"
 
@@ -5248,7 +5252,7 @@ msgstr "出場予定の大会"
 msgid "Yours"
 msgstr "あなたのテンプレート"
 
-#: src/components/thumbnail/MatchForm/MatchForm.tsx:96
+#: src/components/thumbnail/MatchForm/MatchForm.tsx:97
 msgid "Zoom"
 msgstr "拡大"
 

@@ -63,7 +63,8 @@ export const ArrangeBar = ({
         {moveText ? (
           <Trans>
             Drag a text, a character or the logo to move it. It snaps into line;
-            hold Alt to place it freely.
+            hold Alt to place it freely. The arrow keys nudge the text you
+            clicked last.
           </Trans>
         ) : (
           <Trans>

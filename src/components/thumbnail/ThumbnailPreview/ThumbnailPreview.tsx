@@ -138,6 +138,32 @@ type Drag = {
 
 const NO_BOX: Rect = { x: 0, y: 0, w: 0, h: 0 };
 
+// How far an arrow key moves the picked text, in template pixels: one, or
+// this many with Shift.
+const BIG_NUDGE = 10;
+const ARROWS: Record<string, { x: number; y: number }> = {
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
+};
+
+// The one text a role moves, when it is one: a name is either player's.
+const ROLE_SLOT: Partial<Record<ThumbnailTextRole, ThumbnailTextSlot>> = {
+  round: "round",
+  event: "event",
+  vs: "vs",
+};
+
+// Arrow keys belong to a field that has focus, and to whatever is open over
+// the page (a dialog, the tour).
+const keysAreTaken = (target: EventTarget | null) =>
+  (target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) ||
+  document.querySelector("dialog[open]") !== null ||
+  document.body.classList.contains("driver-active");
+
 // The live thumbnail. Each character can be dragged around its half and
 // resized with the wheel, and so can the logo; texts are dragged when
 // `moveText` is on. A dragged text or logo snaps, with a guide line.
@@ -164,6 +190,12 @@ export const ThumbnailPreview = ({
   const updateTextPlace = useThumbnailStore((s) => s.updateTextPlace);
   // The lines a dragged text or logo is sitting on.
   const [guides, setGuides] = useState<SnapGuide[]>([]);
+  // The text pressed last while texts can be moved: the one the arrow keys
+  // nudge. Without one, it is the text being styled, when that is one text.
+  const [picked, setPicked] = useState<ThumbnailTextSlot | null>(null);
+  const nudged = moveText
+    ? (picked ?? (selectedText && ROLE_SLOT[selectedText]) ?? null)
+    : null;
 
   const pointAt = (clientX: number, clientY: number) => {
     const rect = canvasRef.current!.getBoundingClientRect();
@@ -218,6 +250,7 @@ export const ThumbnailPreview = ({
     // The logo is drawn over the art, so it is what a press on it takes.
     const logo = logoAt(e.clientX, e.clientY);
     const text = !logo && onPickText ? textHitAt(e.clientX, e.clientY) : null;
+    if (!text) setPicked(null);
     if (logo) {
       const { x, y } = currentLogoPlace();
       dragRef.current = {
@@ -228,6 +261,7 @@ export const ThumbnailPreview = ({
       };
     } else if (text) {
       const slot = text.slot;
+      setPicked((moveText && slot) || null);
       dragRef.current = {
         ...start,
         target: "text",
@@ -416,9 +450,43 @@ export const ThumbnailPreview = ({
     return () => canvas.removeEventListener("wheel", onWheel);
   }, [onWheel]);
 
+  // The arrow keys move the picked text a pixel at a time, ten with Shift.
+  // Its middle stays on the thumbnail, as when it is dragged.
+  const onKeyDown = useLatestCallback((e: KeyboardEvent) => {
+    const arrow = ARROWS[e.key];
+    if (!arrow || !nudged || dragRef.current) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || keysAreTaken(e.target)) return;
+    const rects = hits
+      .filter((hit) => hit.slot === nudged)
+      .map((hit) => hit.rect);
+    if (rects.length === 0) return;
+    e.preventDefault();
+    const box = union(rects);
+    const step = e.shiftKey ? BIG_NUDGE : 1;
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    const place = getTextPlace(useThumbnailStore.getState().look, nudged);
+    updateTextPlace(
+      nudged,
+      {
+        x: place.x + clamp(cx + arrow.x * step, 0, THUMBNAIL_WIDTH) - cx,
+        y: place.y + clamp(cy + arrow.y * step, 0, THUMBNAIL_HEIGHT) - cy,
+      },
+      "nudge",
+    );
+  });
+  useEffect(() => {
+    if (!nudged) return;
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [nudged, onKeyDown]);
+
   // One outline at a time for the pointer: what is being dragged, or what
   // is under it. The text being styled keeps its own.
-  const active = dragging ?? (hovered !== selectedText ? hovered : null);
+  // While texts can be moved, the outlined text is the one the arrow keys
+  // move.
+  const selected: Target | null = nudged ?? selectedText;
+  const active = dragging ?? (hovered !== selected ? hovered : null);
   const cursor = dragging
     ? "grabbing"
     : hovered && hovered !== "logo" && !isArt(hovered) && !moveText
@@ -483,7 +551,7 @@ export const ThumbnailPreview = ({
           style={axis === "x" ? { left: percentX(at) } : { top: percentY(at) }}
         />
       ))}
-      {outlineBoxes(hits, selectedText).map((box, index) => (
+      {outlineBoxes(hits, selected).map((box, index) => (
         <span
           key={`selected-${index}`}
           className={cn(styles.outline, styles.selected)}
