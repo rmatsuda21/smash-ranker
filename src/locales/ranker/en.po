@@ -619,7 +619,7 @@ msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
 msgstr ""
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:45
-#: src/components/top8/InfoPanel/InfoPanel.tsx:78
+#: src/components/top8/InfoPanel/InfoPanel.tsx:74
 msgid "Buy me a coffee"
 msgstr ""
 
@@ -1171,11 +1171,11 @@ msgstr ""
 #~ msgid "Create Template"
 #~ msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:21
+#: src/components/top8/InfoPanel/InfoPanel.tsx:17
 msgid "Created by"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:85
+#: src/components/top8/InfoPanel/InfoPanel.tsx:81
 msgid "Credits & Inspiration"
 msgstr ""
 
@@ -2134,11 +2134,11 @@ msgstr ""
 msgid "Japanese"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:53
+#: src/components/top8/InfoPanel/InfoPanel.tsx:49
 msgid "Join Discord"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:41
+#: src/components/top8/InfoPanel/InfoPanel.tsx:37
 msgid "Join the official server for help, feedback, and updates!"
 msgstr ""
 
@@ -2427,7 +2427,7 @@ msgstr ""
 msgid "Losers Final"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:63
+#: src/components/top8/InfoPanel/InfoPanel.tsx:59
 msgid "Love Smash Ranker? Support the project!"
 msgstr ""
 
@@ -2480,7 +2480,7 @@ msgstr ""
 msgid "Manage Assets"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:66
+#: src/components/top8/InfoPanel/InfoPanel.tsx:62
 msgid "Many cups of coffee were consumed during development 👀"
 msgstr ""
 
@@ -2505,15 +2505,15 @@ msgstr ""
 msgid "Melee"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:172
+#: src/components/top8/InfoPanel/InfoPanel.tsx:167
 msgid "Melee and Rivals 2 asset packs"
 msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:174
-msgid "Melee asset packs"
-msgstr ""
+#~ msgid "Melee asset packs"
+#~ msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:157
+#: src/components/top8/InfoPanel/InfoPanel.tsx:153
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
 msgstr ""
 
@@ -2585,7 +2585,7 @@ msgstr ""
 msgid "Mural"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:218
+#: src/components/top8/InfoPanel/InfoPanel.tsx:206
 msgid "Mural alternate costume renders"
 msgstr ""
 
@@ -2885,11 +2885,11 @@ msgstr ""
 msgid "Original"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:97
+#: src/components/top8/InfoPanel/InfoPanel.tsx:93
 msgid "Original concept & inspiration"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:230
+#: src/components/top8/InfoPanel/InfoPanel.tsx:218
 msgid "Original mural isolation"
 msgstr ""
 
@@ -3601,11 +3601,11 @@ msgstr ""
 msgid "Rival"
 msgstr ""
 
-#: src/consts/games.ts:56
+#: src/consts/games.ts:55
 msgid "Rivals 2"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:205
+#: src/components/top8/InfoPanel/InfoPanel.tsx:194
 msgid "Rivals 2 renders, artwork & icons"
 msgstr ""
 
@@ -3613,7 +3613,7 @@ msgstr ""
 msgid "Rivals and the characters you play most"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:188
+#: src/components/top8/InfoPanel/InfoPanel.tsx:179
 msgid "Rivals of Aether II characters & official renders, from the press kit"
 msgstr ""
 
@@ -4225,7 +4225,7 @@ msgstr ""
 msgid "Steps"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:133
+#: src/components/top8/InfoPanel/InfoPanel.tsx:129
 msgid "Stock icons"
 msgstr ""
 
@@ -4255,7 +4255,7 @@ msgstr ""
 msgid "Strip"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:60
+#: src/components/top8/InfoPanel/InfoPanel.tsx:56
 msgid "Support"
 msgstr ""
 
@@ -4398,8 +4398,8 @@ msgstr ""
 msgid "Template"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:109
-#: src/components/top8/InfoPanel/InfoPanel.tsx:121
+#: src/components/top8/InfoPanel/InfoPanel.tsx:105
+#: src/components/top8/InfoPanel/InfoPanel.tsx:117
 msgid "Template design inspiration"
 msgstr ""
 
@@ -4834,7 +4834,7 @@ msgstr ""
 msgid "Tournament"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:145
+#: src/components/top8/InfoPanel/InfoPanel.tsx:141
 msgid "Tournament & Player data"
 msgstr ""
 

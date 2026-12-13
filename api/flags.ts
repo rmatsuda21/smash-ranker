@@ -13,7 +13,6 @@ const FLAG_KEYS = [
   "thumbnail-enabled",
   "results-enabled",
   "recap-enabled",
-  "rivals2-enabled",
   "studio-enabled",
 ] as const;
 type FlagKey = (typeof FLAG_KEYS)[number];
@@ -23,7 +22,6 @@ const DEFAULTS: FlagValues = {
   "thumbnail-enabled": false,
   "results-enabled": false,
   "recap-enabled": false,
-  "rivals2-enabled": false,
   "studio-enabled": false,
 };
 
