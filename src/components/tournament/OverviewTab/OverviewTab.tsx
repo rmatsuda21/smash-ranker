@@ -21,7 +21,6 @@ import {
 } from "@/components/tournament/TournamentParts/TournamentParts";
 import { UserAvatar } from "@/components/user/UserAvatar/UserAvatar";
 import type { LoadStatus } from "@/hooks/useCachedLoad";
-import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 import { useEventUpsets } from "@/hooks/tournament/useEventUpsets";
 import type {
   EventOverview,
@@ -211,7 +210,6 @@ export const OverviewTab = ({
   onShowBracket,
 }: Props) => {
   const { i18n } = useLingui();
-  const resultsEnabled = useFeatureFlag("results-enabled");
 
   const standings = overview?.standings ?? [];
   // A podium is for a decided top three: while the event is played the first
@@ -223,7 +221,7 @@ export const OverviewTab = ({
       : [];
   const run = overview?.userRun ?? null;
   const upcoming = event.status === "upcoming";
-  const canRecap = resultsEnabled && event.game !== null && !event.isTeams;
+  const canRecap = event.game !== null && !event.isTeams;
   const maps = tournament.isOnline ? null : mapsLink(tournament);
   const finalSet = overview?.topSets[0];
   const gameName = event.videogameName;

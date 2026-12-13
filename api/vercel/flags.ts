@@ -33,9 +33,6 @@ const ON_OFF = [
 ];
 
 const DESCRIPTIONS = {
-  "results-enabled": {
-    description: "Enables the per-player tournament recap at /results",
-  },
   "recap-enabled": {
     description: "Enables the yearly recap story at /recap",
   },

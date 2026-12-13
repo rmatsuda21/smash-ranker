@@ -23,7 +23,7 @@ const PAGE_NAMES: Record<string, PageName | null> = {
   "/ranker": { name: msg`Ranker` },
   "/tier": { name: msg`Tier List` },
   "/predict": { name: msg`Predictions` },
-  "/results": { name: msg`Recap`, flag: "results-enabled" },
+  "/results": { name: msg`Recap` },
   "/recap": { name: msg`Recap ${recapYear}`, flag: "recap-enabled" },
   "/thumbnail": { name: msg`Thumbnail Maker` },
   "/studio": { name: msg`Template Studio`, flag: "studio-enabled" },

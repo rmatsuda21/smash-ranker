@@ -53,13 +53,11 @@ export const PageRouter = () => {
           </LoginGate>
         </Route>
         <Route path="/results">
-          <FlagGate flag="results-enabled">
-            <LoginGate>
-              <Suspense>
-                <ResultsPage />
-              </Suspense>
-            </LoginGate>
-          </FlagGate>
+          <LoginGate>
+            <Suspense>
+              <ResultsPage />
+            </Suspense>
+          </LoginGate>
         </Route>
         <Route path="/thumbnail">
           <LoginGate>

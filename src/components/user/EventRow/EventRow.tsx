@@ -5,7 +5,6 @@ import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 import { FaClipboardList, FaListOl, FaTrophy } from "react-icons/fa6";
 
-import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 import { useEventMeta } from "@/hooks/user/useEventMeta";
 import type { UserEvent } from "@/types/user/UserEvent";
 import { formatOrdinal } from "@/utils/user/ordinal";
@@ -34,7 +33,6 @@ export const EventActions = ({
   // The page the links are on, for analytics.
   source?: ToolLinkSource;
 }) => {
-  const resultsEnabled = useFeatureFlag("results-enabled");
   const isUpcoming = event.startAt !== null && event.startAt > Date.now();
 
   return (
@@ -58,7 +56,7 @@ export const EventActions = ({
             <FaTrophy aria-hidden="true" />
             <Trans>Top 8 graphic</Trans>
           </Link>
-          {resultsEnabled && event.entrantId && (
+          {event.entrantId && (
             <Link
               className={styles.action}
               href={recapLink(event.slug, event.entrantId)}

@@ -6,10 +6,6 @@ import { useLingui } from "@lingui/react";
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
 
-import {
-  useFeatureFlag,
-  useFeatureFlagsLoading,
-} from "@/hooks/useFeatureFlags";
 import { Card } from "@/components/shared/Card/Card";
 import { Badge } from "@/components/shared/Badge/Badge";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -33,7 +29,6 @@ type Tool = {
   title: MessageDescriptor;
   // A few words at most: the drawing does the explaining.
   caption: MessageDescriptor;
-  flag?: "results-enabled";
 };
 
 const TOOLS: Tool[] = [
@@ -54,7 +49,6 @@ const TOOLS: Tool[] = [
     art: "recap",
     title: msg`Tournament Recap`,
     caption: msg`Your run, set by set`,
-    flag: "results-enabled",
   },
   {
     to: "/thumbnail",
@@ -74,14 +68,8 @@ export const Home = () => {
   const { _ } = useLingui();
   const orb1Ref = useRef<HTMLDivElement>(null);
   const orb2Ref = useRef<HTMLDivElement>(null);
-  const resultsEnabled = useFeatureFlag("results-enabled");
-  // Which tools are listed depends on the flags, so the cards wait for them.
-  // Until then they are placeholders, as many as the remembered flags list,
-  // so a returning visitor's cards take their place without moving.
-  const flagsLoading = useFeatureFlagsLoading();
   const user = useAuthUser();
   const gamerTag = user?.gamerTag;
-  const tools = TOOLS.filter((tool) => !tool.flag || resultsEnabled);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const { clientWidth, clientHeight } = e.currentTarget;
@@ -138,49 +126,30 @@ export const Home = () => {
         </Suspense>
       )}
 
-      <section className={styles.tools} aria-busy={flagsLoading}>
+      <section className={styles.tools}>
         <h2 className={styles.sectionTitle}>
           <Trans>Tools</Trans>
         </h2>
         <div
           className={styles.cardGrid}
-          style={{ "--tool-count": tools.length } as React.CSSProperties}
+          style={{ "--tool-count": TOOLS.length } as React.CSSProperties}
         >
-          {flagsLoading &&
-            tools.map((tool) => (
-              <Card
-                key={tool.to}
-                className={cn(styles.card, styles.cardSkeleton)}
-                aria-hidden="true"
-              >
-                <div className={styles.skeletonArt} />
-                <div className={styles.cardText}>
-                  <div className={styles.cardTitle}>
-                    <span className={styles.skeletonLine} />
-                  </div>
-                  <div className={styles.cardCaption}>
-                    <span className={cn(styles.skeletonLine, styles.short)} />
-                  </div>
-                </div>
-              </Card>
-            ))}
-          {!flagsLoading &&
-            tools.map((tool, i) => (
-              <Card
-                key={tool.to}
-                as={Link}
-                to={tool.to}
-                variant="interactive"
-                className={styles.card}
-                style={{ animationDelay: `${0.1 + i * 0.1}s` }}
-              >
-                <ToolArt kind={tool.art} />
-                <div className={styles.cardText}>
-                  <h3 className={styles.cardTitle}>{_(tool.title)}</h3>
-                  <p className={styles.cardCaption}>{_(tool.caption)}</p>
-                </div>
-              </Card>
-            ))}
+          {TOOLS.map((tool, i) => (
+            <Card
+              key={tool.to}
+              as={Link}
+              to={tool.to}
+              variant="interactive"
+              className={styles.card}
+              style={{ animationDelay: `${0.1 + i * 0.1}s` }}
+            >
+              <ToolArt kind={tool.art} />
+              <div className={styles.cardText}>
+                <h3 className={styles.cardTitle}>{_(tool.title)}</h3>
+                <p className={styles.cardCaption}>{_(tool.caption)}</p>
+              </div>
+            </Card>
+          ))}
         </div>
       </section>
 

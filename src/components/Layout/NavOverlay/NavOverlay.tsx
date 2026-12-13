@@ -23,11 +23,7 @@ const recapYear = RECAP_YEAR;
 const NAV_ITEMS: NavItem[] = [
   { label: msg`Home`, href: "/" },
   { label: msg`Ranker`, href: "/ranker" },
-  {
-    label: msg`Recap`,
-    href: "/results",
-    flag: "results-enabled",
-  },
+  { label: msg`Recap`, href: "/results" },
   { label: msg`Recap ${recapYear}`, href: "/recap", flag: "recap-enabled" },
   { label: msg`Tier List`, href: "/tier" },
   { label: msg`Thumbnail Maker`, href: "/thumbnail" },

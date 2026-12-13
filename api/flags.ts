@@ -9,16 +9,11 @@ import { bearerToken, fetchStartggDiscriminator } from "./_lib/startggUser.js";
 import { captureFnException, withLogging } from "./_lib/withLogging.js";
 
 // Catalogue of flags exposed to the client. Add new keys here.
-const FLAG_KEYS = [
-  "results-enabled",
-  "recap-enabled",
-  "studio-enabled",
-] as const;
+const FLAG_KEYS = ["recap-enabled", "studio-enabled"] as const;
 type FlagKey = (typeof FLAG_KEYS)[number];
 type FlagValues = Record<FlagKey, boolean>;
 
 const DEFAULTS: FlagValues = {
-  "results-enabled": false,
   "recap-enabled": false,
   "studio-enabled": false,
 };
