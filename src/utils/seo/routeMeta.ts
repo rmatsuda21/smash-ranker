@@ -15,7 +15,7 @@ export type RouteMeta = {
 // The address the site is served at: the bare domain redirects here, so
 // canonical links and share tags name this one.
 const SITE = "https://www.smash-ranker.app";
-const DEFAULT_IMAGE = `${SITE}/og-image.png`;
+const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
 
 const STATIC_ROUTES: Record<string, RouteMeta> = {
   "/": {
