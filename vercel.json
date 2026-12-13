@@ -4,7 +4,7 @@
       "source": "/((?!\\.well-known/).*)",
       "has": [{ "type": "host", "value": "smash-ranker.vercel.app" }],
       "destination": "https://www.smash-ranker.app/$1",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [
