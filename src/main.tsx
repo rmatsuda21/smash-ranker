@@ -140,6 +140,14 @@ const showStartupFailure = () => {
         </I18nProvider>
       </StrictMode>,
     );
+
+    // Once the page has settled: a repair of stored images, not something
+    // the first paint should wait for.
+    setTimeout(() => {
+      void import("@/utils/storedSvgs").then(({ sizeStoredSvgs }) =>
+        sizeStoredSvgs(),
+      );
+    }, 3000);
   } catch (error) {
     if (isChunkLoadError(error) && reloadForStaleChunk()) return;
     logError(error, { area: "startup", stage: "bootstrap" });

@@ -20,4 +20,6 @@ export const PREF_KEYS = {
   RANKER_TOUR_SEEN: "ranker-tour-seen",
   THUMBNAIL_TOUR_SEEN: "thumbnail-tour-seen",
   STUDIO_WELCOME_SEEN: "studio-welcome-seen",
+  // Set once the stored SVGs with no size of their own have been given one.
+  STORED_SVGS_SIZED: "stored-svgs-sized",
 };

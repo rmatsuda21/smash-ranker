@@ -9,6 +9,7 @@ import {
 } from "@/types/Repository";
 
 import { isQuotaError } from "@/utils/safeStorage";
+import { withSvgBlobSize } from "@/utils/svgSize";
 
 import { getDb, type StoreName } from "./indexDB";
 
@@ -83,7 +84,11 @@ const createAssetRepository = (): Store<DBAsset> => {
     async getAll() {
       return (await stored.getAll()).map(reviveAsset);
     },
-    async put(item) {
+    async put(original) {
+      // An SVG with no size of its own is stored with its viewBox's, or
+      // Firefox draws it stretched on a canvas.
+      const data = await withSvgBlobSize(original.data);
+      const item = data === original.data ? original : { ...original, data };
       try {
         await stored.put(item);
       } catch (error) {
