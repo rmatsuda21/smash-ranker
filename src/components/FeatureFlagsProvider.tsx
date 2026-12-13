@@ -14,6 +14,7 @@ import { useAuthStore } from "@/store/authStore";
 import {
   doneWithFlagsRequest,
   flagsRequestFor,
+  flagsServerWaitMs,
   shouldFetchFlags,
 } from "@/utils/flags/flagsRequest";
 import { setGameFlags } from "@/utils/games";
@@ -24,7 +25,7 @@ import { getPref, setPref } from "@/utils/prefs";
 const FLAGS_FETCH_TIMEOUT_MS = 2500;
 // An answer a little past the wait is ordinary (a cold function, a slow
 // phone) and costs nothing: the remembered flags were used meanwhile. Only
-// one this slow says something about the endpoint.
+// a server this slow to answer says something about the endpoint.
 const FLAGS_SLOW_REPORT_MS = 10_000;
 
 // Only known keys with boolean values are taken from a response or from
@@ -102,6 +103,11 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
     let settled = false;
     let timedOut = false;
     let unmounted = false;
+    let wasHidden = document.hidden;
+    const noteHidden = () => {
+      if (document.hidden) wasHidden = true;
+    };
+    document.addEventListener("visibilitychange", noteHidden);
     const controller = new AbortController();
     const request = flagsRequestFor(accessToken, controller.signal);
     const finalize = () => {
@@ -116,10 +122,20 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
     const reportLate = (outcome: "answered" | "failed", error?: string) => {
       if (!timedOut) return;
       const durationMs = Math.round(performance.now() - request.startedAt);
-      if (outcome === "answered" && durationMs < FLAGS_SLOW_REPORT_MS) return;
+      const serverMs = flagsServerWaitMs(request);
+      // A late answer is the endpoint's doing only if the server itself was
+      // slow. Most are a phone's connection (the request waits behind the
+      // page's files) or a tab put in the background mid-request, where the
+      // answer is read minutes later.
+      if (
+        outcome === "answered" &&
+        (wasHidden || serverMs === null || serverMs < FLAGS_SLOW_REPORT_MS)
+      )
+        return;
       logWarning(`feature flags ${outcome} after the app stopped waiting`, {
         area: "flags",
         duration_ms: durationMs,
+        ...(serverMs === null ? {} : { server_ms: serverMs }),
         timeout_ms: FLAGS_FETCH_TIMEOUT_MS,
         has_token: Boolean(accessToken),
         ...(error ? { error } : {}),
@@ -158,7 +174,9 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
           }));
           setPref(rememberKey(userId), JSON.stringify(received));
         }
-        reportLate("answered");
+        // In a moment: the browser files its timing of the request as the
+        // answer is handed over, which can be just after this runs.
+        window.setTimeout(() => reportLate("answered"), 0);
         finalize();
       })
       .catch((error) => {
@@ -186,6 +204,7 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
       unmounted = true;
       settled = true;
       window.clearTimeout(timeoutId);
+      document.removeEventListener("visibilitychange", noteHidden);
       controller.abort();
     };
   }, [accessToken, userId]);

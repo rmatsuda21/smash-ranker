@@ -54,6 +54,25 @@ const requestFlags = (
   return { token, startedAt, answer };
 };
 
+// How long the server took to start answering, by the browser's own timing
+// of the request: from the request being sent to the first byte back. The
+// time from asking to having the answer says little about the endpoint: on a
+// slow phone connection most of it is the request waiting its turn behind
+// the page's own files. Null when the browser kept no timing for it.
+export const flagsServerWaitMs = (request: FlagsRequest): number | null => {
+  if (typeof performance.getEntriesByType !== "function") return null;
+  const entry = (
+    performance.getEntriesByType("resource") as PerformanceResourceTiming[]
+  ).find(
+    (e) =>
+      e.startTime >= request.startedAt - 5 &&
+      e.name.split("?")[0].endsWith(FLAGS_ENDPOINT),
+  );
+  if (!entry || entry.requestStart <= 0 || entry.responseStart <= 0)
+    return null;
+  return Math.round(entry.responseStart - entry.requestStart);
+};
+
 let early: FlagsRequest | null = null;
 
 // Sent by main.tsx before anything else waits on the network, so the answer

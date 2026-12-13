@@ -12,6 +12,7 @@ import {
 } from "@/utils/auth/oauth";
 import { useStartLogin } from "@/hooks/useStartLogin";
 import { fetchCurrentUser } from "@/utils/user/fetchCurrentUser";
+import { isNetworkFailure } from "@/utils/loadError";
 import { logEvent, logWarning } from "@/utils/observability/log";
 
 import styles from "./oauthCallback.module.scss";
@@ -57,7 +58,12 @@ const OAuthCallbackPage = () => {
           err instanceof LoginError ? err.reason : "profile_failed";
         // Backing out of start.gg's screen, or reopening an old callback
         // address, is not a failure of ours: counted, not sent to Sentry.
-        if (reason !== "cancelled" && reason !== "stale_callback") {
+        // Nor is a request that got no answer: the visitor's connection.
+        if (
+          reason !== "cancelled" &&
+          reason !== "stale_callback" &&
+          !isNetworkFailure(err)
+        ) {
           logWarning("start.gg login failed", {
             area: "auth",
             reason,

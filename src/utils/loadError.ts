@@ -26,7 +26,17 @@ export class LoadError extends Error {
 // What browsers say when a request never got an answer: the connection
 // dropped, a content blocker stepped in, or the page was left mid-request.
 const NETWORK_MESSAGE =
-  /failed to fetch|load failed|networkerror|network request failed|network connection was lost|internet connection appears to be offline|cancell?ed/i;
+  /failed to fetch|load failed|networkerror|network request failed|network connection was lost|internet connection appears to be offline|cancell?ed|aborted/i;
+
+// What `fetch` itself throws when the connection fails or the request is
+// dropped: a TypeError, or an AbortError when the page moved on. Reading a
+// response's body throws the same once the connection is lost part way, so
+// this holds even where a status was received.
+export const isConnectionError = (error: unknown): boolean => {
+  if (error instanceof TypeError) return true;
+  if (!(error instanceof Error)) return false;
+  return error.name === "AbortError" || NETWORK_MESSAGE.test(error.message);
+};
 
 // Whether a request failed without an answer, which says something about the
 // visitor's connection and nothing about the site. `fetch` rejects with a
@@ -35,15 +45,18 @@ const NETWORK_MESSAGE =
 export const isNetworkFailure = (error: unknown): boolean => {
   if (typeof navigator !== "undefined" && navigator.onLine === false)
     return true;
-  if (error instanceof TypeError) return true;
+  if (isConnectionError(error)) return true;
   if (typeof error === "string") return NETWORK_MESSAGE.test(error);
   if (error && typeof error === "object") {
     const wrapped = error as {
       networkError?: unknown;
       response?: { status?: number };
     };
-    if (wrapped.networkError && wrapped.response?.status === undefined)
-      return true;
+    if (!wrapped.networkError) return false;
+    if (wrapped.response?.status === undefined) return true;
+    // The answer started (a status came) and the connection dropped while
+    // its body was being read: still the connection.
+    return isConnectionError(wrapped.networkError);
   }
   return false;
 };

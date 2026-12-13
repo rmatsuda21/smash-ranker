@@ -31,6 +31,8 @@ const inflight = new Map<string, Promise<HTMLImageElement>>();
 
 const MAX_RETRIES = 3;
 const RETRY_BACKOFF_MS = [500, 1000, 2000];
+const REMOTE_RETRIES = 1;
+const REMOTE_RETRY_MS = 800;
 
 const releaseCanvas = (canvas: HTMLCanvasElement) => {
   canvas.width = 0;
@@ -153,6 +155,12 @@ const fetchSource = (imageSrc: string): Promise<HTMLImageElement> =>
         image.onload = null;
         image.onerror = null;
         if (!isIdbImageSrc(imageSrc)) {
+          // A phone's connection drops single requests: ask once more
+          // before leaving the image out and reporting it.
+          if (attempt < REMOTE_RETRIES) {
+            setTimeout(() => attemptLoad(attempt + 1), REMOTE_RETRY_MS);
+            return;
+          }
           fail();
           return;
         }

@@ -2,7 +2,7 @@ import { t } from "@lingui/core/macro";
 import type { CombinedError } from "urql";
 
 import type { FetchFailureKind } from "@/utils/analytics/events";
-import { LoadError } from "@/utils/loadError";
+import { isConnectionError, LoadError } from "@/utils/loadError";
 import { isLoginAvailable } from "@/utils/auth/oauth";
 import { getUserAccessToken } from "@/utils/auth/session";
 
@@ -47,7 +47,12 @@ export const describeStartggError = (
       message: t`start.gg is having trouble right now. Try again in a moment.`,
     };
   }
-  if (error.networkError && status === undefined) {
+  // No answer at all, or one cut off while its body was being read (a
+  // status came, then "Load failed"): the visitor's connection either way.
+  if (
+    error.networkError &&
+    (status === undefined || isConnectionError(error.networkError))
+  ) {
     return {
       kind: "network",
       message: t`Couldn't reach start.gg. Check your connection and try again.`,
