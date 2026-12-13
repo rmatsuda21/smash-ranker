@@ -64,6 +64,9 @@ type Actions = {
     patch: Partial<ThumbnailSide>,
     key: string,
   ) => void;
+  // Picks a side's costume. In a loaded event the same player gets it in
+  // every other set they play that character in, on either side.
+  setAlt: (index: 0 | 1, alt: number) => void;
   setRound: (round: string) => void;
   swapSides: () => void;
   setGame: (game: GameId) => void;
@@ -138,6 +141,14 @@ const mapCurrentMatch = (
   };
 };
 
+// The same player on the same character: sets carry no player id, so a
+// player is their name and sponsor as the event gave them.
+const isSamePick = (side: ThumbnailSide, other: ThumbnailSide): boolean =>
+  side.name.trim() !== "" &&
+  side.name === other.name &&
+  side.sponsor === other.sponsor &&
+  side.characterId === other.characterId;
+
 // A saved match the painter can draw: it reads both sides without checking.
 const isMatch = (value: unknown): boolean =>
   isRecord(value) &&
@@ -198,6 +209,42 @@ export const useThumbnailStore = create<State & Actions>()(
               return { ...match, sides };
             }),
           ),
+
+        setAlt: (index, alt) =>
+          edit("", (state) => {
+            const current = state.sets.find(
+              (item) => item.id === state.selectedSetId,
+            );
+            const picked = current?.sides[index];
+            if (!picked) {
+              return mapCurrentMatch(state, (match) => {
+                const sides: ThumbnailMatch["sides"] = [...match.sides];
+                sides[index] = { ...sides[index], alt };
+                return { ...match, sides };
+              });
+            }
+            return {
+              sets: state.sets.map((item) => {
+                const here = item.id === state.selectedSetId;
+                if (
+                  !item.sides.some(
+                    (side, at) =>
+                      (here && at === index) || isSamePick(side, picked),
+                  )
+                ) {
+                  return item;
+                }
+                return {
+                  ...item,
+                  sides: item.sides.map((side, at) =>
+                    (here && at === index) || isSamePick(side, picked)
+                      ? { ...side, alt }
+                      : side,
+                  ) as ThumbnailMatch["sides"],
+                };
+              }),
+            };
+          }),
 
         setRound: (round) =>
           edit("round", (state) =>

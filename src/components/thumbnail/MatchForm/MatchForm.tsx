@@ -41,6 +41,7 @@ const SideFields = ({ index }: { index: 0 | 1 }) => {
   const side = useThumbnailStore((s) => selectCurrentMatch(s).sides[index]);
   const game = useThumbnailStore((s) => s.game);
   const updateSide = useThumbnailStore((s) => s.updateSide);
+  const setAlt = useThumbnailStore((s) => s.setAlt);
 
   const character: CharacerData = {
     id: side.characterId,
@@ -85,7 +86,7 @@ const SideFields = ({ index }: { index: 0 | 1 }) => {
         <CharacterAltPicker
           name={`${id}-alt`}
           selectedCharacter={character}
-          onAltChange={(alt) => updateSide(index, { alt }, "")}
+          onAltChange={(alt) => setAlt(index, alt)}
         />
       )}
 
