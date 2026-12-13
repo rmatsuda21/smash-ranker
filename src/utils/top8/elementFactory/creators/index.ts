@@ -11,6 +11,7 @@ import {
   createAltCharacterImageElement,
   createCustomAltCharacterImageElement,
   createPlayerFlagElement,
+  createTeamMembersElement,
 } from "./player";
 import {
   createGroupElement,
@@ -35,6 +36,7 @@ export const elementCreators = {
   characterImage: createCharacterImageElement,
   altCharacterImage: createAltCharacterImageElement,
   customAltCharacterImage: createCustomAltCharacterImageElement,
+  teamMembers: createTeamMembersElement,
   rect: createRectElement,
   polygon: createPolygonElement,
   pattern: createPatternElement,

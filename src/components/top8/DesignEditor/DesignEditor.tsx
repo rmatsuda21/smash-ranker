@@ -16,6 +16,8 @@ import { Slider } from "@/components/shared/Slider/Slider";
 import { Button } from "@/components/shared/Button/Button";
 import { Checkbox } from "@/components/shared/Checkbox/Checkbox";
 import { hasCharacterOverflow } from "@/utils/top8/characterOverflow";
+import { getTeamLayout, type TeamLayout } from "@/utils/top8/teamLayout";
+import { RadioGroup } from "@/components/shared/RadioGroup/RadioGroup";
 import {
   CHARACTER_SCALE_MAX,
   CHARACTER_SCALE_MIN,
@@ -52,6 +54,8 @@ export const DesignEditor = ({ className }: Props) => {
   const canContain = useCanvasStore((state) =>
     hasCharacterOverflow(state.design),
   );
+  // Only a design that draws every player of a team has a layout to pick.
+  const teamLayout = useCanvasStore((state) => getTeamLayout(state.design));
   const hasAnimation = useIsAnimatedDesign();
   const darknessPercent = Math.round(bgImageDarkness * 100);
   const characterPercent = Math.round(characterScale * 100);
@@ -111,6 +115,24 @@ export const DesignEditor = ({ className }: Props) => {
           />
         )}
       </EditorCard>
+
+      {teamLayout && (
+        <EditorCard title={<Trans>Teams</Trans>}>
+          <FieldGroup label={<Trans>Players of a team</Trans>}>
+            <RadioGroup<TeamLayout>
+              className={styles.renderStyle}
+              value={teamLayout}
+              onChange={(value) =>
+                canvasDispatch({ type: "SET_TEAM_LAYOUT", payload: value })
+              }
+              options={[
+                { value: "flow", label: <Trans>Side by side</Trans> },
+                { value: "lines", label: <Trans>One per line</Trans> },
+              ]}
+            />
+          </FieldGroup>
+        </EditorCard>
+      )}
 
       {hasAnimation && <AnimationCard />}
 

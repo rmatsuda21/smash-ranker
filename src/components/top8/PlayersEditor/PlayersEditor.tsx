@@ -9,13 +9,8 @@ import { useLingui } from "@lingui/react";
 
 import { usePlayerStore } from "@/store/playerStore";
 import { useCanvasStore } from "@/store/canvasStore";
-import {
-  CharacerData,
-  PlayerInfo,
-  TeamMember,
-  TeammateInfo,
-} from "@/types/top8/Player";
-import { RadioGroup } from "@/components/shared/RadioGroup/RadioGroup";
+import { CharacerData, PlayerInfo, TeammateInfo } from "@/types/top8/Player";
+import { TeamRoster } from "@/components/top8/PlayersEditor/TeamRoster";
 import { CharacterEditor } from "@/components/top8/CharacterEditor/CharacterEditor";
 import { Button } from "@/components/shared/Button/Button";
 import { PlayerSelector } from "@/components/top8/PlayersEditor/PlayerSelector";
@@ -29,7 +24,16 @@ import {
   FieldRow,
   FieldStack,
 } from "@/components/top8/EditorForm/EditorForm";
-import { getCharacters, noCharacters } from "@/utils/top8/playerCharacters";
+import { getCharacters } from "@/utils/top8/playerCharacters";
+import {
+  addMembers,
+  getRoster,
+  getTeamCapacity,
+  moveMember,
+  patchMember,
+  removeMember,
+} from "@/utils/top8/teamRoster";
+import { isTeam } from "@/utils/top8/teamMember";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 import { createBlankPlayer } from "@/utils/top8/samplePlayers";
 import { useConfirmation } from "@/hooks/useConfirmation";
@@ -42,16 +46,6 @@ type Props = {
   className?: string;
 };
 
-// What the second player's fields show until something is typed into them.
-const BLANK_TEAMMATE: TeammateInfo = {
-  name: "",
-  gamerTag: "",
-  prefix: "",
-  characters: noCharacters(),
-  twitter: "",
-  country: "",
-};
-
 export const PlayersEditor = ({ className }: Props) => {
   const { _ } = useLingui();
   const players = usePlayerStore((state) => state.players);
@@ -60,7 +54,14 @@ export const PlayersEditor = ({ className }: Props) => {
   );
   const dispatch = usePlayerStore((state) => state.dispatch);
   const playerCount = usePlayerCount();
-  const isDoublesDesign = useCanvasStore((state) => state.design.doubles);
+  const isTeamDesign = useCanvasStore((state) => state.design.doubles);
+  const basePlayer = useCanvasStore((state) => state.design.basePlayer);
+  const slots = useCanvasStore((state) => state.design.players);
+  const teamCapacity = useMemo(
+    () =>
+      getTeamCapacity({ basePlayer, players: slots, doubles: isTeamDesign }),
+    [basePlayer, slots, isTeamDesign],
+  );
 
   const [tempPlayer, setTempPlayer] = useState<PlayerInfo | undefined>(
     players[selectedPlayerIndex],
@@ -71,9 +72,10 @@ export const PlayersEditor = ({ className }: Props) => {
     [players, selectedPlayerIndex],
   );
 
-  // Which player of the slot's team the fields edit. It is kept from slot to
-  // slot, so every team's second player can be filled in one after another.
-  const [member, setMember] = useState<TeamMember>("player");
+  // Which player of the slot's team the fields edit, from 0. It is kept from
+  // slot to slot, so every team's second player can be filled in one after
+  // another.
+  const [member, setMember] = useState(0);
 
   // null = follow the player: open only when a custom image is already set.
   const [isCustomOpen, setIsCustomOpen] = useState<boolean | null>(null);
@@ -111,36 +113,33 @@ export const PlayersEditor = ({ className }: Props) => {
     };
   }, [selectedPlayer, selectedPlayerIndex, dispatch, debouncedUpdatePlayer]);
 
-  // The second player is offered on a doubles design, and on any design for
-  // a slot that already has one (a team loaded from start.gg).
-  const showMembers = Boolean(isDoublesDesign || tempPlayer?.teammate);
-  const activeMember: TeamMember = showMembers ? member : "player";
-  const edited: TeammateInfo | undefined =
-    activeMember === "teammate"
-      ? (tempPlayer?.teammate ?? BLANK_TEAMMATE)
-      : tempPlayer;
+  // The team is offered on a design made for teams, and on any design for a
+  // slot that already is one (a team loaded from start.gg).
+  const showTeam = Boolean(isTeamDesign || isTeam(tempPlayer));
+  const roster = tempPlayer ? getRoster(tempPlayer) : [];
+  const activeMember = showTeam ? Math.min(member, roster.length - 1) : 0;
+  const edited: TeammateInfo | undefined = roster[activeMember];
 
-  // Writes to whichever player of the team is being edited. A slot gets its
-  // teammate the first time one of the second player's fields changes.
-  const patch = (fields: Partial<TeammateInfo>) => {
-    if (!tempPlayer) return;
-
-    let newPlayer: PlayerInfo;
-    if (activeMember === "teammate") {
-      const teammate = {
-        ...(tempPlayer.teammate ?? BLANK_TEAMMATE),
-        ...fields,
-      };
-      newPlayer = {
-        ...tempPlayer,
-        teammate: { ...teammate, name: teammate.gamerTag },
-      };
-    } else {
-      newPlayer = { ...tempPlayer, ...fields };
-    }
-
+  const update = (newPlayer: PlayerInfo) => {
     setTempPlayer(newPlayer);
     debouncedUpdatePlayer(newPlayer, selectedPlayerIndex);
+  };
+
+  // A change that is not typing (a player added, removed or moved) is its
+  // own undo step, written at once.
+  const commit = (newPlayer: PlayerInfo) => {
+    debouncedUpdatePlayer.cancel();
+    setTempPlayer(newPlayer);
+    dispatch({
+      type: "UPDATE_PLAYER",
+      payload: { index: selectedPlayerIndex, player: newPlayer },
+    });
+  };
+
+  // Writes to whichever player of the team is being edited.
+  const patch = (fields: Partial<TeammateInfo>) => {
+    if (!tempPlayer) return;
+    update(patchMember(tempPlayer, activeMember, fields));
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -157,24 +156,43 @@ export const PlayersEditor = ({ className }: Props) => {
   // The placement is the team's, whichever player is being edited.
   const handlePlacementChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!tempPlayer) return;
-    const newPlayer: PlayerInfo = {
-      ...tempPlayer,
-      placement: parseInt(e.target.value, 10) || 0,
-    };
-    setTempPlayer(newPlayer);
-    debouncedUpdatePlayer(newPlayer, selectedPlayerIndex);
+    update({ ...tempPlayer, placement: parseInt(e.target.value, 10) || 0 });
   };
 
-  const handleRemoveTeammate = () => {
+  const handleTeamNameChange = (teamName: string) => {
     if (!tempPlayer) return;
-    debouncedUpdatePlayer.cancel();
-    const newPlayer: PlayerInfo = { ...tempPlayer, teammate: undefined };
-    setTempPlayer(newPlayer);
-    setMember("player");
-    dispatch({
-      type: "UPDATE_PLAYER",
-      payload: { index: selectedPlayerIndex, player: newPlayer },
-    });
+    update({ ...tempPlayer, teamName: teamName || undefined });
+  };
+
+  const handleRenameMember = (index: number, gamerTag: string) => {
+    if (!tempPlayer) return;
+    update(patchMember(tempPlayer, index, { gamerTag }));
+  };
+
+  const handleAddMembers = (gamerTags: string[]) => {
+    if (!tempPlayer) return;
+    commit(addMembers(tempPlayer, gamerTags));
+    // The first one added is the one to fill in next.
+    setMember(roster.length);
+  };
+
+  const handleRemoveMember = (index: number) => {
+    if (!tempPlayer) return;
+    commit(removeMember(tempPlayer, index));
+    if (index < activeMember || activeMember === roster.length - 1) {
+      setMember(Math.max(0, activeMember - 1));
+    }
+  };
+
+  const handleMoveMember = (from: number, to: number) => {
+    if (!tempPlayer) return;
+    commit(moveMember(tempPlayer, from, to));
+    // The selection follows the player it was on.
+    if (activeMember === from) setMember(to);
+    else if (from < activeMember && to >= activeMember)
+      setMember(activeMember - 1);
+    else if (from > activeMember && to <= activeMember)
+      setMember(activeMember + 1);
   };
 
   const handleClearPlayer = () => {
@@ -195,21 +213,10 @@ export const PlayersEditor = ({ className }: Props) => {
     description: _(msg`This will reset all player data for this slot.`),
   });
 
-  const {
-    confirm: confirmRemoveTeammate,
-    confirmationDialog: removeTeammateConfirmation,
-  } = useConfirmation(handleRemoveTeammate, {
-    title: _(msg`Remove Teammate?`),
-    description: _(msg`This will remove the second player from this slot.`),
-  });
-
   const disabled = !selectedPlayer;
   const mainCharacter = edited && getCharacters(edited)[0];
   const hasCustomImages = Boolean(
     edited?.avatarImgSrc || edited?.customFlagSrc,
-  );
-  const memberLabel = (tag: string | undefined, slot: number) => (
-    <span className={styles.memberLabel}>{tag || _(msg`Player ${slot}`)}</span>
   );
   // Rarely used, so tucked away unless this player already has one set.
   const showCustomImages = isCustomOpen ?? hasCustomImages;
@@ -240,18 +247,21 @@ export const PlayersEditor = ({ className }: Props) => {
       </div>
 
       <EditorCard disabled={disabled}>
-        {showMembers && (
-          <RadioGroup<TeamMember>
-            className={styles.memberSwitch}
-            value={activeMember}
-            onChange={setMember}
-            options={[
-              { value: "player", label: memberLabel(tempPlayer?.gamerTag, 1) },
-              {
-                value: "teammate",
-                label: memberLabel(tempPlayer?.teammate?.gamerTag, 2),
-              },
-            ]}
+        {showTeam && (
+          <TeamRoster
+            // A slot's rows are its own: another slot starts afresh.
+            key={`team-${selectedPlayerIndex}`}
+            teamName={tempPlayer?.teamName ?? ""}
+            members={roster}
+            selected={activeMember}
+            capacity={teamCapacity}
+            disabled={disabled}
+            onTeamNameChange={handleTeamNameChange}
+            onSelect={setMember}
+            onRename={handleRenameMember}
+            onAdd={handleAddMembers}
+            onRemove={handleRemoveMember}
+            onMove={handleMoveMember}
           />
         )}
         <div className={styles.nameplate}>
@@ -322,7 +332,7 @@ export const PlayersEditor = ({ className }: Props) => {
           </FieldStack>
         </div>
         <CharacterEditor
-          key={activeMember}
+          key={`characters-${activeMember}`}
           characters={edited ? getCharacters(edited) : []}
           onCharactersChange={handleCharactersChange}
           disabled={disabled}
@@ -390,14 +400,14 @@ export const PlayersEditor = ({ className }: Props) => {
         </div>
       </EditorCard>
 
-      {activeMember === "teammate" ? (
+      {activeMember > 0 ? (
         <Button
           variant="subtle"
           className={styles.clearPlayer}
-          onClick={confirmRemoveTeammate}
-          disabled={disabled || !tempPlayer?.teammate}
+          onClick={() => handleRemoveMember(activeMember)}
+          disabled={disabled}
         >
-          <HiOutlineUserRemove /> <Trans>Remove Teammate</Trans>
+          <HiOutlineUserRemove /> <Trans>Remove from Team</Trans>
         </Button>
       ) : (
         <Button
@@ -410,7 +420,6 @@ export const PlayersEditor = ({ className }: Props) => {
         </Button>
       )}
       {clearPlayerConfirmation}
-      {removeTeammateConfirmation}
     </EditorPanel>
   );
 };

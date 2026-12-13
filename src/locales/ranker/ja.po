@@ -128,7 +128,7 @@ msgstr "{name}のバリエーション"
 msgid "{wins}–{losses}"
 msgstr "{wins}勝{losses}敗"
 
-#: src/consts/top8/placeholders.ts:47
+#: src/consts/top8/placeholders.ts:49
 msgid "# of Entrants"
 msgstr "参加人数"
 
@@ -151,7 +151,7 @@ msgstr "0にすると中のパーツを切り抜きません。"
 msgid "0 lets it shrink as far as it has to."
 msgstr "0にすると必要なだけ縮小します。"
 
-#: src/consts/top8/templateCatalog.ts:65
+#: src/consts/top8/templateCatalog.ts:75
 msgid "16 Player Variant"
 msgstr "16人用"
 
@@ -251,16 +251,25 @@ msgstr "追加"
 msgid "Add a color"
 msgstr "色を追加"
 
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:264
+msgid "Add a player to this team"
+msgstr "このチームにプレイヤーを追加"
+
 #: src/components/studio/Inspector/DocumentInspector.tsx:170
 msgid "Add a slot"
 msgstr "枠を追加"
 
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:98
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:99
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:234
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:235
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:241
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:242
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:266
 msgid "Add player"
 msgstr "選手を追加"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:266
+msgid "Add teammate"
+msgstr "チームメイトを追加"
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:139
 msgid "Add the background, the name and the logo."
@@ -429,7 +438,7 @@ msgstr "参加者"
 msgid "Auto-fill by seed"
 msgstr "シード順で自動入力"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:372
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:382
 msgid "Avatar"
 msgstr "アイコン"
 
@@ -469,7 +478,7 @@ msgstr "背景"
 msgid "Background image"
 msgstr "背景画像"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:124
+#: src/components/top8/DesignEditor/DesignEditor.tsx:146
 msgid "Background Image"
 msgstr "背景画像"
 
@@ -752,7 +761,7 @@ msgstr "人数を変更できるようにするには、スロットを等間隔
 msgid "Character"
 msgstr "キャラクター"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:63
+#: src/components/top8/DesignEditor/DesignEditor.tsx:67
 msgid "Character Art"
 msgstr "キャラクターアート"
 
@@ -776,7 +785,7 @@ msgstr "キャラクターの動き"
 msgid "Character Shadow"
 msgstr "キャラの影"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:79
+#: src/components/top8/DesignEditor/DesignEditor.tsx:83
 msgid "Character size"
 msgstr "キャラクターのサイズ"
 
@@ -852,11 +861,11 @@ msgstr "市区町村"
 msgid "Clear"
 msgstr "クリア"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:409
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:419
 msgid "Clear Player"
 msgstr "選手をリセット"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:194
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:212
 msgid "Clear Player?"
 msgstr "選手をリセットしますか？"
 
@@ -917,7 +926,7 @@ msgstr "カラー2"
 msgid "Color 3"
 msgstr "カラー3"
 
-#: src/consts/top8/templateCatalog.ts:206
+#: src/consts/top8/templateCatalog.ts:244
 msgid "Color Bars"
 msgstr "カラーバー"
 
@@ -925,7 +934,7 @@ msgstr "カラーバー"
 msgid "Color name"
 msgstr "色の名前"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:162
+#: src/components/top8/DesignEditor/DesignEditor.tsx:184
 msgid "Color Palette"
 msgstr "カラーパレット"
 
@@ -943,7 +952,7 @@ msgstr "カラー"
 msgid "Column"
 msgstr "縦並び"
 
-#: src/consts/top8/templateCatalog.ts:171
+#: src/consts/top8/templateCatalog.ts:195
 msgid "Comic Book"
 msgstr "コミック"
 
@@ -980,7 +989,7 @@ msgstr "扇形"
 msgid "Consulting Master Hand..."
 msgstr "マスターハンドに相談中..."
 
-#: src/consts/top8/templateCatalog.ts:283
+#: src/consts/top8/templateCatalog.ts:321
 msgid "Contour"
 msgstr "等高線"
 
@@ -1127,13 +1136,13 @@ msgid "Counting the stocks. All of them..."
 msgstr "ストックを数えています。全部です..."
 
 #: src/components/studio/PartsList/AddMenu.tsx:38
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:346
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:356
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:228
 msgid "Country"
 msgstr "国"
 
 #: src/components/studio/PartsList/AddMenu.tsx:37
-#: src/hooks/studio/useElementTypeLabel.ts:25
+#: src/hooks/studio/useElementTypeLabel.ts:26
 msgid "Country flag"
 msgstr "国旗"
 
@@ -1184,15 +1193,15 @@ msgstr "カスタム"
 msgid "Custom color"
 msgstr "カスタムカラー"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:380
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:390
 msgid "Custom Flag"
 msgstr "カスタム国旗"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:119
+#: src/components/top8/DesignEditor/DesignEditor.tsx:141
 msgid "Custom Fonts"
 msgstr "カスタムフォント"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:362
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:372
 msgid "Custom images"
 msgstr "カスタム画像"
 
@@ -1229,8 +1238,8 @@ msgid "Cut with …"
 msgstr "…で省略"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:19
-#: src/consts/top8/templateCatalog.ts:132
-#: src/consts/top8/templateCatalog.ts:188
+#: src/consts/top8/templateCatalog.ts:142
+#: src/consts/top8/templateCatalog.ts:212
 msgid "Dark"
 msgstr "ダーク"
 
@@ -1379,9 +1388,9 @@ msgstr "ダブルエリミネーション"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:71
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
-#: src/consts/top8/templateCatalog.ts:73
-#: src/consts/top8/templateCatalog.ts:339
-#: src/consts/top8/templateCatalog.ts:352
+#: src/consts/top8/templateCatalog.ts:83
+#: src/consts/top8/templateCatalog.ts:377
+#: src/consts/top8/templateCatalog.ts:390
 msgid "Doubles"
 msgstr "ダブルス"
 
@@ -1502,7 +1511,7 @@ msgstr "画像をドロップしてアップロード"
 msgid "Drop shadow"
 msgstr "ドロップシャドウ"
 
-#: src/consts/top8/templateCatalog.ts:348
+#: src/consts/top8/templateCatalog.ts:386
 msgid "Duet"
 msgstr "デュエット"
 
@@ -1524,6 +1533,10 @@ msgstr "各セルはそのラウンドのスコアと対戦相手です。"
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:201
 msgid "Each cell is the row player's score against the column player."
 msgstr "各セルは行の選手から見たスコアです。"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:107
+msgid "Edit {label}"
+msgstr "{label}を編集"
 
 #: src/components/top8/TextEditor/TextEditor.tsx:122
 msgid "Edit the text content displayed in your graphic."
@@ -1609,7 +1622,7 @@ msgstr "大会名"
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:133
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:134
-#: src/consts/top8/placeholders.ts:39
+#: src/consts/top8/placeholders.ts:41
 msgid "Event Name"
 msgstr "イベント名"
 
@@ -1664,7 +1677,7 @@ msgstr "動画を書き出す"
 msgid "Failed to fetch Challonge tournament"
 msgstr "Challongeの大会を取得できませんでした"
 
-#: src/hooks/top8/useFetchHivee.ts:234
+#: src/hooks/top8/useFetchHivee.ts:259
 msgid "Failed to fetch Hivee tournament"
 msgstr "Hiveeの大会を取得できませんでした"
 
@@ -1689,9 +1702,9 @@ msgstr "Tonamelの大会を取得できませんでした"
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchResult.ts:851
-#: src/hooks/top8/useFetchResult.ts:959
-#: src/hooks/top8/useFetchResult.ts:961
+#: src/hooks/top8/useFetchResult.ts:881
+#: src/hooks/top8/useFetchResult.ts:991
+#: src/hooks/top8/useFetchResult.ts:993
 msgid "Failed to fetch tournament data"
 msgstr "大会データを取得できませんでした"
 
@@ -1824,7 +1837,7 @@ msgstr "上下"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:346
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:208
-#: src/components/top8/DesignEditor/DesignEditor.tsx:117
+#: src/components/top8/DesignEditor/DesignEditor.tsx:139
 msgid "Font"
 msgstr "フォント"
 
@@ -1881,8 +1894,8 @@ msgstr "全身"
 msgid "Game"
 msgstr "ゲーム"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:289
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:290
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:299
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:300
 msgid "Gamer Tag"
 msgstr "選手名"
 
@@ -2015,7 +2028,7 @@ msgstr "非表示"
 msgid "Hide {name}"
 msgstr "{name}を非表示"
 
-#: src/consts/top8/templateCatalog.ts:309
+#: src/consts/top8/templateCatalog.ts:347
 msgid "High Score"
 msgstr "ハイスコア"
 
@@ -2066,7 +2079,7 @@ msgstr "あれば"
 msgid "Image"
 msgstr "画像"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:144
+#: src/components/top8/DesignEditor/DesignEditor.tsx:166
 msgid "Image darkness"
 msgstr "背景画像の暗さ"
 
@@ -2133,11 +2146,11 @@ msgstr "公式サーバーで情報発信を行なってます！"
 msgid "Jump straight to graphics for your own tournaments"
 msgstr "自分が出た大会の画像をすぐに作れます"
 
-#: src/consts/top8/templateCatalog.ts:53
+#: src/consts/top8/templateCatalog.ts:63
 msgid "Kagaribi"
 msgstr "篝火"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:110
+#: src/components/top8/DesignEditor/DesignEditor.tsx:114
 msgid "Keep characters inside their cards"
 msgstr "キャラクターをカード内に収める"
 
@@ -2225,8 +2238,8 @@ msgid "Lettering"
 msgstr "文字"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:20
-#: src/consts/top8/templateCatalog.ts:140
-#: src/consts/top8/templateCatalog.ts:196
+#: src/consts/top8/templateCatalog.ts:150
+#: src/consts/top8/templateCatalog.ts:220
 msgid "Light"
 msgstr "ライト"
 
@@ -2471,7 +2484,7 @@ msgstr "素材管理"
 msgid "Many cups of coffee were consumed during development 👀"
 msgstr "珈琲一杯分から！"
 
-#: src/consts/top8/templateCatalog.ts:257
+#: src/consts/top8/templateCatalog.ts:295
 msgid "Marquee"
 msgstr "マーキー"
 
@@ -2512,7 +2525,7 @@ msgstr "DXの立ち絵・アイコン（Efisio、Cjag、Cahalan、Radzo73）"
 msgid "Middle"
 msgstr "中央"
 
-#: src/consts/top8/templateCatalog.ts:184
+#: src/consts/top8/templateCatalog.ts:208
 msgid "Minimal"
 msgstr "ミニマル"
 
@@ -2520,7 +2533,7 @@ msgstr "ミニマル"
 msgid "Minimalist"
 msgstr "ミニマル"
 
-#: src/consts/top8/templateCatalog.ts:94
+#: src/consts/top8/templateCatalog.ts:104
 msgid "Mint"
 msgstr "ミント"
 
@@ -2532,7 +2545,7 @@ msgstr "画像が見つかりません"
 msgid "Mode"
 msgstr "モード"
 
-#: src/consts/top8/templateCatalog.ts:234
+#: src/consts/top8/templateCatalog.ts:272
 msgid "Mono"
 msgstr "モノクロ"
 
@@ -2616,7 +2629,7 @@ msgstr "天敵"
 msgid "Neon"
 msgstr "ネオン"
 
-#: src/consts/top8/templateCatalog.ts:244
+#: src/consts/top8/templateCatalog.ts:282
 msgid "Neon Sign"
 msgstr "ネオンサイン"
 
@@ -2633,7 +2646,7 @@ msgstr "次へ"
 msgid "Next: {0}"
 msgstr "次へ：{0}"
 
-#: src/consts/top8/templateCatalog.ts:118
+#: src/consts/top8/templateCatalog.ts:128
 #: src/utils/thumbnail/templates.ts:397
 msgid "Night"
 msgstr "ナイト"
@@ -2789,6 +2802,10 @@ msgstr "トーナメント表の対戦枠のように1選手1行"
 msgid "One line per set, tap a set for details"
 msgstr "1セット1行、タップで詳細を表示"
 
+#: src/components/top8/DesignEditor/DesignEditor.tsx:130
+msgid "One per line"
+msgstr "1行に1人"
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:195
 msgid "One player's run through an event as a shareable graphic: placement, record and every set they played."
 msgstr "選手ひとりの大会での戦いを、シェアできる画像に。順位、戦績、すべての対戦をまとめます。"
@@ -2853,18 +2870,18 @@ msgstr "プレイヤーカードを開く"
 msgid "Organizer"
 msgstr "主催者"
 
-#: src/consts/top8/templateCatalog.ts:57
-#: src/consts/top8/templateCatalog.ts:86
-#: src/consts/top8/templateCatalog.ts:154
-#: src/consts/top8/templateCatalog.ts:175
-#: src/consts/top8/templateCatalog.ts:210
+#: src/consts/top8/templateCatalog.ts:67
+#: src/consts/top8/templateCatalog.ts:96
+#: src/consts/top8/templateCatalog.ts:178
+#: src/consts/top8/templateCatalog.ts:199
 #: src/consts/top8/templateCatalog.ts:248
-#: src/consts/top8/templateCatalog.ts:261
-#: src/consts/top8/templateCatalog.ts:274
-#: src/consts/top8/templateCatalog.ts:287
-#: src/consts/top8/templateCatalog.ts:300
-#: src/consts/top8/templateCatalog.ts:313
-#: src/consts/top8/templateCatalog.ts:326
+#: src/consts/top8/templateCatalog.ts:286
+#: src/consts/top8/templateCatalog.ts:299
+#: src/consts/top8/templateCatalog.ts:312
+#: src/consts/top8/templateCatalog.ts:325
+#: src/consts/top8/templateCatalog.ts:338
+#: src/consts/top8/templateCatalog.ts:351
+#: src/consts/top8/templateCatalog.ts:364
 msgid "Original"
 msgstr "オリジナル"
 
@@ -3002,7 +3019,7 @@ msgstr "大会URLを貼り付け"
 msgid "Paste URL"
 msgstr "大会URL"
 
-#: src/consts/top8/templateCatalog.ts:226
+#: src/consts/top8/templateCatalog.ts:264
 msgid "Pastel"
 msgstr "パステル"
 
@@ -3074,7 +3091,7 @@ msgid "Picture"
 msgstr "画像"
 
 #: src/components/top8/SettingsPanel/AccentColorPicker.tsx:24
-#: src/consts/top8/templateCatalog.ts:110
+#: src/consts/top8/templateCatalog.ts:120
 msgid "Pink"
 msgstr "ピンク"
 
@@ -3092,8 +3109,8 @@ msgstr "全プレイヤーのカードをキャンバスに配置します。ス
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:43
 #: src/components/studio/PartsList/AddMenu.tsx:34
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:314
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:315
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:324
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:325
 #: src/components/top8/TextEditor/TextEditor.tsx:33
 msgid "Placement"
 msgstr "順位"
@@ -3130,7 +3147,15 @@ msgstr "再生"
 msgid "Player"
 msgstr "選手"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:212
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:82
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:126
+msgid "Player {number}"
+msgstr "プレイヤー{number}"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:125
+msgid "Player {number} tag"
+msgstr "プレイヤー{number}のタグ"
+
 #: src/components/top8/PlayersEditor/PlayerSelector.tsx:41
 msgid "Player {slot}"
 msgstr "選手{slot}"
@@ -3158,23 +3183,23 @@ msgstr "{0}のプレイヤーカード"
 msgid "Player Count"
 msgstr "選手数"
 
-#: src/consts/top8/placeholders.ts:55
+#: src/consts/top8/placeholders.ts:57
 msgid "Player Country"
 msgstr "選手の国"
 
-#: src/consts/top8/placeholders.ts:56
+#: src/consts/top8/placeholders.ts:58
 msgid "Player Name (w/ Prefix)"
 msgstr "選手名（所属付き）"
 
-#: src/consts/top8/placeholders.ts:53
+#: src/consts/top8/placeholders.ts:55
 msgid "Player Placement"
 msgstr "選手順位"
 
-#: src/consts/top8/placeholders.ts:54
+#: src/consts/top8/placeholders.ts:56
 msgid "Player Placement Suffix (st, nd, rd, th)"
 msgstr "順位の接尾辞（st, nd, rd, th）"
 
-#: src/consts/top8/placeholders.ts:58
+#: src/consts/top8/placeholders.ts:60
 msgid "Player Prefix"
 msgstr "選手所属"
 
@@ -3187,7 +3212,7 @@ msgstr "選手の戦績"
 msgid "Player results not available."
 msgstr "選手のリザルトを取得できません。"
 
-#: src/consts/top8/placeholders.ts:57
+#: src/consts/top8/placeholders.ts:59
 msgid "Player Tag"
 msgstr "選手名"
 
@@ -3199,6 +3224,14 @@ msgstr "選手テキストの色"
 #: src/utils/top8/rankerTour.ts:52
 msgid "Players"
 msgstr "選手情報"
+
+#: src/components/top8/DesignEditor/DesignEditor.tsx:121
+msgid "Players of a team"
+msgstr "チームのプレイヤー"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:239
+msgid "Players on this team"
+msgstr "このチームのプレイヤー"
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:257
 msgid "PNG is lossless, quality only applies to JPEG and WebP."
@@ -3256,8 +3289,8 @@ msgstr "予想人数"
 msgid "Predictions"
 msgstr "順位予想"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:301
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:302
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:311
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:312
 #: src/components/top8/TextEditor/TextEditor.tsx:32
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
@@ -3423,6 +3456,10 @@ msgstr "削除"
 msgid "Remove {0}"
 msgstr "{0}を削除"
 
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:137
+msgid "Remove {label}"
+msgstr "{label}を削除"
+
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:125
 msgid "Remove {name} from recent tournaments"
 msgstr "{name}を履歴から削除"
@@ -3436,6 +3473,14 @@ msgstr "色を削除"
 msgid "Remove from favorites: {0}"
 msgstr "お気に入りから削除: {0}"
 
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:138
+msgid "Remove from team"
+msgstr "チームから外す"
+
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:410
+msgid "Remove from Team"
+msgstr "チームから外す"
+
 #: src/components/studio/Inspector/DocumentInspector.tsx:178
 msgid "Remove last"
 msgstr "最後を削除"
@@ -3446,12 +3491,12 @@ msgid "Remove last player"
 msgstr "最後の選手を削除"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:400
-msgid "Remove Teammate"
-msgstr "相方を外す"
+#~ msgid "Remove Teammate"
+#~ msgstr "相方を外す"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:202
-msgid "Remove Teammate?"
-msgstr "相方を外しますか？"
+#~ msgid "Remove Teammate?"
+#~ msgstr "相方を外しますか？"
 
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:119
 #~ msgid "Rendering video... {0}%"
@@ -3468,6 +3513,10 @@ msgstr "作成中... {percent}%"
 #: src/components/studio/Inspector/LayoutCards.tsx:377
 msgid "Renders"
 msgstr "立ち絵"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:96
+msgid "Reorder {label}"
+msgstr "{label}を並べ替え"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:134
 #~ msgid "Replace"
@@ -3509,7 +3558,7 @@ msgstr "アプリ初期化"
 msgid "Reset positions"
 msgstr "位置をリセット"
 
-#: src/components/top8/DesignEditor/DesignEditor.tsx:97
+#: src/components/top8/DesignEditor/DesignEditor.tsx:101
 msgid "Reset size"
 msgstr "サイズをリセット"
 
@@ -3543,7 +3592,7 @@ msgstr "右"
 msgid "Right color"
 msgstr "右の色"
 
-#: src/consts/top8/templateCatalog.ts:296
+#: src/consts/top8/templateCatalog.ts:334
 msgid "Riso"
 msgstr "リソグラフ"
 
@@ -3878,7 +3927,11 @@ msgstr "縮小して収める"
 #~ msgid "Shrinking the tag that's way too long..."
 #~ msgstr "長すぎるタグを縮めています..."
 
-#: src/consts/top8/templateCatalog.ts:218
+#: src/components/top8/DesignEditor/DesignEditor.tsx:129
+msgid "Side by side"
+msgstr "横に並べる"
+
+#: src/consts/top8/templateCatalog.ts:256
 msgid "Signal"
 msgstr "シグナル"
 
@@ -3910,7 +3963,7 @@ msgstr "容量"
 msgid "Skip tour"
 msgstr "スキップ"
 
-#: src/consts/top8/templateCatalog.ts:102
+#: src/consts/top8/templateCatalog.ts:112
 msgid "Sky"
 msgstr "スカイ"
 
@@ -3923,7 +3976,7 @@ msgid "Slash"
 msgstr "スラッシュ"
 
 #: src/consts/top8/colorLabels.ts:63
-#: src/consts/top8/templateCatalog.ts:322
+#: src/consts/top8/templateCatalog.ts:360
 msgid "Sleeve"
 msgstr "スリーブ"
 
@@ -4043,11 +4096,11 @@ msgstr "特色"
 msgid "Spread"
 msgstr "均等"
 
-#: src/consts/top8/templateCatalog.ts:162
+#: src/consts/top8/templateCatalog.ts:186
 msgid "Square"
 msgstr "スクエア"
 
-#: src/consts/top8/templateCatalog.ts:161
+#: src/consts/top8/templateCatalog.ts:185
 msgid "Square Variant"
 msgstr "正方形版"
 
@@ -4060,7 +4113,7 @@ msgid "Standard"
 msgstr "標準"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:48
-#: src/consts/top8/templateCatalog.ts:128
+#: src/consts/top8/templateCatalog.ts:138
 msgid "Standings"
 msgstr "順位表"
 
@@ -4120,11 +4173,11 @@ msgstr "start.gg ID"
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr "start.ggで現在問題が発生しています。しばらくしてからもう一度お試しください。"
 
-#: src/hooks/top8/useFetchResult.ts:902
+#: src/hooks/top8/useFetchResult.ts:934
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直すか、start.ggでログインしてください。"
 
-#: src/hooks/top8/useFetchResult.ts:903
+#: src/hooks/top8/useFetchResult.ts:935
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直してください。"
 
@@ -4217,7 +4270,7 @@ msgstr "左右を入れ替え"
 msgid "Swiss"
 msgstr "スイスドロー"
 
-#: src/consts/top8/templateCatalog.ts:270
+#: src/consts/top8/templateCatalog.ts:308
 msgid "Swiss Grid"
 msgstr "スイスグリッド"
 
@@ -4229,7 +4282,7 @@ msgstr "テンプレを切り替えますか？"
 msgid "Switching templates will replace what you've typed. Continue?"
 msgstr "テンプレを切り替えると、入力した内容は上書きされます。切り替えますか？"
 
-#: src/consts/top8/templateCatalog.ts:335
+#: src/consts/top8/templateCatalog.ts:373
 msgid "Tag Team"
 msgstr "タッグチーム"
 
@@ -4263,7 +4316,7 @@ msgid "Tap the card, then tilt your phone"
 msgstr "カードをタップして、スマホを傾けてみよう"
 
 #: src/consts/top8/colorLabels.ts:67
-#: src/consts/top8/templateCatalog.ts:82
+#: src/consts/top8/templateCatalog.ts:92
 msgid "Tape"
 msgstr "テープ"
 
@@ -4271,11 +4324,27 @@ msgstr "テープ"
 msgid "Team Header"
 msgstr "所属の見出し"
 
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:227
+msgid "Team name"
+msgstr "チーム名"
+
+#: src/consts/top8/placeholders.ts:67
+msgid "Team Name"
+msgstr "チーム名"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:228
+msgid "Team name (optional)"
+msgstr "チーム名（任意）"
+
+#: src/hooks/studio/useElementTypeLabel.ts:24
+msgid "Team players"
+msgstr "チームのプレイヤー"
+
 #: src/components/studio/PartsList/AddMenu.tsx:50
 msgid "Teammate character"
 msgstr "チームメイトのキャラクター"
 
-#: src/consts/top8/placeholders.ts:60
+#: src/consts/top8/placeholders.ts:62
 msgid "Teammate Country"
 msgstr "相方の国"
 
@@ -4287,11 +4356,11 @@ msgstr "チームメイトの国旗"
 msgid "Teammate name"
 msgstr "チームメイトの名前"
 
-#: src/consts/top8/placeholders.ts:61
+#: src/consts/top8/placeholders.ts:63
 msgid "Teammate Name (w/ Prefix)"
 msgstr "相方の名前（所属付き）"
 
-#: src/consts/top8/placeholders.ts:63
+#: src/consts/top8/placeholders.ts:65
 msgid "Teammate Prefix"
 msgstr "相方の所属"
 
@@ -4299,13 +4368,27 @@ msgstr "相方の所属"
 msgid "Teammate sponsor"
 msgstr "チームメイトのスポンサー"
 
-#: src/consts/top8/placeholders.ts:62
+#: src/consts/top8/placeholders.ts:64
 msgid "Teammate Tag"
 msgstr "相方の名前"
 
-#: src/consts/top8/placeholders.ts:64
+#: src/consts/top8/placeholders.ts:66
 msgid "Teammate Twitter Handle"
 msgstr "相方のX ID"
+
+#: src/components/top8/DesignEditor/DesignEditor.tsx:120
+msgid "Teams"
+msgstr "チーム"
+
+#: src/consts/top8/templateCatalog.ts:158
+#: src/consts/top8/templateCatalog.ts:228
+msgid "Teams Dark"
+msgstr "チーム ダーク"
+
+#: src/consts/top8/templateCatalog.ts:165
+#: src/consts/top8/templateCatalog.ts:235
+msgid "Teams Light"
+msgstr "チーム ライト"
 
 #: src/components/studio/Inspector/DocumentInspector.tsx:185
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:176
@@ -4513,7 +4596,7 @@ msgstr "読み込めませんでした。"
 #~ msgstr "取得できませんでした。ページを再読み込みしてください。"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:254
-#: src/hooks/top8/useFetchHivee.ts:144
+#: src/hooks/top8/useFetchHivee.ts:150
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
 msgid "This event has no bracket to load."
@@ -4563,6 +4646,14 @@ msgstr "これは大会のリンクで、イベントのリンクではありま
 msgid "This template moves. Preview it to adjust the speed and loop, then export it as a video or GIF."
 msgstr "このテンプレートは動きます。プレビューで速度やループを調整し、動画やGIFとして書き出せます。"
 
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:293
+msgid "This template shows only the first {capacity} players of a team."
+msgstr "このテンプレートに表示されるのは、チームの先頭{capacity}人までです。"
+
+#: src/components/top8/PlayersEditor/TeamRoster.tsx:291
+msgid "This template shows only the first player of a team."
+msgstr "このテンプレートに表示されるのは、チームの先頭のプレイヤーだけです。"
+
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:35
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:296
 msgid "This template will be permanently deleted."
@@ -4577,10 +4668,10 @@ msgid "This will permanently delete all saved templates, custom fonts, uploaded 
 msgstr "保存したテンプレ、カスタムフォント、素材、デザイン設定がすべて消えます。ページは再読み込みされます。"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:203
-msgid "This will remove the second player from this slot."
-msgstr "この枠から2人目の選手を外します。"
+#~ msgid "This will remove the second player from this slot."
+#~ msgstr "この枠から2人目の選手を外します。"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:195
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:213
 msgid "This will reset all player data for this slot."
 msgstr "この枠の選手情報がすべてリセットされます。"
 
@@ -4728,7 +4819,7 @@ msgstr "右上テキスト"
 msgid "Top to bottom"
 msgstr "上下"
 
-#: src/consts/top8/templateCatalog.ts:150
+#: src/consts/top8/templateCatalog.ts:174
 msgid "Top8er"
 msgstr "Top8er"
 
@@ -4746,11 +4837,11 @@ msgstr "大会情報"
 msgid "Tournament & Player data"
 msgstr "大会・選手情報"
 
-#: src/consts/top8/placeholders.ts:43
+#: src/consts/top8/placeholders.ts:45
 msgid "Tournament City"
 msgstr "開催地（市区町村）"
 
-#: src/consts/top8/placeholders.ts:45
+#: src/consts/top8/placeholders.ts:47
 msgid "Tournament Country"
 msgstr "開催国"
 
@@ -4759,15 +4850,15 @@ msgstr "開催国"
 msgid "Tournament date"
 msgstr "開催日"
 
-#: src/consts/top8/placeholders.ts:40
+#: src/consts/top8/placeholders.ts:42
 msgid "Tournament Date"
 msgstr "開催日"
 
-#: src/consts/top8/placeholders.ts:41
+#: src/consts/top8/placeholders.ts:43
 msgid "Tournament Date (MM/DD/YYYY)"
 msgstr "開催日（MM/DD/YYYY）"
 
-#: src/consts/top8/placeholders.ts:42
+#: src/consts/top8/placeholders.ts:44
 msgid "Tournament Full Address"
 msgstr "会場住所"
 
@@ -4780,7 +4871,7 @@ msgid "Tournament loaded"
 msgstr "大会を読み込みました"
 
 #: src/components/studio/PartsList/AddMenu.tsx:64
-#: src/hooks/studio/useElementTypeLabel.ts:24
+#: src/hooks/studio/useElementTypeLabel.ts:25
 msgid "Tournament logo"
 msgstr "大会ロゴ"
 
@@ -4792,7 +4883,7 @@ msgstr "大会名"
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:123
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:124
-#: src/consts/top8/placeholders.ts:38
+#: src/consts/top8/placeholders.ts:40
 #: src/consts/top8/textLabels.ts:40
 msgid "Tournament Name"
 msgstr "大会名"
@@ -4800,7 +4891,7 @@ msgstr "大会名"
 #: src/hooks/predict/useFetchPredictionEntrants.ts:128
 #: src/hooks/results/useFetchResultsEntrantPool.ts:82
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
-#: src/hooks/top8/useFetchResult.ts:811
+#: src/hooks/top8/useFetchResult.ts:841
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -4827,7 +4918,7 @@ msgstr "大会リザルト画像"
 msgid "Tournament results work with start.gg and Hivee for now. Paste a start.gg or Hivee event URL to continue."
 msgstr "リザルトは今のところstart.ggとHiveeのみ対応です。start.ggかHiveeのイベントURLを貼ってください。"
 
-#: src/consts/top8/placeholders.ts:44
+#: src/consts/top8/placeholders.ts:46
 msgid "Tournament State"
 msgstr "開催地（都道府県）"
 
@@ -4835,7 +4926,7 @@ msgstr "開催地（都道府県）"
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:144
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
-#: src/consts/top8/placeholders.ts:46
+#: src/consts/top8/placeholders.ts:48
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
 msgid "Tournament URL"
@@ -4889,7 +4980,7 @@ msgstr "大会の結果から、投稿できるTOP8画像を作れます。こ�
 msgid "Twitter handle"
 msgstr "Twitter ID"
 
-#: src/consts/top8/placeholders.ts:59
+#: src/consts/top8/placeholders.ts:61
 msgid "Twitter Handle"
 msgstr "X ID"
 
@@ -5177,7 +5268,7 @@ msgstr "XとYを0にすると影は光彩になります。"
 msgid "X"
 msgstr "X"
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:340
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:350
 msgid "X Handle"
 msgstr "X ID"
 

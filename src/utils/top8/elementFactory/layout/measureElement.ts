@@ -13,7 +13,7 @@ import type { ElementFactoryContext } from "@/types/top8/ElementFactory";
 import { composeFontStyle } from "@/utils/fonts/fontLoader";
 import { evaluateElementCondition } from "@/utils/top8/evaluateElementCondition";
 import { resolveElementText } from "@/utils/top8/resolveElementText";
-import { getTeamMember } from "@/utils/top8/teamMember";
+import { getMemberContext, getTeamMember } from "@/utils/top8/teamMember";
 import { getCharacters } from "@/utils/top8/playerCharacters";
 import {
   fitText,
@@ -60,6 +60,15 @@ export const getElementMainSize = (
 ): number => {
   const basis = element.flex?.basis;
   if (basis !== undefined) return basis;
+
+  // One member of a team: the size of the template drawn as that player.
+  if (element.type === "teamMembers") {
+    const memberContext = getMemberContext(context, element.memberIndex ?? 0);
+    return memberContext
+      ? getElementMainSize(element.elementTemplate, direction, memberContext) +
+          (direction === "row" ? (element.spaceAfter ?? 0) : 0)
+      : 0;
+  }
 
   if (direction === "row") {
     if (element.type === "smartText" || element.type === "text") {

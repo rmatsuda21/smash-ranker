@@ -415,6 +415,40 @@ export interface CustomAltCharacterImageElementConfig extends BaseElementConfig 
   flow?: FlexGridFlow;
 }
 
+/**
+ * Draws `elementTemplate` once for every player of the slot's team, as that
+ * player: inside the template the ordinary player placeholders, conditions
+ * and character elements are the member's own, so a team of any size needs
+ * no numbered placeholders. A player on their own is a team of one.
+ *
+ * Inside a `flexGroup` each member is a flex item of its own, so members
+ * take part in the group's line breaking; on its own it lays them out as a
+ * row or column with `direction`, `gap` and `wrap`.
+ *
+ * With `flow`, in a wrapping row, a member is not one item but one per part
+ * of its template (a row `flexGroup`), and one per character of an `inline`
+ * character list in it: a team then reads like text, breaking onto the next
+ * line between any two parts, in the middle of a player's characters too.
+ */
+export interface TeamMembersElementConfig extends BaseElementConfig {
+  type: "teamMembers";
+  elementTemplate: ElementConfig;
+  direction?: "row" | "column";
+  gap?: number;
+  wrap?: boolean;
+  align?: FlexAlign;
+  flow?: boolean;
+  /** With `flow`: every player starts a line of their own. */
+  memberPerLine?: boolean;
+  /** With `flow`: room left after each player but the last, on top of the
+   *  row's gap. */
+  memberGap?: number;
+  /** Draw only the member at this index (set by the flex expansion). */
+  memberIndex?: number;
+  /** Room kept after this item (set by the flex expansion). */
+  spaceAfter?: number;
+}
+
 export interface SvgElementConfig
   extends BaseElementConfig, Partial<ComponentProps<typeof Image>> {
   type: "svg";
@@ -456,6 +490,7 @@ export type ElementConfig =
   | CharacterImageElementConfig
   | AltCharacterImageElementConfig
   | CustomAltCharacterImageElementConfig
+  | TeamMembersElementConfig
   | RectElementConfig
   | PolygonElementConfig
   | PatternElementConfig
@@ -577,9 +612,10 @@ export interface Design {
    */
   playerTable?: PlayerTable;
   /**
-   * The design shows two players in each slot (`member: "teammate"`
-   * elements, teammate placeholders). The Players tab then always offers
-   * the second player, even on a slot that has none yet.
+   * The design's slots are teams: two players each (`member: "teammate"`
+   * elements, teammate placeholders) or, with a `teamMembers` element, as
+   * many as the team has. The Players tab then always offers the team's
+   * roster, even on a slot that has one player so far.
    */
   doubles?: boolean;
 }

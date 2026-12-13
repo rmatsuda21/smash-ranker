@@ -1,6 +1,7 @@
 import { DesignPlaceholder } from "@/consts/top8/placeholders";
 import { RenderCondition } from "@/consts/top8/renderConditions";
 import { ElementFactoryContext } from "@/types/top8/ElementFactory";
+import { hasNoCharacter } from "@/utils/top8/playerCharacters";
 
 /** Whether the data behind one condition is present. Only the condition
  *  asked for is computed. */
@@ -22,17 +23,20 @@ const isConditionMet = (
     case DesignPlaceholder.PLAYER_PREFIX:
       return Boolean(player?.prefix);
     case DesignPlaceholder.TEAMMATE_TWITTER:
-      return Boolean(player?.teammate?.twitter);
+      return Boolean(player?.teammates?.[0]?.twitter);
     case DesignPlaceholder.TEAMMATE_COUNTRY:
       return Boolean(
-        player?.teammate?.customFlagSrc || player?.teammate?.country,
+        player?.teammates?.[0]?.customFlagSrc ||
+        player?.teammates?.[0]?.country,
       );
     case DesignPlaceholder.TEAMMATE_NAME:
-      return Boolean(player?.teammate?.name);
+      return Boolean(player?.teammates?.[0]?.name);
     case DesignPlaceholder.TEAMMATE_TAG:
-      return Boolean(player?.teammate?.gamerTag);
+      return Boolean(player?.teammates?.[0]?.gamerTag);
     case DesignPlaceholder.TEAMMATE_PREFIX:
-      return Boolean(player?.teammate?.prefix);
+      return Boolean(player?.teammates?.[0]?.prefix);
+    case DesignPlaceholder.TEAM_NAME:
+      return Boolean(player?.teamName);
     case DesignPlaceholder.TOURNAMENT_NAME:
       return Boolean(tournament?.tournamentName);
     case DesignPlaceholder.EVENT_NAME:
@@ -60,6 +64,10 @@ const isConditionMet = (
       return Boolean(tournament?.iconSrc);
     case RenderCondition.BACKGROUND_IMG:
       return Boolean(design?.bgAssetId);
+    case RenderCondition.HAS_CHARACTER:
+      return Boolean(
+        player && (player.avatarImgSrc || !hasNoCharacter(player)),
+      );
     case RenderCondition.HAS_ALT_CHARACTERS:
       return Boolean(player?.characters && player.characters.length > 1);
     default:

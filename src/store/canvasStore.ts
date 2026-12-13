@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { setTeamLayout, type TeamLayout } from "@/utils/top8/teamLayout";
 import isEqual from "lodash/isEqual";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { Stage } from "konva/lib/Stage";
@@ -59,6 +60,8 @@ export type CanvasAction =
   | { type: "SET_ANIMATION"; payload: AnimationSettings | null }
   /** Cut character art at its card's edges. */
   | { type: "SET_CONTAIN_CHARACTERS"; payload: boolean }
+  /** A team's players side by side, or one to a line. */
+  | { type: "SET_TEAM_LAYOUT"; payload: TeamLayout }
   | {
       type: "UPDATE_COLOR_PALETTE";
       payload: { id: string; value: { color: string; name: string } };
@@ -253,6 +256,8 @@ const canvasReducer = (
       return {
         design: { ...state.design, containCharacters: action.payload },
       };
+    case "SET_TEAM_LAYOUT":
+      return { design: setTeamLayout(state.design, action.payload) };
     case "UPDATE_COLOR_PALETTE":
       return {
         design: {

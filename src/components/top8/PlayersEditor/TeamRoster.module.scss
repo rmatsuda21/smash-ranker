@@ -1,0 +1,205 @@
+@use "@/_theme" as *;
+
+// A slot's team: its name, a row per player, and a field to add more.
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.teamName {
+  height: var(--field-h, 36px);
+  padding-inline: var(--space-3);
+
+  color: var(--fg-1);
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--duration-base) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--fg-4);
+    font-weight: 400;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--gray-8);
+  }
+
+  &:focus {
+    border-color: var(--brand);
+    outline: 1px solid var(--brand);
+    outline-offset: -2px;
+  }
+
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row,
+.add {
+  height: var(--field-h, 36px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.row {
+  background-color: var(--bg-raised);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+
+  &.selected {
+    background-color: var(--brand-soft);
+    border-color: var(--accent-9);
+  }
+
+  &.dragging {
+    position: relative;
+    z-index: var(--z-raised);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// The row that adds a player: dashed until something is typed into it.
+.add {
+  padding-left: calc(var(--space-1) + 24px + var(--space-1) + 7px);
+  color: var(--fg-4);
+  border: 1px dashed var(--border);
+  cursor: text;
+
+  &:focus-within {
+    color: var(--fg-2);
+    border-style: solid;
+    border-color: var(--brand);
+  }
+}
+
+.handle,
+.remove,
+.icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+
+  color: var(--fg-4);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-base) var(--ease-standard);
+
+  &:hover:not(:disabled) {
+    color: var(--fg-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-9);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.handle {
+  width: 24px;
+  height: 24px;
+  cursor: grab;
+  touch-action: none;
+
+  .dragging & {
+    cursor: grabbing;
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.remove {
+  width: 24px;
+  height: 24px;
+
+  &:hover:not(:disabled) {
+    color: var(--status-danger);
+  }
+}
+
+.tag {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-1);
+
+  color: var(--fg-1);
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  background: none;
+  border: none;
+  outline: none;
+
+  &::placeholder {
+    color: var(--fg-4);
+    font-weight: 400;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+
+@include mobile {
+  .handle,
+  .icon,
+  .remove {
+    width: 32px;
+    height: 32px;
+  }
+
+  .add {
+    padding-left: calc(var(--space-1) + 32px + var(--space-1) + 11px);
+  }
+}

@@ -271,7 +271,58 @@ export const createSampleTeams = (count: number, lineup = 0): PlayerInfo[] => {
       ...player,
       name: `${player.gamerTag} / ${gamerTag}`,
       placement: placements[index],
-      teammate: { name, gamerTag, prefix, characters, country },
+      teammates: [{ name, gamerTag, prefix, characters, country }],
+    };
+  });
+};
+
+const CREW_NAMES = [
+  "Yellow Team",
+  "Red Team",
+  "Blue Team",
+  "Green Team",
+  "Night Shift",
+  "Second Stock",
+  "Ledge Trap",
+  "No Items",
+];
+// Crews are rarely the same size: rosters run from three players to more
+// than the event asks for.
+const CREW_SIZES = [5, 4, 3, 6, 3, 4, 5, 3];
+
+/** `count` sample crews in finishing order: named teams of differing
+ *  sizes, drawn from the sample players in order. */
+export const createSampleCrews = (count: number, lineup = 0): PlayerInfo[] => {
+  const placements = getPlacements(count);
+  const sizes = Array.from(
+    { length: count },
+    (_, index) => CREW_SIZES[index % CREW_SIZES.length],
+  );
+  const players = createSamplePlayers(
+    sizes.reduce((sum, size) => sum + size, 0),
+    lineup,
+  );
+
+  let next = 0;
+  return sizes.map((size, index) => {
+    const [first, ...rest] = players.slice(next, next + size);
+    next += size;
+
+    return {
+      ...first,
+      placement: placements[index],
+      teamName:
+        CREW_NAMES[index % CREW_NAMES.length] +
+        (index >= CREW_NAMES.length ? ` ${index + 1}` : ""),
+      teammates: rest.map(
+        ({ name, gamerTag, prefix, characters, country }) => ({
+          name,
+          gamerTag,
+          prefix,
+          characters,
+          country,
+        }),
+      ),
     };
   });
 };

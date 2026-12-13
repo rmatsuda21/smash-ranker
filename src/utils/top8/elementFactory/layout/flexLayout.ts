@@ -3,11 +3,13 @@
  * configs in, positioned element configs out.
  */
 import { getCharacters } from "@/utils/top8/playerCharacters";
+import { getMemberContext, getTeamSize } from "@/utils/top8/teamMember";
 import type {
   ElementConfig,
   FlexAlign,
   FlexGroupElementConfig,
   FlexJustify,
+  TeamMembersElementConfig,
 } from "@/types/top8/Design";
 import type { ElementFactoryContext } from "@/types/top8/ElementFactory";
 import { evaluateElementCondition } from "@/utils/top8/evaluateElementCondition";
@@ -42,6 +44,9 @@ const expandInlineCharacters = (
 
   return elements.flatMap<ElementConfig>((el) => {
     if (el.type !== "customAltCharacterImage" || !el.inline) return [el];
+    if (el.hidden || !evaluateElementCondition(el.conditions, context)) {
+      return [];
+    }
 
     const characters = context.player ? getCharacters(context.player) : [];
     const count = el.includeMainCharacter
@@ -61,6 +66,73 @@ const expandInlineCharacters = (
   });
 };
 
+/**
+ * One player of a flowing team as the items of the line: the visible parts
+ * of the template, a character list one item per character. They are judged
+ * as that player here, since the line knows only the team.
+ */
+const flowMember = (
+  repeater: TeamMembersElementConfig,
+  memberIndex: number,
+  isLast: boolean,
+  context: ElementFactoryContext,
+): ElementConfig[] => {
+  const template = repeater.elementTemplate;
+  const memberContext = getMemberContext(context, memberIndex);
+  if (!memberContext || template.type !== "flexGroup") return [];
+
+  const parts = expandInlineCharacters(
+    template.elements.filter(
+      (part) =>
+        !part.hidden &&
+        evaluateElementCondition(part.conditions, memberContext),
+    ),
+    memberContext,
+  );
+
+  return parts.map((part, at) => ({
+    ...repeater,
+    id: `${repeater.id ?? "teamMember"}-${memberIndex}-${at}`,
+    memberIndex,
+    flow: false,
+    elementTemplate: part,
+    flex: part.flex,
+    spaceAfter:
+      !isLast && at === parts.length - 1 ? repeater.memberGap : undefined,
+  }));
+};
+
+/**
+ * A `teamMembers` element is replaced by one item per player of the team,
+ * so each member is placed, and breaks onto a new line, on its own; one
+ * that flows, by an item per part of each player.
+ */
+const expandTeamMembers = (
+  elements: ElementConfig[],
+  context: ElementFactoryContext,
+): ElementConfig[] => {
+  const isRepeater = (el: ElementConfig) =>
+    el.type === "teamMembers" && el.memberIndex === undefined;
+  if (!elements.some(isRepeater)) return elements;
+
+  return elements.flatMap<ElementConfig>((el) => {
+    if (el.type !== "teamMembers" || el.memberIndex !== undefined) return [el];
+
+    const size = getTeamSize(context.player);
+    if (el.flow && el.elementTemplate.type === "flexGroup") {
+      return Array.from({ length: size }, (_, memberIndex) =>
+        flowMember(el, memberIndex, memberIndex === size - 1, context),
+      ).flat();
+    }
+
+    return Array.from({ length: size }, (_, memberIndex) => ({
+      ...el,
+      id: `${el.id ?? "teamMember"}-${memberIndex}`,
+      memberIndex,
+    }));
+  });
+};
+
 const collectVisibleChildren = (
   elements: ElementConfig[],
   direction: "row" | "column",
@@ -74,13 +146,44 @@ const collectVisibleChildren = (
       element: child,
       originalIndex: i,
       mainSize: getElementMainSize(child, direction, context),
-      crossSize: getElementCrossSize(child, direction),
+      // A team member is as big as the template it is drawn with.
+      crossSize: getElementCrossSize(
+        child.type === "teamMembers" ? child.elementTemplate : child,
+        direction,
+      ),
       isFlexible: !!(child.flex?.grow || child.flex?.shrink),
       flexGrow: !!child.flex?.grow,
       flexShrink: !!child.flex?.shrink,
     });
     return acc;
   }, []);
+
+// Which player of a flowing team an item belongs to.
+const memberOf = (child: FlexChildInfo | undefined): number | undefined =>
+  child?.element.type === "teamMembers" ? child.element.memberIndex : undefined;
+
+/**
+ * How wide the player starting at `start` is with all its items on one
+ * line (the room kept after it left out), or 0 when no player starts there.
+ */
+const memberRunSize = (
+  children: FlexChildInfo[],
+  start: number,
+  gap: number,
+): number => {
+  const member = memberOf(children[start]);
+  if (member === undefined || memberOf(children[start - 1]) === member) {
+    return 0;
+  }
+
+  let size = 0;
+  let at = start;
+  for (; memberOf(children[at]) === member; at++) {
+    size += children[at].mainSize + (at > start ? gap : 0);
+  }
+  const last = children[at - 1].element;
+  return size - (last.type === "teamMembers" ? (last.spaceAfter ?? 0) : 0);
+};
 
 const buildFlexLines = (
   children: FlexChildInfo[],
@@ -96,13 +199,22 @@ const buildFlexLines = (
   let currentLine: FlexChildInfo[] = [];
   let currentLineSize = 0;
 
-  for (const child of children) {
+  children.forEach((child, index) => {
     const sizeWithGap =
       currentLine.length > 0 ? gap + child.mainSize : child.mainSize;
+    // A player of a flowing team starts a new line when the rest of this
+    // one cannot hold all of them, or always (`memberPerLine`); only a
+    // player wider than a whole line is broken up.
+    const run = memberRunSize(children, index, gap);
+    const keepTogether =
+      run > 0 &&
+      ((child.element.type === "teamMembers" && child.element.memberPerLine) ||
+        (run <= containerMainSize &&
+          currentLineSize + gap + run > containerMainSize));
 
     if (
       currentLine.length > 0 &&
-      currentLineSize + sizeWithGap > containerMainSize
+      (keepTogether || currentLineSize + sizeWithGap > containerMainSize)
     ) {
       lines.push(currentLine);
       currentLine = [child];
@@ -111,7 +223,7 @@ const buildFlexLines = (
       currentLine.push(child);
       currentLineSize += sizeWithGap;
     }
-  }
+  });
 
   if (currentLine.length > 0) {
     lines.push(currentLine);
@@ -232,10 +344,9 @@ export const layoutFlexChildren = (
     ? (element.size?.height ?? 0)
     : (element.size?.width ?? 0);
 
+  const members = expandTeamMembers(element.elements, context);
   const visibleChildren = collectVisibleChildren(
-    isRow && wrap
-      ? expandInlineCharacters(element.elements, context)
-      : element.elements,
+    isRow && wrap ? expandInlineCharacters(members, context) : members,
     direction,
     context,
   );
@@ -328,7 +439,10 @@ export const measureWrappedFlexHeight = (
 ): number => {
   const { gap = 0 } = element;
   const children = collectVisibleChildren(
-    expandInlineCharacters(element.elements, context),
+    expandInlineCharacters(
+      expandTeamMembers(element.elements, context),
+      context,
+    ),
     "row",
     context,
   );

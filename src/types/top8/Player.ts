@@ -16,8 +16,9 @@ export type CharacerData = {
   style?: RenderStyleId;
 };
 
-// The second player of a doubles team. The team's entrant, placement and
-// slot belong to the `PlayerInfo` that holds it.
+// Another player of a team (doubles, a crew). The team's entrant, placement
+// and slot belong to the `PlayerInfo` that holds it, which is also the
+// team's first player.
 export type TeammateInfo = {
   name: string;
   gamerTag: string;
@@ -30,6 +31,8 @@ export type TeammateInfo = {
 };
 
 // Which player of a team an element draws; the first one when unset.
+// "teammate" is the second. Players past the second are drawn by a
+// `teamMembers` element, which repeats its template for everyone.
 export type TeamMember = "player" | "teammate";
 
 export type PlayerInfo = {
@@ -44,6 +47,9 @@ export type PlayerInfo = {
   gamerTag: string;
   prefix?: string;
   avatarImgSrc?: string;
-  // Doubles: the other player of the team.
-  teammate?: TeammateInfo;
+  // A team's own name ("Yellow Team"), when it has one.
+  teamName?: string;
+  // The team's other players, in order: one in doubles, any number in a
+  // crew. Unset or empty for a player on their own.
+  teammates?: TeammateInfo[];
 };

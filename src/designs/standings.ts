@@ -48,6 +48,18 @@ const NAME_MAX_WIDTH =
   CONTENT_GAP * 2;
 const TAG_FONT_SIZE = 34;
 const PREFIX_FONT_SIZE = 30;
+// Teams: what is on a line of the row is a player of the team (flag, name,
+// characters), smaller than a row's one player, under the team's name when
+// it has one. Lines are added as the team needs them.
+const TEAM_ICON_SIZE = 44;
+const TEAM_TAG_FONT_SIZE = 26;
+const TEAM_PREFIX_FONT_SIZE = 22;
+const TEAM_NAME_FONT_SIZE = 32;
+const TEAM_FLAG_WIDTH = 32;
+const TEAM_CONTENT_WIDTH = CONTENT_WIDTH - CONTENT_LEFT - CONTENT_RIGHT;
+const TEAM_ITEM_GAP = 8;
+// Between one player and the next on a line, on top of the gap.
+const TEAM_PLAYER_SPACING = 14;
 export type StandingsTheme = "light" | "dark";
 
 const lightPalette: Design["colorPalette"] = {
@@ -137,7 +149,177 @@ type RowStyle = {
   prefixFill: string;
 };
 
-const createPlayerElements = (style: RowStyle): ElementConfig[] => [
+const characterCell = (size: number, radius: number): ElementConfig => ({
+  type: "group",
+  position: { x: 0, y: 0 },
+  size: { width: size, height: size },
+  clip: true,
+  clipCornerRadius: radius,
+  elements: [
+    {
+      type: "rect",
+      id: "characterBackground",
+      fill: "characterBackground",
+      position: { x: 0, y: 0 },
+      cornerRadius: radius,
+    },
+    {
+      type: "characterImage",
+      id: "characterImage",
+      shadowEnabled: false,
+      cropScaleMultiplier: 1.2,
+      position: { x: 0, y: 0 },
+    },
+    {
+      type: "rect",
+      id: "characterBorder",
+      fill: "transparent",
+      stroke: "characterBorder",
+      strokeWidth: 3,
+      position: { x: 0, y: 0 },
+      cornerRadius: radius,
+    },
+  ],
+});
+
+// One player of a team: flag, prefix, tag, then their characters. A player
+// with no character (a crew's, mostly: crew sets report none) is a name
+// alone.
+const teamPlayer = (style: RowStyle): ElementConfig => ({
+  type: "flexGroup",
+  id: "teamPlayer",
+  position: { x: 0, y: 0 },
+  size: { height: TEAM_ICON_SIZE, maxWidth: TEAM_CONTENT_WIDTH },
+  direction: "row",
+  align: "center",
+  gap: TEAM_ITEM_GAP,
+  elements: [
+    {
+      // Flag, sponsor, name and first character never part: only the
+      // other characters break off.
+      type: "flexGroup",
+      id: "teamPlayerName",
+      position: { x: 0, y: 0 },
+      size: { height: TEAM_ICON_SIZE, maxWidth: TEAM_CONTENT_WIDTH },
+      direction: "row",
+      align: "center",
+      gap: TEAM_ITEM_GAP,
+      elements: [
+        {
+          type: "playerFlag",
+          position: { x: 0, y: 0 },
+          size: { width: TEAM_FLAG_WIDTH, height: 24 },
+          conditions: [DesignPlaceholder.PLAYER_COUNTRY],
+          fillMode: "contain",
+        },
+        {
+          type: "smartText",
+          id: "prefixText",
+          text: DesignPlaceholder.PLAYER_PREFIX,
+          conditions: [DesignPlaceholder.PLAYER_PREFIX],
+          fontSize: TEAM_PREFIX_FONT_SIZE,
+          fontWeight: 500,
+          fill: style.prefixFill,
+          verticalAlign: "middle",
+          position: {
+            x: 0,
+            y: baselineShift(TEAM_PREFIX_FONT_SIZE, TEAM_TAG_FONT_SIZE),
+          },
+          size: { height: TEAM_ICON_SIZE },
+        },
+        {
+          type: "smartText",
+          id: "tagText",
+          text: DesignPlaceholder.PLAYER_TAG,
+          fontSize: TEAM_TAG_FONT_SIZE,
+          fontWeight: 800,
+          fill: style.textFill,
+          verticalAlign: "middle",
+          position: { x: 0, y: 0 },
+          size: { height: TEAM_ICON_SIZE },
+          flex: { shrink: true },
+        },
+        {
+          type: "customAltCharacterImage",
+          id: "mainCharacter",
+          includeMainCharacter: true,
+          imageType: "render",
+          conditions: [RenderCondition.HAS_CHARACTER],
+          position: { x: 0, y: 0 },
+          // The first character stays with the name, so a name never ends
+          // a line with its characters under it.
+          characterIndex: 0,
+          columns: 1,
+          size: { width: TEAM_ICON_SIZE, height: TEAM_ICON_SIZE },
+          gap: TEAM_ITEM_GAP,
+          elementTemplate: characterCell(TEAM_ICON_SIZE, 10),
+        },
+      ],
+    },
+    {
+      type: "customAltCharacterImage",
+      id: "otherCharacters",
+      includeMainCharacter: false,
+      imageType: "render",
+      conditions: [RenderCondition.HAS_ALT_CHARACTERS],
+      position: { x: 0, y: 0 },
+      // One item of the row per character, so a player's characters
+      // break onto the next line like words.
+      inline: true,
+      size: { height: TEAM_ICON_SIZE },
+      gap: TEAM_ITEM_GAP,
+      elementTemplate: characterCell(TEAM_ICON_SIZE, 10),
+    },
+  ],
+});
+
+// A team's row: its name on a line of its own when it has one, then its
+// players, as many to a line as fit.
+const teamContent = (style: RowStyle): ElementConfig => ({
+  type: "flexGroup",
+  id: "content",
+  // One line of players is centred in the row.
+  position: {
+    x: CONTENT_LEFT,
+    y: ROW_PADDING_BLOCK + (ICON_SIZE - TEAM_ICON_SIZE) / 2,
+  },
+  size: { width: TEAM_CONTENT_WIDTH, height: TEAM_ICON_SIZE },
+  direction: "row",
+  align: "center",
+  gap: TEAM_ITEM_GAP,
+  wrap: true,
+  elements: [
+    {
+      type: "smartText",
+      id: "teamNameText",
+      text: DesignPlaceholder.TEAM_NAME,
+      conditions: [DesignPlaceholder.TEAM_NAME],
+      fontSize: TEAM_NAME_FONT_SIZE,
+      fontWeight: 900,
+      fill: style.textFill,
+      verticalAlign: "middle",
+      position: { x: 0, y: 0 },
+      // The whole line, so the players start under it.
+      size: { width: TEAM_CONTENT_WIDTH, height: TEAM_ICON_SIZE },
+    },
+    {
+      type: "teamMembers",
+      id: "teamPlayers",
+      position: { x: 0, y: 0 },
+      elementTemplate: teamPlayer(style),
+      flow: true,
+      // One player to a line unless the Design tab's Teams card says
+      // side by side, where players then keep this much apart.
+      memberPerLine: true,
+      memberGap: TEAM_PLAYER_SPACING,
+    },
+  ],
+});
+
+const createPlayerElements = (
+  style: RowStyle,
+  team = false,
+): ElementConfig[] => [
   ...(style.band
     ? [
         {
@@ -174,157 +356,145 @@ const createPlayerElements = (style: RowStyle): ElementConfig[] => [
     position: { x: 0, y: ROW_PADDING_BLOCK },
     size: { width: PLACEMENT_WIDTH, height: ICON_SIZE },
   },
-  {
-    // Flag, name and characters share one line and wrap as a unit: a
-    // character that doesn't fit starts a new line under the flag.
-    type: "flexGroup",
-    id: "content",
-    position: { x: CONTENT_LEFT, y: ROW_PADDING_BLOCK },
-    size: {
-      width: CONTENT_WIDTH - CONTENT_LEFT - CONTENT_RIGHT,
-      height: ICON_SIZE,
-    },
-    direction: "row",
-    align: "center",
-    gap: CONTENT_GAP,
-    wrap: true,
-    elements: [
-      {
-        type: "playerFlag",
-        position: { x: 0, y: 0 },
-        size: { width: FLAG_WIDTH, height: 34 },
-        conditions: [DesignPlaceholder.PLAYER_COUNTRY],
-        fillMode: "contain",
-      },
-      {
-        type: "flexGroup",
-        id: "nameGroup",
-        position: { x: 0, y: 0 },
-        size: { height: ICON_SIZE, maxWidth: NAME_MAX_WIDTH },
-        direction: "row",
-        align: "center",
-        gap: CONTENT_GAP,
-        elements: [
-          {
-            type: "smartText",
-            id: "prefixText",
-            text: DesignPlaceholder.PLAYER_PREFIX,
-            conditions: [DesignPlaceholder.PLAYER_PREFIX],
-            fontSize: PREFIX_FONT_SIZE,
-            fontWeight: 500,
-            fill: style.prefixFill,
-            verticalAlign: "middle",
-            // Smaller than the tag, so shifted onto its baseline.
-            position: {
-              x: 0,
-              y: baselineShift(PREFIX_FONT_SIZE, TAG_FONT_SIZE),
-            },
-            size: { height: ICON_SIZE },
-          },
-          {
-            type: "smartText",
-            id: "tagText",
-            text: DesignPlaceholder.PLAYER_TAG,
-            fontSize: TAG_FONT_SIZE,
-            fontWeight: 800,
-            fill: style.textFill,
-            verticalAlign: "middle",
-            position: { x: 0, y: 0 },
-            size: { height: ICON_SIZE },
-            flex: { shrink: true },
-          },
-        ],
-      },
-      {
-        type: "customAltCharacterImage",
-        id: "characters",
-        inline: true,
-        includeMainCharacter: true,
-        imageType: "render",
-        position: { x: 0, y: 0 },
-        elementTemplate: {
-          type: "group",
-          position: { x: 0, y: 0 },
-          size: { width: ICON_SIZE, height: ICON_SIZE },
-          clip: true,
-          clipCornerRadius: 12,
-          elements: [
-            {
-              type: "rect",
-              id: "characterBackground",
-              fill: "characterBackground",
-              position: { x: 0, y: 0 },
-              cornerRadius: 12,
-            },
-            {
-              type: "characterImage",
-              id: "characterImage",
-              shadowEnabled: false,
-              cropScaleMultiplier: 1.2,
-              position: { x: 0, y: 0 },
-            },
-            {
-              type: "rect",
-              id: "characterBorder",
-              fill: "transparent",
-              stroke: "characterBorder",
-              strokeWidth: 3,
-              position: { x: 0, y: 0 },
-              cornerRadius: 12,
-            },
-          ],
-        },
-      },
-    ],
-  },
+  team ? teamContent(style) : singleContent(style),
 ];
+
+const singleContent = (style: RowStyle): ElementConfig => ({
+  // Flag, name and characters share one line and wrap as a unit: a
+  // character that doesn't fit starts a new line under the flag.
+  type: "flexGroup",
+  id: "content",
+  position: { x: CONTENT_LEFT, y: ROW_PADDING_BLOCK },
+  size: {
+    width: CONTENT_WIDTH - CONTENT_LEFT - CONTENT_RIGHT,
+    height: ICON_SIZE,
+  },
+  direction: "row",
+  align: "center",
+  gap: CONTENT_GAP,
+  wrap: true,
+  elements: [
+    {
+      type: "playerFlag",
+      position: { x: 0, y: 0 },
+      size: { width: FLAG_WIDTH, height: 34 },
+      conditions: [DesignPlaceholder.PLAYER_COUNTRY],
+      fillMode: "contain",
+    },
+    {
+      type: "flexGroup",
+      id: "nameGroup",
+      position: { x: 0, y: 0 },
+      size: { height: ICON_SIZE, maxWidth: NAME_MAX_WIDTH },
+      direction: "row",
+      align: "center",
+      gap: CONTENT_GAP,
+      elements: [
+        {
+          type: "smartText",
+          id: "prefixText",
+          text: DesignPlaceholder.PLAYER_PREFIX,
+          conditions: [DesignPlaceholder.PLAYER_PREFIX],
+          fontSize: PREFIX_FONT_SIZE,
+          fontWeight: 500,
+          fill: style.prefixFill,
+          verticalAlign: "middle",
+          // Smaller than the tag, so shifted onto its baseline.
+          position: {
+            x: 0,
+            y: baselineShift(PREFIX_FONT_SIZE, TAG_FONT_SIZE),
+          },
+          size: { height: ICON_SIZE },
+        },
+        {
+          type: "smartText",
+          id: "tagText",
+          text: DesignPlaceholder.PLAYER_TAG,
+          fontSize: TAG_FONT_SIZE,
+          fontWeight: 800,
+          fill: style.textFill,
+          verticalAlign: "middle",
+          position: { x: 0, y: 0 },
+          size: { height: ICON_SIZE },
+          flex: { shrink: true },
+        },
+      ],
+    },
+    {
+      type: "customAltCharacterImage",
+      id: "characters",
+      inline: true,
+      includeMainCharacter: true,
+      imageType: "render",
+      position: { x: 0, y: 0 },
+      elementTemplate: characterCell(ICON_SIZE, 12),
+    },
+  ],
+});
 
 // 1st place sits on an accent band, 2nd and 3rd get accent numerals, and
 // everyone below is plain with a hairline between rows.
-const firstElements = createPlayerElements({
-  band: true,
-  divider: false,
-  placementFill: "onAccent",
-  textFill: "onAccent",
-  prefixFill: "onAccent",
-});
-const podiumElements = (divider: boolean) =>
-  createPlayerElements({
-    band: false,
-    divider,
-    placementFill: "accent",
-    textFill: "text",
-    prefixFill: "mutedText",
-  });
-const secondElements = podiumElements(false);
-const thirdElements = podiumElements(true);
-const restElements = createPlayerElements({
-  band: false,
-  divider: true,
-  placementFill: "mutedText",
-  textFill: "text",
-  prefixFill: "mutedText",
-});
+const createRows = (team: boolean) => {
+  const podium = (divider: boolean) =>
+    createPlayerElements(
+      {
+        band: false,
+        divider,
+        placementFill: "accent",
+        textFill: "text",
+        prefixFill: "mutedText",
+      },
+      team,
+    );
 
-const basePlayer: PlayerDesign = {
-  position: { x: PADDING_INLINE, y: PLAYERS_TOP },
-  size: { width: CONTENT_WIDTH, height: ROW_HEIGHT },
-  scale: { x: 1, y: 1 },
-  elements: restElements,
+  const basePlayer: PlayerDesign = {
+    position: { x: PADDING_INLINE, y: PLAYERS_TOP },
+    size: { width: CONTENT_WIDTH, height: ROW_HEIGHT },
+    scale: { x: 1, y: 1 },
+    elements: createPlayerElements(
+      {
+        band: false,
+        divider: true,
+        placementFill: "mutedText",
+        textFill: "text",
+        prefixFill: "mutedText",
+      },
+      team,
+    ),
+  };
+
+  const slotOverrides: Partial<PlayerDesign>[] = [
+    {
+      elements: createPlayerElements(
+        {
+          band: true,
+          divider: false,
+          placementFill: "onAccent",
+          textFill: "onAccent",
+          prefixFill: "onAccent",
+        },
+        team,
+      ),
+    },
+    { elements: podium(false) },
+    { elements: podium(true) },
+  ];
+
+  return { basePlayer, slotOverrides };
 };
 
-const SLOT_OVERRIDES: Partial<PlayerDesign>[] = [
-  { elements: firstElements },
-  { elements: secondElements },
-  { elements: thirdElements },
-];
+const ROWS = { singles: createRows(false), teams: createRows(true) };
 
 const DEFAULT_PLAYER_COUNT = 8;
 const MAX_PLAYER_COUNT = 32;
 
 // Built with the default number of rows. The count is changed afterwards in
 // the Players tab (`dynamicPlayerCount`, `resizePlayerSlots`).
-const createStandingsDesign = (theme: StandingsTheme): Design => {
+const createStandingsDesign = (
+  theme: StandingsTheme,
+  mode: keyof typeof ROWS = "singles",
+): Design => {
+  const { basePlayer, slotOverrides } = ROWS[mode];
   const playerCount = DEFAULT_PLAYER_COUNT;
   const canvasHeight =
     PLAYERS_TOP +
@@ -432,11 +602,12 @@ const createStandingsDesign = (theme: StandingsTheme): Design => {
       y: PLAYERS_TOP + index * (ROW_HEIGHT + ROW_SPACING),
     },
     size: { width: CONTENT_WIDTH, height: ROW_HEIGHT },
-    ...SLOT_OVERRIDES[index],
+    ...slotOverrides[index],
   }));
 
   return {
-    name: "Standings",
+    name: mode === "teams" ? "Standings Teams" : "Standings",
+    ...(mode === "teams" && { doubles: true }),
     canvasSize: { width: CANVAS_WIDTH, height: canvasHeight },
     canvasDisplayScale: 0.25,
     colorPalette: palettes[theme],
@@ -460,10 +631,16 @@ const createStandingsDesign = (theme: StandingsTheme): Design => {
       slotPitch: ROW_HEIGHT + ROW_SPACING,
       min: 1,
       max: MAX_PLAYER_COUNT,
-      slotOverrides: SLOT_OVERRIDES,
+      slotOverrides,
     },
   };
 };
 
 export const standingsLightDesign = createStandingsDesign("light");
 export const standingsDarkDesign = createStandingsDesign("dark");
+// Doubles and crews: a row is a team of any size.
+export const standingsTeamsLightDesign = createStandingsDesign(
+  "light",
+  "teams",
+);
+export const standingsTeamsDarkDesign = createStandingsDesign("dark", "teams");

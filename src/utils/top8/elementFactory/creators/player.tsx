@@ -9,6 +9,7 @@ import type {
   FlexGridElementConfig,
   ElementConfig,
   GroupElementConfig,
+  TeamMembersElementConfig,
 } from "@/types/top8/Design";
 import type { CharacerData } from "@/types/top8/Player";
 import type { ElementCreator } from "@/types/top8/ElementFactory";
@@ -21,8 +22,9 @@ import {
 import { getCharacterCrop } from "@/utils/top8/getCharacterCrop";
 import { getRenderSet } from "@/utils/top8/characterCatalog";
 import { resolveColor } from "@/utils/top8/resolveColor";
-import { getTeamMember } from "@/utils/top8/teamMember";
-import { createFlexGridElement } from "./layout";
+import { getMemberContext, getTeamMember } from "@/utils/top8/teamMember";
+import { createFlexGridElement, createFlexGroupElement } from "./layout";
+import { ElementList } from "../ElementList";
 import {
   calculateGridAlignOffset,
   findOptimalSquareGrid,
@@ -589,5 +591,55 @@ export const createPlayerFlagElement: ElementCreator<
       opacity={element.opacity}
       perfectDrawEnabled={context.perfectDraw}
     />
+  );
+};
+
+export const createTeamMembersElement: ElementCreator<
+  TeamMembersElementConfig
+> = ({ element, index, context }) => {
+  // On its own it is a row or column of its members: a flex group whose
+  // layout turns it into one item per member, each drawn below.
+  if (element.memberIndex === undefined) {
+    return createFlexGroupElement({
+      element: {
+        type: "flexGroup",
+        id: element.id,
+        position: element.position,
+        size: element.size,
+        direction: element.direction ?? "row",
+        gap: element.gap,
+        wrap: element.wrap,
+        align: element.align,
+        elements: [{ ...element, position: { x: 0, y: 0 }, size: undefined }],
+      },
+      index,
+      context,
+    });
+  }
+
+  const memberContext = getMemberContext(context, element.memberIndex);
+  if (!memberContext) return null;
+
+  // The size flex gave this member is the template's, so text in it can
+  // shrink to the room it got.
+  // The room kept after it is not its own.
+  const given = { ...element.size };
+  if (element.spaceAfter && given.width !== undefined) {
+    given.width = Math.max(0, given.width - element.spaceAfter);
+  }
+  const template = {
+    ...element.elementTemplate,
+    position: { x: 0, y: 0 },
+    size: { ...element.elementTemplate.size, ...given },
+  } as ElementConfig;
+
+  return (
+    <Group
+      key={getElementKey(element, index)}
+      x={element.position.x}
+      y={element.position.y}
+    >
+      <ElementList elements={[template]} context={memberContext} />
+    </Group>
   );
 };

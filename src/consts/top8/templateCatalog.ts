@@ -2,8 +2,18 @@ import { msg } from "@lingui/core/macro";
 
 import { top8erDesign } from "@/designs/top8er";
 import { squaresDesign } from "@/designs/squares";
-import { minimalDarkDesign, minimalLightDesign } from "@/designs/minimal";
-import { standingsLightDesign, standingsDarkDesign } from "@/designs/standings";
+import {
+  minimalDarkDesign,
+  minimalLightDesign,
+  minimalTeamsDarkDesign,
+  minimalTeamsLightDesign,
+} from "@/designs/minimal";
+import {
+  standingsLightDesign,
+  standingsDarkDesign,
+  standingsTeamsDarkDesign,
+  standingsTeamsLightDesign,
+} from "@/designs/standings";
 import { comicBookDesign } from "@/designs/comicBook";
 import { neonSignDesign } from "@/designs/neonSign";
 import { highScoreDesign } from "@/designs/highScore";
@@ -143,6 +153,20 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
         mode: "singles",
         swatch: ["rgb(244, 244, 242)", "rgb(226, 54, 54)"],
       },
+      {
+        id: "standings-teams-dark",
+        name: msg`Teams Dark`,
+        design: standingsTeamsDarkDesign,
+        font: "Noto Sans JP",
+        mode: "doubles",
+      },
+      {
+        id: "standings-teams-light",
+        name: msg`Teams Light`,
+        design: standingsTeamsLightDesign,
+        font: "Noto Sans JP",
+        mode: "doubles",
+      },
     ],
   },
   {
@@ -198,6 +222,20 @@ export const TEMPLATE_FAMILIES: TemplateFamily[] = [
         font: "Noto Sans JP",
         mode: "singles",
         swatch: ["rgb(245, 245, 245)", "rgb(24, 24, 27)"],
+      },
+      {
+        id: "minimal-teams-dark",
+        name: msg`Teams Dark`,
+        design: minimalTeamsDarkDesign,
+        font: "Noto Sans JP",
+        mode: "doubles",
+      },
+      {
+        id: "minimal-teams-light",
+        name: msg`Teams Light`,
+        design: minimalTeamsLightDesign,
+        font: "Noto Sans JP",
+        mode: "doubles",
       },
     ],
   },

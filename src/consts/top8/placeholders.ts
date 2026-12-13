@@ -30,6 +30,8 @@ export enum DesignPlaceholder {
   TEAMMATE_TAG = "<🏷️2>",
   TEAMMATE_PREFIX = "<🎭2>",
   TEAMMATE_TWITTER = "<🐦2>",
+  /** A team's own name; empty for a team without one. */
+  TEAM_NAME = "<🛡️>",
 }
 
 const TournamentPlaceholderMessages: Partial<
@@ -62,6 +64,7 @@ const PlayerPlaceholderMessages: Partial<
   [DesignPlaceholder.TEAMMATE_TAG]: msg`Teammate Tag`,
   [DesignPlaceholder.TEAMMATE_PREFIX]: msg`Teammate Prefix`,
   [DesignPlaceholder.TEAMMATE_TWITTER]: msg`Teammate Twitter Handle`,
+  [DesignPlaceholder.TEAM_NAME]: msg`Team Name`,
 };
 
 const AllPlaceholderMessages: Record<DesignPlaceholder, MessageDescriptor> = {

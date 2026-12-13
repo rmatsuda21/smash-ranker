@@ -7,6 +7,7 @@ const DATA_TYPES: ElementConfig["type"][] = [
   "characterImage",
   "altCharacterImage",
   "customAltCharacterImage",
+  "teamMembers",
   "playerFlag",
   "tournamentIcon",
 ];

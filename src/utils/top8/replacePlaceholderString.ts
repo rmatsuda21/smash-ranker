@@ -55,15 +55,17 @@ const resolvePlaceholder = (
     case DesignPlaceholder.PLAYER_TWITTER:
       return player?.twitter;
     case DesignPlaceholder.TEAMMATE_COUNTRY:
-      return player?.teammate?.country;
+      return player?.teammates?.[0]?.country;
     case DesignPlaceholder.TEAMMATE_NAME:
-      return player?.teammate?.name;
+      return player?.teammates?.[0]?.name;
     case DesignPlaceholder.TEAMMATE_TAG:
-      return player?.teammate?.gamerTag;
+      return player?.teammates?.[0]?.gamerTag;
     case DesignPlaceholder.TEAMMATE_PREFIX:
-      return player?.teammate?.prefix;
+      return player?.teammates?.[0]?.prefix;
     case DesignPlaceholder.TEAMMATE_TWITTER:
-      return player?.teammate?.twitter;
+      return player?.teammates?.[0]?.twitter;
+    case DesignPlaceholder.TEAM_NAME:
+      return player?.teamName;
     case DesignPlaceholder.TOURNAMENT_NAME:
       return tournament?.tournamentName;
     case DesignPlaceholder.EVENT_NAME:

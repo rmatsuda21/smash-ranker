@@ -43,6 +43,14 @@ export type HiveeEntrant = {
   id: string;
   display_name: string;
   programs: { program_id: string; seed: number | null }[];
+  // A team (doubles pair, crew) is an entrant of its own, named after the
+  // team; `member_ids` are its players, who are entrants in the same
+  // answer. Without an API key only players whose names are public are
+  // listed, so a team can come with fewer members than it has, or none.
+  is_team?: boolean;
+  member_ids?: string[];
+  // The player's X id without the @, when they put one on their profile.
+  x_handle?: string | null;
 };
 
 export type HiveeStandingRow = {

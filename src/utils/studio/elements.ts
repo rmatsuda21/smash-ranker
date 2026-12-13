@@ -12,11 +12,16 @@ export const isContainer = (element: ElementConfig): element is Container =>
   element.type === "flexGroup" ||
   element.type === "flexGrid";
 
-// What sits inside an element: a container's elements, or the frame an
-// "other characters" element draws around each character (one element).
+// What sits inside an element: a container's elements, or the one element
+// a repeating element draws per item: the frame round each of the "other
+// characters", what "team players" draws for each player.
 const childrenOf = (element: ElementConfig): ElementConfig[] | null => {
   if (isContainer(element)) return element.elements;
-  if (element.type === "customAltCharacterImage" && element.elementTemplate) {
+  if (
+    (element.type === "customAltCharacterImage" ||
+      element.type === "teamMembers") &&
+    element.elementTemplate
+  ) {
     return [element.elementTemplate];
   }
   return null;

@@ -26,6 +26,10 @@ import colour_bars_mono from "./colour-bars-mono.webp";
 import sleeve from "./sleeve.webp";
 import tag_team from "./tag-team.webp";
 import duet from "./duet.webp";
+import standings_teams_dark from "./standings-teams-dark.webp";
+import standings_teams_light from "./standings-teams-light.webp";
+import minimal_teams_dark from "./minimal-teams-dark.webp";
+import minimal_teams_light from "./minimal-teams-light.webp";
 
 export const defaultPreviews: Record<string, string> = {
   "top8er": top8er,
@@ -56,4 +60,8 @@ export const defaultPreviews: Record<string, string> = {
   "sleeve": sleeve,
   "tag-team": tag_team,
   "duet": duet,
+  "standings-teams-dark": standings_teams_dark,
+  "standings-teams-light": standings_teams_light,
+  "minimal-teams-dark": minimal_teams_dark,
+  "minimal-teams-light": minimal_teams_light,
 };

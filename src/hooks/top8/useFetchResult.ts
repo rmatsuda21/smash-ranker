@@ -22,6 +22,7 @@ import {
 } from "@/utils/top8/samplePlayers";
 import { getMultiGroupError } from "@/consts/errors";
 import { noCharacters } from "@/utils/top8/playerCharacters";
+import { MAX_TEAM_SIZE } from "@/consts/top8/team";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
 import {
   saveTournamentImage,
@@ -268,6 +269,21 @@ const inNameOrder = (
   return [...participants].sort((a, b) => position(a) - position(b));
 };
 
+// A doubles entrant is named after its players ("A / B"); a crew has a name
+// of its own ("Yellow Team"), which is the one that does not spell out its
+// players.
+const getTeamName = (
+  entrantName: string,
+  members: NonNullable<Participant>[],
+): string | undefined => {
+  const name = entrantName.trim();
+  if (!name) return undefined;
+  const namesPlayers = members.every(
+    (member) => member.gamerTag && name.includes(member.gamerTag),
+  );
+  return namesPlayers ? undefined : name;
+};
+
 const toTeammate = (participant: NonNullable<Participant>): TeammateInfo => {
   const gamerTag = participant.gamerTag || "";
   const countryCode = countryList.getCode(
@@ -285,8 +301,8 @@ const toTeammate = (participant: NonNullable<Participant>): TeammateInfo => {
   };
 };
 
-// A standing's player, and for a team the participant ids of its two
-// members (first player, then teammate), which picks are matched against.
+// A standing's player, and for a team the participant ids of its members
+// (first player, then teammates in order), which picks are matched against.
 type ParsedStanding = { player: PlayerInfo; memberIds: string[] };
 
 // A standing, or a seed standing in for one: a seed has no `player`, only the
@@ -305,11 +321,15 @@ const extractPlayer = (ranked: Ranked): ParsedStanding => {
     entrant.name ?? "",
   );
 
-  // Doubles: a team's standing has no player of its own, only the
-  // entrant's participants. Teams bigger than two keep their first two.
+  // A team's standing has no player of its own, only the entrant's
+  // participants: two in doubles, any number in a crew (rosters go past the
+  // event's own maximum).
   if (members.length > 1) {
-    const [first, second] = members.map(toTeammate);
+    const [first, ...teammates] = members
+      .slice(0, MAX_TEAM_SIZE)
+      .map(toTeammate);
     const userId = members[0].user?.id;
+    const teamName = getTeamName(entrant.name ?? "", members);
 
     return {
       player: {
@@ -319,9 +339,12 @@ const extractPlayer = (ranked: Ranked): ParsedStanding => {
         name: entrant.name || first.gamerTag || "Unknown",
         gamerTag: first.gamerTag || entrant.name || "Unknown",
         placement,
-        teammate: second,
+        ...(teamName && { teamName }),
+        teammates,
       },
-      memberIds: members.slice(0, 2).map((member) => String(member.id)),
+      memberIds: members
+        .slice(0, MAX_TEAM_SIZE)
+        .map((member) => String(member.id)),
     };
   }
 
@@ -564,7 +587,11 @@ const toCharacters = (characterIds: string[]): CharacerData[] =>
     ? characterIds.map((id) => ({ id, alt: 0 }))
     : noCharacters();
 
-type MemberCharacters = { player: CharacerData[]; teammate?: CharacerData[] };
+type MemberCharacters = {
+  player: CharacerData[];
+  // One list per teammate, in their order.
+  teammates?: CharacerData[][];
+};
 
 const fetchMemberCharacters = async (
   client: Client,
@@ -573,7 +600,7 @@ const fetchMemberCharacters = async (
   memberIds: Map<string, string[]>,
   report?: LookupReport,
 ): Promise<MemberCharacters> => {
-  const [first, second] = await fetchEntrantCharacters(
+  const [first, ...rest] = await fetchEntrantCharacters(
     client,
     slug,
     player.entrantId,
@@ -582,7 +609,9 @@ const fetchMemberCharacters = async (
   );
   return {
     player: toCharacters(first),
-    teammate: player.teammate && toCharacters(second ?? []),
+    teammates: player.teammates?.map((_, index) =>
+      toCharacters(rest[index] ?? []),
+    ),
   };
 };
 
@@ -603,9 +632,10 @@ const addCharactersToPlayers = async (
         report,
       );
       player.characters = characters.player;
-      if (player.teammate && characters.teammate) {
-        player.teammate.characters = characters.teammate;
-      }
+      player.teammates?.forEach((teammate, index) => {
+        const found = characters.teammates?.[index];
+        if (found) teammate.characters = found;
+      });
     }),
   );
 };
@@ -865,7 +895,9 @@ export const useFetchResult = () => {
     const laterPlayers = hasCharacters ? players.slice(visibleCount) : [];
     for (const player of laterPlayers) {
       player.characters = toCharacters([]);
-      if (player.teammate) player.teammate.characters = toCharacters([]);
+      player.teammates?.forEach((teammate) => {
+        teammate.characters = toCharacters([]);
+      });
     }
 
     const report: LookupReport = { rateLimited: false };

@@ -46,17 +46,20 @@ export const applyRenderStyle = (
 ): PlayerInfo[] =>
   players.map((player) => {
     const characters = styleCharacters(player.characters, style);
-    const teammate = player.teammate && {
-      ...player.teammate,
-      characters: styleCharacters(player.teammate.characters, style),
-    };
-    const teammateChanged =
-      teammate && teammate.characters !== player.teammate?.characters;
+    const styled = player.teammates?.map((teammate) => {
+      const styledCharacters = styleCharacters(teammate.characters, style);
+      return styledCharacters === teammate.characters
+        ? teammate
+        : { ...teammate, characters: styledCharacters };
+    });
+    const teammatesChanged = styled?.some(
+      (teammate, index) => teammate !== player.teammates?.[index],
+    );
 
-    if (characters === player.characters && !teammateChanged) return player;
+    if (characters === player.characters && !teammatesChanged) return player;
     return {
       ...player,
       characters,
-      ...(teammateChanged && { teammate }),
+      ...(teammatesChanged && { teammates: styled }),
     };
   });

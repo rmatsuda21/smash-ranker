@@ -10,6 +10,7 @@ import { OFFSCREEN_PROFILE } from "@/utils/top8/renderProfile";
 import { getEffectiveCanvasSize, getUnusedIconSpace } from "@/utils/top8/scene";
 import {
   createSamplePlayers,
+  createSampleCrews,
   createSampleTeams,
   SAMPLE_LINEUP_COUNT,
 } from "@/utils/top8/samplePlayers";
@@ -21,11 +22,21 @@ import { CharacerData, PlayerInfo } from "@/types/top8/Player";
 
 import { top8erDesign } from "@/designs/top8er";
 import { squaresDesign } from "@/designs/squares";
-import { minimalDarkDesign, minimalLightDesign } from "@/designs/minimal";
+import {
+  minimalDarkDesign,
+  minimalLightDesign,
+  minimalTeamsDarkDesign,
+  minimalTeamsLightDesign,
+} from "@/designs/minimal";
 import { kagaribiDesign } from "@/designs/kagaribi";
 import { kagaribi16Design } from "@/designs/kagaribi16";
 import { kagaribiDoublesDesign } from "@/designs/kagaribiDoubles";
-import { standingsLightDesign, standingsDarkDesign } from "@/designs/standings";
+import {
+  standingsLightDesign,
+  standingsDarkDesign,
+  standingsTeamsDarkDesign,
+  standingsTeamsLightDesign,
+} from "@/designs/standings";
 import { comicBookDesign } from "@/designs/comicBook";
 import { neonSignDesign } from "@/designs/neonSign";
 import { highScoreDesign } from "@/designs/highScore";
@@ -255,6 +266,34 @@ const BUILT_IN_TEMPLATES: PreviewTemplate[] = [
     font: "Shippori Mincho",
     ...doubles,
   },
+  {
+    id: "standings-teams-dark",
+    name: "Teams Dark",
+    design: standingsTeamsDarkDesign,
+    font: "Noto Sans JP",
+    ...doubles,
+  },
+  {
+    id: "standings-teams-light",
+    name: "Teams Light",
+    design: standingsTeamsLightDesign,
+    font: "Noto Sans JP",
+    ...doubles,
+  },
+  {
+    id: "minimal-teams-dark",
+    name: "Teams Dark",
+    design: minimalTeamsDarkDesign,
+    font: "Noto Sans JP",
+    ...doubles,
+  },
+  {
+    id: "minimal-teams-light",
+    name: "Teams Light",
+    design: minimalTeamsLightDesign,
+    font: "Noto Sans JP",
+    ...doubles,
+  },
 ];
 
 const sampleTournament = SAMPLE_TOURNAMENT;
@@ -359,8 +398,9 @@ const longNamePlayers = castPlayers.map((player, index) =>
 // Teams whose names have to shrink, with extra characters on both players
 // and one team that has lost its second player.
 const crowdedTeams = sampleTeams.map((team, index) => {
-  if (index === 7) return { ...team, teammate: undefined };
-  if (index >= LONG_TAGS.length - 1 || !team.teammate) return team;
+  if (index === 7) return { ...team, teammates: undefined };
+  const teammate = team.teammates?.[0];
+  if (index >= LONG_TAGS.length - 1 || !teammate) return team;
 
   const extras = (count: number) =>
     Array.from({ length: count }, (_, alt) => ({
@@ -373,12 +413,14 @@ const crowdedTeams = sampleTeams.map((team, index) => {
     gamerTag: LONG_TAGS[index + 1],
     prefix: LONG_PREFIXES[index + 1],
     characters: [...team.characters, ...extras(index % 3)],
-    teammate: {
-      ...team.teammate,
-      gamerTag: LONG_TAGS[LONG_TAGS.length - 1 - index],
-      prefix: LONG_PREFIXES[LONG_PREFIXES.length - 1 - index],
-      characters: [...team.teammate.characters, ...extras((index + 1) % 4)],
-    },
+    teammates: [
+      {
+        ...teammate,
+        gamerTag: LONG_TAGS[LONG_TAGS.length - 1 - index],
+        prefix: LONG_PREFIXES[LONG_PREFIXES.length - 1 - index],
+        characters: [...teammate.characters, ...extras((index + 1) % 4)],
+      },
+    ],
   };
 });
 const crowdedDoubles = {
@@ -396,18 +438,103 @@ const noCharacterPlayers = samplePlayers.map((player, index) => ({
 const noCharacterTeams = sampleTeams.map((team, index) => ({
   ...team,
   characters: index % 2 === 0 ? [] : noCharacters(),
-  teammate:
+  teammates:
     index % 3 === 2
       ? undefined
-      : team.teammate && {
-          ...team.teammate,
+      : team.teammates?.map((teammate) => ({
+          ...teammate,
           characters: index % 2 === 0 ? noCharacters() : [],
-        },
+        })),
 }));
 
 // Golden-only cases: variations of built-in templates that exercise code the
 // plain templates don't. They never become picker thumbnails.
+// Crews: named teams of three to six players. Every other crew has no
+// characters, as crews loaded from start.gg and Hivee do (their sets report
+// none), and is drawn as names alone.
+const crews = {
+  players: createSampleCrews(8).map((crew, index) =>
+    index % 2 === 0
+      ? crew
+      : {
+          ...crew,
+          characters: noCharacters(),
+          teammates: crew.teammates?.map((teammate) => ({
+            ...teammate,
+            characters: noCharacters(),
+          })),
+        },
+  ),
+  tournament: { ...SAMPLE_DOUBLES_TOURNAMENT, eventName: "Crew Battle" },
+};
+
+// Players with many characters: a player who does not fit in the rest of
+// a line starts the next one whole, and one with more characters than a
+// line holds (the first team's) is broken up between characters.
+const manyCharacterTeams = {
+  players: sampleTeams.map((team, index) => {
+    if (index > 1) return team;
+    const ids = [1271, 1279, 1280, 1286, 1293, 1302, 1310, 1323, 1333];
+    const characters = (index === 0 ? [...ids, ...ids] : ids).map((id) => ({
+      id: String(id),
+      alt: 0,
+    }));
+    return {
+      ...team,
+      characters,
+      teammates: team.teammates?.map((teammate) => ({
+        ...teammate,
+        characters: characters.slice(0, index === 0 ? 5 : 3),
+      })),
+    };
+  }),
+  tournament: SAMPLE_DOUBLES_TOURNAMENT,
+};
+
 const GOLDEN_ONLY_TEMPLATES: PreviewTemplate[] = [
+  {
+    id: "standings-teams-dark-many-characters",
+    name: "Standings Teams, many characters",
+    design: standingsTeamsDarkDesign,
+    font: "Noto Sans JP",
+    ...manyCharacterTeams,
+  },
+  {
+    id: "minimal-teams-light-many-characters",
+    name: "Minimal Teams, many characters",
+    design: minimalTeamsLightDesign,
+    font: "Noto Sans JP",
+    ...manyCharacterTeams,
+  },
+  // Teams of any size: crews with names, and doubles with long names.
+  {
+    id: "standings-teams-light-crews",
+    name: "Standings Teams, crews",
+    design: standingsTeamsLightDesign,
+    font: "Noto Sans JP",
+    ...crews,
+  },
+  {
+    id: "minimal-teams-dark-crews",
+    name: "Minimal Teams, crews",
+    design: minimalTeamsDarkDesign,
+    font: "Noto Sans JP",
+    ...crews,
+  },
+  {
+    id: "standings-teams-dark-crowded",
+    name: "Standings Teams, long names",
+    design: standingsTeamsDarkDesign,
+    font: "Noto Sans JP",
+    ...crowdedDoubles,
+  },
+  {
+    id: "minimal-teams-light-crowded",
+    name: "Minimal Teams, long names",
+    design: minimalTeamsLightDesign,
+    font: "Noto Sans JP",
+    ...crowdedDoubles,
+  },
   // Doubles: long names, extra characters, a team of one.
   {
     id: "kagaribi-doubles-crowded",

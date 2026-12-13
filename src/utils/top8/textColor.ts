@@ -21,6 +21,7 @@ const ROLE_PLACEHOLDERS: [DesignPlaceholder, TextRole][] = [
   [DesignPlaceholder.PLAYER_NAME, "name"],
   [DesignPlaceholder.TEAMMATE_TAG, "name"],
   [DesignPlaceholder.TEAMMATE_NAME, "name"],
+  [DesignPlaceholder.TEAM_NAME, "name"],
   [DesignPlaceholder.PLAYER_PREFIX, "prefix"],
   [DesignPlaceholder.TEAMMATE_PREFIX, "prefix"],
   [DesignPlaceholder.PLAYER_PLACEMENT, "placement"],

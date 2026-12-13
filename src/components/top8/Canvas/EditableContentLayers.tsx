@@ -19,12 +19,16 @@ import { usePlayerConfigs, useSceneDesign } from "@/hooks/top8/useSceneState";
 
 type PlayerSelectionProps = {
   players: PlayerInfo[];
+  // Where and how big each slot is drawn. Not read here: the outline is
+  // taken from the drawn node, and has to be taken again when a design
+  // change (team layout, player count) moves or resizes it.
+  configs: unknown;
   contentLayerRef: React.RefObject<KonvaLayer | null>;
 };
 
 /** Outline and transform handles for the selected player. */
 const PlayerSelection = memo(
-  ({ players, contentLayerRef }: PlayerSelectionProps) => {
+  ({ players, configs, contentLayerRef }: PlayerSelectionProps) => {
     const trRef = useRef<KonvaTransformer>(null);
 
     const [selectionBox, setSelectionBox] = useState<{
@@ -81,7 +85,7 @@ const PlayerSelection = memo(
         trRef.current.nodes([]);
         setSelectionBox(null);
       }
-    }, [selectedPlayerIndex, contentLayerRef, players]);
+    }, [selectedPlayerIndex, contentLayerRef, players, configs]);
 
     return (
       <>
@@ -227,7 +231,11 @@ const EditableContentLayersComponent = ({
           })}
         </Group>
         <Group ref={dragGroupRef} />
-        <PlayerSelection players={players} contentLayerRef={contentLayerRef} />
+        <PlayerSelection
+          players={players}
+          configs={playerConfigs}
+          contentLayerRef={contentLayerRef}
+        />
       </Layer>
     </>
   );

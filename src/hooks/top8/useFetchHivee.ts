@@ -7,6 +7,7 @@ import { slugToUrl } from "@/consts/platforms";
 import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import type {
+  HiveeEntrant,
   HiveeEvent,
   HiveeProgram,
   HiveeStandingRow,
@@ -43,6 +44,7 @@ import {
   padPlayersWithBlanks,
 } from "@/utils/top8/samplePlayers";
 import { buildHiveeLineup } from "@/utils/hivee/lineup";
+import { buildHiveeTeam } from "@/utils/hivee/teams";
 import { getLineupNotice } from "@/utils/top8/lineupNotice";
 import { noCharacters } from "@/utils/top8/playerCharacters";
 
@@ -81,6 +83,7 @@ const storeIcon = async (
 const toPlayers = (
   rows: HiveeStandingRow[],
   characters: Map<string, CharacerData[]>,
+  entrants: Map<string, HiveeEntrant>,
 ): PlayerInfo[] => {
   const slotPlacements = getPlacements(rows.length);
 
@@ -97,6 +100,9 @@ const toPlayers = (
       prefix: undefined,
       twitter: undefined,
       country: undefined,
+      // A team's matches are reported under the team, so the characters
+      // found for it stay with its first player.
+      ...buildHiveeTeam(row.participant_id, entrants),
     };
   });
 };
@@ -168,15 +174,30 @@ export const useFetchHivee = () => {
       ]);
 
       // Seeds are what order there is before the bracket starts, and decide
-      // between players still in it while it is played.
+      // between players still in it while it is played. A finished bracket
+      // needs the entrants only for who is on each team, so it loads
+      // without them if that request fails.
       const entrants =
-        program.state === "ended" ? [] : await fetchHiveeEntrants(eventId);
+        program.state === "ended"
+          ? await fetchHiveeEntrants(eventId).catch((error) => {
+              logWarning("hivee entrants fetch failed", {
+                area: "ranker",
+                tournament_platform: "hivee",
+                failure_kind: failureKindOf(error),
+                error: failureDetail(error),
+              });
+              return [];
+            })
+          : await fetchHiveeEntrants(eventId);
       if (!isCurrentTournamentLoad(loadId)) return;
 
       const { rows, lineup, entrantCount } = buildHiveeLineup(
         program,
         standings.rows,
-        entrants,
+        program.state === "ended" ? [] : entrants,
+      );
+      const entrantsById = new Map(
+        entrants.map((entrant) => [entrant.id, entrant]),
       );
 
       // The placements cover every phase listed, so the characters do too.
@@ -206,7 +227,11 @@ export const useFetchHivee = () => {
       const game = getGameForHiveeContent(program.content);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
 
-      const players = toPlayers(rows.slice(0, playerCount), characters);
+      const players = toPlayers(
+        rows.slice(0, playerCount),
+        characters,
+        entrantsById,
+      );
       playerDispatch({
         type: "FETCH_PLAYERS_SUCCESS",
         payload: padPlayersWithBlanks(players, playerCount),

@@ -21,6 +21,7 @@ const LABELS: Record<ElementConfig["type"], MessageDescriptor> = {
   characterImage: msg`Character`,
   altCharacterImage: msg`Other characters`,
   customAltCharacterImage: msg`Other characters`,
+  teamMembers: msg`Team players`,
   tournamentIcon: msg`Tournament logo`,
   playerFlag: msg`Country flag`,
 };

@@ -6,6 +6,7 @@ import { CharacerData, PlayerInfo } from "@/types/top8/Player";
 import { hasNoCharacter } from "@/utils/top8/playerCharacters";
 import { createSamplePlayers } from "@/utils/top8/samplePlayers";
 import { applyRenderStyle } from "@/utils/top8/renderStyle";
+import { withTeammateLists } from "@/utils/top8/teamMember";
 import { DEFAULT_RENDER_STYLE } from "@/consts/games";
 import { RenderStyleId } from "@/types/Game";
 import { useHistoryStore, registerHistoryScope } from "@/store/historyStore";
@@ -41,7 +42,7 @@ type PlayerAction =
       type: "FILL_PLAYER_CHARACTERS";
       payload: Record<
         string,
-        { player: CharacerData[]; teammate?: CharacerData[] }
+        { player: CharacerData[]; teammates?: CharacerData[][] }
       >;
     }
   | { type: "RESET" };
@@ -57,16 +58,21 @@ const fillPlayer = (player: PlayerInfo, fill: CharacterFill): PlayerInfo => {
   // Only a player still waiting for characters: one the user has given a
   // character in the meantime keeps it.
   const fillMain = hasNoCharacter(player);
-  const fillTeammate =
-    player.teammate && found.teammate && hasNoCharacter(player.teammate);
-  if (!fillMain && !fillTeammate) return player;
+  const teammates = player.teammates?.map((teammate, index) => {
+    const characters = found.teammates?.[index];
+    return characters && hasNoCharacter(teammate)
+      ? { ...teammate, characters }
+      : teammate;
+  });
+  const fillTeammates = teammates?.some(
+    (teammate, index) => teammate !== player.teammates?.[index],
+  );
+  if (!fillMain && !fillTeammates) return player;
 
   return {
     ...player,
     ...(fillMain && { characters: found.player }),
-    ...(fillTeammate && {
-      teammate: { ...player.teammate!, characters: found.teammate! },
-    }),
+    ...(fillTeammates && { teammates }),
   };
 };
 
@@ -141,18 +147,27 @@ const initialState: PlayerState = {
   error: "",
 };
 
+const hasCharacters = (value: unknown): boolean =>
+  isRecord(value) && Array.isArray(value.characters);
+
 // A saved player the canvas can draw: it reads `characters` of every player
-// and teammate without checking.
+// and teammate without checking. `teammate` is how a team's second player
+// was saved before teams could be any size.
 const isPlayerList = (value: unknown): boolean =>
   Array.isArray(value) &&
   value.every(
     (player) =>
-      isRecord(player) &&
-      Array.isArray(player.characters) &&
-      (player.teammate === undefined ||
-        (isRecord(player.teammate) &&
-          Array.isArray(player.teammate.characters))),
+      hasCharacters(player) &&
+      (player.teammate === undefined || hasCharacters(player.teammate)) &&
+      (player.teammates === undefined ||
+        (Array.isArray(player.teammates) &&
+          player.teammates.every(hasCharacters))),
   );
+
+const mergeSaved = mergePersisted<PlayerState>({
+  guards: { players: isPlayerList },
+  transient: ["fetching", "error"],
+});
 
 interface PlayerStore extends PlayerState {
   dispatch: (action: PlayerAction) => void;
@@ -231,10 +246,10 @@ export const usePlayerStore = create<PlayerStore>()(
       {
         name: "player-store",
         storage: createJSONStorage(() => safeLocalStorage),
-        merge: mergePersisted<PlayerState>({
-          guards: { players: isPlayerList },
-          transient: ["fetching", "error"],
-        }),
+        merge: (persisted, current) => {
+          const merged = mergeSaved(persisted, current);
+          return { ...merged, players: withTeammateLists(merged.players) };
+        },
       },
     ),
   ),
