@@ -508,6 +508,7 @@ Every tool remembers the events it loaded and offers them again under its URL fi
 
 - **One list for all tools** — `recentTournamentsStore` (persisted as `recent-tournaments`): newest first, one entry per platform and slug, the newest 20 kept (about 500 bytes each). An entry holds the names, the date and a remote icon address, never a stored image's. **A new loader calls `rememberTournament` where it logs its successful load.**
 - **Menu** — `useRecentTournamentMenu` (`src/hooks/`) and `RecentTournamentMenu` (`src/components/shared/`), used by `TournamentUrlInput` and the ranker's `TournamentLoader`. It opens when the field is focused, shows the newest 10 of the platforms the tool loads (`platforms`), narrows to what is typed (names or slug), and closes once the field holds a loadable link. Arrow keys, Enter and Escape work; a pick loads at once (the ranker still asks first) and logs `recent_tournament_pick`.
+- **The user's own tournaments** — a field given `ownEvents` (`useToolEvents("past" | "upcoming")`, `src/hooks/user/`, the home page's request, also what `ToolLanding` lists) shows up to five of them above the recent ones, under "Your latest tournaments", with the placement in place of the remove button; a recent entry for the same event is left out. A pick calls `onLoad(url, event)`. Only `/results` passes them so far: a pick opens on the user's own run and logs `tool_link_click` with `source: "url_menu"`.
 
 ### Events not started or still being played
 

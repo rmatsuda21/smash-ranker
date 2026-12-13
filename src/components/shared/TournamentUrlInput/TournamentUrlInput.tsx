@@ -15,11 +15,17 @@ import {
   type Platform,
 } from "@/consts/platforms";
 import { useRecentTournamentMenu } from "@/hooks/useRecentTournamentMenu";
+import type { UserEvent } from "@/types/user/UserEvent";
+import { toolLinkUrl } from "@/utils/user/toolLinks";
 
 import styles from "./TournamentUrlInput.module.scss";
 
 type Props = {
-  onLoad: (url: string) => void;
+  // `event` is the user's own event when the pick was one of `ownEvents`.
+  onLoad: (url: string, event?: UserEvent) => void;
+  // The logged-in user's own events, offered above the recent tournaments
+  // (`useToolEvents`). Pill variant only.
+  ownEvents?: readonly UserEvent[];
   isFetching: boolean;
   inputId: string;
   // The tool the field belongs to, for analytics.
@@ -38,6 +44,7 @@ type Props = {
 
 export const TournamentUrlInput = ({
   onLoad,
+  ownEvents,
   isFetching,
   inputId,
   surface,
@@ -71,6 +78,13 @@ export const TournamentUrlInput = ({
       setUrl(picked);
       inputRef.current?.blur();
       onLoad(picked);
+    },
+    ownEvents,
+    onPickOwn: (event) => {
+      const picked = toolLinkUrl(event.slug);
+      setUrl(picked);
+      inputRef.current?.blur();
+      onLoad(picked, event);
     },
   });
 

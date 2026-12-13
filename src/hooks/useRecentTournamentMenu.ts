@@ -6,7 +6,17 @@ import {
   useRecentTournamentsStore,
   type RecentTournament,
 } from "@/store/recentTournamentsStore";
+import type { UserEvent } from "@/types/user/UserEvent";
 import { logEvent } from "@/utils/observability/log";
+
+// How many of the user's own tournaments lead the list.
+const OWN_EVENTS_SHOWN = 5;
+
+// A row of the list: one of the logged-in user's own events, or an event a
+// tool loaded lately.
+export type TournamentMenuRow =
+  | { kind: "own"; event: UserEvent }
+  | { kind: "recent"; item: RecentTournament };
 
 type Options = {
   // What is in the URL field, and whether a tool could load it.
@@ -20,14 +30,24 @@ type Options = {
   // The tool, for analytics.
   surface: string;
   onPick: (item: RecentTournament) => void;
+  // The logged-in user's own events (start.gg), listed above the recent
+  // ones, and what picking one does. Both or neither.
+  ownEvents?: readonly UserEvent[];
+  onPickOwn?: (event: UserEvent) => void;
 };
+
+const matchesOwn = (event: UserEvent, text: string) =>
+  event.tournament.name.toLowerCase().includes(text) ||
+  event.name.toLowerCase().includes(text) ||
+  event.slug.toLowerCase().includes(text);
 
 const matches = (item: RecentTournament, text: string) =>
   item.tournamentName.toLowerCase().includes(text) ||
   item.eventName.toLowerCase().includes(text) ||
   item.slug.toLowerCase().includes(text);
 
-// The list of recently loaded tournaments under a URL field: when it is
+// The list of tournaments under a URL field (the user's own, then the ones
+// loaded lately): when it is
 // open, what it holds and how the keyboard moves through it. The field
 // spreads `inputProps` on its input and calls `handleFocus`, `handleBlur`,
 // `handleEdit` and `handleKeyDown` from its own handlers.
@@ -38,6 +58,8 @@ export const useRecentTournamentMenu = ({
   platforms,
   surface,
   onPick,
+  ownEvents,
+  onPickOwn,
 }: Options) => {
   const all = useRecentTournamentsStore((state) => state.items);
   const listId = useId();
@@ -49,30 +71,45 @@ export const useRecentTournamentMenu = ({
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const text = edited ? url.trim().toLowerCase() : "";
-  const items = useMemo(
-    () =>
-      all
-        .filter((item) => !platforms || platforms.includes(item.platform))
-        .filter((item) => !text || matches(item, text))
-        .slice(0, RECENT_TOURNAMENTS_SHOWN),
-    [all, platforms, text],
-  );
+  const items = useMemo<TournamentMenuRow[]>(() => {
+    const own = (ownEvents ?? [])
+      .filter((event) => !text || matchesOwn(event, text))
+      .slice(0, OWN_EVENTS_SHOWN);
+    // An event of the user's own is listed once, as theirs.
+    const ownSlugs = new Set(own.map((event) => event.slug));
+    const recent = all
+      .filter((item) => !platforms || platforms.includes(item.platform))
+      .filter(
+        (item) => !(item.platform === "startgg" && ownSlugs.has(item.slug)),
+      )
+      .filter((item) => !text || matches(item, text))
+      .slice(0, RECENT_TOURNAMENTS_SHOWN);
+    return [
+      ...own.map((event) => ({ kind: "own" as const, event })),
+      ...recent.map((item) => ({ kind: "recent" as const, item })),
+    ];
+  }, [all, ownEvents, platforms, text]);
 
   // A link pasted or typed in full is on its way to Load, not a search.
   const open =
     focused && !dismissed && !(edited && isValid) && items.length > 0;
   const active = open && activeIndex < items.length ? activeIndex : -1;
 
-  const pick = (item: RecentTournament) => {
+  const pick = (row: TournamentMenuRow) => {
     if (isFetching) return;
-    logEvent("recent_tournament_pick", {
-      tournament_platform: item.platform,
-      surface,
-    });
     setDismissed(true);
     setEdited(false);
     setActiveIndex(-1);
-    onPick(item);
+    if (row.kind === "own") {
+      // The field's owner logs this one: it knows which tool the link is.
+      onPickOwn?.(row.event);
+      return;
+    }
+    logEvent("recent_tournament_pick", {
+      tournament_platform: row.item.platform,
+      surface,
+    });
+    onPick(row.item);
   };
 
   // True when the key was the list's, so the field leaves it alone.

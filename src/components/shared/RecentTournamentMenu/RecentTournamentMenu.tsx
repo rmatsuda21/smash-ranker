@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect } from "react";
 import cn from "classnames";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
@@ -6,6 +6,10 @@ import { useLingui } from "@lingui/react";
 import { FaTrophy, FaXmark } from "react-icons/fa6";
 
 import { Spinner } from "@/components/shared/Spinner/Spinner";
+import {
+  PlacementChip,
+  TournamentIcon,
+} from "@/components/user/EventRow/EventRow";
 import { PLATFORM_LABELS } from "@/consts/platforms";
 import type { RecentTournamentMenu as Menu } from "@/hooks/useRecentTournamentMenu";
 import {
@@ -19,7 +23,13 @@ type Props = {
   menu: Menu;
 };
 
-const formatDate = (date: string | undefined, locale: string): string => {
+// The icon's side, as `$icon` in the styles.
+const ICON_SIZE = 32;
+
+const formatDate = (
+  date: string | number | null | undefined,
+  locale: string,
+): string => {
   if (!date) return "";
   const parsed = new Date(date);
   if (Number.isNaN(parsed.getTime())) return "";
@@ -46,24 +56,25 @@ const Icon = ({ item }: { item: RecentTournament }) =>
     </span>
   );
 
-// The tournaments loaded lately, under a URL field (see
+// The tournaments to start from under a URL field: the logged-in user's own
+// when the field was given them, then the ones loaded lately (see
 // `useRecentTournamentMenu`). Its parent has to be positioned.
 export const RecentTournamentMenu = ({ menu }: Props) => {
   const { _, i18n } = useLingui();
   const remove = useRecentTournamentsStore((state) => state.remove);
 
-  const listRef = useRef<HTMLUListElement>(null);
-
   // The arrow keys can move past the rows in view.
-  const { open, activeIndex } = menu;
+  const { open, activeIndex, listId } = menu;
   useEffect(() => {
     if (!open || activeIndex < 0) return;
-    listRef.current?.children[activeIndex]?.scrollIntoView({
+    document.getElementById(`${listId}-${activeIndex}`)?.scrollIntoView({
       block: "nearest",
     });
-  }, [open, activeIndex]);
+  }, [open, activeIndex, listId]);
 
   if (!menu.open) return null;
+
+  const ownCount = menu.items.filter((row) => row.kind === "own").length;
 
   return (
     <div
@@ -73,7 +84,11 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
       onMouseDown={(e) => e.preventDefault()}
     >
       <div className={styles.title}>
-        <Trans>Recent tournaments</Trans>
+        {ownCount > 0 ? (
+          <Trans>Your latest tournaments</Trans>
+        ) : (
+          <Trans>Recent tournaments</Trans>
+        )}
         {menu.disabled && (
           <span className={styles.busy} role="status">
             <Spinner size={12} />
@@ -82,13 +97,48 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
         )}
       </div>
       <ul
-        ref={listRef}
         id={menu.listId}
         className={styles.list}
         role="listbox"
         aria-label={_(msg`Recent tournaments`)}
       >
-        {menu.items.map((item, index) => {
+        {menu.items.map((row, index) => {
+          const rowProps = {
+            id: `${menu.listId}-${index}`,
+            className: cn(styles.row, {
+              [styles.active]: index === menu.activeIndex,
+              [styles.disabled]: menu.disabled,
+            }),
+            "aria-disabled": menu.disabled,
+            role: "option",
+            "aria-selected": index === menu.activeIndex,
+            onMouseMove: () => {
+              if (index !== menu.activeIndex) menu.setActiveIndex(index);
+            },
+            onClick: () => menu.pick(row),
+          };
+
+          if (row.kind === "own") {
+            const { event } = row;
+            return (
+              <li key={`own:${event.id}`} {...rowProps}>
+                <span className={styles.ownIcon}>
+                  <TournamentIcon event={event} size={ICON_SIZE} />
+                </span>
+                <span className={styles.text}>
+                  <span className={styles.name}>{event.tournament.name}</span>
+                  <span className={styles.meta}>
+                    {[event.name, formatDate(event.startAt, i18n.locale)]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </span>
+                <PlacementChip event={event} className={styles.placement} />
+              </li>
+            );
+          }
+
+          const { item } = row;
           const name = item.tournamentName || item.eventName;
           const meta = [
             item.tournamentName ? item.eventName : "",
@@ -98,40 +148,37 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
             .filter(Boolean)
             .join(" · ");
           return (
-            <li
-              key={`${item.platform}:${item.slug}`}
-              id={`${menu.listId}-${index}`}
-              className={cn(styles.row, {
-                [styles.active]: index === menu.activeIndex,
-                [styles.disabled]: menu.disabled,
-              })}
-              aria-disabled={menu.disabled}
-              role="option"
-              aria-selected={index === menu.activeIndex}
-              onMouseMove={() => {
-                if (index !== menu.activeIndex) menu.setActiveIndex(index);
-              }}
-              onClick={() => menu.pick(item)}
-            >
-              <Icon item={item} />
-              <span className={styles.text}>
-                <span className={styles.name}>{name}</span>
-                <span className={styles.meta}>{meta}</span>
-              </span>
-              <button
-                type="button"
-                className={styles.remove}
-                tabIndex={-1}
-                aria-label={_(msg`Remove ${name} from recent tournaments`)}
-                title={_(msg`Remove`)}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  remove(item.platform, item.slug);
-                }}
-              >
-                <FaXmark aria-hidden="true" />
-              </button>
-            </li>
+            <Fragment key={`${item.platform}:${item.slug}`}>
+              {/* The recent ones start here, under the user's own. */}
+              {index === ownCount && ownCount > 0 && (
+                <li
+                  className={cn(styles.title, styles.sectionTitle)}
+                  role="presentation"
+                >
+                  <Trans>Recently loaded</Trans>
+                </li>
+              )}
+              <li {...rowProps}>
+                <Icon item={item} />
+                <span className={styles.text}>
+                  <span className={styles.name}>{name}</span>
+                  <span className={styles.meta}>{meta}</span>
+                </span>
+                <button
+                  type="button"
+                  className={styles.remove}
+                  tabIndex={-1}
+                  aria-label={_(msg`Remove ${name} from recent tournaments`)}
+                  title={_(msg`Remove`)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    remove(item.platform, item.slug);
+                  }}
+                >
+                  <FaXmark aria-hidden="true" />
+                </button>
+              </li>
+            </Fragment>
           );
         })}
       </ul>

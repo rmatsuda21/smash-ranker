@@ -36,6 +36,13 @@ $icon: 32px;
   line-height: 1.2;
 }
 
+// The second list's title, a row of the list so it scrolls with it.
+.sectionTitle {
+  margin-top: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
 .list {
   min-height: 0;
   margin: 0;
@@ -67,6 +74,8 @@ $icon: 32px;
   }
 
   .icon,
+  .ownIcon,
+  .placement,
   .text {
     opacity: 0.45;
   }
@@ -86,6 +95,16 @@ $icon: 32px;
   object-fit: cover;
   border-radius: var(--radius);
   background: var(--gray-3);
+}
+
+// One of the user's own events: the profile's icon, at this list's size.
+.ownIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.placement {
+  flex-shrink: 0;
 }
 
 .noIcon {

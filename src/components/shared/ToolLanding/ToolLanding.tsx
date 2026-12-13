@@ -9,9 +9,8 @@ import {
   PlacementChip,
   TournamentIcon,
 } from "@/components/user/EventRow/EventRow";
-import { RECENT_EVENTS_FETCHED } from "@/consts/home";
 import { PLATFORM_LABELS, slugToUrl, type Platform } from "@/consts/platforms";
-import { useUserEvents } from "@/hooks/user/useUserEvents";
+import { useToolEvents } from "@/hooks/user/useToolEvents";
 import { useAuthUser } from "@/store/authStore";
 import {
   useRecentTournamentsStore,
@@ -103,26 +102,12 @@ export const ToolLanding = ({
 }: Props) => {
   const { i18n } = useLingui();
   const user = useAuthUser();
-  // The same request as the home page's list, so arriving from there costs
-  // nothing.
-  const { events, status } = useUserEvents({
-    perPage: RECENT_EVENTS_FETCHED,
-    maxPages: 1,
-  });
+  const own = useToolEvents(wanted);
+  const { status } = own;
   const recentItems = useRecentTournamentsStore((state) => state.items);
 
-  const now = Date.now();
-  const mine = (
-    wanted === "upcoming"
-      ? events
-          .filter((e) => e.startAt !== null && e.startAt > now)
-          // Newest first as fetched: the soonest goes on top.
-          .reverse()
-      : events.filter(
-          (e) => (e.startAt === null || e.startAt <= now) && e.entrantId,
-        )
-  ).slice(0, MAX_ROWS);
-  const mineLoading = !!user && status === "loading" && events.length === 0;
+  const mine = own.events.slice(0, MAX_ROWS);
+  const mineLoading = own.loading;
 
   const mineSlugs = new Set(mine.map((e) => e.slug));
   const recent = recentItems

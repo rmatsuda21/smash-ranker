@@ -14,6 +14,9 @@ import { useResultsStore } from "@/store/resultsStore";
 import { useFetchResultsEntrantPool } from "@/hooks/results/useFetchResultsEntrantPool";
 import { useFetchPlayerResults } from "@/hooks/results/useFetchPlayerResults";
 import { useFetchPlayerFallbackCharacter } from "@/hooks/results/useFetchPlayerFallbackCharacter";
+import { useToolEvents } from "@/hooks/user/useToolEvents";
+import type { UserEvent } from "@/types/user/UserEvent";
+import { logToolLinkClick } from "@/utils/analytics/toolLinkClick";
 import { ResultsWorkspace } from "@/components/results/ResultsWorkspace/ResultsWorkspace";
 import {
   ResultsPreview,
@@ -171,6 +174,16 @@ export const ResultsApp = () => {
 
   const hasData = entrantPool.length > 0;
 
+  // The user's own tournaments lead the URL field's list, and one of them
+  // opens on their own run.
+  const { events: ownEvents } = useToolEvents("past");
+  const loadFromField = (url: string, event?: UserEvent) => {
+    if (event) logToolLinkClick("recap", "url_menu");
+    void fetchEntrants(url, {
+      selectEntrantId: event?.entrantId ?? undefined,
+    });
+  };
+
   const formattedDate = useMemo(() => {
     if (!tournamentDate) return "";
     const date = new Date(tournamentDate);
@@ -215,7 +228,8 @@ export const ResultsApp = () => {
           }
         >
           <TournamentUrlInput
-            onLoad={fetchEntrants}
+            onLoad={loadFromField}
+            ownEvents={ownEvents}
             isFetching={fetchingPool}
             inputId="results-tournament-url"
             variant="pill"
@@ -249,7 +263,8 @@ export const ResultsApp = () => {
         />
         <TournamentUrlInput
           className={styles.urlInput}
-          onLoad={fetchEntrants}
+          onLoad={loadFromField}
+          ownEvents={ownEvents}
           isFetching={fetchingPool}
           inputId="results-tournament-url"
           variant="pill"
