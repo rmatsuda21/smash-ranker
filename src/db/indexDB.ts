@@ -180,8 +180,18 @@ const forget = (closed: IDBPDatabase<Top8DB>) => {
 };
 
 const openDatabase = async (): Promise<IDBPDatabase<Top8DB>> => {
+  // Why an upgrade failed, when one did. The open itself then fails with a
+  // bare "aborted", which says nothing.
+  let upgradeError: unknown;
   const db: IDBPDatabase<Top8DB> = await openDB<Top8DB>(DB_NAME, DB_VERSION, {
     upgrade(db, oldVersion, _newVersion, transaction) {
+      // The library makes this promise for every upgrade and rejects it
+      // when the upgrade fails (iOS: "unknown transient reason"). Left
+      // alone that is an unhandled rejection; the failure is the open's to
+      // report, with this as its reason.
+      transaction.done.catch((error: unknown) => {
+        upgradeError = error;
+      });
       performUpgrade(db, oldVersion, transaction);
     },
     blocked() {
@@ -214,6 +224,10 @@ const openDatabase = async (): Promise<IDBPDatabase<Top8DB>> => {
       // there is nothing to report.
       forget(db);
     },
+  }).catch((error: unknown) => {
+    // An upgrade that was only aborted has no reason of its own to give.
+    const reason = (upgradeError as { name?: string } | undefined)?.name;
+    throw reason && reason !== "AbortError" ? upgradeError : error;
   });
 
   reportMissingStores(db);

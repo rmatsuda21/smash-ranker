@@ -1,4 +1,5 @@
 import { PREF_KEYS } from "@/consts/prefKeys";
+import { getDb } from "@/db/indexDB";
 import { assetRepository } from "@/db/repository";
 import { logWarning } from "@/utils/observability/log";
 import { getPref, setPref } from "@/utils/prefs";
@@ -12,6 +13,14 @@ import { isSvgBlob, withSvgBlobSize } from "@/utils/svgSize";
  */
 export const sizeStoredSvgs = async (): Promise<void> => {
   if (getPref(PREF_KEYS.STORED_SVGS_SIZED)) return;
+
+  // A database that will not open is reported where it is opened; there is
+  // nothing to size, and the next visit tries again.
+  try {
+    await getDb();
+  } catch {
+    return;
+  }
 
   try {
     for (const asset of await assetRepository.getAll()) {
