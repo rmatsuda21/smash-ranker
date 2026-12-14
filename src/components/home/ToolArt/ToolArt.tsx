@@ -1,5 +1,3 @@
-import cn from "classnames";
-
 import predict from "@assets/home/tools/predict.svg?raw";
 import ranker from "@assets/home/tools/ranker.svg?raw";
 import recap from "@assets/home/tools/recap.svg?raw";
@@ -19,18 +17,9 @@ const ART = { ranker, tier, recap, thumbnail, predict };
 
 export type ToolArtKind = keyof typeof ART;
 
-export const ToolArt = ({
-  kind,
-  className,
-  playing = false,
-}: {
-  kind: ToolArtKind;
-  className?: string;
-  // Acts the drawing out without a hover.
-  playing?: boolean;
-}) => (
+export const ToolArt = ({ kind }: { kind: ToolArtKind }) => (
   <span
-    className={cn(styles.art, playing && styles.playing, className)}
+    className={styles.art}
     aria-hidden="true"
     // Our own bundled files, not user content.
     dangerouslySetInnerHTML={{ __html: ART[kind] }}

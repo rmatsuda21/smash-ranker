@@ -29,12 +29,6 @@ $return: var(--duration-slow) var(--ease-in-out);
     :focus-visible > & {
       @content;
     }
-
-    // Asked for by the page itself (`playing` on ToolArt), for art that is
-    // shown apart from the link that stands for it.
-    &.playing {
-      @content;
-    }
   }
 }
 
