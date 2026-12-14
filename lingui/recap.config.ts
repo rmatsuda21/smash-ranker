@@ -5,6 +5,9 @@ import type { LinguiConfig } from "@lingui/conf";
 // merge cannot leave one out). Compiled to src/locales/recap/{locale}.ts and
 // loaded when the recap opens: `loadRecapCatalog` in src/i18n.ts.
 const config: LinguiConfig = {
+  // Run from the repository root (`bun extract`, `bun compile`): the paths
+  // below, and the origins written to the .po files, count from there.
+  rootDir: ".",
   locales: ["en", "ja"],
   catalogs: [
     {

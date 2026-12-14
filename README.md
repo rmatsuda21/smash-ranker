@@ -22,7 +22,7 @@
   ·
   <a href="#run-it-locally">Run it locally</a>
   ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href=".github/CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center">
@@ -144,7 +144,7 @@ Built with React 19, TypeScript, Vite, [Konva](https://konvajs.org), Zustand, ur
 
 ## Contributing
 
-Bug reports, template ideas and translations are welcome: [open an issue](https://github.com/rmatsuda21/smash-ranker/issues), or read [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
+Bug reports, template ideas and translations are welcome: [open an issue](https://github.com/rmatsuda21/smash-ranker/issues), or read [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) before sending a pull request.
 
 ## Privacy
 

@@ -1,6 +1,6 @@
 // A contact sheet of the thumbnail maker's default art placement: every
 // character of a game as the painter places it before a player moves or
-// resizes anything. Development only (`/thumbnail-audit.html`).
+// resizes anything. Development only (`/tools/thumbnail-audit.html`).
 //
 //   ?game=ultimate|melee|rivals2   the game (default ultimate)
 //   &template=night                the template (default night)

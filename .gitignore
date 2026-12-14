@@ -24,6 +24,9 @@ dist-ssr
 *.sln
 *.sw?
 
+# SWC plugin cache
+.swc/
+
 .env
 .vercel
 .env*.local

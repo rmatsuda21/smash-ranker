@@ -41,7 +41,7 @@ For larger changes, please open an issue first to discuss the approach.
 
 ### Style and formatting
 
-- **Format with Prettier** before committing: `bunx prettier --write <files>`. Config lives in `.prettierrc`.
+- **Format with Prettier** before committing: `bunx prettier --write <files>`. It runs on its defaults; there is no config file.
 - **Lint must pass**: `bun lint`. Use `bun lint:fix` to auto-fix what's safe.
 - **Type-check via build**: `bun run build` runs `tsc -b` and Vite's build together. CI runs this on every PR.
 - **No tests are required.** This repo doesn't have a test runner; lint and build are the correctness gates. Visual changes should be checked manually in the browser.
@@ -73,7 +73,7 @@ For larger changes, please open an issue first to discuss the approach.
 
 ### Architecture deep-dive
 
-See [`CLAUDE.md`](./CLAUDE.md) for a more thorough tour of routing, stores, fonts, the canvas pipeline, persistence, and API integrations.
+See [`CLAUDE.md`](../CLAUDE.md) for a more thorough tour of routing, stores, fonts, the canvas pipeline, persistence, and API integrations.
 
 ## Pull requests
 
@@ -95,4 +95,4 @@ Use [GitHub Issues](https://github.com/rmatsuda21/smash-ranker/issues). For bugs
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](./LICENSE) that covers the project.
+By contributing, you agree that your contributions will be licensed under the [MIT License](../LICENSE) that covers the project.

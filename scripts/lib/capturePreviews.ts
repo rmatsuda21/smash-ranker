@@ -10,7 +10,7 @@ export type CapturedPreview = { id: string; buffer: Buffer };
 
 /**
  * Renders every built-in template in headless Chromium through
- * `preview-generator.html` and returns the captured images.
+ * `tools/preview-generator.html` and returns the captured images.
  *
  * - `"preview"` — lossy WebP thumbnails for the template picker.
  * - `"golden"` — lossless half-resolution PNGs for regression diffing.
@@ -44,7 +44,7 @@ export async function capturePreviews(
     });
 
     console.log("Rendering templates...");
-    await page.goto(`${baseUrl}/preview-generator.html?mode=${mode}`, {
+    await page.goto(`${baseUrl}/tools/preview-generator.html?mode=${mode}`, {
       waitUntil: "domcontentloaded",
     });
 

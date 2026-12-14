@@ -10,10 +10,10 @@ const config: LinguiConfig = {
         "src/components/tierlist/**",
         "src/consts/tierlist/**",
         "src/pages/home.tsx",
-        // The recap has a catalog of its own: see lingui.recap.config.ts.
+        // The recap has a catalog of its own: see lingui/recap.config.ts.
         "src/components/recap/**",
         "src/consts/recap/**",
-        // So does the terms of service: see lingui.tos.config.ts.
+        // So does the terms of service: see lingui/tos.config.ts.
         "src/pages/tos.tsx",
       ],
     },

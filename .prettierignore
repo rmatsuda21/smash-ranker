@@ -21,4 +21,4 @@ src/locales/recap/*.ts
 .agents/
 
 # Hand-formatted reference doc — keep as authored
-startgg-api-reference.md
+docs/startgg-api-reference.md

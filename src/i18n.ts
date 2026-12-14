@@ -5,7 +5,7 @@ export async function loadCatalog(locale: string) {
   i18n.loadAndActivate({ locale, messages });
 }
 
-// The recap's strings are a catalog of their own (lingui.recap.config.ts),
+// The recap's strings are a catalog of their own (lingui/recap.config.ts),
 // added to the active one when the recap opens. `loadCatalog` replaces a
 // locale's messages, so this has to run again after a change of language.
 export async function loadRecapCatalog(locale: string) {
@@ -13,7 +13,7 @@ export async function loadRecapCatalog(locale: string) {
   i18n.load(locale, messages);
 }
 
-// The terms of service's strings (lingui.tos.config.ts), added the same way
+// The terms of service's strings (lingui/tos.config.ts), added the same way
 // when the page opens.
 export async function loadTosCatalog(locale: string) {
   const { messages } = await import(`./locales/tos/${locale}.ts`);
