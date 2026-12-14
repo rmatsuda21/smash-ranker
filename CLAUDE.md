@@ -597,6 +597,7 @@ The handlers:
 - `SENTRY_DSN` — Sentry DSN for `api/*` functions (server-side).
 - `SENTRY_AUTH_TOKEN` — Build-time only. Enables source-map upload via `@sentry/vite-plugin`. Without it, the build succeeds and emits no source maps.
 - `SENTRY_ORG`, `SENTRY_PROJECT` — Required when `SENTRY_AUTH_TOKEN` is set.
+- **Sentry's Vercel integration manages `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` on Vercel**: change them through the integration, not by hand. It also sets `SENTRY_PUBLIC_KEY`, `SENTRY_OTLP_TRACES_URL`, `SENTRY_VERCEL_LOG_DRAIN_URL` and a `VERCEL_GIT_COMMIT_SHA` entry, which the code does not read; they are the integration's, not leftovers. `VITE_SENTRY_DSN` and the PostHog variables are still set by hand (PostHog's integration added none to this project).
 - `VITE_POSTHOG_KEY` — PostHog project API key (public; embedded in the bundle). Drives `logEvent` product analytics. Leave unset locally to silence PostHog during `bun dev`.
 - `VITE_POSTHOG_HOST` — Optional PostHog ingestion host. Defaults to `https://us.i.posthog.com`; set to `https://eu.i.posthog.com` if your project lives in the EU region.
 
