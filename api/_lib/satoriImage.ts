@@ -1,4 +1,4 @@
-import sharp from "sharp";
+import { pngDataUrl, webpToPng } from "./rasterImage.js";
 
 // satori cannot read WebP (Hivee's icons are), so those become PNG first.
 export async function toSatoriImage(
@@ -7,10 +7,8 @@ export async function toSatoriImage(
   const prefix = "data:image/webp;base64,";
   if (!dataUrl?.startsWith(prefix)) return dataUrl;
   try {
-    const png = await sharp(Buffer.from(dataUrl.slice(prefix.length), "base64"))
-      .png()
-      .toBuffer();
-    return `data:image/png;base64,${png.toString("base64")}`;
+    const webp = Buffer.from(dataUrl.slice(prefix.length), "base64");
+    return pngDataUrl(await webpToPng(webp));
   } catch {
     return null;
   }

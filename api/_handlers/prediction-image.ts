@@ -6,7 +6,6 @@ import { join } from "path";
 import { createHash } from "crypto";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import sharp from "sharp";
 import React from "react";
 
 import { BadRequestError, respondClientError } from "../_lib/errors.js";
@@ -24,6 +23,7 @@ import {
   readImageBody,
   type AssetTracker,
 } from "../_lib/fetchImage.js";
+import { pngDataUrl, svgToPng } from "../_lib/rasterImage.js";
 import { toSatoriImage } from "../_lib/satoriImage.js";
 
 // Sized for MAX_PREDICTIONS rows with long names.
@@ -201,7 +201,7 @@ async function fetchTournamentIcon(
 }
 
 // Flag SVGs are bundled via vercel.json `includeFiles: public/assets/flags/**`.
-// Decode SVG → PNG via sharp; satori v0.26 handles PNG reliably but trips on
+// Draw SVG → PNG with resvg; satori v0.26 handles PNG reliably but trips on
 // SVGs in some cases.
 async function fetchFlag(countryCode: string): Promise<string | null> {
   const cc = countryCode.toLowerCase();
@@ -212,11 +212,7 @@ async function fetchFlag(countryCode: string): Promise<string | null> {
   try {
     const path = join(process.cwd(), "public", "assets", "flags", `${cc}.svg`);
     const svgBuf = readFileSync(path);
-    const pngBuf = await sharp(svgBuf, { density: 192 })
-      .resize(24, 16, { fit: "cover" })
-      .png()
-      .toBuffer();
-    const dataUrl = `data:image/png;base64,${pngBuf.toString("base64")}`;
+    const dataUrl = pngDataUrl(svgToPng(svgBuf, 24, 16));
     lruSet(flagCache, cc, dataUrl, FLAG_CACHE_MAX);
     return dataUrl;
   } catch {
