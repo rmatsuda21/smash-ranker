@@ -73,7 +73,7 @@ export const computeUpsetFactor = (
 
 // Visual tier for the UF badge. Higher tiers get more dramatic styling on
 // both the client (CSS modules) and server (satori inline styles). Keep the
-// names in lock-step with `upsetTierStyle` in api/results-image.ts.
+// names in lock-step with `upsetTierStyle` in api/_handlers/results-image.ts.
 export type UpsetTier = "minor" | "notable" | "major" | "legendary";
 
 export const upsetTier = (uf: number): UpsetTier => {

@@ -268,7 +268,7 @@ export const useFetchTonamel = () => {
           ? error.message
           : t`Failed to fetch Tonamel tournament`;
       // Don't Sentry-capture: most failures here are user-input errors (bad
-      // competition id). Real upstream Tonamel bugs land in api/tonamel.ts's
+      // competition id). Real upstream Tonamel bugs land in api/_handlers/tonamel.ts's
       // Sentry capture instead.
       playerDispatch({ type: "FETCH_PLAYERS_FAIL", payload: message });
       showToast(message, { variant: "error" });

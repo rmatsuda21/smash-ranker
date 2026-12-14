@@ -1,4 +1,4 @@
-import "./_instrument.js";
+import "../_instrument.js";
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { createHash } from "crypto";
@@ -6,20 +6,20 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import React from "react";
 
-import { addBreadcrumb, withLogging } from "./_lib/withLogging.js";
+import { addBreadcrumb, withLogging } from "../_lib/withLogging.js";
 import {
   fetchExternalImage,
   isTransientStatus,
   readImageBody,
   type AssetTracker,
-} from "./_lib/fetchImage.js";
-import { getSatoriFonts } from "./_lib/fonts.js";
-import { parseImageUrl } from "./_lib/validate.js";
+} from "../_lib/fetchImage.js";
+import { getSatoriFonts } from "../_lib/fonts.js";
+import { parseImageUrl } from "../_lib/validate.js";
 import {
   decodeInvite,
   fetchTournamentMeta,
   type TournamentMeta,
-} from "./_lib/tournamentMeta.js";
+} from "../_lib/tournamentMeta.js";
 
 // Invite codes are short (version + platform char + compact slug); cap the
 // raw query length to bound work before decode.

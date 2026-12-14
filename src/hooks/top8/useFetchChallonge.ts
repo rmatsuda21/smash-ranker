@@ -175,7 +175,7 @@ export const useFetchChallonge = () => {
           ? error.message
           : t`Failed to fetch Challonge tournament`;
       // Don't Sentry-capture: most failures here are user-input errors (404
-      // on bad slug). The api/challonge.ts wrapper captures real upstream
+      // on bad slug). The api/_handlers/challonge.ts wrapper captures real upstream
       // bugs. Surface as a product event for rate tracking instead.
       playerDispatch({ type: "FETCH_PLAYERS_FAIL", payload: message });
       showToast(message, { variant: "error" });

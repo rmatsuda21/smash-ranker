@@ -1,12 +1,12 @@
-import "./_instrument.js";
+import "../_instrument.js";
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Reason, createClient } from "@vercel/flags-core";
 
-import { respondClientError } from "./_lib/errors.js";
-import { assertSameOrigin } from "./_lib/origin.js";
-import { bearerToken, fetchStartggDiscriminator } from "./_lib/startggUser.js";
-import { captureFnException, withLogging } from "./_lib/withLogging.js";
+import { respondClientError } from "../_lib/errors.js";
+import { assertSameOrigin } from "../_lib/origin.js";
+import { bearerToken, fetchStartggDiscriminator } from "../_lib/startggUser.js";
+import { captureFnException, withLogging } from "../_lib/withLogging.js";
 
 // Catalogue of flags exposed to the client. Add new keys here.
 const FLAG_KEYS = ["recap-enabled", "studio-enabled"] as const;

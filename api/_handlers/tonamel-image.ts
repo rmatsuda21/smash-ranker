@@ -1,15 +1,15 @@
-import "./_instrument.js";
+import "../_instrument.js";
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-import { respondClientError } from "./_lib/errors.js";
-import { parseImageUrl } from "./_lib/validate.js";
+import { respondClientError } from "../_lib/errors.js";
+import { parseImageUrl } from "../_lib/validate.js";
 import {
   fetchExternalImage,
   isTimeoutError,
   readImageBody,
-} from "./_lib/fetchImage.js";
-import { captureFnException, withLogging } from "./_lib/withLogging.js";
+} from "../_lib/fetchImage.js";
+import { captureFnException, withLogging } from "../_lib/withLogging.js";
 
 const ALLOWED_HOSTS = [
   "assets.tonamel.com",

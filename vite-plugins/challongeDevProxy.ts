@@ -1,6 +1,6 @@
 import { loadEnv, type Plugin } from "vite";
 
-// Runs api/challonge.ts under `bun dev`, so the real handler (validation,
+// Runs api/_handlers/challonge.ts under `bun dev`, so the real handler (validation,
 // error mapping, timeouts) is what local loads go through. Needs
 // CHALLONGE_API_KEY.
 export function challongeDevProxy(): Plugin {
@@ -18,7 +18,7 @@ export function challongeDevProxy(): Plugin {
         const url = new URL(req.url ?? "/", "http://localhost");
 
         try {
-          const handler = (await import("../api/challonge")).default;
+          const handler = (await import("../api/_handlers/challonge")).default;
           const mockReq = {
             method: req.method,
             query: Object.fromEntries(url.searchParams),

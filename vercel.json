@@ -9,8 +9,16 @@
   ],
   "rewrites": [
     {
-      "source": "/.well-known/vercel/flags",
-      "destination": "/api/vercel/flags"
+      "source": "/api/:fn(prediction-image|results-image|og-image)",
+      "destination": "/api/image?fn=:fn"
+    },
+    {
+      "source": "/api/:fn(auth|challonge|flags|tonamel|tonamel-image|tournament-meta)",
+      "destination": "/api/core?fn=:fn"
+    },
+    {
+      "source": "/(api|\\.well-known)/vercel/flags",
+      "destination": "/api/core?fn=vercel-flags"
     },
     {
       "source": "/((?!api/|@)[^.]+)",
@@ -53,43 +61,14 @@
   "devCommand": "bunx --bun vite --host --port $PORT",
   "bunVersion": "1.x",
   "functions": {
-    "api/prediction-image.ts": {
+    "api/image.ts": {
       "memory": 1024,
       "maxDuration": 30,
       "includeFiles": "public/assets/flags/**"
     },
-    "api/results-image.ts": {
-      "memory": 1024,
-      "maxDuration": 30,
-      "includeFiles": "public/assets/flags/**"
-    },
-    "api/og-image.ts": {
-      "memory": 1024,
-      "maxDuration": 30
-    },
-    "api/challonge.ts": {
-      "memory": 512,
-      "maxDuration": 10
-    },
-    "api/tonamel.ts": {
+    "api/core.ts": {
       "memory": 512,
       "maxDuration": 15
-    },
-    "api/tonamel-image.ts": {
-      "memory": 512,
-      "maxDuration": 10
-    },
-    "api/tournament-meta.ts": {
-      "memory": 512,
-      "maxDuration": 10
-    },
-    "api/auth.ts": {
-      "memory": 256,
-      "maxDuration": 10
-    },
-    "api/flags.ts": {
-      "memory": 256,
-      "maxDuration": 10
     }
   }
 }

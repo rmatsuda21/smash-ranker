@@ -13,7 +13,7 @@ import {
 // `_headers`). Straight from GitHub the files are kept five minutes and an
 // address that asks for many is throttled; jsDelivr's mirror answers 403 for
 // some files because the repo is over its 50 MB limit.
-// `api/results-image.ts` has the same address.
+// `api/_handlers/results-image.ts` has the same address.
 export const DEFAULT_ASSET_BASE =
   "https://smashrankerassets.reo-matsuda-bfa.workers.dev";
 

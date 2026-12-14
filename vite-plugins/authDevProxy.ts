@@ -1,6 +1,6 @@
 import { loadEnv, type Plugin } from "vite";
 
-// Runs api/auth.ts under `bun dev`, so start.gg login works without
+// Runs api/_handlers/auth.ts under `bun dev`, so start.gg login works without
 // `vercel dev`. Needs VITE_START_GG_CLIENT_ID and START_GG_OAUTH_SECRET.
 export function authDevProxy(): Plugin {
   return {
@@ -30,7 +30,7 @@ export function authDevProxy(): Plugin {
         }
 
         try {
-          const handler = (await import("../api/auth")).default;
+          const handler = (await import("../api/_handlers/auth")).default;
           const mockReq = {
             method: req.method,
             query: {},

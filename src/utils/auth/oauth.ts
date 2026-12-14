@@ -10,7 +10,7 @@ import { requestIdOf } from "@/utils/observability/requestId";
 const AUTHORIZE_URL = "https://start.gg/oauth/authorize";
 // Keep in sync with OAUTH_SCOPE in api/_lib/startggOAuth.ts.
 const OAUTH_SCOPE = "user.identity";
-// Keep in sync with CALLBACK_PATH in api/auth.ts. The start.gg application
+// Keep in sync with CALLBACK_PATH in api/_handlers/auth.ts. The start.gg application
 // must list `<origin>/oauth/callback` as its redirect URI.
 export const CALLBACK_PATH = "/oauth/callback";
 

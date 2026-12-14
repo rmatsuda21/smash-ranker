@@ -19,7 +19,7 @@ import { withLogging } from "../_lib/withLogging.js";
 // (not declared in code via the `flag()` SDK wrapper), we construct the
 // definitions manually rather than using `getProviderData(flags)`.
 //
-// Every key in `FLAG_KEYS` (api/flags.ts) needs an entry here: the dashboard
+// Every key in `FLAG_KEYS` (api/_handlers/flags.ts) needs an entry here: the dashboard
 // reads this list on each production deployment and marks a flag it does not
 // find as "Unreferenced".
 //

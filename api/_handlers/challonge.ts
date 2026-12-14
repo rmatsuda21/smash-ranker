@@ -1,12 +1,12 @@
-import "./_instrument.js";
+import "../_instrument.js";
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-import { respondClientError } from "./_lib/errors.js";
-import { assertSameOrigin } from "./_lib/origin.js";
-import { parseSlug } from "./_lib/validate.js";
-import { isTimeoutError } from "./_lib/fetchImage.js";
-import { captureFnException, withLogging } from "./_lib/withLogging.js";
+import { respondClientError } from "../_lib/errors.js";
+import { assertSameOrigin } from "../_lib/origin.js";
+import { parseSlug } from "../_lib/validate.js";
+import { isTimeoutError } from "../_lib/fetchImage.js";
+import { captureFnException, withLogging } from "../_lib/withLogging.js";
 
 const CHALLONGE_API_BASE = "https://api.challonge.com/v1";
 // Under the function's 10s limit, so a hung upstream is answered (and

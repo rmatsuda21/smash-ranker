@@ -1,6 +1,6 @@
 import type { Plugin } from "vite";
 
-// Runs api/tonamel.ts under `bun dev`, so the real handler (validation,
+// Runs api/_handlers/tonamel.ts under `bun dev`, so the real handler (validation,
 // error mapping, timeouts) is what local loads go through.
 export function tonamelDevProxy(): Plugin {
   return {
@@ -10,7 +10,7 @@ export function tonamelDevProxy(): Plugin {
         const url = new URL(req.url ?? "/", "http://localhost");
 
         try {
-          const handler = (await import("../api/tonamel")).default;
+          const handler = (await import("../api/_handlers/tonamel")).default;
           const mockReq = {
             method: req.method,
             query: Object.fromEntries(url.searchParams),

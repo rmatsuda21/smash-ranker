@@ -14,7 +14,7 @@ export function resultsImageDevProxy(): Plugin {
         const url = new URL(req.url ?? "/", "http://localhost");
         const d = url.searchParams.get("d") ?? "";
 
-        // Long payloads arrive as POST `{ d }` (see api/results-image.ts).
+        // Long payloads arrive as POST `{ d }` (see api/_handlers/results-image.ts).
         let body: unknown = undefined;
         if (req.method === "POST") {
           const chunks: Buffer[] = [];
@@ -27,7 +27,8 @@ export function resultsImageDevProxy(): Plugin {
         }
 
         try {
-          const handler = (await import("../api/results-image")).default;
+          const handler = (await import("../api/_handlers/results-image"))
+            .default;
 
           const mockReq = {
             method: req.method,

@@ -53,7 +53,7 @@ const RESULTS_IMAGE_ENDPOINT = "/api/results-image";
 // Vercel answers 414 for URLs past roughly 32K characters. Stay well under
 // that for GET; longer payloads are sent as POST.
 const MAX_GET_PAYLOAD_LENGTH = 20_000;
-// What api/results-image.ts accepts for one side of a set (its
+// What api/_handlers/results-image.ts accepts for one side of a set (its
 // MAX_CHARACTERS_PER_SIDE): a doubles team, or a player who went through
 // their whole pocket, can have more, and the function refuses the payload.
 const MAX_CHARACTERS_PER_SIDE = 4;

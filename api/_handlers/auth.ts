@@ -1,18 +1,18 @@
-import "./_instrument.js";
+import "../_instrument.js";
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-import { BadRequestError, respondClientError } from "./_lib/errors.js";
-import { requireAllowedOrigin } from "./_lib/origin.js";
+import { BadRequestError, respondClientError } from "../_lib/errors.js";
+import { requireAllowedOrigin } from "../_lib/origin.js";
 import {
   exchangeCode,
   OAuthConfigError,
   OAuthUpstreamError,
   refreshTokens,
   type OAuthTokens,
-} from "./_lib/startggOAuth.js";
-import { isTimeoutError } from "./_lib/fetchImage.js";
-import { captureFnException, withLogging } from "./_lib/withLogging.js";
+} from "../_lib/startggOAuth.js";
+import { isTimeoutError } from "../_lib/fetchImage.js";
+import { captureFnException, withLogging } from "../_lib/withLogging.js";
 
 // start.gg login. One function, three actions (POST `{ action }`):
 //   exchange — trade the one-time authorization code for tokens

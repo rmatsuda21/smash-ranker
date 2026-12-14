@@ -1,4 +1,4 @@
-import "./_instrument.js";
+import "../_instrument.js";
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { readFileSync } from "fs";
@@ -9,22 +9,22 @@ import { Resvg } from "@resvg/resvg-js";
 import sharp from "sharp";
 import React from "react";
 
-import { BadRequestError, respondClientError } from "./_lib/errors.js";
+import { BadRequestError, respondClientError } from "../_lib/errors.js";
 import {
   PALETTE_KEYS,
   parseBase64UrlPayload,
   parseImageUrl,
   parsePalette,
-} from "./_lib/validate.js";
-import { addBreadcrumb, withLogging } from "./_lib/withLogging.js";
-import { getPathFonts, getSatoriFonts } from "./_lib/fonts.js";
+} from "../_lib/validate.js";
+import { addBreadcrumb, withLogging } from "../_lib/withLogging.js";
+import { getPathFonts, getSatoriFonts } from "../_lib/fonts.js";
 import {
   fetchExternalImage,
   isTransientStatus,
   readImageBody,
   type AssetTracker,
-} from "./_lib/fetchImage.js";
-import { toSatoriImage } from "./_lib/satoriImage.js";
+} from "../_lib/fetchImage.js";
+import { toSatoriImage } from "../_lib/satoriImage.js";
 import {
   DEFAULT_DISPLAY,
   SET_LIST_LAYOUTS,
@@ -46,8 +46,11 @@ import {
   type SetListDisplay,
   type SetListLayout,
   type SetListStyle,
-} from "./_lib/resultsImageShared.js";
-import { buildPathGraphic, pathImageWidth } from "./_lib/resultsPathGraphic.js";
+} from "../_lib/resultsImageShared.js";
+import {
+  buildPathGraphic,
+  pathImageWidth,
+} from "../_lib/resultsPathGraphic.js";
 
 // Sized for MAX_SETS sets with long names, rankings and character lists.
 const MAX_PAYLOAD_BYTES = 96 * 1024;

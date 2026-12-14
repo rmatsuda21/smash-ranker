@@ -1,5 +1,5 @@
 // Types and pure helpers shared by the results image layouts
-// (api/results-image.ts and api/_lib/resultsPathGraphic.ts).
+// (api/_handlers/results-image.ts and api/_lib/resultsPathGraphic.ts).
 import type React from "react";
 
 export type PredictionPalette = {
