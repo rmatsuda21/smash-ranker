@@ -19,5 +19,13 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite-plugins/**/*.ts"]
+  "include": [
+    "vite.config.ts",
+    "vite-plugins/**/*.ts",
+    "api/**/*.ts",
+    "middleware.ts",
+    "scripts/**/*.ts",
+    "lingui.config.ts",
+    "lingui/**/*.ts"
+  ]
 }

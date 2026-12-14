@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 bun dev              # Start dev server (Vite, port 5173)
 bun run dev:https    # Dev server on https://local.smash-ranker.app:5173 (mkcert certificate in `.certs/`; needs a hosts entry to 127.0.0.1) — the address for testing start.gg login
 bun run dev:vercel   # Start dev server via Vercel CLI (enables serverless functions)
-bun run build            # Production build (tsc + vite build)
+bun run build            # Production build (tsc + vite build; tsc covers src, api, middleware, scripts and the config files)
 bun run build:analyze    # Build with bundle size analysis
 bun lint             # Run ESLint
 bun lint:fix         # Auto-fix lint issues
