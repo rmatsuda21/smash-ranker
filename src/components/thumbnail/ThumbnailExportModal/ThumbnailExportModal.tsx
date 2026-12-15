@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import { useEffect, useState } from "react";
 import { FaCopy, FaDownload } from "react-icons/fa6";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
@@ -7,13 +8,7 @@ import { ConfirmableButton } from "@/components/shared/ConfirmableButton/Confirm
 import { Modal } from "@/components/shared/Modal/Modal";
 import { Spinner } from "@/components/shared/Spinner/Spinner";
 import { copyImageToClipboard } from "@/utils/social/clipboardImage";
-import {
-  logError,
-  logEvent,
-  logWarning,
-  setPerson,
-  setPersonOnce,
-} from "@/utils/observability/log";
+import { logError, logEvent, logWarning } from "@/utils/observability/log";
 import type { ThumbnailScene } from "@/utils/thumbnail/painter";
 import {
   renderThumbnail,
@@ -134,15 +129,12 @@ const ExportBody = ({
     try {
       const outcome = await downloadBlob(output);
       if (outcome === "cancelled") return;
-      logEvent("graphic_export_complete", {
+      logExportComplete({
         ...exportContext,
         share_method: shareMethodFor(outcome),
         size_kb: Math.round(output.blob.size / 1024),
         image_count: scenes.length,
       });
-      const now = new Date().toISOString();
-      setPersonOnce({ first_export_at: now });
-      setPerson({ has_exported: true, last_export_at: now });
     } catch (err) {
       logEvent("graphic_export_fail", {
         ...exportContext,

@@ -98,8 +98,9 @@ export type EventName =
 
 export type EventProps = Record<string, string | number | boolean | null>;
 
-// Person properties (per-user, accumulating across sessions). Set via
-// posthog.setPersonProperties; survive on the user profile.
+// Person properties (per-user, accumulating across sessions). Sent with the
+// event that changes them (the third argument of `logEvent`), not as an event
+// of their own.
 //
 // Counts (e.g. total exports) belong in the event stream — query via
 // PostHog Insights with `count()` over `graphic_export_complete`. Person
@@ -112,8 +113,5 @@ export type PersonProps = {
   has_uploaded_custom_asset?: boolean;
 };
 
-// Super properties (decorate every event with deployment context).
-export type SuperProps = {
-  app_environment: string;
-  commit_sha: string;
-};
+// `set` overwrites; `setOnce` writes only what is not there yet.
+export type PersonUpdate = { set?: PersonProps; setOnce?: PersonProps };

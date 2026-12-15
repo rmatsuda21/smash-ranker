@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import { useEffect, useId, useMemo, useState } from "react";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
@@ -14,7 +15,6 @@ import { ConfirmableButton } from "@/components/shared/ConfirmableButton/Confirm
 import { Modal } from "@/components/shared/Modal/Modal";
 import { useToast } from "@/components/Toast";
 import { PlayerCard } from "@/components/user/PlayerCard/PlayerCard";
-import { markExported } from "@/utils/analytics/markExported";
 import { logEvent, logWarning } from "@/utils/observability/log";
 import {
   canShareImage,
@@ -100,12 +100,11 @@ export const PlayerCardModal = ({ data, assets, onClose }: Props) => {
   const canShare = file !== null && canShareImage(file);
 
   const logExport = (share_method: ShareMethod) => {
-    logEvent("graphic_export_complete", {
+    logExportComplete({
       export_surface: "player_card",
       export_format: "png",
       share_method,
     });
-    markExported();
   };
 
   const handleShare = async () => {

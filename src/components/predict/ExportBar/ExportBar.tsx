@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import { Trans } from "@lingui/react/macro";
 import { FaCopy, FaDownload } from "react-icons/fa6";
 
@@ -6,12 +7,7 @@ import { ConfirmableButton } from "@/components/shared/ConfirmableButton/Confirm
 import { copyImageToClipboard } from "@/utils/social/clipboardImage";
 import { usePredictionStore } from "@/store/predictionStore";
 import { downloadBlob, shareMethodFor } from "@/utils/top8/downloadBlob";
-import {
-  logEvent,
-  logWarning,
-  setPerson,
-  setPersonOnce,
-} from "@/utils/observability/log";
+import { logEvent, logWarning } from "@/utils/observability/log";
 
 import styles from "./ExportBar.module.scss";
 
@@ -47,14 +43,11 @@ export const ExportBar = ({ blob }: Props) => {
         mimeType: "image/png",
       });
       if (outcome === "cancelled") return;
-      logEvent("graphic_export_complete", {
+      logExportComplete({
         ...exportContext,
         share_method: shareMethodFor(outcome),
         size_kb: Math.round(blob.size / 1024),
       });
-      const now = new Date().toISOString();
-      setPersonOnce({ first_export_at: now });
-      setPerson({ has_exported: true, last_export_at: now });
     } catch (err) {
       logEvent("graphic_export_fail", {
         ...exportContext,

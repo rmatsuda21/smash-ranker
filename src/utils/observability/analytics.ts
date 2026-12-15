@@ -1,85 +1,156 @@
-// Slim core bundle: drops session-replay, surveys, and a few rarely-used
-// extensions, halving the unminified size (~30KB gzipped saving). We don't
-// use any of the dropped features.
-import posthog from "posthog-js/dist/module.slim";
-
+// PostHog. The SDK is a chunk of its own, fetched once the first page is on
+// screen and the browser is idle: nothing the visitor sees waits for it.
+// Whatever is logged before then is kept with the time and address it
+// happened at, and sent when the SDK is in.
+import { resolveApp } from "@/utils/analytics/app";
 import type {
   EventName,
   EventProps,
-  PersonProps,
+  PersonUpdate,
 } from "@/utils/analytics/events";
 import { getClientId } from "./clientId";
 import { getAppEnvironment, scrubUrl } from "./scrubUrl";
 
-let initialized = false;
+type PostHog = typeof import("posthog-js/dist/module.slim").default;
 
-export const initAnalytics = () => {
-  if (initialized) return;
-  // Skip in local dev so `bun dev` doesn't ship events to the prod project.
-  // Vercel preview deploys are PROD builds, so they'll still report.
-  if (import.meta.env.DEV) return;
-  const key = import.meta.env.VITE_POSTHOG_KEY;
-  if (!key) return;
+// An SDK that never arrives (a blocker, a dropped connection) must not leave
+// the queue growing for the whole visit.
+const MAX_QUEUED = 200;
+// How long to wait for an idle moment on a page that stays busy.
+const IDLE_TIMEOUT_MS = 2000;
 
-  posthog.init(key, {
+let enabled = false;
+let loading = false;
+let client: PostHog | null = null;
+let queue: ((posthog: PostHog) => void)[] = [];
+
+// True while the SDK's own chunk is on its way. A blocker that refuses it
+// looks like a page chunk gone after a deploy, and must not reload the page.
+export const isAnalyticsLoading = () => loading;
+
+const run = (command: (posthog: PostHog) => void) => {
+  if (!enabled) return;
+  if (client) command(client);
+  else if (queue.length < MAX_QUEUED) queue.push(command);
+};
+
+// Slugs, encoded payloads and the login code are taken out of every address
+// the SDK adds (`$current_url`, `$session_entry_url`, `$initial_referrer`
+// and so on) before it leaves the browser (see scrubUrl).
+const scrubAddresses = (props: Record<string, unknown> | undefined) => {
+  if (!props) return;
+  for (const [key, value] of Object.entries(props)) {
+    if (typeof value === "string" && /^\$.*(url|referrer)$/.test(key)) {
+      props[key] = scrubUrl(value);
+    }
+  }
+};
+
+const setUp = (posthog: PostHog) => {
+  posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
     api_host: import.meta.env.VITE_POSTHOG_HOST || "https://us.i.posthog.com",
-    // Modern defaults bundle: SPA `$pageview` on history_change, head-injected
-    // external scripts, rageclick filtering, strict minimum recording duration.
     defaults: "2026-01-30",
     autocapture: false,
-    capture_pageleave: "if_capture_pageview",
+    // The slim bundle has no code for following page changes: `logPageview`
+    // sends every `$pageview`, the first one included.
+    capture_pageview: false,
+    capture_pageleave: true,
     persistence: "localStorage",
-    // Privacy: don't capture client IPs (no analytical value here, removes a
-    // GDPR concern).
-    ip: false,
     // Don't lazy-load surveys / toolbar / replayer scripts (we use none of
     // them; the slim bundle wouldn't load them anyway, but explicit is safer).
     disable_external_dependency_loading: true,
     disable_session_recording: true,
-    // Slugs, encoded payloads and the login code are taken out of every URL
-    // before it leaves the browser (see scrubUrl).
     before_send: (event) => {
       if (!event) return event;
-      const props = event.properties;
-      if (props) {
-        if (typeof props.$current_url === "string") {
-          props.$current_url = scrubUrl(props.$current_url);
-        }
-        if (typeof props.$referrer === "string") {
-          props.$referrer = scrubUrl(props.$referrer);
-        }
-      }
+      scrubAddresses(event.properties);
+      scrubAddresses(event.$set);
+      scrubAddresses(event.$set_once);
+      // Here rather than in `capture`, so the SDK's own events have it too.
+      event.properties.app = resolveApp(event.event, event.properties);
       return event;
     },
   });
 
-  // Stable identity across visits (UUID in localStorage). Without this, every
-  // browser cache wipe creates a new "person" and breaks cohort/funnel views.
-  posthog.identify(getClientId());
-
+  // Before `identify`, whose own event should carry them as well.
   posthog.register({
     app_environment: getAppEnvironment(),
     commit_sha: import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA || "local",
   });
 
-  initialized = true;
+  // The id Sentry's events carry too. Both live in localStorage, so a visitor
+  // who clears their storage comes back as a new person.
+  posthog.identify(getClientId());
 };
 
-export const capture = (name: EventName, props?: EventProps) => {
-  if (!initialized) return;
-  posthog.capture(name, props);
+const load = async () => {
+  loading = true;
+  try {
+    const { default: posthog } = await import("posthog-js/dist/module.slim");
+    setUp(posthog);
+    client = posthog;
+    queue.forEach((command) => command(posthog));
+  } catch {
+    // Blocked or offline: the visit goes uncounted.
+    enabled = false;
+  } finally {
+    loading = false;
+    queue = [];
+  }
 };
 
-// One-shot person property: only writes if not already set. Use for
-// "first time" milestones (`first_export_at`, etc.).
-export const setPersonOnce = (props: PersonProps) => {
-  if (!initialized) return;
-  posthog.setPersonProperties(undefined, props as Record<string, unknown>);
+// Opening any page with `?internal=1` marks this browser's person as one of
+// ours, which the project's "internal and test users" filter leaves out of
+// the charts; `?internal=0` takes the mark off. PostHog remembers it.
+const readInternalParam = () => {
+  const url = new URL(window.location.href);
+  const value = url.searchParams.get("internal");
+  if (value !== "1" && value !== "0") return;
+  url.searchParams.delete("internal");
+  window.history.replaceState(window.history.state, "", url);
+  run((posthog) =>
+    posthog.setPersonProperties({ $internal_or_test_user: value === "1" }),
+  );
 };
 
-// Mutable person property: overwrites previous value. Use for accumulated
-// state (`total_exports`, `has_uploaded_custom_font`).
-export const setPerson = (props: PersonProps) => {
-  if (!initialized) return;
-  posthog.setPersonProperties(props as Record<string, unknown>);
+// Called first thing, so that events logged from here on are kept.
+export const initAnalytics = () => {
+  // Skip in local dev so `bun dev` doesn't ship events to the prod project.
+  // Vercel preview deploys are PROD builds, so they'll still report.
+  enabled = !import.meta.env.DEV && !!import.meta.env.VITE_POSTHOG_KEY;
+  readInternalParam();
+};
+
+// Called once the app has rendered.
+export const loadAnalytics = () => {
+  if (!enabled || client || loading) return;
+  const whenIdle = () => {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(() => void load(), { timeout: IDLE_TIMEOUT_MS });
+    } else {
+      // Safari.
+      setTimeout(() => void load(), 200);
+    }
+  };
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
+};
+
+export const capture = (
+  name: EventName | "$pageview",
+  props?: EventProps,
+  person?: PersonUpdate,
+) => {
+  const update = person && { $set: person.set, $set_once: person.setOnce };
+  if (client) {
+    client.capture(name, props, update);
+    return;
+  }
+  const timestamp = new Date();
+  const where = {
+    $current_url: window.location.href,
+    $pathname: window.location.pathname,
+  };
+  run((posthog) =>
+    posthog.capture(name, { ...where, ...props }, { ...update, timestamp }),
+  );
 };

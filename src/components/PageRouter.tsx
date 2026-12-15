@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -6,6 +6,7 @@ import { FlagGate } from "@/components/shared/FlagGate/FlagGate";
 import { LoginGate } from "@/components/shared/LoginGate/LoginGate";
 import { Home } from "@/pages/home";
 import { NotFoundPage } from "@/pages/notFound";
+import { logPageview } from "@/utils/observability/log";
 
 const RankerPage = lazy(() =>
   import("@/pages/ranker").then((m) => ({ default: m.RankerPage })),
@@ -23,6 +24,12 @@ const OAuthCallbackPage = lazy(() => import("@/pages/oauthCallback"));
 
 export const PageRouter = () => {
   const [location] = useLocation();
+
+  // A layout effect, so it is logged before anything the new page logs from
+  // an effect of its own. Changes of the query alone are not a new page.
+  useLayoutEffect(() => {
+    logPageview();
+  }, [location]);
 
   // A page that fails to render or load is contained here, under the header,
   // and cleared when the user navigates somewhere else. The ranker and

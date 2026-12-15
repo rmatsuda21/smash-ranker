@@ -16,7 +16,7 @@ import {
   registerCustomFamily,
   unregisterCustomFamily,
 } from "@/utils/fonts/fontLoader";
-import { logEvent, logWarning, setPerson } from "@/utils/observability/log";
+import { logEvent, logWarning } from "@/utils/observability/log";
 import { requestPersistentStorage } from "@/utils/persistentStorage";
 import { isQuotaError } from "@/utils/safeStorage";
 
@@ -119,10 +119,13 @@ export const useCustomFonts = () => {
 
       dispatch({ type: "ADD_CUSTOM_FONTS", payload: [font] });
       setCustomFonts((prev) => [...prev, dbFont]);
-      logEvent("custom_font_upload", {
-        size_kb: Math.round(file.size / 1024),
-      });
-      setPerson({ has_uploaded_custom_font: true });
+      logEvent(
+        "custom_font_upload",
+        {
+          size_kb: Math.round(file.size / 1024),
+        },
+        { set: { has_uploaded_custom_font: true } },
+      );
 
       return font;
     },

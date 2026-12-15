@@ -4,7 +4,7 @@
 //
 // PostHog itself also persists a UUID in localStorage by default. We mirror
 // it under our own key so we control the lifecycle and so the same id is
-// available before posthog.init() runs.
+// available before PostHog has loaded.
 
 const STORAGE_KEY = "smash-ranker:client-id";
 

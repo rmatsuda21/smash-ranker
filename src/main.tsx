@@ -18,7 +18,11 @@ import {
   reactErrorHandler,
   setSentryAccount,
 } from "@/utils/observability/sentry";
-import { initAnalytics } from "@/utils/observability/analytics";
+import {
+  initAnalytics,
+  isAnalyticsLoading,
+  loadAnalytics,
+} from "@/utils/observability/analytics";
 import { logError } from "@/utils/observability/log";
 import { isChunkLoadError, reloadForStaleChunk } from "@/utils/staleChunk";
 import { startEarlyFlagsRequest } from "@/utils/flags/flagsRequest";
@@ -45,7 +49,10 @@ startEarlyFlagsRequest(useAuthStore.getState().accessToken);
 // event is not cancelled: Vite would then resolve the import with nothing,
 // and its caller would fail on `undefined` in place of a chunk error that
 // everything downstream (the error boundary, startup, Sentry) knows to skip.
+// Not while the analytics SDK loads: an ad blocker refusing it is no reason to
+// reload, and a page chunk that fails meanwhile is caught by the boundary.
 window.addEventListener("vite:preloadError", () => {
+  if (isAnalyticsLoading()) return;
   reloadForStaleChunk();
 });
 
@@ -140,6 +147,8 @@ const showStartupFailure = () => {
         </I18nProvider>
       </StrictMode>,
     );
+
+    loadAnalytics();
 
     // Once the page has settled: a repair of stored images, not something
     // the first paint should wait for.

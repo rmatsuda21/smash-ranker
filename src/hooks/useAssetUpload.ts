@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react";
 
 import { useToast } from "@/components/Toast";
 import { DBAsset } from "@/types/Repository";
-import { logEvent, logWarning, setPerson } from "@/utils/observability/log";
+import { logEvent, logWarning } from "@/utils/observability/log";
 import { isQuotaError } from "@/utils/safeStorage";
 
 const MAX_ASSET_BYTES = 2 * 1024 * 1024;
@@ -57,11 +57,14 @@ export const useAssetUpload = (uploadAsset: UploadAsset) => {
       }
       srcs.push(src);
 
-      logEvent("custom_asset_upload", {
-        mime_type: file.type || "unknown",
-        size_kb: Math.round(file.size / 1024),
-      });
-      setPerson({ has_uploaded_custom_asset: true });
+      logEvent(
+        "custom_asset_upload",
+        {
+          mime_type: file.type || "unknown",
+          size_kb: Math.round(file.size / 1024),
+        },
+        { set: { has_uploaded_custom_asset: true } },
+      );
     }
 
     return srcs;

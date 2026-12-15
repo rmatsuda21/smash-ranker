@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import { useEffect, useState } from "react";
 import { FaArrowUpFromBracket, FaCopy, FaDownload } from "react-icons/fa6";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -12,12 +13,7 @@ import { exportCanvas } from "@/utils/top8/exportCanvas";
 import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
 import { downloadBlob, shareMethodFor } from "@/utils/top8/downloadBlob";
 import { copyImageToClipboard } from "@/utils/social/clipboardImage";
-import {
-  logError,
-  logEvent,
-  setPerson,
-  setPersonOnce,
-} from "@/utils/observability/log";
+import { logError, logEvent } from "@/utils/observability/log";
 import {
   buildStageBlobKey,
   type StageBlobCache,
@@ -179,16 +175,13 @@ export const ExportPreviewModal = ({
       mimeType,
     });
     if (outcome === "cancelled") return;
-    logEvent("graphic_export_complete", {
+    logExportComplete({
       export_surface: "ranker",
       export_format: imgType,
       pixel_ratio: pixelRatio,
       tournament_url: tournamentUrl,
       share_method: shareMethodFor(outcome),
     });
-    const now = new Date().toISOString();
-    setPersonOnce({ first_export_at: now });
-    setPerson({ has_exported: true, last_export_at: now });
   };
 
   const handleCopy = async () => {

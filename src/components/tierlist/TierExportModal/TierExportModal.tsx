@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import { useEffect, useState } from "react";
 import { FaCopy, FaDownload } from "react-icons/fa6";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -10,13 +11,7 @@ import { useTierListStore } from "@/store/tierListStore";
 import { copyImageToClipboard } from "@/utils/social/clipboardImage";
 import { renderTierListImage } from "@/utils/tierlist/renderTierListImage";
 import { downloadBlob, shareMethodFor } from "@/utils/top8/downloadBlob";
-import {
-  logError,
-  logEvent,
-  logWarning,
-  setPerson,
-  setPersonOnce,
-} from "@/utils/observability/log";
+import { logError, logEvent, logWarning } from "@/utils/observability/log";
 
 import styles from "./TierExportModal.module.scss";
 
@@ -113,14 +108,11 @@ export const TierExportModal = ({ isOpen, onClose, exportRef }: Props) => {
         mimeType: "image/png",
       });
       if (outcome === "cancelled") return;
-      logEvent("graphic_export_complete", {
+      logExportComplete({
         ...exportContext,
         share_method: shareMethodFor(outcome),
         size_kb: Math.round(blob.size / 1024),
       });
-      const now = new Date().toISOString();
-      setPersonOnce({ first_export_at: now });
-      setPerson({ has_exported: true, last_export_at: now });
     } catch (err) {
       logEvent("graphic_export_fail", {
         ...exportContext,

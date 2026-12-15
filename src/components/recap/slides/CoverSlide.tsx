@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import {
   useEffect,
   useMemo,
@@ -24,7 +25,6 @@ import { PREF_KEYS } from "@/consts/prefKeys";
 import { PLAYER_TYPES } from "@/consts/recap/playerTypes";
 import type { Recap } from "@/types/recap/Recap";
 import type { ShareMethod } from "@/utils/analytics/events";
-import { markExported } from "@/utils/analytics/markExported";
 import { logEvent, logWarning } from "@/utils/observability/log";
 import {
   COVER_HEIGHT,
@@ -301,12 +301,11 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
   const canShare = file !== null && canShareImage(file);
 
   const logExport = (share_method: ShareMethod) => {
-    logEvent("graphic_export_complete", {
+    logExportComplete({
       export_surface: "recap",
       export_format: "png",
       share_method,
     });
-    markExported();
   };
 
   const handleShare = async () => {

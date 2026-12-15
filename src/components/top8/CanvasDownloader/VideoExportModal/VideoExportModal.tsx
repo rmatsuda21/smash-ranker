@@ -1,3 +1,4 @@
+import { logExportComplete } from "@/utils/analytics/exportComplete";
 import { useEffect, useState } from "react";
 import { FaDownload } from "react-icons/fa6";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -124,7 +125,7 @@ export const VideoExportModal = ({
       mimeType: result.mimeType,
     });
     if (outcome === "cancelled") return;
-    logEvent("graphic_export_complete", {
+    logExportComplete({
       export_surface: "ranker",
       export_format: result.extension,
       tournament_url: tournamentUrl,
