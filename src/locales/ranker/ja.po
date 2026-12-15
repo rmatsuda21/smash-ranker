@@ -63,7 +63,7 @@ msgstr "{0, plural, other {#枚を保存}}"
 #. placeholder {1}: upset.winner.seed
 #. placeholder {2}: upset.loser.name
 #. placeholder {3}: upset.loser.seed
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:168
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:167
 msgid "{0} <0>({1})</0> beat {2} <1>({3})</1>"
 msgstr "{0} <0>({1})</0> が {2} <1>({3})</1> に勝利"
 
@@ -72,10 +72,9 @@ msgstr "{0} <0>({1})</0> が {2} <1>({3})</1> に勝利"
 msgid "{0} assets"
 msgstr "{0}件の素材"
 
-#. placeholder {0}: character.games
 #: src/components/user/StatsBoard/StatsBoard.tsx:488
-msgid "{0} games"
-msgstr "{0}ゲーム"
+#~ msgid "{0} games"
+#~ msgstr "{0}ゲーム"
 
 #. placeholder {0}: file.name
 #: src/hooks/useAssetUpload.ts:26
@@ -97,11 +96,9 @@ msgstr "{0}件選択中"
 #~ msgid "{0} size"
 #~ msgstr "{0}のサイズ"
 
-#. placeholder {0}: career.homeTurf.count
-#. placeholder {1}: career.cityCount
 #: src/components/user/StatsBoard/StatsBoard.tsx:207
-msgid "{0} tournaments here, {1} cities in all"
-msgstr "ここで{0}大会、全部で{1}都市"
+#~ msgid "{0} tournaments here, {1} cities in all"
+#~ msgstr "ここで{0}大会、全部で{1}都市"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:239
 msgid "{hiddenCount} more"
@@ -123,25 +120,46 @@ msgstr "{name}のバリエーション"
 #~ msgid "{value} fps"
 #~ msgstr "{value} fps"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:367
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:365
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:42
 msgid "{wins}–{losses}"
 msgstr "{wins}勝{losses}敗"
+
+#: src/components/user/ProfileHead/ProfileHead.tsx:205
+msgid "{year} recap"
+msgstr "{year}年のまとめ"
 
 #: src/consts/top8/placeholders.ts:49
 msgid "# of Entrants"
 msgstr "参加人数"
 
-#. placeholder {0}: setStats.wins
-#. placeholder {1}: setStats.losses
-#. placeholder {2}: setStats.setCount
+#. placeholder {0}: career.longestWeeklyStreak
+#: src/components/user/ProfileStats/ProfileStats.tsx:449
+msgid "<0>{0} weeks</0> in a row with a tournament, at your longest"
+msgstr "最長で<0>{0}週連続</0>大会に出場"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:397
-msgid "<0>{0}–{1}</0> over your last {2} sets"
-msgstr "直近{2}セットで<0>{0}勝{1}敗</0>"
+#~ msgid "<0>{0}–{1}</0> over your last {2} sets"
+#~ msgstr "直近{2}セットで<0>{0}勝{1}敗</0>"
+
+#. placeholder {0}: setStats.deciders.wins
+#. placeholder {1}: setStats.deciders.losses
+#: src/components/user/ProfileStats/ProfileStats.tsx:239
+msgid "<0>{0}–{1}</0> when it goes to the last game"
+msgstr "最終ゲームまでもつれた試合は<0>{0}勝{1}敗</0>"
+
+#. placeholder {0}: setStats.longestWinStreak
+#: src/components/user/ProfileStats/ProfileStats.tsx:230
+msgid "<0>{0}</0> wins in a row at your hottest"
+msgstr "絶好調のときは<0>{0}</0>連勝"
+
+#: src/components/user/ProfileStats/ProfileStats.tsx:439
+msgid "<0>{weekday}</0> is tournament day"
+msgstr "<0>{weekday}</0>は大会の日"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:360
-msgid "<0>{weekdayName}</0> is your tournament day"
-msgstr "大会といえば<0>{weekdayName}</0>"
+#~ msgid "<0>{weekdayName}</0> is your tournament day"
+#~ msgstr "大会といえば<0>{weekdayName}</0>"
 
 #: src/components/studio/Inspector/LayoutCards.tsx:230
 msgid "0 leaves its parts uncut."
@@ -223,6 +241,12 @@ msgstr "GIFはどこでも再生できますが、ファイルが大きく、色
 msgid "A newer version of Smash Ranker is open in another tab. Reload this tab to keep saving."
 msgstr "別のタブで新しいバージョンのスマッシュランカーが開いています。保存を続けるには、このタブを再読み込みしてください。"
 
+#. placeholder {0}: career.series.name
+#. placeholder {1}: career.series.count
+#: src/components/user/ProfileStats/ProfileStats.tsx:460
+msgid "A regular at <0>{0}</0>, {1} times and counting"
+msgstr "<0>{0}</0>の常連、これまでに{1}回出場"
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:320
 msgid "A short clip that loops seamlessly."
 msgstr "途切れずにループする短い動画です。"
@@ -292,13 +316,13 @@ msgstr "カードのまわりに置くものを追加します。背景、大会
 #~ msgid "Adding a little sparkle to the win column..."
 #~ msgstr "勝ち星にちょっとキラキラを足しています..."
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:155
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:154
 msgid "Against the top {UPSET_SEED_COUNT} seeds"
 msgstr "上位{UPSET_SEED_COUNT}シードが相手の試合"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:272
-msgid "Ahead of the field"
-msgstr "全体での立ち位置"
+#~ msgid "Ahead of the field"
+#~ msgstr "全体での立ち位置"
 
 #: src/components/studio/Inspector/AlignButtons.tsx:65
 msgid "Align to the bottom edge"
@@ -321,11 +345,12 @@ msgid "Alignment"
 msgstr "揃え"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
+#: src/components/user/UserPage/UserPage.tsx:319
 msgid "All"
 msgstr "すべて"
 
 #. placeholder {0}: event.numEntrants
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:289
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:287
 msgid "All {0} placements"
 msgstr "全{0}人の順位"
 
@@ -389,7 +414,7 @@ msgstr "アニメーションのプレビュー"
 msgid "Any current player and tournament data will be overwritten."
 msgstr "今の選手と大会のデータは上書きされます。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:467
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:465
 msgid "Any entrant's run as an image"
 msgstr "選手の勝ち上がりを1枚の画像に"
 
@@ -414,6 +439,10 @@ msgstr "イラスト"
 #: src/hooks/studio/useElementTypeLabel.ts:14
 msgid "Artwork"
 msgstr "イラスト"
+
+#: src/components/user/ProfileParts/ProfileParts.tsx:90
+msgid "Asking start.gg for your tournaments"
+msgstr "start.ggに大会を問い合わせています"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:34
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:256
@@ -452,7 +481,7 @@ msgstr "編集に戻る"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
-#: src/pages/oauthCallback.tsx:101
+#: src/pages/oauthCallback.tsx:107
 msgid "Back to home"
 msgstr "ホームに戻る"
 
@@ -505,18 +534,16 @@ msgstr "シード届かず"
 #. placeholder {0}: formatOrdinal(career.bestFinish.placement!, i18n.locale)
 #. placeholder {1}: career.bestFinish.numEntrants
 #. placeholder {2}: career.bestFinish.tournament.name
-#: src/components/user/StatsBoard/StatsBoard.tsx:256
+#: src/components/user/ProfileStats/ProfileStats.tsx:319
 msgid "Best run: <0>{0} of {1}</0> at {2}"
 msgstr "最高成績：{2}で<0>{1}人中{0}</0>"
 
-#. placeholder {0}: career.biggestBracket.numEntrants
-#. placeholder {1}: career.biggestBracket.tournament.name
 #: src/components/user/StatsBoard/StatsBoard.tsx:367
-msgid "Biggest bracket: <0>{0} entrants</0> at {1}"
-msgstr "最大規模の大会：{1}（<0>{0}人</0>）"
+#~ msgid "Biggest bracket: <0>{0} entrants</0> at {1}"
+#~ msgstr "最大規模の大会：{1}（<0>{0}人</0>）"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:132
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:152
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:131
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:151
 msgid "Biggest upsets"
 msgstr "大きなアップセット"
 
@@ -577,8 +604,8 @@ msgid "Bracket"
 msgstr "トーナメント表"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:178
-msgid "Bracket company"
-msgstr "同じ大会の参加者"
+#~ msgid "Bracket company"
+#~ msgstr "同じ大会の参加者"
 
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:44
 msgid "Breathe"
@@ -612,11 +639,13 @@ msgstr "標準テンプレ"
 msgid "Burst"
 msgstr "集中線"
 
-#. placeholder {0}: monthLabel(career.busiestMonth.month, "long")
-#. placeholder {1}: career.busiestMonth.count
+#: src/components/user/UserPage/UserPage.tsx:406
+msgid "busiest"
+msgstr "最多"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:333
-msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
-msgstr "いちばん大会に出た月：<0>{0}</0>（{1}大会）"
+#~ msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
+#~ msgstr "いちばん大会に出た月：<0>{0}</0>（{1}大会）"
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:45
 #: src/components/top8/InfoPanel/InfoPanel.tsx:74
@@ -697,6 +726,10 @@ msgstr "カードの幅"
 #: src/consts/top8/colorLabels.ts:24
 msgid "Cards"
 msgstr "カード"
+
+#: src/components/user/UserPage/UserPage.tsx:291
+msgid "Career"
+msgstr "これまでの歩み"
 
 #: src/components/studio/Inspector/EffectCards.tsx:167
 msgid "Cast a shadow"
@@ -903,6 +936,14 @@ msgstr "ツアーを閉じる"
 msgid "Close-up"
 msgstr "アップ"
 
+#: src/components/user/ProfileStats/ProfileStats.tsx:83
+msgid "Clutch"
+msgstr "勝負強い"
+
+#: src/components/user/ProfileStats/ProfileStats.tsx:87
+msgid "Coin flip"
+msgstr "五分五分"
+
 #: src/components/studio/Inspector/EffectCards.tsx:77
 #: src/components/studio/Inspector/EffectCards.tsx:172
 #: src/components/studio/Inspector/ElementInspector.tsx:336
@@ -969,8 +1010,8 @@ msgid "Compact"
 msgstr "コンパクト"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:172
-msgid "Competing since {sinceYear}"
-msgstr "{sinceYear}年から参戦"
+#~ msgid "Competing since {sinceYear}"
+#~ msgstr "{sinceYear}年から参戦"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:216
 #: src/hooks/top8/useFetchTonamel.ts:214
@@ -1058,7 +1099,7 @@ msgstr "テンプレートを読み込めませんでした。もう一度お試
 msgid "Couldn't load the tournament"
 msgstr "大会を取得できませんでした"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:244
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:242
 msgid "Couldn't load this event"
 msgstr "イベントを取得できませんでした"
 
@@ -1066,7 +1107,7 @@ msgstr "イベントを取得できませんでした"
 msgid "Couldn't load this page"
 msgstr "このページを読み込めませんでした"
 
-#: src/pages/oauthCallback.tsx:81
+#: src/pages/oauthCallback.tsx:87
 msgid "Couldn't log you in"
 msgstr "ログインできませんでした"
 
@@ -1088,11 +1129,11 @@ msgstr "Hiveeに接続できませんでした。接続を確認して、もう�
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:117
 #: src/components/shared/ToolLanding/ToolLanding.tsx:203
-#: src/components/user/UserPage/UserPage.tsx:310
+#: src/components/user/UserPage/UserPage.tsx:221
 msgid "Couldn't reach start.gg for your tournaments. Try again in a bit."
 msgstr "start.ggから大会を取得できませんでした。少し待ってからもう一度お試しください。"
 
-#: src/utils/startgg/describeError.ts:53
+#: src/utils/startgg/describeError.ts:58
 msgid "Couldn't reach start.gg. Check your connection and try again."
 msgstr "start.ggに接続できませんでした。接続を確認して、もう一度お試しください。"
 
@@ -1599,8 +1640,8 @@ msgid "Entrants"
 msgstr "参加者"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:183
-msgid "entrants across every bracket you've been in"
-msgstr "これまで出た大会の参加者の合計"
+#~ msgid "entrants across every bracket you've been in"
+#~ msgstr "これまで出た大会の参加者の合計"
 
 #: src/components/ErrorBoundary.tsx:138
 msgid "Erase saved designs and settings?"
@@ -1626,7 +1667,7 @@ msgstr "大会名"
 msgid "Event Name"
 msgstr "イベント名"
 
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:52
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:56
 msgid "Events"
 msgstr "大会"
 
@@ -1654,6 +1695,10 @@ msgstr "変更はすぐここに反映されます。キャラクターやロゴ
 #: src/utils/top8/rankerTour.ts:29
 msgid "Every change shows up here right away. The button in its corner enlarges the preview."
 msgstr "変更はすぐここに反映されます。隅のボタンでプレビューを大きくできます。"
+
+#: src/components/user/UserPage/UserPage.tsx:294
+msgid "Every month you played. Pick a year to see it."
+msgstr "大会に出たすべての月。年を選ぶとその年だけ表示します。"
 
 #: src/utils/thumbnail/thumbnailTour.ts:54
 msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
@@ -1727,7 +1772,7 @@ msgstr "アニメーションの作成に失敗しました"
 #~ msgid "Failed to make the video"
 #~ msgstr "動画の作成に失敗しました"
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:432
+#: src/components/user/ProfileStats/ProfileStats.tsx:364
 msgid "Familiar faces"
 msgstr "おなじみの相手"
 
@@ -1797,11 +1842,9 @@ msgstr "成績"
 msgid "Finished"
 msgstr "終了"
 
-#. placeholder {0}: career.seedBeaten.beaten
-#. placeholder {1}: career.seedBeaten.seeded
 #: src/components/user/StatsBoard/StatsBoard.tsx:293
-msgid "Finished above your seed in <0>{0}</0> of {1} brackets"
-msgstr "{1}大会中<0>{0}</0>大会でシード超え"
+#~ msgid "Finished above your seed in <0>{0}</0> of {1} brackets"
+#~ msgstr "{1}大会中<0>{0}</0>大会でシード超え"
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:62
 msgid "Finished on seed"
@@ -1891,6 +1934,7 @@ msgid "Full figure"
 msgstr "全身"
 
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:142
+#: src/components/user/ProfileHead/ProfileHead.tsx:160
 msgid "Game"
 msgstr "ゲーム"
 
@@ -1933,9 +1977,13 @@ msgstr "スロット{slotNumber}に専用カードを作る"
 msgid "Glow"
 msgstr "発光"
 
+#: src/components/user/ProfileParts/ProfileParts.tsx:93
+msgid "Going through your recent sets"
+msgstr "最近の試合を確認しています"
+
 #: src/components/user/StatsBoard/StatsBoard.tsx:383
-msgid "Going through your recent sets..."
-msgstr "最近のセットを集計中..."
+#~ msgid "Going through your recent sets..."
+#~ msgstr "最近のセットを集計中..."
 
 #: src/components/studio/Inspector/ElementInspector.tsx:595
 #: src/components/studio/Inspector/ElementInspector.tsx:620
@@ -1982,7 +2030,7 @@ msgstr "地色"
 msgid "Group"
 msgstr "グループ"
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:346
+#: src/components/user/ProfileStats/ProfileStats.tsx:420
 msgid "Habits"
 msgstr "傾向"
 
@@ -2009,6 +2057,10 @@ msgstr "ヘッダー情報"
 #: src/consts/top8/colorLabels.ts:38
 msgid "Headers"
 msgstr "見出し"
+
+#: src/components/user/ProfileStats/ProfileStats.tsx:85
+msgid "Heartbreaker"
+msgstr "あと一歩"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:285
 msgid "Height"
@@ -2050,8 +2102,14 @@ msgid "Home"
 msgstr "ホーム"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:200
-msgid "Home turf"
-msgstr "ホーム"
+#~ msgid "Home turf"
+#~ msgstr "ホーム"
+
+#. placeholder {0}: career.homeTurf.label
+#. placeholder {1}: career.cityCount
+#: src/components/user/ProfileStats/ProfileStats.tsx:471
+msgid "Home turf is <0>{0}</0>, with {1} cities visited"
+msgstr "ホームは<0>{0}</0>、訪れた街は{1}か所"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:798
 msgid "How far it may reach past each edge"
@@ -2185,12 +2243,12 @@ msgid "Language"
 msgstr "言語"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:306
-msgid "Last 12 months"
-msgstr "直近12か月"
+#~ msgid "Last 12 months"
+#~ msgstr "直近12か月"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:408
-msgid "Last-game sets"
-msgstr "フルセット"
+#~ msgid "Last-game sets"
+#~ msgstr "フルセット"
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:144
 msgid "Latest"
@@ -2328,8 +2386,8 @@ msgid "Loading Configs..."
 msgstr "読み込み中..."
 
 #: src/components/user/EventList/EventList.tsx:120
-msgid "Loading more from start.gg..."
-msgstr "start.ggから続きを読み込み中..."
+#~ msgid "Loading more from start.gg..."
+#~ msgstr "start.ggから続きを読み込み中..."
 
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:82
 msgid "Loading results"
@@ -2377,16 +2435,16 @@ msgstr "このツールを使うにはログインが必要です"
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
 
-#: src/components/user/UserPage/UserPage.tsx:157
+#: src/components/user/UserPage/UserPage.tsx:69
 msgid "Log in with start.gg to see every tournament you've entered and make graphics for them in one click."
 msgstr "start.ggでログインすると、これまで出た大会が一覧で見られて、ワンクリックで画像を作れます。"
 
-#: src/components/user/UserPage/UserPage.tsx:296
-#: src/components/user/UserPage/UserPage.tsx:301
+#: src/components/user/ProfileHead/ProfileHead.tsx:152
+#: src/components/user/ProfileHead/ProfileHead.tsx:233
 msgid "Log out"
 msgstr "ログアウト"
 
-#: src/pages/oauthCallback.tsx:108
+#: src/pages/oauthCallback.tsx:114
 msgid "Logging you in with start.gg..."
 msgstr "start.ggでログイン中..."
 
@@ -2436,8 +2494,8 @@ msgid "Lower values reduce file size at the cost of detail."
 msgstr "値を下げるとファイルが軽くなりますが、画質は落ちます。"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:460
-msgid "Mains"
-msgstr "メインキャラ"
+#~ msgid "Mains"
+#~ msgstr "メインキャラ"
 
 #: src/utils/thumbnail/thumbnailTour.ts:38
 msgid "Make a \"Player A vs Player B\" thumbnail for a match video. This tour takes less than a minute."
@@ -2455,11 +2513,11 @@ msgstr "すべてのパーツを行の高さに合わせる"
 msgid "Make every part as wide as the column"
 msgstr "すべてのパーツを列の幅に合わせる"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:393
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:391
 msgid "Make my recap"
 msgstr "自分の戦績を作る"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:402
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:400
 msgid "Make something"
 msgstr "画像を作る"
 
@@ -2549,6 +2607,10 @@ msgstr "モード"
 msgid "Mono"
 msgstr "モノクロ"
 
+#: src/components/user/ProfileHead/ProfileHead.tsx:126
+msgid "More"
+msgstr "その他"
+
 #: src/consts/top8/colorLabels.ts:44
 msgid "Mortar"
 msgstr "目地"
@@ -2593,7 +2655,9 @@ msgstr "壁画のカラー違い"
 msgid "Muted"
 msgstr "淡色"
 
-#: src/components/user/EventRow/EventRow.tsx:68
+#: src/components/user/EventRow/EventRow.tsx:66
+#: src/components/user/ProfileParts/ProfileParts.tsx:239
+#: src/components/user/ProfileParts/ProfileParts.tsx:240
 msgid "My recap"
 msgstr "自分の戦績"
 
@@ -2621,7 +2685,7 @@ msgstr "名前の見出し"
 msgid "Names"
 msgstr "名前"
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:443
+#: src/components/user/ProfileStats/ProfileStats.tsx:395
 msgid "Nemesis"
 msgstr "天敵"
 
@@ -2633,7 +2697,7 @@ msgstr "ネオン"
 msgid "Neon Sign"
 msgstr "ネオンサイン"
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:449
+#: src/components/user/ProfileStats/ProfileStats.tsx:402
 msgid "Never lost to"
 msgstr "無敗の相手"
 
@@ -2674,8 +2738,8 @@ msgid "No finished tournaments on your start.gg account yet. Paste any event's l
 msgstr "start.ggアカウントに終了した大会はまだありません。イベントのURLを貼り付ければ、選手の戦績を振り返れます。"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:219
-msgid "No in-person tournaments yet"
-msgstr "オフ大会にはまだ出ていません"
+#~ msgid "No in-person tournaments yet"
+#~ msgstr "オフ大会にはまだ出ていません"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:141
 #: src/hooks/results/useFetchResultsEntrantPool.ts:121
@@ -2699,7 +2763,7 @@ msgstr "プレビューを表示できません"
 msgid "No results found"
 msgstr "見つかりませんでした"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:248
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:246
 msgid "No results yet"
 msgstr "リザルトはまだありません"
 
@@ -2710,6 +2774,10 @@ msgstr "このトーナメント表の試合はまだ行われていません。
 #: src/components/thumbnail/SetList/SetList.tsx:168
 msgid "No sets here. Try another filter."
 msgstr "該当する試合がありません。絞り込みを変えてみてください。"
+
+#: src/components/user/ProfileStats/ProfileStats.tsx:252
+msgid "No sets reported yet."
+msgstr "まだ試合の記録がありません。"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:69
 msgid "No sponsor, one character"
@@ -2724,8 +2792,12 @@ msgid "No tournament here"
 msgstr "大会が見つかりませんでした"
 
 #: src/components/user/EventList/EventList.tsx:103
-msgid "No tournaments match \"{query}\"."
-msgstr "「{query}」に一致する大会はありません。"
+#~ msgid "No tournaments match \"{query}\"."
+#~ msgstr "「{query}」に一致する大会はありません。"
+
+#: src/components/user/UserPage/UserPage.tsx:484
+msgid "No tournaments match."
+msgstr "一致する大会がありません。"
 
 #: src/components/user/EventList/EventList.tsx:76
 #~ msgid "No tournaments on your start.gg account yet."
@@ -2739,12 +2811,16 @@ msgstr "start.ggにまだ大会の記録がありません。出場するとこ�
 msgid "no, token not accepted"
 msgstr "いいえ（トークン無効）"
 
+#: src/components/user/UserPage/UserPage.tsx:401
+msgid "none"
+msgstr "なし"
+
 #: src/components/top8/CharacterEditor/CharacterSelect/CharacterSelect.tsx:43
 #: src/components/top8/PlayersEditor/CountryDropDown.tsx:38
 msgid "None"
 msgstr "なし"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:246
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:244
 msgid "Not started yet"
 msgstr "まだ始まっていません"
 
@@ -2761,7 +2837,7 @@ msgid "Nothing: on its own"
 msgstr "なし(単独)"
 
 #. placeholder {0}: event.numEntrants
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:360
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:358
 msgid "of {0}"
 msgstr "{0}人中"
 
@@ -2774,8 +2850,12 @@ msgid "of the bracket"
 msgstr "参加者全体のうち"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:278
-msgid "of the bracket finishes behind you, on average"
-msgstr "の参加者より上の順位（平均）"
+#~ msgid "of the bracket finishes behind you, on average"
+#~ msgstr "の参加者より上の順位（平均）"
+
+#: src/components/user/ProfileStats/ProfileStats.tsx:175
+msgid "of your games"
+msgstr "のゲームで使用"
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:129
 msgid "off"
@@ -2816,7 +2896,7 @@ msgstr "どの大会もワンクリックで画像に"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:50
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:167
-#: src/components/user/StatsBoard/StatsBoard.tsx:216
+#: src/components/user/ProfileParts/ProfileParts.tsx:274
 #: src/hooks/user/useEventMeta.ts:19
 msgid "Online"
 msgstr "オンライン"
@@ -2837,7 +2917,7 @@ msgid "Open a template"
 msgstr "テンプレートを開く"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:56
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:517
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:515
 msgid "Open in Maps"
 msgstr "マップで開く"
 
@@ -2850,6 +2930,10 @@ msgstr "リンクを開く"
 msgid "open now"
 msgstr "編集中"
 
+#: src/components/user/ProfileHead/ProfileHead.tsx:143
+msgid "Open on start.gg"
+msgstr "start.ggで開く"
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:364
 msgid "Open template editor"
 msgstr "テンプレエディタを開く"
@@ -2858,7 +2942,7 @@ msgstr "テンプレエディタを開く"
 msgid "Open this template?"
 msgstr "このテンプレートを開きますか？"
 
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:98
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:106
 msgid "Open your player card"
 msgstr "プレイヤーカードを開く"
 
@@ -2920,6 +3004,11 @@ msgstr "出力: {outputWidth} × {outputHeight} px"
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:309
 msgid "Output: {videoWidth} × {videoHeight} px"
 msgstr "出力: {videoWidth} × {videoHeight} px"
+
+#. placeholder {0}: setStats.setCount
+#: src/components/user/ProfileStats/ProfileStats.tsx:221
+msgid "over your last {0} sets"
+msgstr "直近{0}試合"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:47
 msgid "Overview"
@@ -3127,7 +3216,7 @@ msgstr "順位の縁取り"
 #~ msgid "Placements, the top 8 bracket and upsets show up here once sets are reported on start.gg."
 #~ msgstr "start.ggに試合結果が入ると、順位・TOP8のトーナメント表・アップセットがここに出ます。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:255
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:253
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr "試合結果が入ると、順位・TOP8のトーナメント表・アップセットがここに出ます。"
 
@@ -3142,6 +3231,10 @@ msgstr "再生"
 #: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:62
 #~ msgid "Play on canvas"
 #~ msgstr "キャンバスで再生"
+
+#: src/components/user/ProfileHead/ProfileHead.tsx:202
+msgid "Play your {year} recap"
+msgstr "{year}年のまとめを再生"
 
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
@@ -3170,7 +3263,8 @@ msgstr "プレイヤー2（右）"
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:125
 #: src/components/studio/StudioApp/StudioApp.tsx:51
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:99
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:107
+#: src/components/user/ProfileHead/ProfileHead.tsx:38
 msgid "Player card"
 msgstr "プレイヤーカード"
 
@@ -3203,7 +3297,7 @@ msgstr "順位の接尾辞（st, nd, rd, th）"
 msgid "Player Prefix"
 msgstr "選手所属"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:464
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:462
 msgid "Player recap"
 msgstr "選手の戦績"
 
@@ -3269,11 +3363,13 @@ msgstr "ポスト"
 msgid "Poster"
 msgstr "ポスター"
 
-#: src/components/user/EventRow/EventRow.tsx:49
+#: src/components/user/EventRow/EventRow.tsx:47
+#: src/components/user/ProfileParts/ProfileParts.tsx:218
+#: src/components/user/ProfileParts/ProfileParts.tsx:219
 msgid "Predict"
 msgstr "予想する"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:425
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:423
 msgid "Prediction"
 msgstr "順位予想"
 
@@ -3281,7 +3377,7 @@ msgstr "順位予想"
 msgid "Prediction size"
 msgstr "予想人数"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:38
+#: src/components/Layout/NavOverlay/NavOverlay.tsx:30
 #: src/components/predict/PredictApp/PredictApp.tsx:94
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
@@ -3349,7 +3445,7 @@ msgstr "順位"
 msgid "Rank Header"
 msgstr "順位の見出し"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:428
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:426
 msgid "Rank the entrants before it starts"
 msgstr "始まる前に順位を予想"
 
@@ -3370,14 +3466,17 @@ msgstr "トーナメント表を逆さまに読んでいます..."
 msgid "Reading the tea leaves..."
 msgstr "占い中..."
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:27
+#. placeholder {0}: events.length
+#: src/components/user/ProfileParts/ProfileParts.tsx:86
+msgid "Reading your tournaments: {0} of {total}"
+msgstr "大会を読み込み中：{0} / {total}"
+
+#: src/components/Layout/NavOverlay/NavOverlay.tsx:26
 #: src/hooks/useDocumentTitle.ts:26
 msgid "Recap"
 msgstr "大会振り返り"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:31
-#: src/components/user/UserPage/UserPage.tsx:272
-#: src/components/user/UserPage/UserPage.tsx:275
+#: src/components/Layout/NavOverlay/NavOverlay.tsx:27
 #: src/hooks/useDocumentTitle.ts:27
 msgid "Recap {recapYear}"
 msgstr "{recapYear}年の振り返り"
@@ -3386,7 +3485,7 @@ msgstr "{recapYear}年の振り返り"
 #~ msgid "Recapping the run..."
 #~ msgstr "リザルトを振り返り中..."
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:391
+#: src/components/user/ProfileStats/ProfileStats.tsx:210
 msgid "Recent sets"
 msgstr "最近のセット"
 
@@ -3429,11 +3528,9 @@ msgstr "テンプレのプレビュー画像をすべて再生成します。"
 msgid "Regenerate Thumbnails"
 msgstr "サムネを再生成"
 
-#. placeholder {0}: career.series.name
-#. placeholder {1}: career.series.count
 #: src/components/user/StatsBoard/StatsBoard.tsx:352
-msgid "Regular at <0>{0}</0> ({1} times)"
-msgstr "<0>{0}</0>の常連（{1}回）"
+#~ msgid "Regular at <0>{0}</0> ({1} times)"
+#~ msgstr "<0>{0}</0>の常連（{1}回）"
 
 #: src/components/ErrorBoundary.tsx:127
 msgid "Reload page"
@@ -3598,8 +3695,8 @@ msgid "Riso"
 msgstr "リソグラフ"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:437
-msgid "Rival"
-msgstr "ライバル"
+#~ msgid "Rival"
+#~ msgstr "ライバル"
 
 #: src/consts/games.ts:55
 msgid "Rivals 2"
@@ -3711,8 +3808,8 @@ msgstr "素材を検索"
 msgid "Search players..."
 msgstr "選手を検索..."
 
-#: src/components/user/EventList/EventList.tsx:78
-#: src/components/user/EventList/EventList.tsx:79
+#: src/components/user/UserPage/UserPage.tsx:445
+#: src/components/user/UserPage/UserPage.tsx:446
 msgid "Search tournaments"
 msgstr "大会を検索"
 
@@ -3733,7 +3830,7 @@ msgstr "サブ"
 msgid "Secondary Text"
 msgstr "サブテキスト"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:331
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:329
 msgid "See the bracket"
 msgstr "トーナメント表を見る"
 
@@ -3746,16 +3843,32 @@ msgid "seed"
 msgstr "シード"
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:55
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:380
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:378
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:45
 msgid "Seed"
 msgstr "シード"
 
 #. placeholder {0}: entry.seed
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:104
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:313
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:103
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:311
 msgid "Seed {0}"
 msgstr "シード{0}"
+
+#. placeholder {0}: event.seed
+#. placeholder {1}: -spr
+#: src/components/user/ProfileParts/ProfileParts.tsx:195
+msgid "Seeded {0}: finished {1} placement tiers below seed"
+msgstr "シード{0}：シードより{1}段階下の順位"
+
+#. placeholder {0}: event.seed
+#: src/components/user/ProfileParts/ProfileParts.tsx:194
+msgid "Seeded {0}: finished {spr} placement tiers above seed"
+msgstr "シード{0}：シードより{spr}段階上の順位"
+
+#. placeholder {0}: event.seed
+#: src/components/user/ProfileParts/ProfileParts.tsx:192
+msgid "Seeded {0}: finished on seed"
+msgstr "シード{0}：シードどおりの順位"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:207
 #: src/components/top8/AssetSelector/AssetSelector.tsx:91
@@ -3810,8 +3923,8 @@ msgstr "左右の色、ロゴ、フォントを設定し、テキストごとに
 
 #: src/components/results/SetList/SetList.tsx:72
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:171
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:372
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:55
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:370
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:59
 msgid "Sets"
 msgstr "試合"
 
@@ -3891,7 +4004,7 @@ msgstr "{name}を表示"
 msgid "Show help"
 msgstr "ヘルプを表示"
 
-#: src/components/user/EventList/EventList.tsx:115
+#: src/components/user/UserPage/UserPage.tsx:495
 msgid "Show more"
 msgstr "もっと見る"
 
@@ -3900,7 +4013,7 @@ msgstr "もっと見る"
 msgid "Show more ({0} of {total})"
 msgstr "もっと見る（{total}人中{0}人）"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:197
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:196
 msgid "Show more upsets"
 msgstr "アップセットをもっと見る"
 
@@ -3915,6 +4028,11 @@ msgstr "表示するスロット"
 #: src/components/studio/Inspector/Inspector.tsx:46
 msgid "Show the whole graphic larger"
 msgstr "グラフィック全体を大きく表示"
+
+#. placeholder {0}: picked.year
+#: src/components/user/UserPage/UserPage.tsx:433
+msgid "Showing {0}. Show all years"
+msgstr "{0}年を表示中。すべての年を表示"
 
 #: src/components/top8/Ranker/Ranker.tsx:132
 msgid "Shrink preview"
@@ -4043,12 +4161,16 @@ msgid "Solid"
 msgstr "単色"
 
 #: src/components/user/UserPage/UserPage.tsx:386
-msgid "Some of your results didn't load, so these stats are incomplete."
-msgstr "一部の結果を読み込めなかったため、この統計は不完全です。"
+#~ msgid "Some of your results didn't load, so these stats are incomplete."
+#~ msgstr "一部の結果を読み込めなかったため、この統計は不完全です。"
+
+#: src/components/user/ProfileParts/ProfileParts.tsx:102
+msgid "Some of your results didn't load, so this page is incomplete."
+msgstr "一部の結果を読み込めなかったため、このページは不完全です。"
 
 #: src/components/user/EventList/EventList.tsx:127
-msgid "Some tournaments didn't load."
-msgstr "一部の大会を読み込めませんでした。"
+#~ msgid "Some tournaments didn't load."
+#~ msgstr "一部の大会を読み込めませんでした。"
 
 #: src/components/ErrorBoundary.tsx:108
 msgid "Something went wrong"
@@ -4152,6 +4274,10 @@ msgstr "まずはイベントから"
 msgid "Start with your tournament"
 msgstr "まずは大会を読み込む"
 
+#: src/components/user/ProfileHead/ProfileHead.tsx:223
+msgid "start.gg"
+msgstr "start.gg"
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:227
 #~ msgid "start.gg and Hivee"
 #~ msgstr "start.gg・Hivee に対応"
@@ -4196,14 +4322,14 @@ msgstr "start.ggへのリクエストが多すぎます。1分ほど待ってか
 
 #: src/components/user/UserPage/UserPage.tsx:285
 #: src/components/user/UserPage/UserPage.tsx:288
-msgid "start.gg profile"
-msgstr "start.ggプロフィール"
+#~ msgid "start.gg profile"
+#~ msgstr "start.ggプロフィール"
 
 #: src/utils/startgg/describeError.ts:41
 msgid "start.gg refused this request as too large. Try again."
 msgstr "リクエストが大きすぎるためstart.ggに拒否されました。もう一度お試しください。"
 
-#: src/utils/startgg/describeError.ts:58
+#: src/utils/startgg/describeError.ts:63
 msgid "start.gg returned an error. Try again."
 msgstr "start.ggがエラーを返しました。もう一度お試しください。"
 
@@ -4211,7 +4337,7 @@ msgstr "start.ggがエラーを返しました。もう一度お試しくださ�
 msgid "State"
 msgstr "州・都道府県"
 
-#: src/components/user/UserPage/UserPage.tsx:348
+#: src/components/user/UserPage/UserPage.tsx:259
 msgid "Stats"
 msgstr "戦績"
 
@@ -4240,8 +4366,8 @@ msgid "Storage is full. Delete a saved template or image."
 msgstr "ストレージがいっぱいです。保存済みのテンプレートか画像を削除してください。"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:189
-msgid "Streak"
-msgstr "連続参加"
+#~ msgid "Streak"
+#~ msgstr "連続参加"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:157
 msgid "Streams"
@@ -4488,15 +4614,23 @@ msgstr "テキスト"
 #~ msgid "That file could not be read as an image."
 #~ msgstr "このファイルは画像として読み込めませんでした。"
 
+#: src/components/user/ProfileStats/ProfileStats.tsx:350
+msgid "That's you. On average <0><1/></0> of the bracket finishes behind you."
+msgstr "これがあなた。平均して参加者の<0><1/></0>があなたより下の順位です。"
+
 #: src/utils/thumbnail/thumbnailTour.ts:51
 msgid "The event's sets"
 msgstr "イベントの試合一覧"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:408
+#: src/components/user/ProfileStats/ProfileStats.tsx:334
+msgid "The field"
+msgstr "参加者の中で"
+
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:406
 msgid "The graphic tools don't cover {gameName} yet."
 msgstr "{gameName}の画像作成にはまだ対応していません。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:410
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:408
 msgid "The graphic tools don't cover this game yet."
 msgstr "このゲームの画像作成にはまだ対応していません。"
 
@@ -4516,7 +4650,7 @@ msgstr "プレイヤー"
 msgid "The sponsor takes its name's outline and size."
 msgstr "スポンサーの縁取りとサイズは名前と同じになります。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:448
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:446
 msgid "The standings in a template"
 msgstr "リザルトをテンプレに"
 
@@ -4524,7 +4658,7 @@ msgstr "リザルトをテンプレに"
 #~ msgid "The start.gg login didn't go through. Nothing was changed — you can try again from the home page."
 #~ msgstr "start.ggでのログインが完了しませんでした。何も変更されていません。ホームからもう一度お試しください。"
 
-#: src/pages/oauthCallback.tsx:84
+#: src/pages/oauthCallback.tsx:90
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr "start.ggのログインがうまくいきませんでした。何も変わっていません。"
 
@@ -4688,7 +4822,7 @@ msgstr "このスロットの専用カードを破棄し、共通カードに戻
 msgid "Thumbnail"
 msgstr "サムネイル"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:34
+#: src/components/Layout/NavOverlay/NavOverlay.tsx:29
 #: src/hooks/useDocumentTitle.ts:28
 msgid "Thumbnail Maker"
 msgstr "サムネ作成"
@@ -4715,7 +4849,7 @@ msgstr "試合の読み込みは現在start.ggとHiveeのみ対応していま�
 #~ msgid "Thumbnails load matches from start.gg only for now. You can still fill in the match by hand."
 #~ msgstr "試合の読み込みは現在start.ggのみ対応しています。手入力でも作成できます。"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:32
+#: src/components/Layout/NavOverlay/NavOverlay.tsx:28
 #: src/hooks/useDocumentTitle.ts:24
 msgid "Tier List"
 msgstr "キャラランク作成"
@@ -4752,8 +4886,8 @@ msgstr "上位{topPercent}%"
 msgid "Top 16"
 msgstr "TOP16"
 
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:56
-#: src/components/user/StatsBoard/StatsBoard.tsx:243
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:60
+#: src/components/user/ProfileStats/ProfileStats.tsx:287
 #: src/utils/social/builtInTemplates.ts:21
 msgid "Top 3"
 msgstr "TOP3"
@@ -4761,20 +4895,22 @@ msgstr "TOP3"
 #: src/components/predict/PredictionCountSelector/PredictionCountSelector.tsx:26
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:34
 #: src/components/thumbnail/SetList/SetList.tsx:74
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:237
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:281
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:54
-#: src/components/user/StatsBoard/StatsBoard.tsx:250
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:235
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:279
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:58
+#: src/components/user/ProfileStats/ProfileStats.tsx:294
 #: src/utils/social/builtInTemplates.ts:32
 msgid "Top 8"
 msgstr "TOP8"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:445
-#: src/components/user/EventRow/EventRow.tsx:59
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:443
+#: src/components/user/EventRow/EventRow.tsx:57
+#: src/components/user/ProfileParts/ProfileParts.tsx:229
+#: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
 msgstr "TOP8画像"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:283
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:281
 msgid "Top 8 so far"
 msgstr "現時点のトップ8"
 
@@ -4933,12 +5069,12 @@ msgstr "開催地（都道府県）"
 msgid "Tournament URL"
 msgstr "大会URL"
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:167
-#: src/components/user/UserPage/UserPage.tsx:334
+#: src/components/user/UserPage/UserPage.tsx:245
+#: src/components/user/UserPage/UserPage.tsx:422
 msgid "Tournaments"
 msgstr "大会"
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:228
+#: src/components/user/ProfileStats/ProfileStats.tsx:273
 msgid "Trophy shelf"
 msgstr "入賞歴"
 
@@ -4949,11 +5085,10 @@ msgstr "優勝者スポットライト"
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:88
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:351
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
-#: src/components/user/EventList/EventList.tsx:131
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
-#: src/components/user/UserPage/UserPage.tsx:316
-#: src/components/user/UserPage/UserPage.tsx:396
-#: src/pages/oauthCallback.tsx:97
+#: src/components/user/ProfileParts/ProfileParts.tsx:107
+#: src/components/user/UserPage/UserPage.tsx:227
+#: src/pages/oauthCallback.tsx:103
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -5022,7 +5157,8 @@ msgid "Up and down"
 msgstr "縦位置"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:54
-#: src/components/user/EventRow/EventRow.tsx:88
+#: src/components/user/EventRow/EventRow.tsx:86
+#: src/components/user/ProfileParts/ProfileParts.tsx:165
 msgid "Upcoming"
 msgstr "開催予定"
 
@@ -5090,7 +5226,7 @@ msgstr "この画像を使う"
 msgid "Using the tournament's icon."
 msgstr "大会アイコンを使用中です。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:513
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:511
 msgid "Venue"
 msgstr "会場"
 
@@ -5143,13 +5279,13 @@ msgstr "リザルト作成の使い方をもう一度確認できます。"
 msgid "Wall"
 msgstr "壁"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:481
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:479
 msgid "Watch"
 msgstr "配信"
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:194
-msgid "weeks in a row with a tournament, at your longest"
-msgstr "週連続で大会に参加（最長）"
+#~ msgid "weeks in a row with a tournament, at your longest"
+#~ msgstr "週連続で大会に参加（最長）"
 
 #: src/utils/top8/rankerTour.ts:36
 msgid "Welcome to the Ranker"
@@ -5159,10 +5295,9 @@ msgstr "リザルト作成へようこそ"
 msgid "Welcome to the Thumbnail Maker"
 msgstr "サムネイルメーカーへようこそ"
 
-#. placeholder {0}: setStats.longestWinStreak
 #: src/components/user/StatsBoard/StatsBoard.tsx:419
-msgid "when it goes the distance. Best win streak: {0}"
-msgstr "最終ゲームまでもつれたセット。最長連勝：{0}"
+#~ msgid "when it goes the distance. Best win streak: {0}"
+#~ msgstr "最終ゲームまでもつれたセット。最長連勝：{0}"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:362
 msgid "When it is too long"
@@ -5256,14 +5391,18 @@ msgstr "ウィナーズ側"
 msgid "Winners Final"
 msgstr "ウィナーズファイナル"
 
-#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:53
-#: src/components/user/StatsBoard/StatsBoard.tsx:236
+#: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:57
+#: src/components/user/ProfileStats/ProfileStats.tsx:280
 msgid "Wins"
 msgstr "優勝"
 
 #: src/components/studio/Inspector/EffectCards.tsx:225
 msgid "With X and Y at 0 the shadow is a glow."
 msgstr "XとYを0にすると影は光彩になります。"
+
+#: src/components/user/UserPage/UserPage.tsx:415
+msgid "won one"
+msgstr "優勝あり"
 
 #: src/components/top8/SocialPostComposer/PlatformTabs.tsx:23
 msgid "X"
@@ -5283,13 +5422,29 @@ msgstr "X位置"
 msgid "Y position"
 msgstr "Y位置"
 
+#: src/components/user/UserPage/UserPage.tsx:306
+msgid "Year"
+msgstr "年"
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:147
 msgid "yes"
 msgstr "はい"
 
+#: src/components/user/ProfileStats/ProfileStats.tsx:374
+msgid "You"
+msgstr "あなた"
+
+#: src/components/user/ProfileStats/ProfileStats.tsx:481
+msgid "You've shared a bracket with <0><1/></0> entrants"
+msgstr "これまでに<0><1/></0>人と同じ大会に出場"
+
 #: src/hooks/useStartLogin.ts:21
 msgid "Your browser is blocking this site's storage, which logging in needs. Allow cookies and site data for this site, then try again."
 msgstr "ブラウザがこのサイトのデータ保存をブロックしているため、ログインできません。このサイトの Cookie とサイトデータを許可してから、もう一度お試しください。"
+
+#: src/components/user/ProfileHead/ProfileHead.tsx:42
+msgid "Your career on a foil card, ready to share"
+msgstr "あなたの戦績をホイルカードに。そのまま共有できます"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:288
 msgid "Your current design will be overwritten!"
@@ -5308,7 +5463,12 @@ msgstr "作成中の画像"
 msgid "Your latest tournaments"
 msgstr "最近出場した大会"
 
+#: src/components/user/ProfileStats/ProfileStats.tsx:159
+msgid "Your main"
+msgstr "メインキャラ"
+
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:156
+#: src/components/user/ProfileHead/ProfileHead.tsx:35
 msgid "Your player card"
 msgstr "マイプレイヤーカード"
 
@@ -5316,30 +5476,37 @@ msgstr "マイプレイヤーカード"
 msgid "Your record, trophies and streaks"
 msgstr "戦績、入賞歴、連続参加"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:350
+#: src/components/user/ProfileStats/ProfileStats.tsx:370
+msgid "Your rival"
+msgstr "ライバル"
+
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:348
 msgid "Your run"
 msgstr "自分の戦績"
 
 #: src/components/user/UserPage/UserPage.tsx:381
-msgid "Your stats"
-msgstr "戦績"
+#~ msgid "Your stats"
+#~ msgstr "戦績"
 
 #: src/utils/thumbnail/thumbnailTour.ts:62
 msgid "Your thumbnail"
 msgstr "サムネイル"
 
 #: src/components/home/RecentTournaments/RecentTournamentsShell.tsx:27
-#: src/components/user/EventList/EventList.tsx:70
 msgid "Your tournaments"
 msgstr "出場した大会"
 
-#: src/components/user/UserPage/UserPage.tsx:154
+#: src/components/user/UserPage/UserPage.tsx:66
 msgid "Your tournaments, in one place"
 msgstr "出た大会をまとめてチェック"
 
 #: src/components/shared/ToolLanding/ToolLanding.tsx:156
 msgid "Your upcoming tournaments"
 msgstr "出場予定の大会"
+
+#: src/components/user/ProfileHead/ProfileHead.tsx:209
+msgid "Your year, told as a story"
+msgstr "あなたの一年をストーリーで"
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:153
 msgid "Yours"

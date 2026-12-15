@@ -1,153 +1,65 @@
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import cn from "classnames";
-import { Trans } from "@lingui/react/macro";
-import { msg } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
-import { Link, useLocation } from "wouter";
-import {
-  FaArrowUpRightFromSquare,
-  FaCirclePlay,
-  FaLocationDot,
-  FaRightFromBracket,
-} from "react-icons/fa6";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { useSearch } from "wouter";
+import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 
-import { Button } from "@/components/shared/Button/Button";
-import { GameSwitch } from "@/components/shared/GameSwitch/GameSwitch";
 import { LoginPrompt } from "@/components/home/LoginPrompt/LoginPrompt";
+import { Button } from "@/components/shared/Button/Button";
 import { EmptyProfile } from "@/components/user/EmptyProfile/EmptyProfile";
-import { EventList } from "@/components/user/EventList/EventList";
-import { StatsBoard } from "@/components/user/StatsBoard/StatsBoard";
-import { UserAvatar } from "@/components/user/UserAvatar/UserAvatar";
-import { RECAP_YEAR } from "@/consts/recap/recap";
-import { useFeatureFlag } from "@/hooks/useFeatureFlags";
+import { ProfileHead } from "@/components/user/ProfileHead/ProfileHead";
+import {
+  Bone,
+  EventLine,
+  IncompleteNotice,
+  LineBones,
+  LoadLine,
+} from "@/components/user/ProfileParts/ProfileParts";
+import partStyles from "@/components/user/ProfileParts/ProfileParts.module.scss";
+import { ProfileStats } from "@/components/user/ProfileStats/ProfileStats";
+import {
+  PROFILE_LOAD_PARAM,
+  PROFILE_SAMPLE_PARAM,
+} from "@/consts/user/profile";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useUserGameCounts } from "@/hooks/user/useUserGameCounts";
-import { useUserEvents } from "@/hooks/user/useUserEvents";
-import { useUserSets } from "@/hooks/user/useUserSets";
+import { useProfileData } from "@/hooks/user/useProfileData";
+import { useProfileStats } from "@/hooks/user/useProfileStats";
 import { useScrollMemory } from "@/hooks/user/useScrollMemory";
 import { useAuthUser } from "@/store/authStore";
-import type { GameId } from "@/types/Game";
-import { logout } from "@/utils/auth/session";
 import { logEvent } from "@/utils/observability/log";
-import {
-  getPlayedGames,
-  pickProfileGame,
-  rememberProfileGame,
-} from "@/utils/user/profileGame";
 import {
   readUserPageMemory,
   writeUserPageMemory,
   type UserPageTab,
 } from "@/utils/user/pageMemory";
+import {
+  filterEvents,
+  getYearRows,
+  groupByMonth,
+} from "@/utils/user/profileViews";
 
 import styles from "./UserPage.module.scss";
 
-// 60 events is about 420 of start.gg's 1000-per-request complexity budget.
-const EVENTS_PER_PAGE = 60;
-// Up to 600 events: everything, for all but the most travelled players.
-const MAX_EVENT_PAGES = 10;
-// Five pages of sets (140) is enough for rivals and mains without walking a
-// whole career of them.
-const SET_PAGES = 5;
-
-const PlayerCardLauncher = lazy(() =>
-  import("@/components/user/PlayerCardLauncher/PlayerCardLauncher").then(
-    (m) => ({ default: m.PlayerCardLauncher }),
-  ),
-);
-// Matches the `wide` mixin: from here the list and the stats sit side by
-// side; below it they are two tabs.
+// Matches the `wide` mixin.
 const WIDE_QUERY = "(min-width: 1024px)";
+const PAGE_SIZE = 30;
+// Rows the career grid holds while nothing is known yet.
+const GRID_BONE_ROWS = 4;
 
+// The logged-in player's profile, `/me`. Someone not logged in is asked to;
+// a dev build shows a made-up player at `/me?user=1`.
 export const UserPage = () => {
-  const { _ } = useLingui();
   const user = useAuthUser();
-  const isWide = useMediaQuery(WIDE_QUERY);
-  const recapEnabled = useFeatureFlag("recap-enabled");
-  const recapYear = RECAP_YEAR;
-  const [tab, setTab] = useState<UserPageTab>(
-    () => readUserPageMemory().tab ?? "list",
-  );
-  const [, navigate] = useLocation();
-  // Everything on the page is about one game. `chosen` is a pick made on
-  // this visit; before one, it is the game the user last looked at (or, if
-  // they have nothing in it, the one they play most).
-  const gameCounts = useUserGameCounts();
-  const [chosen, setChosen] = useState<GameId | null>(null);
-  const game = chosen ?? pickProfileGame(gameCounts);
-  const playedGames = getPlayedGames(gameCounts);
-
-  const {
-    events,
-    total,
-    status,
-    retry: retryEvents,
-  } = useUserEvents({
-    game,
-    perPage: EVENTS_PER_PAGE,
-    maxPages: MAX_EVENT_PAGES,
-    expectedTotal: gameCounts?.[game],
-  });
-  // Sets are narrowed to the game through its events: the most recent page
-  // of them holds far more sets than the stats read. Known as soon as that
-  // page is in, and unchanged by the pages after it.
-  const setEventIds = useMemo(
-    () =>
-      status === "idle" || (status === "loading" && events.length === 0)
-        ? null
-        : events
-            .slice(0, EVENTS_PER_PAGE)
-            .map((event) => event.id)
-            .join(","),
-    [status, events],
-  );
-  const {
-    sets,
-    status: setsStatus,
-    retry: retrySets,
-  } = useUserSets(SET_PAGES, setEventIds);
+  const params = new URLSearchParams(useSearch());
+  const sample = import.meta.env.DEV && params.has(PROFILE_SAMPLE_PARAM);
+  const load = sample ? params.get(PROFILE_LOAD_PARAM) : null;
 
   const isLoggedIn = user !== null;
   useEffect(() => {
     if (isLoggedIn) logEvent("profile_view", {});
   }, [isLoggedIn]);
 
-  // The page is at its final height once the events are in and the set
-  // tiles above the list have stopped loading.
-  // On a wide screen the tournament list scrolls in its own pane.
-  const rootRef = useRef<HTMLDivElement>(null);
-  const listPaneRef = useRef<HTMLDivElement>(null);
-  useScrollMemory(
-    isWide ? listPaneRef : rootRef,
-    (status === "done" || status === "error") && setsStatus !== "loading",
-  );
-
-  // Switching tabs from far down one pane should not land far down the
-  // other: bring the top of the panes back under the (sticky) tab bar.
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const panesRef = useRef<HTMLDivElement>(null);
-  const shownTabRef = useRef(tab);
-  useLayoutEffect(() => {
-    if (shownTabRef.current === tab) return;
-    shownTabRef.current = tab;
-    const root = rootRef.current;
-    const tabs = tabsRef.current;
-    const panes = panesRef.current;
-    if (!root || !tabs || !panes) return;
-    const overshoot =
-      tabs.getBoundingClientRect().bottom - panes.getBoundingClientRect().top;
-    if (overshoot > 0) root.scrollTop -= overshoot;
-  }, [tab]);
-
-  if (!user) {
+  if (!user && !sample) {
     return (
       <div className={styles.signedOut}>
         <h1 className={styles.signedOutTitle}>
@@ -164,145 +76,144 @@ export const UserPage = () => {
     );
   }
 
-  const place = [user.city, user.state, user.country]
-    .filter(Boolean)
-    .join(", ");
-  const eventsSettled = status === "done" || status === "error";
+  // Keyed so the sample player's load can be played again.
+  return <Profile key={`${sample}:${load}`} sample={sample} load={load} />;
+};
 
-  // An account with nothing to show (or nothing loaded) has no panes.
-  const isEmpty = status === "done" && events.length === 0;
-  const isFailed = status === "error" && events.length === 0;
-  // Some pages of tournaments, or the sets, never arrived: the list and the
-  // stats built on them are short, and say so.
-  const eventsPartial = status === "error" && events.length > 0;
-  const statsIncomplete = eventsPartial || setsStatus === "error";
-  const retryIncomplete = () => {
-    if (eventsPartial) retryEvents();
-    else retrySets();
+// The tournaments are the page. A grid of every month played picks a year,
+// the list under it reads as a timeline, and the stats keep to a rail beside
+// it that stays in view. On a phone the two are tabs.
+const Profile = ({
+  sample,
+  load,
+}: {
+  sample: boolean;
+  load: string | null;
+}) => {
+  const { t, i18n } = useLingui();
+  const isWide = useMediaQuery(WIDE_QUERY);
+  const data = useProfileData(sample, load);
+  const { events, total, eventsStatus, setsStatus } = data;
+  const { hasEvents, incomplete } = useProfileStats(data);
+  // The year, the search, how far "Show more" got and the open tab are kept
+  // on the page's history entry, so Back comes back to the same view.
+  const [memory] = useState(readUserPageMemory);
+  const [year, setYearState] = useState<number | null>(memory.year ?? null);
+  const [query, setQueryState] = useState(memory.query ?? "");
+  const [visible, setVisibleState] = useState(memory.visible ?? PAGE_SIZE);
+  const setYear = (next: number | null) => {
+    setYearState(next);
+    writeUserPageMemory({ year: next });
   };
-  const showList = isWide || tab === "list";
-  // Mounted only while visible, so the numbers count up when the user gets
-  // to them.
-  const showStats = isWide || tab === "stats";
+  const setQuery = (next: string) => {
+    setQueryState(next);
+    writeUserPageMemory({ query: next });
+  };
+  const setVisible = (next: number) => {
+    setVisibleState(next);
+    writeUserPageMemory({ visible: next });
+  };
+  // A year or a search belongs to the game it was made in: another game's
+  // list starts unfiltered, or it could open on a year that game never had,
+  // empty and with nothing to clear.
+  const [filtersGame, setFiltersGame] = useState(data.game);
+  if (filtersGame !== data.game) {
+    setFiltersGame(data.game);
+    setYearState(null);
+    setQueryState("");
+    setVisibleState(PAGE_SIZE);
+  }
 
-  const cardSlot = <span className={styles.cardSlot} aria-hidden="true" />;
-
-  const selectGame = (next: GameId) => {
-    setChosen(next);
-    rememberProfileGame(next);
-    logEvent("profile_game_switch", { game: next });
-    // A different list: start it from the top.
+  // The page scrolls as one, at every width.
+  const rootRef = useRef<HTMLDivElement>(null);
+  // At its final height once the tournaments are in and the sets have
+  // stopped loading.
+  useScrollMemory(
+    rootRef,
+    eventsStatus !== "loading" && setsStatus !== "loading",
+  );
+  // Another game is another list: forget its filters and start from the top.
+  const shownGameRef = useRef(data.game);
+  useLayoutEffect(() => {
+    if (shownGameRef.current === data.game) return;
+    shownGameRef.current = data.game;
+    writeUserPageMemory({ year: null, query: "", visible: PAGE_SIZE });
     if (rootRef.current) rootRef.current.scrollTop = 0;
-    if (listPaneRef.current) listPaneRef.current.scrollTop = 0;
-  };
+  }, [data.game]);
 
-  const selectTab = (next: UserPageTab) => {
-    setTab(next);
+  // On a phone the tournaments and the stats are two tabs.
+  const [tab, setTabState] = useState<UserPageTab>(memory.tab ?? "list");
+  const setTab = (next: UserPageTab) => {
+    setTabState(next);
     writeUserPageMemory({ tab: next });
   };
+  // Switching tabs from far down one pane should not land far down the
+  // other: bring the top of the pane back under the (sticky) tab bar.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const panesRef = useRef<HTMLDivElement>(null);
+  const shownTabRef = useRef(tab);
+  useLayoutEffect(() => {
+    if (shownTabRef.current === tab) return;
+    shownTabRef.current = tab;
+    const root = rootRef.current;
+    const tabs = tabsRef.current;
+    const panes = panesRef.current;
+    if (!root || !tabs || !panes) return;
+    const overshoot =
+      tabs.getBoundingClientRect().bottom - panes.getBoundingClientRect().top;
+    if (overshoot > 0) root.scrollTop -= overshoot;
+  }, [tab]);
 
-  const handleLogout = () => {
-    logEvent("user_logout", {});
-    void logout();
-    navigate("/");
+  // An account with nothing to show, or nothing loaded, has no panes.
+  const isEmpty = eventsStatus === "done" && events.length === 0;
+  const isFailed = eventsStatus === "error" && events.length === 0;
+  const showList = isWide || tab === "list";
+  // Mounted only while on screen, so the stats play in when they are opened.
+  const showStats = isWide || tab === "stats";
+
+  const ready = hasEvents && events.length > 0;
+  const years = useMemo(() => getYearRows(events), [events]);
+  const peak = Math.max(1, ...years.flatMap((row) => row.months));
+  const picked = years.find((row) => row.year === year) ?? null;
+
+  const matches = useMemo(
+    () =>
+      filterEvents(events, "all", query).filter(
+        (event) =>
+          year === null ||
+          (event.startAt !== null &&
+            new Date(event.startAt).getFullYear() === year),
+      ),
+    [events, query, year],
+  );
+  const groups = useMemo(
+    () => groupByMonth(matches.slice(0, visible)),
+    [matches, visible],
+  );
+
+  const monthInitial = (index: number) =>
+    new Intl.DateTimeFormat(i18n.locale, { month: "narrow" }).format(
+      new Date(2024, index, 1),
+    );
+  const monthName = (time: number) =>
+    new Intl.DateTimeFormat(i18n.locale, {
+      month: "short",
+      // The year is in the heading when one is picked.
+      ...(year === null ? { year: "numeric" } : {}),
+    }).format(time);
+  const pickYear = (next: number | null) => {
+    setYear(next);
+    setVisible(PAGE_SIZE);
   };
 
   return (
     <div className={styles.root} ref={rootRef}>
-      <div
-        className={cn(styles.content, !isFailed && !isEmpty && styles.split)}
-      >
-        <header className={styles.header}>
-          <div className={styles.avatarWrap}>
-            <UserAvatar
-              user={user}
-              size={isWide ? 88 : 56}
-              className={styles.avatar}
-            />
-          </div>
-          <div className={styles.identity}>
-            <h1 className={styles.tag}>
-              {user.prefix && (
-                <span className={styles.prefix}>{user.prefix}</span>
-              )}
-              {user.gamerTag}
-            </h1>
-            <p className={styles.details}>
-              {user.name && <span>{user.name}</span>}
-              {place && (
-                <span>
-                  <FaLocationDot aria-hidden="true" />
-                  {place}
-                </span>
-              )}
-            </p>
-          </div>
-          {/* Only for someone with events in more than one game. */}
-          {playedGames.length > 1 && (
-            <GameSwitch
-              className={styles.gameSwitch}
-              value={game}
-              games={playedGames}
-              onChange={selectGame}
-            />
-          )}
-
-          {/* The player card, in miniature: it is drawn from the stats, so
-              its place is held until they are in. */}
-          {!isEmpty && !isFailed && (
-            <Suspense fallback={cardSlot}>
-              {eventsSettled && setsStatus !== "loading" ? (
-                <PlayerCardLauncher
-                  key={game}
-                  user={user}
-                  events={events}
-                  sets={sets}
-                  className={styles.cardSlot}
-                />
-              ) : (
-                cardSlot
-              )}
-            </Suspense>
-          )}
-          <div className={styles.headerActions}>
-            {recapEnabled && (
-              <Link
-                className={styles.profileLink}
-                href="/recap"
-                aria-label={_(msg`Recap ${recapYear}`)}
-              >
-                <span className={styles.actionLabel}>
-                  <Trans>Recap {recapYear}</Trans>
-                </span>
-                <FaCirclePlay aria-hidden="true" />
-              </Link>
-            )}
-            <a
-              className={styles.profileLink}
-              href={`https://start.gg/${user.slug}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={_(msg`start.gg profile`)}
-            >
-              <span className={styles.actionLabel}>
-                <Trans>start.gg profile</Trans>
-              </span>
-              <FaArrowUpRightFromSquare aria-hidden="true" />
-            </a>
-            <Button
-              className={styles.logout}
-              variant="ghost"
-              size="sm"
-              aria-label={_(msg`Log out`)}
-              onClick={handleLogout}
-            >
-              <FaRightFromBracket aria-hidden="true" />
-              <span className={styles.actionLabel}>
-                <Trans>Log out</Trans>
-              </span>
-            </Button>
-          </div>
-        </header>
+      <div className={styles.layout}>
+        <aside className={styles.rail}>
+          <ProfileHead data={data} />
+          {isWide && <LoadLine data={data} />}
+          {isWide && !isEmpty && !isFailed && <ProfileStats data={data} />}
+        </aside>
 
         {isFailed ? (
           <div className={styles.error}>
@@ -312,24 +223,24 @@ export const UserPage = () => {
                 bit.
               </Trans>
             </p>
-            <Button variant="outline" size="sm" onClick={retryEvents}>
+            <Button variant="outline" size="sm" onClick={data.retry}>
               <Trans>Try again</Trans>
             </Button>
           </div>
         ) : isEmpty ? (
           <EmptyProfile />
         ) : (
-          <>
+          <div className={styles.main}>
             {!isWide && (
               <div className={styles.tabs} role="tablist" ref={tabsRef}>
                 <button
                   type="button"
                   role="tab"
-                  id="user-tab-list"
+                  id="timeline-tab-list"
                   aria-selected={tab === "list"}
-                  aria-controls="user-pane-list"
+                  aria-controls="timeline-pane-list"
                   className={cn(styles.tab, tab === "list" && styles.tabOn)}
-                  onClick={() => selectTab("list")}
+                  onClick={() => setTab("list")}
                 >
                   <Trans>Tournaments</Trans>
                   {total > 0 && (
@@ -339,82 +250,256 @@ export const UserPage = () => {
                 <button
                   type="button"
                   role="tab"
-                  id="user-tab-stats"
+                  id="timeline-tab-stats"
                   aria-selected={tab === "stats"}
-                  aria-controls="user-pane-stats"
+                  aria-controls="timeline-pane-stats"
                   className={cn(styles.tab, tab === "stats" && styles.tabOn)}
-                  onClick={() => selectTab("stats")}
+                  onClick={() => setTab("stats")}
                 >
                   <Trans>Stats</Trans>
                 </button>
+                {/* What is still loading, as a short bar at the end of the
+                  tabs: a line of its own cost the phone a row. */}
+                <LoadLine data={data} className={styles.tabLoad} />
               </div>
             )}
 
-            {/* Two columns that grow on their own: stats arriving later
-                never push the tournaments down. */}
             <div className={styles.panes} ref={panesRef}>
-              <div
-                className={styles.listPane}
-                ref={listPaneRef}
-                id="user-pane-list"
-                role={isWide ? undefined : "tabpanel"}
-                aria-labelledby={isWide ? undefined : "user-tab-list"}
-                hidden={!showList}
-              >
-                <EventList
-                  events={events}
-                  total={total}
-                  loading={status === "loading"}
-                  partial={eventsPartial}
-                  onRetry={retryEvents}
-                />
-              </div>
+              {incomplete && <IncompleteNotice data={data} />}
 
-              {showStats && (
-                <aside
+              {showStats && !isWide && (
+                <div
                   className={styles.statsPane}
-                  id="user-pane-stats"
-                  role={isWide ? undefined : "tabpanel"}
-                  aria-labelledby={isWide ? undefined : "user-tab-stats"}
+                  id="timeline-pane-stats"
+                  role="tabpanel"
+                  aria-labelledby="timeline-tab-stats"
                 >
-                  <h2 className={styles.paneTitle}>
-                    <Trans>Your stats</Trans>
-                  </h2>
-                  {eventsSettled && statsIncomplete && (
-                    <div className={styles.notice} role="status">
-                      <p>
+                  <ProfileStats data={data} />
+                </div>
+              )}
+
+              {showList && (
+                <div
+                  className={styles.pane}
+                  id="timeline-pane-list"
+                  role={isWide ? undefined : "tabpanel"}
+                  aria-labelledby={isWide ? undefined : "timeline-tab-list"}
+                >
+                  <section className={styles.career}>
+                    <div className={styles.careerHead}>
+                      <h2 className={styles.title}>
+                        <Trans>Career</Trans>
+                      </h2>
+                      <p className={styles.hint}>
                         <Trans>
-                          Some of your results didn't load, so these stats are
-                          incomplete.
+                          Every month you played. Pick a year to see it.
                         </Trans>
                       </p>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={retryIncomplete}
-                      >
-                        <Trans>Try again</Trans>
-                      </Button>
                     </div>
-                  )}
-                  {eventsSettled ? (
-                    <StatsBoard
-                      key={game}
-                      events={events}
-                      sets={sets}
-                      setsLoading={setsStatus === "loading"}
-                    />
-                  ) : (
-                    <div className={styles.statsSkeleton} aria-hidden="true">
-                      {[...Array(7).keys()].map((i) => (
-                        <span key={i} />
+
+                    {/* The years are one choice, with "All" as the first of
+                    them: what is picked is filled in, its row is framed,
+                    and the rest fade. */}
+                    <div
+                      className={styles.grid}
+                      role="radiogroup"
+                      aria-label={t`Year`}
+                    >
+                      <div className={styles.gridRow}>
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked={year === null}
+                          className={cn(
+                            styles.pill,
+                            year === null && styles.pillOn,
+                          )}
+                          onClick={() => pickYear(null)}
+                        >
+                          <Trans>All</Trans>
+                        </button>
+                        <span className={styles.cells} aria-hidden="true">
+                          {[...Array(12).keys()].map((m) => (
+                            <span key={m} className={styles.monthInitial}>
+                              {monthInitial(m)}
+                            </span>
+                          ))}
+                        </span>
+                        <span />
+                      </div>
+                      {years.map((row) => (
+                        <button
+                          key={row.year}
+                          type="button"
+                          role="radio"
+                          aria-checked={row.year === year}
+                          className={cn(
+                            styles.gridRow,
+                            styles.yearRow,
+                            row.year === year && styles.yearOn,
+                            year !== null &&
+                              row.year !== year &&
+                              styles.yearDim,
+                          )}
+                          onClick={() =>
+                            pickYear(row.year === year ? null : row.year)
+                          }
+                        >
+                          <span
+                            className={cn(
+                              styles.pill,
+                              row.year === year && styles.pillOn,
+                            )}
+                          >
+                            {row.year}
+                          </span>
+                          <span className={styles.cells}>
+                            {row.months.map((count, m) => (
+                              <span
+                                key={m}
+                                className={cn(
+                                  styles.cell,
+                                  count > 0 && styles.cellOn,
+                                  row.wins[m] && styles.cellWin,
+                                )}
+                                style={
+                                  {
+                                    "--strength": count / peak,
+                                    "--i": m,
+                                  } as React.CSSProperties
+                                }
+                              />
+                            ))}
+                          </span>
+                          <span className={styles.yearCount}>{row.count}</span>
+                        </button>
                       ))}
+                      {/* Rows held for years not known yet. */}
+                      {eventsStatus === "loading" &&
+                        [
+                          ...Array(
+                            Math.max(0, GRID_BONE_ROWS - years.length),
+                          ).keys(),
+                        ].map((i) => (
+                          <div
+                            key={i}
+                            className={cn(styles.gridRow, styles.boneRow)}
+                            aria-hidden="true"
+                          >
+                            <Bone w="40px" h="20px" />
+                            <span className={styles.cells}>
+                              {[...Array(12).keys()].map((m) => (
+                                <span key={m} className={styles.cell} />
+                              ))}
+                            </span>
+                            <span />
+                          </div>
+                        ))}
                     </div>
-                  )}
-                </aside>
+                    <p className={styles.legend} aria-hidden="true">
+                      <span className={styles.cell} />
+                      <Trans>none</Trans>
+                      <span
+                        className={cn(styles.cell, styles.cellOn)}
+                        style={{ "--strength": 1 } as React.CSSProperties}
+                      />
+                      <Trans>busiest</Trans>
+                      <span
+                        className={cn(
+                          styles.cell,
+                          styles.cellOn,
+                          styles.cellWin,
+                        )}
+                        style={{ "--strength": 0.5 } as React.CSSProperties}
+                      />
+                      <Trans>won one</Trans>
+                    </p>
+                  </section>
+
+                  <section className={styles.timeline}>
+                    <div className={styles.timelineHead}>
+                      <h2 className={styles.title}>
+                        <Trans>Tournaments</Trans>
+                        {ready && (
+                          <span className={styles.count}>{matches.length}</span>
+                        )}
+                      </h2>
+                      {/* The year stays in view here, with its way out, after
+                      the grid has scrolled away. */}
+                      {picked && (
+                        <button
+                          type="button"
+                          className={styles.yearChip}
+                          aria-label={t`Showing ${picked.year}. Show all years`}
+                          onClick={() => pickYear(null)}
+                        >
+                          {picked.year}
+                          <FaXmark aria-hidden="true" />
+                        </button>
+                      )}
+                      <label className={styles.search}>
+                        <FaMagnifyingGlass aria-hidden="true" />
+                        <input
+                          type="search"
+                          value={query}
+                          placeholder={t`Search tournaments`}
+                          aria-label={t`Search tournaments`}
+                          onChange={(e) => {
+                            setQuery(e.currentTarget.value);
+                            setVisible(PAGE_SIZE);
+                          }}
+                        />
+                      </label>
+                    </div>
+
+                    {!ready && eventsStatus === "loading" ? (
+                      <div className={styles.monthGroup}>
+                        <span className={styles.monthLabel}>
+                          <Bone w="40px" />
+                        </span>
+                        <LineBones count={8} />
+                      </div>
+                    ) : groups.length > 0 ? (
+                      groups.map((group) => (
+                        <div
+                          key={group.month ?? "none"}
+                          className={styles.monthGroup}
+                        >
+                          <h3 className={styles.monthLabel}>
+                            {group.month !== null && monthName(group.month)}
+                          </h3>
+                          <ul className={partStyles.lines}>
+                            {group.events.map((event) => (
+                              <EventLine
+                                key={event.id}
+                                event={event}
+                                date="day"
+                              />
+                            ))}
+                          </ul>
+                        </div>
+                      ))
+                    ) : (
+                      <p className={styles.none}>
+                        <Trans>No tournaments match.</Trans>
+                      </p>
+                    )}
+
+                    {matches.length > visible && (
+                      <Button
+                        className={styles.showMore}
+                        variant="outline"
+                        size="lg"
+                        onClick={() => setVisible(visible + PAGE_SIZE)}
+                      >
+                        <Trans>Show more</Trans>
+                      </Button>
+                    )}
+                  </section>
+                </div>
               )}
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>

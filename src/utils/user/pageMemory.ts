@@ -9,6 +9,8 @@ export type UserPageMemory = {
   // How many tournaments "Show more" had revealed.
   visible: number;
   query: string;
+  // The year picked in the career grid, null for every year.
+  year: number | null;
   // Which pane a narrow screen was showing.
   tab: UserPageTab;
 };

@@ -27,6 +27,9 @@ type Props = {
   events: UserEvent[];
   sets: UserSet[];
   className?: string;
+  // Shown beside the card, inside the button: a label for a launcher that
+  // is more than the card alone.
+  children?: React.ReactNode;
 };
 
 // The way in to the player card is the card itself: a small copy of it in
@@ -38,6 +41,7 @@ export const PlayerCardLauncher = ({
   events,
   sets,
   className,
+  children,
 }: Props) => {
   const { _ } = useLingui();
   const [open, setOpen] = useState(false);
@@ -87,7 +91,11 @@ export const PlayerCardLauncher = ({
 
   // Same box as the button, so the header does not move when the art lands.
   if (!assets) {
-    return <span className={className} aria-hidden="true" />;
+    return (
+      <span className={className} aria-hidden="true">
+        {children}
+      </span>
+    );
   }
 
   return (
@@ -109,6 +117,7 @@ export const PlayerCardLauncher = ({
           />
           <span className={styles.shine} />
         </span>
+        {children}
       </button>
       {open && (
         <PlayerCardModal

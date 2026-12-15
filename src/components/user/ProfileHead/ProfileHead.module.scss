@@ -1,0 +1,469 @@
+@use "@/_theme" as *;
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.avatar {
+  flex: none;
+}
+
+.names {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tag {
+  color: var(--fg-1);
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.prefix {
+  margin-right: var(--space-2);
+  color: var(--fg-4);
+  font-weight: 600;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--fg-3);
+  font-size: var(--font-size-md);
+  line-height: 1.35;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  svg {
+    font-size: 0.8em;
+  }
+}
+
+// ------------------------------------------
+// Games: pills, like the years of the career grid
+// ------------------------------------------
+
+.games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.game {
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base),
+    border-color var(--duration-base),
+    color var(--duration-base);
+
+  &:hover:not(.gameOn) {
+    border-color: var(--fg-3);
+    color: var(--fg-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.gameOn {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+// ------------------------------------------
+// Tiles: the player card and the recap, built the same way
+// ------------------------------------------
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 160% at 0% 50%, var(--brand-soft), transparent 62%),
+    var(--bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+
+  // The card itself: the launcher's own element, sized here.
+  > span:first-child:not(.cardText) {
+    flex: none;
+    width: 46px;
+  }
+
+  &:is(button, a) {
+    cursor: pointer;
+    transition:
+      border-color var(--duration-base),
+      background-color var(--duration-base);
+
+    &:hover {
+      border-color: var(--brand-outline);
+    }
+
+    &:hover .cardArrow {
+      color: var(--brand-text);
+      translate: 3px 0;
+    }
+  }
+
+  // Until the card is drawn, its outline holds the place.
+  &:is(span)::before {
+    content: "";
+    flex: none;
+    width: 46px;
+    aspect-ratio: 5 / 7;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    rotate: -5deg;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+// The recap's picture: a play button where the other tile has the card.
+.slot {
+  display: grid;
+  place-items: center;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: var(--font-size-sm);
+}
+
+// The recap is the loud one of the two: the same tile, filled with the
+// accent, its play button turned inside out.
+.recap {
+  border-color: var(--brand);
+  background: var(--brand);
+
+  .play {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  .cardTitle,
+  .cardArrow {
+    color: #fff;
+  }
+
+  .cardNote {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  &:is(a):hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+  }
+
+  &:is(a):hover .cardArrow {
+    color: #fff;
+  }
+}
+
+.cardText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardTitle {
+  color: var(--fg-1);
+  font-size: var(--font-size-md);
+  font-weight: 800;
+}
+
+.cardNote {
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+}
+
+.cardArrow {
+  flex: none;
+  color: var(--fg-4);
+  font-size: var(--font-size-sm);
+  transition:
+    translate var(--duration-base),
+    color var(--duration-base);
+}
+
+// ------------------------------------------
+// Buttons
+// ------------------------------------------
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base),
+    color var(--duration-base);
+
+  svg {
+    font-size: 0.85em;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--fg-3);
+    color: var(--fg-1);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.quiet {
+  border-color: transparent;
+  color: var(--fg-3);
+}
+
+.narrowOnly {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+// ------------------------------------------
+// The phone's menu
+// ------------------------------------------
+
+.menu {
+  position: relative;
+  display: none;
+  flex: none;
+  margin-left: auto;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--fg-2);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+
+  &[aria-expanded="true"] {
+    background: var(--bg-raised);
+    color: var(--fg-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.menuList {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: var(--space-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 44px;
+    padding: 0 var(--space-3);
+    border: none;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--fg-1);
+    font: inherit;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--bg-surface);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+  }
+
+  svg {
+    width: 16px;
+    color: var(--fg-3);
+    font-size: var(--font-size-sm);
+  }
+}
+
+// Below the two-column layout the header is as short as it can be: the
+// name with a menu, then the card and the recap side by side.
+@media (max-width: 1023px) {
+  .head {
+    gap: var(--space-3);
+  }
+
+  .who {
+    gap: var(--space-3);
+  }
+
+  .avatar {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .details {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+
+  .narrowOnly {
+    display: inline;
+  }
+
+  .actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .buttons {
+    display: contents;
+  }
+
+  .card {
+    gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+
+    > span:first-child:not(.cardText),
+    &:is(span)::before {
+      width: 30px;
+    }
+  }
+
+  .play {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cardNote {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .game,
+  .button {
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardArrow {
+    transition: none;
+  }
+}

@@ -1,24 +1,22 @@
 @use "@/_theme" as *;
 
-@keyframes headerIn {
+@keyframes cellIn {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    scale: 0.6;
   }
 }
 
-@keyframes spinRing {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes shimmer {
+@keyframes chipIn {
   from {
-    background-position: 100% 0;
+    opacity: 0;
+    scale: 0.8;
   }
-  to {
-    background-position: -100% 0;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
   }
 }
 
@@ -28,254 +26,192 @@
   overflow: hidden auto;
 }
 
-.content {
+.layout {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   width: 100%;
-  max-width: 1280px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: var(--space-6) var(--space-5) var(--space-10);
+  padding: var(--space-5) var(--space-4) var(--space-10);
 }
 
 // ------------------------------------------
-// Header
+// Rail
 // ------------------------------------------
 
-.header {
+.rail {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--space-4);
-  animation: headerIn 0.5s ease-out backwards;
-}
-
-// A slowly turning accent ring around the picture.
-.avatarWrap {
-  position: relative;
-  flex-shrink: 0;
-  padding: 4px;
-  border-radius: 50%;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(
-      var(--brand),
-      var(--accent-5),
-      transparent 55%,
-      var(--brand)
-    );
-    animation: spinRing 6s linear infinite;
-  }
-}
-
-.avatar {
-  position: relative;
-  border: 3px solid var(--bg-app);
-}
-
-.identity {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.tag {
-  font-size: var(--display-md);
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--fg-1);
-  overflow-wrap: anywhere;
-}
-
-.prefix {
-  margin-right: var(--space-2);
-  color: var(--fg-3);
-  font-weight: 600;
-}
-
-.details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  font-size: var(--font-size-md);
-  color: var(--fg-3);
-
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-  }
-
-  svg {
-    font-size: 0.85em;
-    color: var(--brand);
-  }
-}
-
-// Which game the page is about.
-.gameSwitch {
-  flex-shrink: 0;
-}
-
-// Where the miniature player card sits: an empty box of the card's shape
-// until the card is ready, then a button.
-.cardSlot {
-  flex-shrink: 0;
-  display: block;
-  width: 60px;
-  aspect-ratio: 5 / 7;
-  margin: 0 var(--space-3);
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  background: none;
-
-  &:is(button) {
-    cursor: pointer;
-  }
-
-  &:is(span) {
-    border: 1px dashed var(--border-strong);
-    transform: rotate(-5deg);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 6px;
-  }
-}
-
-.headerActions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-2);
-}
-
-.profileLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--brand-text);
-  text-decoration: none;
-  white-space: nowrap;
-
-  svg {
-    font-size: 0.85em;
-  }
-
-  &:hover {
-    text-decoration: underline;
-  }
-}
-
-// ------------------------------------------
-// Panes: tournaments and stats
-// ------------------------------------------
-
-.panes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-6);
-
-  @include wide {
-    // The list keeps to a narrow column; the stats get the rest.
-    grid-template-columns: clamp(360px, 34%, 420px) minmax(0, 1fr);
-  }
-}
-
-.listPane,
-.statsPane {
   min-width: 0;
 }
 
-// Side by side, the page itself does not scroll: the header stays put and
-// each pane scrolls on its own, so the stats stay in view while the user
-// goes through their tournaments.
-@include wide {
-  .content.split {
-    height: 100%;
-    padding-bottom: 0;
-  }
+// ------------------------------------------
+// Tabs (phones)
+// ------------------------------------------
 
-  .panes {
-    flex: 1;
-    min-height: 0;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .listPane,
-  .statsPane {
-    overflow: hidden auto;
-    // Room for the scrollbar, and for the end of the content to clear the
-    // bottom of the window.
-    padding: 0 var(--space-2) var(--space-8) 0;
-    scrollbar-gutter: stable;
-  }
-}
-
-.statsPane {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-// Lines up with the tournament list's heading (its search field is 36px).
-.paneTitle {
-  display: none;
-  align-items: center;
-  min-height: 36px;
-  font-size: var(--title-size);
-  font-weight: 800;
-  color: var(--fg-1);
-
-  @include wide {
-    display: flex;
-  }
-}
-
-// Below the wide breakpoint the panes are tabs. The bar sticks to the top
-// so the other pane is one tap away from anywhere in a long list.
 .tabs {
   position: sticky;
   top: 0;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-1);
-  // Bleeds to the screen edges so rows scrolling under it are covered.
-  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-4));
-  padding: var(--space-2) var(--space-4);
+  z-index: 3;
+  display: flex;
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--border-strong);
   background: var(--bg-app);
 }
 
 .tab {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-2);
-  height: 40px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
+  height: 48px;
+  margin-bottom: -1px;
+  padding: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
   color: var(--fg-3);
   font: inherit;
   font-size: var(--font-size-md);
   font-weight: 700;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+  }
+}
+
+.tabOn {
+  border-bottom-color: var(--brand);
+  color: var(--fg-1);
+}
+
+// The load line in the tab bar: its bar alone, the words kept for screen
+// readers.
+.tabLoad {
+  align-self: center;
+  width: 72px;
+  margin-left: auto;
+  overflow: hidden;
+  font-size: 0;
+}
+
+.tabCount {
+  color: var(--fg-4);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+// ------------------------------------------
+// Career grid
+// ------------------------------------------
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.panes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.career {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.careerHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--fg-1);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.count {
+  color: var(--fg-4);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.hint {
+  flex: 1;
+  min-width: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-md);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gridRow {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 4px var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+// A year, and "All" above them: what is picked is filled in.
+.pill {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   transition:
-    background-color var(--duration-base) var(--ease-standard),
-    border-color var(--duration-base) var(--ease-standard),
-    color var(--duration-base) var(--ease-standard);
+    background-color var(--duration-base),
+    border-color var(--duration-base),
+    color var(--duration-base);
+
+  &:is(button) {
+    cursor: pointer;
+  }
+
+  &:is(button):hover:not(.pillOn) {
+    border-color: var(--fg-3);
+    color: var(--fg-1);
+  }
 
   &:focus-visible {
     outline: 2px solid var(--brand);
@@ -283,76 +219,258 @@
   }
 }
 
-.tabOn {
-  border-color: var(--brand-outline);
-  background: var(--brand-softer);
-  color: var(--fg-1);
+.pillOn {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
 }
 
-.tabCount {
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--bg-raised);
-  color: var(--fg-2);
+.yearRow {
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base),
+    box-shadow var(--duration-base);
+
+  &:hover {
+    background: var(--bg-raised);
+  }
+
+  &:hover .pill:not(.pillOn) {
+    border-color: var(--fg-3);
+    color: var(--fg-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+}
+
+// The picked year's row is framed.
+.yearOn,
+.yearOn:hover {
+  background: var(--brand-softer);
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+}
+
+.yearOn .yearCount {
+  color: var(--fg-1);
+  font-weight: 700;
+}
+
+// The others step back: their months grey out, their labels stay readable.
+.yearDim .cells {
+  opacity: 0.3;
+  filter: grayscale(1);
+  transition: opacity var(--duration-base);
+}
+
+.yearDim:hover .cells {
+  opacity: 0.7;
+}
+
+.yearCount {
+  color: var(--fg-4);
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-// ------------------------------------------
-// States
-// ------------------------------------------
-
-// Stands in for the board while every tournament is fetched: four single
-// tiles and three double ones, in the board's two columns.
-.statsSkeleton {
+.cells {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
 
-  span {
-    height: 116px;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(
-      90deg,
-      var(--bg-surface) 30%,
-      var(--bg-raised) 50%,
-      var(--bg-surface) 70%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.4s linear infinite;
-  }
+.monthInitial {
+  color: var(--fg-4);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
 
-  span:nth-child(n + 5) {
-    grid-column: span 2;
-    height: 150px;
-  }
+.cell {
+  position: relative;
+  display: block;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--border);
+}
 
-  // The board's four columns.
-  @media (min-width: 769px) and (max-width: 1023px), (min-width: 1200px) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.cellOn {
+  background: color-mix(
+    in srgb,
+    var(--brand) calc(25% + var(--strength) * 75%),
+    var(--border)
+  );
+  animation: cellIn 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 20ms);
+}
+
+// A month with a win in it carries a gold pip.
+.cellWin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--medal-gold);
+  box-shadow: 0 0 0 2px var(--bg-app);
+}
+
+.boneRow .cell {
+  background: var(--bg-raised);
+  animation: pulse 1.6s ease-in-out 0.3s infinite;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: calc(52px + var(--space-2) + var(--space-3));
+  color: var(--fg-4);
+  font-size: var(--font-size-sm);
+
+  .cell {
+    width: 16px;
+    height: 16px;
+    animation: none;
+
+    &:not(:first-child) {
+      margin-left: var(--space-3);
+    }
   }
 }
 
-.error,
-.notice {
+// ------------------------------------------
+// Timeline
+// ------------------------------------------
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineHead {
+  position: sticky;
+  top: var(--stick, 0px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-app);
+}
+
+// The picked year, and the way back to every year.
+.yearChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  animation: chipIn 0.25s ease-out backwards;
+
+  svg {
+    font-size: 0.9em;
+  }
+
+  &:hover {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 220px;
+  margin-left: auto;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  color: var(--fg-4);
+  font-size: var(--font-size-sm);
+
+  &:focus-within {
+    border-color: var(--brand);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--fg-1);
+    font: inherit;
+    font-size: var(--font-size-md);
+  }
+}
+
+// The month in a gutter, its tournaments beside it.
+.monthGroup {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: start;
+}
+
+.monthLabel {
+  position: sticky;
+  top: calc(var(--stick, 0px) + 57px);
+  padding-top: var(--space-5);
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.none {
+  padding: var(--space-8) 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-md);
+  text-align: center;
+}
+
+.showMore {
+  align-self: center;
+  margin-top: var(--space-5);
+}
+
+// ------------------------------------------
+// Nothing to show
+// ------------------------------------------
+
+.error {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-5);
   border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   color: var(--fg-3);
   font-size: var(--font-size-md);
   text-align: center;
-}
-
-// In the stats pane, over the tiles: a row, not a block.
-.notice {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding: var(--space-3) var(--space-4);
 }
 
 .signedOut {
@@ -367,122 +485,113 @@
 }
 
 .signedOutTitle {
+  color: var(--fg-1);
   font-size: var(--display-md);
   font-weight: 800;
   line-height: 1.15;
-  color: var(--fg-1);
 }
 
 .signedOutText {
   max-width: 420px;
+  color: var(--fg-3);
   font-size: var(--font-size-md);
   line-height: 1.5;
-  color: var(--fg-3);
 }
 
-// Tabbed layout: a one-line header, so the tournaments start near the top
-// of the screen.
-@media (max-width: 1023px) {
-  .content {
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-4) var(--space-8);
+@include wide {
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-10);
+    max-width: 1180px;
+    padding: var(--space-8) var(--space-5) 0;
   }
 
-  .header {
+  // Stays in view while the timeline scrolls, and scrolls on its own when
+  // it is taller than the screen.
+  .rail {
+    position: sticky;
+    top: var(--space-8);
+    max-height: calc(100dvh - var(--nav-height) - var(--space-8));
+    padding-bottom: var(--space-8);
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+
+  .main {
+    padding-bottom: 80px;
+  }
+}
+
+// Below the wide layout the timeline's heading sticks under the tabs.
+@media (max-width: 1023px) {
+  .layout {
     gap: var(--space-3);
   }
 
-  .avatarWrap {
-    padding: 3px;
+  .pane {
+    --stick: 48px;
+
+    padding-top: var(--space-2);
   }
 
-  .avatar {
-    border-width: 2px;
-  }
-
-  .identity {
-    gap: var(--space-1);
-  }
-
-  .tag {
-    font-size: 22px;
-  }
-
-  // One line each, so a long place name does not make the header taller.
-  .details {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    font-size: var(--font-size-sm);
-
-    span {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      display: block;
-    }
-
-    svg {
-      display: inline;
-      margin-right: var(--space-1);
-      vertical-align: -1px;
-    }
-  }
-
-  // A row of its own under the name.
-  .header {
-    flex-wrap: wrap;
-  }
-
-  .gameSwitch {
-    order: 1;
-    flex: 1 0 100%;
-
-    > button {
-      flex: 1;
-    }
-  }
-
-  .cardSlot {
-    width: 40px;
-    margin: 0 var(--space-1);
-  }
-
-  // Two small icon buttons, one over the other, so the name keeps its room
-  // beside the card.
-  .headerActions {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-  }
-
-  .actionLabel {
+  // The tab above already says "Tournaments": the heading under it is the
+  // search alone, with the picked year beside it.
+  .timelineHead .title {
     display: none;
   }
 
-  .profileLink,
-  .logout {
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-md);
+  .search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
   }
 
-  .profileLink svg {
-    font-size: 1em;
+  // The tab bar's rule is the first section's.
+  .statsPane > div > section:first-child {
+    padding-top: var(--space-2);
+    border-top: none;
+  }
+}
+
+@include mobile {
+  .monthGroup {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .statsSkeleton {
+  .monthLabel {
+    position: static;
+    padding-bottom: var(--space-1);
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .gridRow {
+    grid-template-columns: 48px minmax(0, 1fr) 24px;
     gap: var(--space-2);
+    padding-inline: 4px;
+  }
+
+  .legend {
+    padding-left: 0;
+  }
+
+  .search {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 40px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header,
-  .avatarWrap::before,
-  .statsSkeleton span {
+  .cellOn,
+  .boneRow .cell,
+  .yearChip {
     animation: none;
   }
 }
