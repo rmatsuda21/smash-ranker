@@ -1,7 +1,6 @@
 import cn from "classnames";
 
 import { toolShots } from "@assets/home/shots";
-import { defaultPreviews } from "@assets/previews";
 import type { HomeToolId } from "@/consts/home";
 
 import styles from "./ToolDeck.module.scss";
@@ -11,10 +10,7 @@ type Deck = { shape: "wide3" | "tall3"; cards: string[] };
 // What each tool makes, back card first. Every tool is shown the same way:
 // by its finished graphics, as prints on a table.
 const DECKS: Record<HomeToolId, Deck> = {
-  ranker: {
-    shape: "wide3",
-    cards: ["swiss", "neon-sign", "kagaribi"].map((id) => defaultPreviews[id]),
-  },
+  ranker: { shape: "wide3", cards: toolShots.rankers },
   tier: { shape: "wide3", cards: toolShots.tiers },
   recap: { shape: "tall3", cards: toolShots.recaps },
   thumbnail: {

@@ -1,6 +1,9 @@
 import predict from "./predict.webp";
 import predict2 from "./predict-2.webp";
 import predict3 from "./predict-3.webp";
+import ranker from "./ranker.webp";
+import ranker2 from "./ranker-2.webp";
+import ranker3 from "./ranker-3.webp";
 import recap from "./recap.webp";
 import recap2 from "./recap-2.webp";
 import recap3 from "./recap-3.webp";
@@ -13,6 +16,7 @@ import tierRivals from "./tier-rivals.webp";
 
 // Each list is back print first, front print last.
 export const toolShots = {
+  rankers: [ranker3, ranker2, ranker],
   tiers: [tierRivals, tierMelee, tier],
   recaps: [recap3, recap2, recap],
   predictions: [predict3, predict2, predict],

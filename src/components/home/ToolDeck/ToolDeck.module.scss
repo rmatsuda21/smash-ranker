@@ -70,23 +70,26 @@
   }
 }
 
+// Apart: the back prints out and up, the front one down and a little smaller,
+// so that it uncovers them without reaching the name under the deck.
 @mixin spread {
   &.wide3 .card {
     &:nth-child(1) {
-      --x: -26%;
-      --y: -11%;
-      --r: -10deg;
+      --x: -24%;
+      --y: -14%;
+      --r: -8deg;
     }
 
     &:nth-child(2) {
-      --x: 26%;
-      --y: -7%;
-      --r: 9deg;
+      --x: 24%;
+      --y: -12%;
+      --r: 7deg;
     }
 
     &:nth-child(3) {
-      --y: 8%;
+      --y: 24%;
       --r: 0deg;
+      --s: 0.88;
     }
   }
 
@@ -104,8 +107,9 @@
     }
 
     &:nth-child(3) {
-      --y: 3%;
+      --y: 9%;
       --r: 0deg;
+      --s: 0.9;
     }
   }
 }
