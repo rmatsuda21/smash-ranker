@@ -481,7 +481,7 @@ msgstr "編集に戻る"
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
-#: src/pages/oauthCallback.tsx:107
+#: src/pages/oauthCallback.tsx:132
 msgid "Back to home"
 msgstr "ホームに戻る"
 
@@ -1111,7 +1111,7 @@ msgstr "イベントを取得できませんでした"
 msgid "Couldn't load this page"
 msgstr "このページを読み込めませんでした"
 
-#: src/pages/oauthCallback.tsx:87
+#: src/pages/oauthCallback.tsx:99
 msgid "Couldn't log you in"
 msgstr "ログインできませんでした"
 
@@ -1729,7 +1729,7 @@ msgstr "動画を書き出す"
 msgid "Failed to fetch Challonge tournament"
 msgstr "Challongeの大会を取得できませんでした"
 
-#: src/hooks/top8/useFetchHivee.ts:259
+#: src/hooks/top8/useFetchHivee.ts:260
 msgid "Failed to fetch Hivee tournament"
 msgstr "Hiveeの大会を取得できませんでした"
 
@@ -1754,9 +1754,9 @@ msgstr "Tonamelの大会を取得できませんでした"
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchResult.ts:881
-#: src/hooks/top8/useFetchResult.ts:991
-#: src/hooks/top8/useFetchResult.ts:993
+#: src/hooks/top8/useFetchResult.ts:945
+#: src/hooks/top8/useFetchResult.ts:1049
+#: src/hooks/top8/useFetchResult.ts:1051
 msgid "Failed to fetch tournament data"
 msgstr "大会データを取得できませんでした"
 
@@ -2257,7 +2257,7 @@ msgstr "言語"
 #~ msgid "Last-game sets"
 #~ msgstr "フルセット"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:119
+#: src/components/home/Scoreboard/Scoreboard.tsx:135
 msgid "Lately"
 msgstr "最近の成績"
 
@@ -2265,7 +2265,7 @@ msgstr "最近の成績"
 #~ msgid "Latest"
 #~ msgstr "最新"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:155
+#: src/components/home/Scoreboard/Scoreboard.tsx:156
 msgid "Latest result · make its graphics"
 msgstr "最新の結果 · 画像を作る"
 
@@ -2419,7 +2419,7 @@ msgstr "試合を読み込み中"
 msgid "Loading tournament"
 msgstr "大会読み込み中"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:175
+#: src/components/home/Scoreboard/Scoreboard.tsx:176
 msgid "Loading your tournaments…"
 msgstr "大会を読み込み中…"
 
@@ -2442,9 +2442,13 @@ msgstr "予想を確定中..."
 #~ msgid "Locking in the recap..."
 #~ msgstr "リザルトを確定中..."
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:210
+#: src/components/home/Scoreboard/Scoreboard.tsx:211
 msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
 msgstr "ログインすると、戦績、最新の結果から画像作成へのリンク、次の大会の順位予想がここに表示されます。"
+
+#: src/pages/oauthCallback.tsx:97
+msgid "Log in once more to finish"
+msgstr "もう一度ログインすると完了します"
 
 #: src/components/shared/LoginGate/LoginGate.tsx:28
 msgid "Log in to see this tournament"
@@ -2456,6 +2460,7 @@ msgstr "このツールを使うにはログインが必要です"
 
 #: src/components/home/HomeParts/HomeParts.tsx:49
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:36
+#: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
 
@@ -2468,7 +2473,7 @@ msgstr "start.ggでログインすると、これまで出た大会が一覧で�
 msgid "Log out"
 msgstr "ログアウト"
 
-#: src/pages/oauthCallback.tsx:114
+#: src/pages/oauthCallback.tsx:139
 msgid "Logging you in with start.gg..."
 msgstr "start.ggでログイン中..."
 
@@ -2731,7 +2736,7 @@ msgstr "無敗の相手"
 msgid "Next"
 msgstr "次へ"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:192
+#: src/components/home/Scoreboard/Scoreboard.tsx:193
 msgid "Next tournament"
 msgstr "次の大会"
 
@@ -2833,7 +2838,7 @@ msgstr "一致する大会がありません。"
 #~ msgid "No tournaments on your start.gg account yet."
 #~ msgstr "start.ggアカウントに大会がまだありません。"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:177
+#: src/components/home/Scoreboard/Scoreboard.tsx:178
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr "start.ggにまだ大会の記録がありません。出場するとここに出てきます。"
 
@@ -2850,7 +2855,7 @@ msgstr "なし"
 msgid "None"
 msgstr "なし"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:101
+#: src/components/home/Scoreboard/Scoreboard.tsx:112
 msgid "Not logged in"
 msgstr "未ログイン"
 
@@ -3270,7 +3275,7 @@ msgid "Play your {year} recap"
 msgstr "{year}年のまとめを再生"
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:81
-#: src/components/home/Scoreboard/Scoreboard.tsx:98
+#: src/components/home/Scoreboard/Scoreboard.tsx:109
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
 msgstr "選手"
@@ -3447,7 +3452,7 @@ msgstr "アニメーションをプレビュー"
 #~ msgid "Preview of your saved template"
 #~ msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:192
+#: src/components/home/Scoreboard/Scoreboard.tsx:193
 msgid "Previous tournament"
 msgstr "前の大会"
 
@@ -3455,7 +3460,7 @@ msgstr "前の大会"
 msgid "Primary"
 msgstr "メイン"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:135
+#: src/components/home/Scoreboard/Scoreboard.tsx:97
 #: src/hooks/useDocumentTitle.ts:30
 msgid "Profile"
 msgstr "マイページ"
@@ -4342,11 +4347,11 @@ msgstr "start.gg ID"
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr "start.ggで現在問題が発生しています。しばらくしてからもう一度お試しください。"
 
-#: src/hooks/top8/useFetchResult.ts:934
+#: src/hooks/top8/useFetchResult.ts:998
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直すか、start.ggでログインしてください。"
 
-#: src/hooks/top8/useFetchResult.ts:935
+#: src/hooks/top8/useFetchResult.ts:999
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直してください。"
 
@@ -4700,7 +4705,7 @@ msgstr "リザルトをテンプレに"
 #~ msgid "The start.gg login didn't go through. Nothing was changed — you can try again from the home page."
 #~ msgstr "start.ggでのログインが完了しませんでした。何も変更されていません。ホームからもう一度お試しください。"
 
-#: src/pages/oauthCallback.tsx:90
+#: src/pages/oauthCallback.tsx:110
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr "start.ggのログインがうまくいきませんでした。何も変わっていません。"
 
@@ -4814,6 +4819,10 @@ msgstr "イベントのリンクではありません。イベントのリンク
 #: src/components/shared/UrlHint/UrlHint.tsx:25
 msgid "This link is a tournament, not one of its events."
 msgstr "これは大会のリンクで、イベントのリンクではありません。"
+
+#: src/pages/oauthCallback.tsx:104
+msgid "This login was started in another browser or app, or it has expired. Log in again from here to stay logged in on this browser."
+msgstr "別のブラウザやアプリで始めたログインか、有効期限が切れたログインです。ここからもう一度ログインすると、このブラウザでログインした状態になります。"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:331
 #~ msgid "This shape is filled with a gradient."
@@ -5081,7 +5090,7 @@ msgstr "大会名"
 #: src/hooks/predict/useFetchPredictionEntrants.ts:128
 #: src/hooks/results/useFetchResultsEntrantPool.ts:82
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
-#: src/hooks/top8/useFetchResult.ts:841
+#: src/hooks/top8/useFetchResult.ts:905
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -5127,7 +5136,7 @@ msgstr "開催地（都道府県）"
 msgid "Tournament URL"
 msgstr "大会URL"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:109
+#: src/components/home/Scoreboard/Scoreboard.tsx:125
 #: src/components/user/UserPage/UserPage.tsx:245
 #: src/components/user/UserPage/UserPage.tsx:422
 msgid "Tournaments"
@@ -5147,7 +5156,7 @@ msgstr "優勝者スポットライト"
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
 #: src/components/user/UserPage/UserPage.tsx:227
-#: src/pages/oauthCallback.tsx:103
+#: src/pages/oauthCallback.tsx:127
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -5215,7 +5224,7 @@ msgstr "無題のテンプレート"
 msgid "Up and down"
 msgstr "縦位置"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:165
+#: src/components/home/Scoreboard/Scoreboard.tsx:166
 msgid "Up next · call the bracket"
 msgstr "次の大会 · 順位を予想"
 
@@ -5539,7 +5548,7 @@ msgstr "メインキャラ"
 msgid "Your player card"
 msgstr "マイプレイヤーカード"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:132
+#: src/components/home/Scoreboard/Scoreboard.tsx:94
 msgid "Your profile"
 msgstr "マイページ"
 

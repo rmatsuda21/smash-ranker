@@ -37,7 +37,13 @@ const finishLogin = (search: string): Promise<string> => {
 const OAuthCallbackPage = () => {
   const [, navigate] = useLocation();
   const startLogin = useStartLogin();
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<{
+    reason: LoginFailureReason;
+    returnTo: string;
+  } | null>(null);
+  // Nothing went wrong here: the login was started in another browser, or too
+  // long ago, and one more login from this one finishes it.
+  const isStale = failure?.reason === "stale_callback";
 
   useEffect(() => {
     let cancelled = false;
@@ -72,7 +78,10 @@ const OAuthCallbackPage = () => {
           });
         }
         logEvent("user_login_fail", { reason });
-        if (!cancelled) setFailed(true);
+        if (!cancelled) {
+          const returnTo = err instanceof LoginError ? err.returnTo : undefined;
+          setFailure({ reason, returnTo: returnTo ?? "/" });
+        }
       });
     return () => {
       cancelled = true;
@@ -81,15 +90,27 @@ const OAuthCallbackPage = () => {
 
   return (
     <div className={styles.root}>
-      {failed ? (
+      {failure ? (
         <>
           <h1 className={styles.title}>
-            <Trans>Couldn't log you in</Trans>
+            {isStale ? (
+              <Trans>Log in once more to finish</Trans>
+            ) : (
+              <Trans>Couldn't log you in</Trans>
+            )}
           </h1>
           <p className={styles.description}>
-            <Trans>
-              The start.gg login didn't go through. Nothing was changed.
-            </Trans>
+            {isStale ? (
+              <Trans>
+                This login was started in another browser or app, or it has
+                expired. Log in again from here to stay logged in on this
+                browser.
+              </Trans>
+            ) : (
+              <Trans>
+                The start.gg login didn't go through. Nothing was changed.
+              </Trans>
+            )}
           </p>
           {isLoginAvailable() && (
             <button
@@ -97,10 +118,14 @@ const OAuthCallbackPage = () => {
               className={styles.retry}
               onClick={() => {
                 logEvent("user_login_start", { source: "retry" });
-                startLogin("/");
+                startLogin(failure.returnTo);
               }}
             >
-              <Trans>Try again</Trans>
+              {isStale ? (
+                <Trans>Log in with start.gg</Trans>
+              ) : (
+                <Trans>Try again</Trans>
+              )}
             </button>
           )}
           <Link className={styles.link} href="/">

@@ -481,7 +481,7 @@ msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:355
 #: src/pages/notFound.tsx:18
-#: src/pages/oauthCallback.tsx:107
+#: src/pages/oauthCallback.tsx:132
 msgid "Back to home"
 msgstr ""
 
@@ -1111,7 +1111,7 @@ msgstr ""
 msgid "Couldn't load this page"
 msgstr ""
 
-#: src/pages/oauthCallback.tsx:87
+#: src/pages/oauthCallback.tsx:99
 msgid "Couldn't log you in"
 msgstr ""
 
@@ -1729,7 +1729,7 @@ msgstr ""
 msgid "Failed to fetch Challonge tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchHivee.ts:259
+#: src/hooks/top8/useFetchHivee.ts:260
 msgid "Failed to fetch Hivee tournament"
 msgstr ""
 
@@ -1754,9 +1754,9 @@ msgstr ""
 msgid "Failed to fetch tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:881
-#: src/hooks/top8/useFetchResult.ts:991
-#: src/hooks/top8/useFetchResult.ts:993
+#: src/hooks/top8/useFetchResult.ts:945
+#: src/hooks/top8/useFetchResult.ts:1049
+#: src/hooks/top8/useFetchResult.ts:1051
 msgid "Failed to fetch tournament data"
 msgstr ""
 
@@ -2257,7 +2257,7 @@ msgstr ""
 #~ msgid "Last-game sets"
 #~ msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:119
+#: src/components/home/Scoreboard/Scoreboard.tsx:135
 msgid "Lately"
 msgstr ""
 
@@ -2265,7 +2265,7 @@ msgstr ""
 #~ msgid "Latest"
 #~ msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:155
+#: src/components/home/Scoreboard/Scoreboard.tsx:156
 msgid "Latest result · make its graphics"
 msgstr ""
 
@@ -2419,7 +2419,7 @@ msgstr ""
 msgid "Loading tournament"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:175
+#: src/components/home/Scoreboard/Scoreboard.tsx:176
 msgid "Loading your tournaments…"
 msgstr ""
 
@@ -2442,8 +2442,12 @@ msgstr ""
 #~ msgid "Locking in the recap..."
 #~ msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:210
+#: src/components/home/Scoreboard/Scoreboard.tsx:211
 msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
+msgstr ""
+
+#: src/pages/oauthCallback.tsx:97
+msgid "Log in once more to finish"
 msgstr ""
 
 #: src/components/shared/LoginGate/LoginGate.tsx:28
@@ -2456,6 +2460,7 @@ msgstr ""
 
 #: src/components/home/HomeParts/HomeParts.tsx:49
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:36
+#: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr ""
 
@@ -2468,7 +2473,7 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
-#: src/pages/oauthCallback.tsx:114
+#: src/pages/oauthCallback.tsx:139
 msgid "Logging you in with start.gg..."
 msgstr ""
 
@@ -2731,7 +2736,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:192
+#: src/components/home/Scoreboard/Scoreboard.tsx:193
 msgid "Next tournament"
 msgstr ""
 
@@ -2833,7 +2838,7 @@ msgstr ""
 #~ msgid "No tournaments on your start.gg account yet."
 #~ msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:177
+#: src/components/home/Scoreboard/Scoreboard.tsx:178
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr ""
 
@@ -2850,7 +2855,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:101
+#: src/components/home/Scoreboard/Scoreboard.tsx:112
 msgid "Not logged in"
 msgstr ""
 
@@ -3270,7 +3275,7 @@ msgid "Play your {year} recap"
 msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:81
-#: src/components/home/Scoreboard/Scoreboard.tsx:98
+#: src/components/home/Scoreboard/Scoreboard.tsx:109
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
 msgstr ""
@@ -3447,7 +3452,7 @@ msgstr ""
 #~ msgid "Preview of your saved template"
 #~ msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:192
+#: src/components/home/Scoreboard/Scoreboard.tsx:193
 msgid "Previous tournament"
 msgstr ""
 
@@ -3455,7 +3460,7 @@ msgstr ""
 msgid "Primary"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:135
+#: src/components/home/Scoreboard/Scoreboard.tsx:97
 #: src/hooks/useDocumentTitle.ts:30
 msgid "Profile"
 msgstr ""
@@ -4342,11 +4347,11 @@ msgstr ""
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:934
+#: src/hooks/top8/useFetchResult.ts:998
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:935
+#: src/hooks/top8/useFetchResult.ts:999
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr ""
 
@@ -4700,7 +4705,7 @@ msgstr ""
 #~ msgid "The start.gg login didn't go through. Nothing was changed — you can try again from the home page."
 #~ msgstr ""
 
-#: src/pages/oauthCallback.tsx:90
+#: src/pages/oauthCallback.tsx:110
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr ""
 
@@ -4813,6 +4818,10 @@ msgstr ""
 
 #: src/components/shared/UrlHint/UrlHint.tsx:25
 msgid "This link is a tournament, not one of its events."
+msgstr ""
+
+#: src/pages/oauthCallback.tsx:104
+msgid "This login was started in another browser or app, or it has expired. Log in again from here to stay logged in on this browser."
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:331
@@ -5081,7 +5090,7 @@ msgstr ""
 #: src/hooks/predict/useFetchPredictionEntrants.ts:128
 #: src/hooks/results/useFetchResultsEntrantPool.ts:82
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
-#: src/hooks/top8/useFetchResult.ts:841
+#: src/hooks/top8/useFetchResult.ts:905
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -5127,7 +5136,7 @@ msgstr ""
 msgid "Tournament URL"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:109
+#: src/components/home/Scoreboard/Scoreboard.tsx:125
 #: src/components/user/UserPage/UserPage.tsx:245
 #: src/components/user/UserPage/UserPage.tsx:422
 msgid "Tournaments"
@@ -5147,7 +5156,7 @@ msgstr ""
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
 #: src/components/user/UserPage/UserPage.tsx:227
-#: src/pages/oauthCallback.tsx:103
+#: src/pages/oauthCallback.tsx:127
 msgid "Try again"
 msgstr ""
 
@@ -5215,7 +5224,7 @@ msgstr ""
 msgid "Up and down"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:165
+#: src/components/home/Scoreboard/Scoreboard.tsx:166
 msgid "Up next · call the bracket"
 msgstr ""
 
@@ -5539,7 +5548,7 @@ msgstr ""
 msgid "Your player card"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:132
+#: src/components/home/Scoreboard/Scoreboard.tsx:94
 msgid "Your profile"
 msgstr ""
 

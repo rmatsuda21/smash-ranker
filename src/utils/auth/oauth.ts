@@ -31,13 +31,23 @@ export const isLoginAvailable = (): boolean => Boolean(CLIENT_ID);
 // start.gg's screen, and taps it again has two logins under way, and either
 // start.gg page may be the one they finish. A callback counts if its `state`
 // is any of them.
+//
+// On an iPhone with start.gg's app installed, the callback can land in another
+// browser altogether. The app claims every start.gg address, so it opens in
+// place of the login page and hands the callback to the phone's default
+// browser, which shares no storage with the app (X, say) or the Safari view
+// the login started in. Nothing here can tell that apart from a link someone
+// crafted, so it is turned down as `stale_callback` and the callback page
+// offers to log in again from where the visitor now is.
 type PendingLogin = { state: string; returnTo: string; startedAt: number };
 const MAX_PENDING = 5;
 
 export type SessionTokens = { accessToken: string; expiresIn: number };
 
-// Why a login did not go through, for analytics. `cancelled` and
-// `stale_callback` are the user's doing; the rest point at us or start.gg.
+// Why a login did not go through, for analytics. `cancelled` is the user's
+// doing. `stale_callback` is mostly a login that started in another browser
+// (see PendingLogin), sometimes an old callback address opened again. The rest
+// point at us or start.gg.
 export type LoginFailureReason =
   | "cancelled"
   | "stale_callback"
@@ -53,16 +63,20 @@ export class LoginError extends Error {
   reason: LoginFailureReason;
   // Set when /api/auth answered (see requestIdOf).
   requestId?: string;
+  // Where the login was meant to end, for starting it again.
+  returnTo?: string;
 
   constructor(
     message: string,
     reason: LoginFailureReason = "unknown",
     requestId?: string,
+    returnTo?: string,
   ) {
     super(message);
     this.name = "LoginError";
     this.reason = reason;
     this.requestId = requestId;
+    this.returnTo = returnTo;
   }
 }
 
@@ -92,15 +106,56 @@ const clearPending = () => {
 
 // Only ever send the user back to a path on this site.
 const safeReturnPath = (path: string | undefined): string =>
-  path && path.startsWith("/") && !path.startsWith("//") ? path : "/";
+  path && /^\/(?![/\\])/.test(path) && !path.startsWith(CALLBACK_PATH)
+    ? path
+    : "/";
+
+// `state` is a random id followed by where the login started, so a browser
+// that did not start it can still offer to log in and go on to the same page.
+// The path is a convenience and proves nothing: a callback is accepted only
+// when the whole `state` is one this browser stored. Base64url, so nothing in
+// it changes however often start.gg encodes and decodes the address.
+const MAX_STATE_PATH = 300;
+
+const toBase64Url = (text: string): string =>
+  btoa(String.fromCharCode(...new TextEncoder().encode(text)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+
+const fromBase64Url = (encoded: string): string =>
+  new TextDecoder().decode(
+    Uint8Array.from(
+      atob(encoded.replace(/-/g, "+").replace(/_/g, "/")),
+      (char) => char.charCodeAt(0),
+    ),
+  );
+
+const createState = (returnTo: string): string => {
+  const id = crypto.randomUUID();
+  const path =
+    returnTo.length <= MAX_STATE_PATH ? returnTo : returnTo.split("?")[0];
+  return `${id}.${toBase64Url(path)}`;
+};
+
+const returnPathFromState = (state: string | null): string => {
+  const separator = state?.indexOf(".") ?? -1;
+  if (!state || separator === -1) return "/";
+  try {
+    return safeReturnPath(fromBase64Url(state.slice(separator + 1)));
+  } catch {
+    return "/";
+  }
+};
 
 export const startLogin = (returnTo: string = window.location.pathname) => {
   if (!CLIENT_ID)
     throw new LoginError("start.gg login is not configured", "not_configured");
 
+  const returnPath = safeReturnPath(returnTo);
   const pending: PendingLogin = {
-    state: crypto.randomUUID(),
-    returnTo: safeReturnPath(returnTo),
+    state: createState(returnPath),
+    returnTo: returnPath,
     startedAt: Date.now(),
   };
   try {
@@ -158,9 +213,15 @@ export const completeLogin = async (
   if (!code) {
     throw new LoginError("Missing authorization code", "stale_callback");
   }
-  if (logins.length === 0)
-    throw new LoginError("No login in progress", "stale_callback");
   const state = params.get("state");
+  if (logins.length === 0) {
+    throw new LoginError(
+      "No login in progress",
+      "stale_callback",
+      undefined,
+      returnPathFromState(state),
+    );
+  }
   // Without a `state` to go by, the login started last.
   const pending =
     state === null
