@@ -1,0 +1,128 @@
+.deck {
+  position: relative;
+  display: block;
+  container-type: size;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  box-shadow: 0 16px 32px -20px rgb(0 0 0 / 0.7);
+  translate: -50% -50%;
+  transform: translate(var(--x, 0%), var(--y, 0%)) rotate(var(--r, 0deg))
+    scale(var(--s, 1));
+  transition: transform var(--duration-slower) cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+// Three landscape prints, fanned.
+.wide3 .card {
+  // As wide as the box allows, and no taller than it.
+  width: min(70cqw, 132cqh);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+
+  &:nth-child(1) {
+    --x: -19%;
+    --y: -9%;
+    --r: -7deg;
+  }
+
+  &:nth-child(2) {
+    --x: 19%;
+    --y: -5%;
+    --r: 6deg;
+  }
+
+  &:nth-child(3) {
+    --x: 0%;
+    --y: 6%;
+    --r: -1.5deg;
+  }
+}
+
+// Three portrait prints, fanned.
+.tall3 .card {
+  width: auto;
+  max-width: 46cqw;
+  height: 86cqh;
+  object-fit: cover;
+  object-position: top;
+
+  &:nth-child(1) {
+    --x: -38%;
+    --y: -3%;
+    --r: -8deg;
+  }
+
+  &:nth-child(2) {
+    --x: 38%;
+    --y: -1%;
+    --r: 7deg;
+  }
+
+  &:nth-child(3) {
+    --y: 2%;
+    --r: 1.5deg;
+  }
+}
+
+@mixin spread {
+  &.wide3 .card {
+    &:nth-child(1) {
+      --x: -26%;
+      --y: -11%;
+      --r: -10deg;
+    }
+
+    &:nth-child(2) {
+      --x: 26%;
+      --y: -7%;
+      --r: 9deg;
+    }
+
+    &:nth-child(3) {
+      --y: 8%;
+      --r: 0deg;
+    }
+  }
+
+  &.tall3 .card {
+    &:nth-child(1) {
+      --x: -52%;
+      --y: -4%;
+      --r: -11deg;
+    }
+
+    &:nth-child(2) {
+      --x: 52%;
+      --y: -2%;
+      --r: 10deg;
+    }
+
+    &:nth-child(3) {
+      --y: 3%;
+      --r: 0deg;
+    }
+  }
+}
+
+.open {
+  @include spread;
+}
+
+@media (hover: hover) {
+  :hover > .deck,
+  .deck:hover {
+    @include spread;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

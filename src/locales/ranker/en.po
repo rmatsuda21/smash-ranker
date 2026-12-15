@@ -367,8 +367,8 @@ msgid "All sets"
 msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournamentsShell.tsx:31
-msgid "All tournaments & stats"
-msgstr ""
+#~ msgid "All tournaments & stats"
+#~ msgstr ""
 
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:67
 #~ msgid "Almost there, just one more stock..."
@@ -524,12 +524,12 @@ msgid "Bars"
 msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:60
-msgid "Beat your seed"
-msgstr ""
+#~ msgid "Beat your seed"
+#~ msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:64
-msgid "Below your seed"
-msgstr ""
+#~ msgid "Below your seed"
+#~ msgstr ""
 
 #. placeholder {0}: formatOrdinal(career.bestFinish.placement!, i18n.locale)
 #. placeholder {1}: career.bestFinish.numEntrants
@@ -606,6 +606,10 @@ msgstr ""
 #: src/components/user/StatsBoard/StatsBoard.tsx:178
 #~ msgid "Bracket company"
 #~ msgstr ""
+
+#: src/consts/home.ts:50
+msgid "Bracket predictions"
+msgstr ""
 
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:44
 msgid "Breathe"
@@ -822,9 +826,9 @@ msgstr ""
 msgid "Character size"
 msgstr ""
 
-#: src/components/top8/TournamentConfig/TournamentEditor.tsx:147
-#~ msgid "Characters"
-#~ msgstr ""
+#: src/consts/home.ts:32
+msgid "Character tier lists"
+msgstr ""
 
 #: src/components/studio/Inspector/LayoutCards.tsx:313
 msgid "Characters per column"
@@ -1127,7 +1131,6 @@ msgstr ""
 #~ msgid "Couldn't reach start.gg"
 #~ msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:117
 #: src/components/shared/ToolLanding/ToolLanding.tsx:203
 #: src/components/user/UserPage/UserPage.tsx:221
 msgid "Couldn't reach start.gg for your tournaments. Try again in a bit."
@@ -1696,6 +1699,10 @@ msgstr ""
 msgid "Every change shows up here right away. The button in its corner enlarges the preview."
 msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:68
+msgid "Every graphic your Smash tournament needs, from one bracket link."
+msgstr ""
+
 #: src/components/user/UserPage/UserPage.tsx:294
 msgid "Every month you played. Pick a year to see it."
 msgstr ""
@@ -1835,8 +1842,8 @@ msgid "Finding everyone who showed up..."
 msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:72
-msgid "Finish"
-msgstr ""
+#~ msgid "Finish"
+#~ msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:56
 msgid "Finished"
@@ -1847,8 +1854,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:62
-msgid "Finished on seed"
-msgstr ""
+#~ msgid "Finished on seed"
+#~ msgstr ""
 
 #: src/components/studio/StudioStage/StudioStage.tsx:344
 msgid "Fit"
@@ -2250,8 +2257,16 @@ msgstr ""
 #~ msgid "Last-game sets"
 #~ msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:119
+msgid "Lately"
+msgstr ""
+
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:144
-msgid "Latest"
+#~ msgid "Latest"
+#~ msgstr ""
+
+#: src/components/home/Scoreboard/Scoreboard.tsx:155
+msgid "Latest result · make its graphics"
 msgstr ""
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:103
@@ -2404,6 +2419,10 @@ msgstr ""
 msgid "Loading tournament"
 msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:175
+msgid "Loading your tournaments…"
+msgstr ""
+
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:95
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:86
 #: src/utils/tour/runTour.ts:159
@@ -2423,6 +2442,10 @@ msgstr ""
 #~ msgid "Locking in the recap..."
 #~ msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:210
+msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
+msgstr ""
+
 #: src/components/shared/LoginGate/LoginGate.tsx:28
 msgid "Log in to see this tournament"
 msgstr ""
@@ -2431,6 +2454,7 @@ msgstr ""
 msgid "Log in to use this tool"
 msgstr ""
 
+#: src/components/home/HomeParts/HomeParts.tsx:49
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:36
 msgid "Log in with start.gg"
 msgstr ""
@@ -2655,6 +2679,8 @@ msgstr ""
 msgid "Muted"
 msgstr ""
 
+#: src/components/home/HomeParts/HomeParts.tsx:100
+#: src/components/home/HomeParts/HomeParts.tsx:101
 #: src/components/user/EventRow/EventRow.tsx:66
 #: src/components/user/ProfileParts/ProfileParts.tsx:239
 #: src/components/user/ProfileParts/ProfileParts.tsx:240
@@ -2703,6 +2729,10 @@ msgstr ""
 
 #: src/utils/tour/runTour.ts:121
 msgid "Next"
+msgstr ""
+
+#: src/components/home/Scoreboard/Scoreboard.tsx:192
+msgid "Next tournament"
 msgstr ""
 
 #. placeholder {0}: _(nextStep.label)
@@ -2803,7 +2833,7 @@ msgstr ""
 #~ msgid "No tournaments on your start.gg account yet."
 #~ msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:125
+#: src/components/home/Scoreboard/Scoreboard.tsx:177
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr ""
 
@@ -2818,6 +2848,10 @@ msgstr ""
 #: src/components/top8/CharacterEditor/CharacterSelect/CharacterSelect.tsx:43
 #: src/components/top8/PlayersEditor/CountryDropDown.tsx:38
 msgid "None"
+msgstr ""
+
+#: src/components/home/Scoreboard/Scoreboard.tsx:101
+msgid "Not logged in"
 msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:244
@@ -2842,12 +2876,12 @@ msgid "of {0}"
 msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:48
-msgid "of {numEntrants} entrants"
-msgstr ""
+#~ msgid "of {numEntrants} entrants"
+#~ msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:78
-msgid "of the bracket"
-msgstr ""
+#~ msgid "of the bracket"
+#~ msgstr ""
 
 #: src/components/user/StatsBoard/StatsBoard.tsx:278
 #~ msgid "of the bracket finishes behind you, on average"
@@ -3196,7 +3230,6 @@ msgstr ""
 msgid "Place a card for every player on the canvas. Drag a slot to move it and pull a corner to resize it."
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:43
 #: src/components/studio/PartsList/AddMenu.tsx:34
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:324
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:325
@@ -3236,6 +3269,8 @@ msgstr ""
 msgid "Play your {year} recap"
 msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:81
+#: src/components/home/Scoreboard/Scoreboard.tsx:98
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
 msgstr ""
@@ -3363,6 +3398,8 @@ msgstr ""
 msgid "Poster"
 msgstr ""
 
+#: src/components/home/HomeParts/HomeParts.tsx:79
+#: src/components/home/HomeParts/HomeParts.tsx:80
 #: src/components/user/EventRow/EventRow.tsx:47
 #: src/components/user/ProfileParts/ProfileParts.tsx:218
 #: src/components/user/ProfileParts/ProfileParts.tsx:219
@@ -3381,6 +3418,7 @@ msgstr ""
 #: src/components/predict/PredictApp/PredictApp.tsx:94
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
+#: src/consts/home.ts:49
 #: src/hooks/useDocumentTitle.ts:25
 msgid "Predictions"
 msgstr ""
@@ -3409,10 +3447,15 @@ msgstr ""
 #~ msgid "Preview of your saved template"
 #~ msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:192
+msgid "Previous tournament"
+msgstr ""
+
 #: src/consts/top8/colorLabels.ts:56
 msgid "Primary"
 msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:135
 #: src/hooks/useDocumentTitle.ts:30
 msgid "Profile"
 msgstr ""
@@ -3842,7 +3885,6 @@ msgstr ""
 msgid "seed"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:55
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:378
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:45
 msgid "Seed"
@@ -4823,6 +4865,7 @@ msgid "Thumbnail"
 msgstr ""
 
 #: src/components/Layout/NavOverlay/NavOverlay.tsx:29
+#: src/consts/home.ts:43
 #: src/hooks/useDocumentTitle.ts:28
 msgid "Thumbnail Maker"
 msgstr ""
@@ -4854,6 +4897,10 @@ msgstr ""
 msgid "Tier List"
 msgstr ""
 
+#: src/consts/home.ts:31
+msgid "Tier List Maker"
+msgstr ""
+
 #: src/consts/top8/colorLabels.ts:73
 #: src/consts/top8/textLabels.ts:30
 msgid "Title"
@@ -4879,8 +4926,8 @@ msgid "Top"
 msgstr ""
 
 #: src/components/home/RecentTournaments/RecentTournaments.tsx:75
-msgid "Top {topPercent}%"
-msgstr ""
+#~ msgid "Top {topPercent}%"
+#~ msgstr ""
 
 #: src/components/predict/PredictionCountSelector/PredictionCountSelector.tsx:27
 msgid "Top 16"
@@ -4903,11 +4950,17 @@ msgstr ""
 msgid "Top 8"
 msgstr ""
 
+#: src/components/home/HomeParts/HomeParts.tsx:90
+#: src/components/home/HomeParts/HomeParts.tsx:91
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:443
 #: src/components/user/EventRow/EventRow.tsx:57
 #: src/components/user/ProfileParts/ProfileParts.tsx:229
 #: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
+msgstr ""
+
+#: src/consts/home.ts:26
+msgid "Top 8 graphics"
 msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:281
@@ -5039,7 +5092,12 @@ msgstr ""
 msgid "Tournament page"
 msgstr ""
 
+#: src/consts/home.ts:25
+msgid "Tournament Ranker"
+msgstr ""
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:206
+#: src/consts/home.ts:37
 msgid "Tournament Recap"
 msgstr ""
 
@@ -5069,6 +5127,7 @@ msgstr ""
 msgid "Tournament URL"
 msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:109
 #: src/components/user/UserPage/UserPage.tsx:245
 #: src/components/user/UserPage/UserPage.tsx:422
 msgid "Tournaments"
@@ -5154,6 +5213,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:386
 msgid "Up and down"
+msgstr ""
+
+#: src/components/home/Scoreboard/Scoreboard.tsx:165
+msgid "Up next · call the bracket"
 msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:54
@@ -5245,6 +5308,10 @@ msgstr ""
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:115
 #~ msgid "Video preview"
 #~ msgstr ""
+
+#: src/consts/home.ts:44
+msgid "Video thumbnails"
+msgstr ""
 
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:202
 msgid "Video title"
@@ -5472,6 +5539,10 @@ msgstr ""
 msgid "Your player card"
 msgstr ""
 
+#: src/components/home/Scoreboard/Scoreboard.tsx:132
+msgid "Your profile"
+msgstr ""
+
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:34
 msgid "Your record, trophies and streaks"
 msgstr ""
@@ -5484,6 +5555,10 @@ msgstr ""
 msgid "Your run"
 msgstr ""
 
+#: src/consts/home.ts:38
+msgid "Your run, set by set"
+msgstr ""
+
 #: src/components/user/UserPage/UserPage.tsx:381
 #~ msgid "Your stats"
 #~ msgstr ""
@@ -5492,9 +5567,9 @@ msgstr ""
 msgid "Your thumbnail"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournamentsShell.tsx:27
-msgid "Your tournaments"
-msgstr ""
+#: src/components/user/EventList/EventList.tsx:70
+#~ msgid "Your tournaments"
+#~ msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:66
 msgid "Your tournaments, in one place"

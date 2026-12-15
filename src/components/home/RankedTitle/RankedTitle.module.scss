@@ -1,0 +1,85 @@
+@keyframes letter-win {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -0.12em;
+  }
+}
+
+.word {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  // The plain word, until someone clicks it.
+  cursor: default;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 4px;
+    border-radius: var(--radius);
+  }
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
+    color var(--duration-slow) var(--ease-standard);
+}
+
+// A letter out of its place is not the brand's yet.
+.ranking .letter {
+  color: var(--fg-3);
+}
+
+.ranking .placed {
+  color: var(--brand);
+}
+
+.done {
+  animation: letter-win 0.5s ease-out calc(var(--i) * 0.06s);
+}
+
+// The letter's placement, under its feet while the word is being ranked.
+.rank {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  color: var(--fg-2);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard),
+    background var(--duration-slow) var(--ease-standard),
+    color var(--duration-slow) var(--ease-standard);
+}
+
+.ranking .rank {
+  translate: -50% 0;
+  opacity: 1;
+}
+
+.ranking .placed .rank {
+  background: var(--brand);
+  color: #fff;
+}

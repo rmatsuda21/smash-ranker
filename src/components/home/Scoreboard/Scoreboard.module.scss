@@ -1,0 +1,484 @@
+@use "@/_theme" as *;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nudge {
+  35% {
+    translate: -28px 0;
+  }
+}
+
+@keyframes tick {
+  to {
+    translate: -50% 0;
+  }
+}
+
+// A panel like the ones under it, lying on its side.
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  animation: rise 0.5s var(--ease-out) backwards;
+}
+
+// ==========================================
+// The wordmark, over the ticker
+// ==========================================
+
+.mark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  // Room under the wordmark for the placements its letters wear.
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5) var(--space-6);
+  overflow: hidden;
+}
+
+.ticker {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  color: transparent;
+  font-size: 132px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: pre;
+  translate: 0 -50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-stroke: 1.5px var(--fg-muted);
+  opacity: 0.3;
+  // Fades out towards the board.
+  mask-image: linear-gradient(90deg, #000 40%, transparent);
+
+  // Two copies end to end: sliding by one of them loops unseen.
+  > span {
+    animation: tick 60s linear infinite;
+  }
+}
+
+.title {
+  position: relative;
+  color: var(--fg-1);
+  font-size: clamp(40px, 7.5vh, 68px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.tagline {
+  position: relative;
+  max-width: 34ch;
+  color: var(--fg-3);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+}
+
+// ==========================================
+// The board
+// ==========================================
+
+.board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+}
+
+.cells {
+  display: flex;
+  min-width: 0;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-right: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+
+  &:last-child {
+    border-right: 0;
+  }
+}
+
+.player {
+  flex: 1 1 0;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+
+a.player:hover {
+  background: var(--bg-raised);
+}
+
+a.player:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--fg-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag {
+  overflow: hidden;
+  color: var(--fg-1);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// The numbers, under the tag where they have no cells of their own.
+.sub {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+
+  strong {
+    color: var(--fg-1);
+    font-weight: 800;
+  }
+}
+
+.figure {
+  color: var(--fg-1);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.off {
+  color: var(--fg-muted);
+}
+
+.ghost {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 50%;
+  color: var(--fg-muted);
+  font-size: var(--font-size-sm);
+}
+
+// The login button, where the profile button is for someone logged in.
+.login {
+  flex: none;
+  margin-left: auto;
+}
+
+// Drawn as a button, but the link is the whole player tile around it.
+.profile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--duration-base) var(--ease-standard);
+
+  svg {
+    font-size: var(--font-size-sm);
+  }
+
+  a.player:hover & {
+    background: var(--brand-hover);
+  }
+}
+
+// Holds the tournaments and, on a phone, the cues that they swipe.
+.row {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.turn,
+.dots {
+  display: none;
+}
+
+// Under the cells: the two tournaments worth acting on.
+.slots {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border-top: 1px solid var(--border);
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+
+  & + & {
+    border-left: 1px solid var(--border);
+  }
+}
+
+.event {
+  padding: 0;
+}
+
+.note {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--fg-3);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+
+.short {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .swipe .slot,
+  .ticker > span {
+    animation: none;
+  }
+}
+
+// ==========================================
+// Narrow: the band is the top of a phone's screen, so it is kept short.
+// The wordmark, then the player on one line (the numbers under the tag,
+// the button beside it), then the two tournaments.
+// ==========================================
+
+@media (max-width: 1023px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mark {
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .ticker {
+    font-size: 72px;
+  }
+
+  .title {
+    font-size: clamp(30px, 9vw, 56px);
+    line-height: 1;
+  }
+
+  .board {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .cell {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .player {
+    border-right: 0;
+
+    .label {
+      display: none;
+    }
+  }
+
+  .number {
+    display: none;
+  }
+
+  .sub {
+    display: flex;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  // What does not fit beside the button fades out, not cut mid-chip.
+  .sub {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+
+    > * {
+      flex: none;
+    }
+  }
+
+  .slots {
+    grid-auto-flow: row;
+  }
+
+  .slot {
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .slot + .slot {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  // Side by side and swiped, the next one showing at the edge: one row of
+  // the screen, not two.
+  .swipe {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slot {
+      flex: 1 0 86%;
+      // Room for the dots under the row.
+      padding-bottom: var(--space-4);
+      scroll-snap-align: start;
+      // Once, as the page arrives: the row gives itself away.
+      animation: nudge 1.1s var(--ease-standard) 0.9s;
+    }
+
+    .slot:last-child {
+      scroll-snap-align: end;
+    }
+
+    .slot + .slot {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  // Over the edge where the other tournament shows: an arrow to it.
+  .turn {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 44px;
+    padding: 0 var(--space-2) 0 0;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--bg-surface) 55%);
+    color: var(--brand);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -2px;
+    }
+  }
+
+  .turnBack {
+    right: auto;
+    left: 0;
+    justify-content: flex-start;
+    padding: 0 0 0 var(--space-2);
+    background: linear-gradient(270deg, transparent, var(--bg-surface) 55%);
+  }
+
+  .dots {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    display: flex;
+    gap: var(--space-1);
+    translate: -50% 0;
+    pointer-events: none;
+  }
+
+  .dotOn,
+  .dotOff {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+    transition:
+      width var(--duration-base) var(--ease-standard),
+      background var(--duration-base) var(--ease-standard);
+  }
+
+  .dotOn {
+    width: 16px;
+    background: var(--brand);
+  }
+
+  .note {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@include mobile {
+  // The panels under it say what the site makes.
+  .tagline {
+    display: none;
+  }
+
+  // "Not logged in" and the login button need the line.
+  .ghost {
+    display: none;
+  }
+}

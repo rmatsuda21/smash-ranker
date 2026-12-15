@@ -14,12 +14,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #: src/pages/home.tsx:70
-msgid "Bracket predictions"
-msgstr "順位予想"
+#~ msgid "Bracket predictions"
+#~ msgstr "順位予想"
 
 #: src/pages/home.tsx:50
-msgid "Character tier lists"
-msgstr "キャラランク表"
+#~ msgid "Character tier lists"
+#~ msgstr "キャラランク表"
 
 #: src/pages/home.tsx:184
 #~ msgid "Create custom YouTube thumbnails for your Smash sets!"
@@ -34,32 +34,36 @@ msgstr "キャラランク表"
 #~ msgstr "大会リザルト画像作成を極限まで楽にしました。"
 
 #: src/pages/home.tsx:202
-msgid "I have many exciting tools on the way 🔧 Stay tuned!"
-msgstr "色々な新ツールを開発中です 🔧 お楽しみに！"
+#~ msgid "I have many exciting tools on the way 🔧 Stay tuned!"
+#~ msgstr "色々な新ツールを開発中です 🔧 お楽しみに！"
 
 #: src/pages/home.tsx:176
 #~ msgid "I have many exiciting tools on the way 🔧 Stay tuned!"
 #~ msgstr "色々な新ツールを開発中です 🔧 お楽しみに！"
 
 #: src/pages/home.tsx:196
-msgid "In Development"
-msgstr "開発中"
+#~ msgid "In Development"
+#~ msgstr "開発中"
 
 #: src/pages/home.tsx:207
 #~ msgid "Like making bracket predictions? Why not share yours with your friends with a cool graphic!"
 #~ msgstr "みんなで大会予想を画像で共有しあおう。"
 
 #: src/pages/home.tsx:199
-msgid "More tools on the way"
-msgstr "まだまだ新機能製作中"
+#~ msgid "More tools on the way"
+#~ msgstr "まだまだ新機能製作中"
 
 #: src/pages/home.tsx:162
 #~ msgid "New"
 #~ msgstr "新着"
 
+#: src/pages/home.tsx:110
+msgid "Open"
+msgstr "開く"
+
 #: src/pages/home.tsx:69
-msgid "Predictions"
-msgstr "順位予想"
+#~ msgid "Predictions"
+#~ msgstr "順位予想"
 
 #: src/pages/home.tsx:157
 #~ msgid "Share your tournament results with a nice graphic!"
@@ -67,45 +71,45 @@ msgstr "順位予想"
 
 #. The site's name on the home page; the tagged part is drawn in the accent color
 #: src/pages/home.tsx:120
-msgid "Smash <0>Ranker</0>"
-msgstr "スマッシュ<0>ランカー</0>"
+#~ msgid "Smash <0>Ranker</0>"
+#~ msgstr "スマッシュ<0>ランカー</0>"
 
 #: src/pages/home.tsx:62
-msgid "Thumbnail Maker"
-msgstr "サムネ作成"
+#~ msgid "Thumbnail Maker"
+#~ msgstr "サムネ作成"
 
 #: src/pages/home.tsx:49
-msgid "Tier List Maker"
-msgstr "キャラランク作成"
+#~ msgid "Tier List Maker"
+#~ msgstr "キャラランク作成"
 
-#: src/pages/home.tsx:149
+#: src/pages/home.tsx:49
 msgid "Tools"
 msgstr "ツール一覧"
 
 #: src/pages/home.tsx:44
-msgid "Top 8 graphics"
-msgstr "TOP8画像"
+#~ msgid "Top 8 graphics"
+#~ msgstr "TOP8画像"
 
 #: src/pages/home.tsx:43
-msgid "Tournament Ranker"
-msgstr "リザルト作成"
+#~ msgid "Tournament Ranker"
+#~ msgstr "リザルト作成"
 
 #: src/pages/home.tsx:55
-msgid "Tournament Recap"
-msgstr "大会振り返り"
+#~ msgid "Tournament Recap"
+#~ msgstr "大会振り返り"
 
 #: src/pages/home.tsx:63
-msgid "Video thumbnails"
-msgstr "動画サムネ"
+#~ msgid "Video thumbnails"
+#~ msgstr "動画サムネ"
 
 #: src/pages/home.tsx:126
-msgid "Welcome back, <0>{gamerTag}</0>"
-msgstr "おかえりなさい、<0>{gamerTag}</0>さん"
+#~ msgid "Welcome back, <0>{gamerTag}</0>"
+#~ msgstr "おかえりなさい、<0>{gamerTag}</0>さん"
 
 #: src/pages/home.tsx:133
-msgid "Your one-stop site for Smash Bros graphics!"
-msgstr "スマブラの画像作成ならスマラン！"
+#~ msgid "Your one-stop site for Smash Bros graphics!"
+#~ msgstr "スマブラの画像作成ならスマラン！"
 
 #: src/pages/home.tsx:56
-msgid "Your run, set by set"
-msgstr "全試合をまとめて振り返り"
+#~ msgid "Your run, set by set"
+#~ msgstr "全試合をまとめて振り返り"

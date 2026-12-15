@@ -1,173 +1,126 @@
-import { lazy, Suspense, useCallback, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "wouter";
 import cn from "classnames";
-import { Trans } from "@lingui/react/macro";
-import { useLingui } from "@lingui/react";
-import { msg } from "@lingui/core/macro";
-import type { MessageDescriptor } from "@lingui/core";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { FaArrowRight, FaChevronDown } from "react-icons/fa6";
 
-import { Card } from "@/components/shared/Card/Card";
-import { Badge } from "@/components/shared/Badge/Badge";
+import { Scoreboard } from "@/components/home/Scoreboard/Scoreboard";
+import { ToolDeck } from "@/components/home/ToolDeck/ToolDeck";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
-import { ToolArt, type ToolArtKind } from "@/components/home/ToolArt/ToolArt";
-import { LoginPrompt } from "@/components/home/LoginPrompt/LoginPrompt";
-import { RecentTournamentsSkeleton } from "@/components/home/RecentTournaments/RecentTournamentsShell";
-import { useAuthUser } from "@/store/authStore";
+import { HOME_TOOLS } from "@/consts/home";
+import { useHomeData } from "@/hooks/home/useHomeData";
+import { useToolTurn } from "@/hooks/home/useToolTurn";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 import styles from "./home.module.scss";
 
-// Only logged-in users need it, and it brings the start.gg client along.
-const RecentTournaments = lazy(() =>
-  import("@/components/home/RecentTournaments/RecentTournaments").then((m) => ({
-    default: m.RecentTournaments,
-  })),
-);
+const TURN_MS = 4200;
+// Under this the panels are stacked (the SCSS's own breakpoint).
+const NARROW = "(max-width: 1023px)";
 
-type Tool = {
-  to: string;
-  art: ToolArtKind;
-  title: MessageDescriptor;
-  // A few words at most: the drawing does the explaining.
-  caption: MessageDescriptor;
-};
-
-const TOOLS: Tool[] = [
-  {
-    to: "/ranker",
-    art: "ranker",
-    title: msg`Tournament Ranker`,
-    caption: msg`Top 8 graphics`,
-  },
-  {
-    to: "/tier",
-    art: "tier",
-    title: msg`Tier List Maker`,
-    caption: msg`Character tier lists`,
-  },
-  {
-    to: "/results",
-    art: "recap",
-    title: msg`Tournament Recap`,
-    caption: msg`Your run, set by set`,
-  },
-  {
-    to: "/thumbnail",
-    art: "thumbnail",
-    title: msg`Thumbnail Maker`,
-    caption: msg`Video thumbnails`,
-  },
-  {
-    to: "/predict",
-    art: "predict",
-    title: msg`Predictions`,
-    caption: msg`Bracket predictions`,
-  },
-];
-
+// The home page: a scoreboard across the top (the wordmark and the player)
+// and the tools under it as panels side by side. One panel is open and
+// shows what the tool makes; the others are spines. Pointing at a spine
+// opens it, and left alone they open in turn. Stacked on a narrow screen,
+// where a tap on a closed panel opens it and a tap on the open one goes to
+// the tool. On a desktop the whole page fits the window: nothing scrolls.
 export const Home = () => {
-  const { _ } = useLingui();
-  const orb1Ref = useRef<HTMLDivElement>(null);
-  const orb2Ref = useRef<HTMLDivElement>(null);
-  const user = useAuthUser();
-  const gamerTag = user?.gamerTag;
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const { clientWidth, clientHeight } = e.currentTarget;
-    const x = (e.clientX / clientWidth - 0.5) * 2;
-    const y = (e.clientY / clientHeight - 0.5) * 2;
-
-    if (orb1Ref.current) {
-      orb1Ref.current.style.translate = `${x * 30}px ${y * 30}px`;
-    }
-    if (orb2Ref.current) {
-      orb2Ref.current.style.translate = `${x * -20}px ${y * -20}px`;
-    }
-  }, []);
+  const { t, i18n } = useLingui();
+  const data = useHomeData();
+  const narrow = useMediaQuery(NARROW);
+  // Stacked panels stay put: one opening by itself would move the others
+  // from under a finger.
+  const { active, turning, point, release } = useToolTurn(
+    HOME_TOOLS.length,
+    TURN_MS,
+    narrow,
+  );
+  // The panel that was open when the press began: a press on a closed one
+  // opens it, and only a press on the open one follows its link.
+  const openAtPress = useRef<number | null>(null);
 
   return (
-    <div
-      className={cn(styles.root, user && styles.rootWide)}
-      onMouseMove={handleMouseMove}
-    >
-      <div ref={orb1Ref} className={styles.orb1} aria-hidden="true" />
-      <div ref={orb2Ref} className={styles.orb2} aria-hidden="true" />
+    <div className={styles.root}>
+      <div className={styles.page}>
+        <Scoreboard data={data} />
 
-      <section className={cn(styles.hero, user && styles.heroCompact)}>
-        <div className={styles.heroContent}>
-          <div className={styles.logoWrap}>
-            <div className={styles.blob} aria-hidden="true" />
-            <img src="/favicon.svg" alt="" className={styles.heroLogo} />
-          </div>
-          <h1 className={styles.title}>
-            <Trans comment="The site's name on the home page; the tagged part is drawn in the accent color">
-              Smash <span className={styles.accentText}>Ranker</span>
-            </Trans>
-          </h1>
-          {user ? (
-            <p className={styles.tagline}>
-              <Trans>
-                Welcome back, <strong>{gamerTag}</strong>
-              </Trans>
-            </p>
-          ) : (
-            <>
-              <p className={styles.tagline}>
-                <Trans>Your one-stop site for Smash Bros graphics!</Trans>
-              </p>
-              <LoginPrompt />
-            </>
-          )}
-        </div>
-      </section>
-
-      {user && (
-        <Suspense fallback={<RecentTournamentsSkeleton />}>
-          <RecentTournaments />
-        </Suspense>
-      )}
-
-      <section className={styles.tools}>
-        <h2 className={styles.sectionTitle}>
-          <Trans>Tools</Trans>
-        </h2>
-        <div
-          className={styles.cardGrid}
-          style={{ "--tool-count": TOOLS.length } as React.CSSProperties}
+        <nav
+          className={cn(styles.panels, turning && styles.turning)}
+          aria-label={t`Tools`}
+          onMouseLeave={release}
+          onBlur={release}
+          style={{ "--turn": `${TURN_MS}ms` } as React.CSSProperties}
         >
-          {TOOLS.map((tool, i) => (
-            <Card
-              key={tool.to}
-              as={Link}
-              to={tool.to}
-              variant="interactive"
-              className={styles.card}
-              style={{ animationDelay: `${0.1 + i * 0.1}s` }}
-            >
-              <ToolArt kind={tool.art} />
-              <div className={styles.cardText}>
-                <h3 className={styles.cardTitle}>{_(tool.title)}</h3>
-                <p className={styles.cardCaption}>{_(tool.caption)}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </section>
+          {HOME_TOOLS.map((item, i) => {
+            const on = i === active;
+            const number = String(i + 1).padStart(2, "0");
+            return (
+              <Link
+                key={item.id}
+                href={item.to}
+                className={cn(styles.panel, on && styles.panelOn)}
+                aria-expanded={on}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") point(i);
+                }}
+                onPointerDown={() => {
+                  openAtPress.current = active;
+                }}
+                onFocus={() => point(i)}
+                onClick={(e) => {
+                  // `detail` is 0 for the keyboard, which opens by focus.
+                  if (e.detail > 0 && openAtPress.current !== i) {
+                    e.preventDefault();
+                    point(i);
+                  }
+                }}
+              >
+                <span className={styles.spine}>
+                  <span className={styles.number} aria-hidden="true">
+                    {number}
+                  </span>
+                  <span className={styles.spineTitle}>
+                    {i18n._(item.title)}
+                  </span>
+                  <FaChevronDown
+                    className={styles.chevron}
+                    aria-hidden="true"
+                  />
+                </span>
 
-      <section className={styles.roadmap}>
-        <div className={styles.roadmapContent}>
-          <Badge variant="status">
-            <Trans>In Development</Trans>
-          </Badge>
-          <h2 className={styles.roadmapTitle}>
-            <Trans>More tools on the way</Trans>
-          </h2>
-          <p className={styles.roadmapDescription}>
-            <Trans>I have many exciting tools on the way 🔧 Stay tuned!</Trans>
-          </p>
-        </div>
-      </section>
+                <span className={styles.body}>
+                  <ToolDeck
+                    tool={item.id}
+                    className={styles.deck}
+                    open={narrow && on}
+                  />
+                  <span className={styles.foot}>
+                    <span className={styles.footText}>
+                      <span className={styles.footTitle}>
+                        <span className={styles.number} aria-hidden="true">
+                          {number}
+                        </span>
+                        {i18n._(item.title)}
+                      </span>
+                      <span className={styles.footCaption}>
+                        {i18n._(item.caption)}
+                      </span>
+                    </span>
+                    <span className={styles.open}>
+                      <Trans>Open</Trans>
+                      <FaArrowRight aria-hidden="true" />
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
 
-      <SiteFooter />
+        <div className={styles.footer}>
+          <SiteFooter />
+        </div>
+      </div>
     </div>
   );
 };

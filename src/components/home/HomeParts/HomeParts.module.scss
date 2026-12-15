@@ -1,0 +1,165 @@
+@use "@/_theme" as *;
+
+// ==========================================
+// Login button
+// ==========================================
+
+.login {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background var(--duration-base) var(--ease-standard);
+
+  svg {
+    font-size: var(--font-size-sm);
+    color: var(--brand);
+    transition: translate var(--duration-base) var(--ease-standard);
+  }
+
+  &:hover {
+    border-color: var(--brand);
+    background: var(--bg-raised);
+
+    svg {
+      translate: 2px 0;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  @media (pointer: coarse) {
+    height: 44px;
+  }
+}
+
+.loginSolid {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+
+  svg {
+    color: #fff;
+  }
+
+  &:hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+  }
+}
+
+// ==========================================
+// A tournament on one line
+// ==========================================
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  list-style: none;
+}
+
+.eventText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.eventName {
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--fg-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventMeta {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  color: var(--fg-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventChip {
+  flex: none;
+}
+
+.eventActions {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+
+.eventAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--fg-2);
+  font-size: var(--font-size-md);
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+
+  &:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  @media (pointer: coarse) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+// ==========================================
+// Recent placements
+// ==========================================
+
+.placements {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.placement {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  color: var(--fg-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.podium {
+  background: var(--brand-soft);
+  color: var(--brand-text);
+}

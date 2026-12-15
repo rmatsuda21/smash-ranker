@@ -1,426 +1,333 @@
 @use "@/_theme" as *;
 
-// ==========================================
-// Keyframes
-// ==========================================
-
-@keyframes fadeSlideUp {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-@keyframes float1 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
+@keyframes turn {
+  from {
+    scale: 0 1;
   }
-  33% {
-    transform: translate(20px, -30px) scale(1.05);
-  }
-  66% {
-    transform: translate(-15px, 20px) scale(0.95);
+  to {
+    scale: 1 1;
   }
 }
-
-@keyframes float2 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(-25px, 15px) scale(0.95);
-  }
-  66% {
-    transform: translate(10px, -25px) scale(1.05);
-  }
-}
-
-@keyframes morphBlob {
-  0%,
-  100% {
-    border-radius: 42% 58% 65% 35% / 45% 55% 45% 55%;
-    transform: rotate(0deg) scale(1);
-  }
-  25% {
-    border-radius: 55% 45% 38% 62% / 60% 35% 65% 40%;
-    transform: rotate(90deg) scale(1.04);
-  }
-  50% {
-    border-radius: 38% 62% 55% 45% / 42% 58% 42% 58%;
-    transform: rotate(180deg) scale(0.97);
-  }
-  75% {
-    border-radius: 62% 38% 45% 55% / 55% 42% 58% 45%;
-    transform: rotate(270deg) scale(1.02);
-  }
-}
-
-@keyframes flicker {
-  0%,
-  100% {
-    border-radius: 45% 55% 60% 40% / 30% 40% 60% 70%;
-    transform: translateY(0) scaleX(1) scaleY(1);
-    opacity: 0.25;
-  }
-  15% {
-    border-radius: 50% 50% 55% 45% / 25% 35% 65% 75%;
-    transform: translateY(-6px) scaleX(0.92) scaleY(1.08);
-    opacity: 0.3;
-  }
-  35% {
-    border-radius: 40% 60% 50% 50% / 28% 42% 58% 72%;
-    transform: translateY(-10px) scaleX(1.05) scaleY(1.12);
-    opacity: 0.2;
-  }
-  55% {
-    border-radius: 55% 45% 45% 55% / 32% 38% 62% 68%;
-    transform: translateY(-4px) scaleX(0.95) scaleY(1.05);
-    opacity: 0.32;
-  }
-  75% {
-    border-radius: 42% 58% 52% 48% / 26% 44% 56% 74%;
-    transform: translateY(-8px) scaleX(1.02) scaleY(1.1);
-    opacity: 0.22;
-  }
-}
-
-// ==========================================
-// Reduced motion
-// ==========================================
-
-@media (prefers-reduced-motion: reduce) {
-  .heroContent,
-  .card,
-  .roadmap,
-  .orb1,
-  .orb2,
-  .blob {
-    animation: none !important;
-  }
-}
-
-// ==========================================
-// Root
-// ==========================================
 
 .root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden auto;
+}
+
+.page {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-8) var(--space-3);
+}
+
+// ==========================================
+// The panels
+// ==========================================
+
+.panels {
+  display: flex;
+  flex: 1 1 320px;
+  gap: var(--space-2);
+  min-height: 320px;
+  animation: rise 0.5s var(--ease-out) 0.08s backwards;
+}
+
+.panel {
   position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    flex-grow var(--duration-slower) cubic-bezier(0.3, 0.9, 0.3, 1),
+    border-color var(--duration-slow) var(--ease-standard),
+    background var(--duration-slow) var(--ease-standard);
+
+  // How long this panel has left before the next one opens.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--brand);
+    scale: 0 1;
+    transform-origin: left;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.panelOn {
+  flex-grow: 9;
+  border-color: var(--brand-outline);
+  background:
+    radial-gradient(
+      60% 70% at 50% 40%,
+      color-mix(in srgb, var(--brand) 9%, transparent),
+      transparent
+    ),
+    var(--bg-surface);
+}
+
+.turning .panelOn::after {
+  animation: turn var(--turn) linear;
+}
+
+.number {
+  color: var(--fg-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// A closed panel: its number, and its name running down it.
+.spine {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  flex: 1;
-  overflow: hidden auto;
-  gap: var(--space-10);
-  padding-bottom: var(--space-2);
-
-  // Width of the page's content column; RecentTournaments reads it too.
-  --home-width: 700px;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
 }
 
-// Logged in there is more to show (the user's tournaments beside each
-// other, every tool in one row), so the column widens on desktop.
-.rootWide {
-  @include wide {
-    --home-width: 1200px;
+.spineTitle {
+  color: var(--fg-2);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transition: color var(--duration-base) var(--ease-standard);
+}
 
-    // Every tool in one row, up to five across.
-    .cardGrid {
-      --cols: min(var(--tool-count), 5);
+.chevron {
+  display: none;
+}
+
+.panelOn .spine {
+  opacity: 0;
+  pointer-events: none;
+}
+
+// An open panel: what the tool makes, over its name.
+.body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.panelOn .body {
+  opacity: 1;
+  transition: opacity var(--duration-slow) var(--ease-standard) 0.2s;
+}
+
+.deck {
+  flex: 1;
+  min-height: 0;
+  margin: var(--space-6) var(--space-6) var(--space-2);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  white-space: nowrap;
+}
+
+.footText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.footTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--fg-1);
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 1.2;
+
+  .number {
+    color: var(--brand);
+  }
+}
+
+.footCaption {
+  color: var(--fg-3);
+  font-size: var(--font-size-md);
+}
+
+.open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--fg-1);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  transition: border-color var(--duration-base) var(--ease-standard);
+
+  svg {
+    color: var(--brand);
+    font-size: var(--font-size-sm);
+    transition: translate var(--duration-base) var(--ease-standard);
+  }
+
+  .panel:hover & {
+    border-color: var(--brand);
+
+    svg {
+      translate: 2px 0;
     }
   }
 }
 
-// ==========================================
-// Background blobs
-// ==========================================
-
-.orb1,
-.orb2 {
-  position: fixed;
-  filter: blur(80px);
-  pointer-events: none;
-  opacity: 0.18;
-  z-index: 0;
-  transition: translate 0.6s ease-out;
-}
-
-.orb1 {
-  width: 500px;
-  height: 380px;
-  background:
-    radial-gradient(ellipse at 30% 40%, var(--accent-7) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 70%, var(--accent-4) 0%, transparent 55%),
-    radial-gradient(ellipse at 50% 20%, var(--accent-9) 0%, transparent 50%);
-  top: 5%;
-  left: -120px;
-  animation:
-    float1 10s ease-in-out infinite,
-    morphBlob 14s ease-in-out infinite;
-}
-
-.orb2 {
-  width: 420px;
-  height: 320px;
-  background:
-    radial-gradient(ellipse at 60% 30%, var(--accent-5) 0%, transparent 55%),
-    radial-gradient(ellipse at 25% 65%, var(--accent-8) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 80%, var(--accent-3) 0%, transparent 60%);
-  bottom: 0%;
-  right: -100px;
-  animation:
-    float2 13s ease-in-out infinite,
-    morphBlob 16s ease-in-out infinite reverse;
-}
-
-.hero {
-  position: relative;
-  z-index: 1;
+// The open panel's button, when it opens the tool on a tournament.
+.footer {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-10) var(--space-5) var(--space-2);
 }
 
-.heroContent {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  text-align: center;
-  animation: fadeSlideUp 0.6s ease-out;
-}
+@media (prefers-reduced-motion: reduce) {
+  .panels,
+  .turning .panelOn::after {
+    animation: none;
+  }
 
-.logoWrap {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.blob {
-  position: absolute;
-  left: -10px;
-  right: -10px;
-  bottom: -8px;
-  top: -20px;
-  background: radial-gradient(
-    ellipse at 50% 70%,
-    var(--accent-5) 0%,
-    var(--accent-3) 40%,
-    transparent 70%
-  );
-  filter: blur(6px);
-  animation: flicker 3s ease-in-out infinite;
-}
-
-.heroLogo {
-  position: relative;
-  width: 64px;
-  height: 64px;
-
-  [data-theme="light"] & {
-    filter: invert(1);
+  .panel {
+    transition: none;
   }
 }
 
-.title {
-  font-size: var(--display-lg);
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--fg-1);
-}
+// ==========================================
+// Narrow: the panels stacked. A tap opens one; nothing opens by itself and
+// nothing depends on a hover.
+// ==========================================
 
-.accentText {
-  background: linear-gradient(135deg, var(--accent-9), var(--accent-11));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
+@media (max-width: 1023px) {
+  .page {
+    gap: var(--space-4);
+    max-width: 720px;
+    padding: var(--space-2) var(--space-5) var(--space-3);
+  }
 
-.tagline {
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--fg-3);
-  max-width: 400px;
+  .panels {
+    flex: none;
+    flex-direction: column;
+    min-height: 0;
+  }
 
-  strong {
+  .panel {
+    flex: none;
+    transition: border-color var(--duration-slow) var(--ease-standard);
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .spine {
+    position: static;
+    flex-direction: row;
+    gap: var(--space-3);
+    min-height: 52px;
+    padding: 0 var(--space-4);
+  }
+
+  .spineTitle {
+    flex: 1;
     color: var(--fg-1);
-    font-weight: 700;
-  }
-}
-
-// Logged in: the hero steps back so the user's tournaments lead the page.
-.heroCompact {
-  padding-top: var(--space-6);
-
-  .heroContent {
-    gap: var(--space-2);
+    font-size: var(--font-size-lg);
+    writing-mode: horizontal-tb;
   }
 
-  .logoWrap {
-    width: 56px;
-    height: 56px;
+  .chevron {
+    display: block;
+    color: var(--fg-muted);
+    font-size: var(--font-size-sm);
   }
 
-  .heroLogo {
-    width: 44px;
-    height: 44px;
+  .panelOn .spine {
+    display: none;
   }
 
-  .title {
-    font-size: var(--display-md);
+  .body {
+    position: static;
+    display: none;
   }
 
-  .tagline {
+  .panelOn .body {
+    display: flex;
+    animation: rise 0.3s var(--ease-out);
+  }
+
+  .deck {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    margin: var(--space-4) var(--space-4) 0;
+  }
+
+  .foot {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .footTitle {
     font-size: var(--font-size-lg);
   }
+
+  .footCaption {
+    font-size: var(--font-size-sm);
+  }
+
+  .open {
+    height: 44px;
+    border-color: var(--brand-outline);
+  }
 }
-
-// ==========================================
-// Tool Cards
-// ==========================================
-
-.tools {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-5);
-  width: 100%;
-  max-width: var(--home-width);
-  padding: 0 var(--space-5);
-}
-
-.sectionTitle {
-  font-size: var(--font-size-xs);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--fg-muted);
-}
-
-// A wrapping row rather than a grid, so a short last row sits centred.
-.cardGrid {
-  --cols: 3;
-  --gap: var(--space-4);
-
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap);
-  width: 100%;
-}
-
-.card {
-  position: relative;
-  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
-  min-width: 0;
-  gap: var(--space-3);
-  animation: fadeSlideUp 0.5s ease-out backwards;
-}
-
-.cardText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 0 var(--space-1) var(--space-1);
-}
-
-.cardTitle {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--fg-1);
-}
-
-.cardCaption {
-  font-size: var(--font-size-sm);
-  color: var(--fg-3);
-  line-height: 1.4;
-}
-
-// ==========================================
-// Roadmap / Coming Soon
-// ==========================================
-
-.roadmap {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  padding: 0 var(--space-5);
-  animation: fadeSlideUp 0.5s ease-out backwards;
-  animation-delay: 0.4s;
-}
-
-.roadmapContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  text-align: center;
-  max-width: 420px;
-}
-
-.roadmapTitle {
-  font-size: var(--title-size);
-  font-weight: 700;
-  color: var(--fg-1);
-}
-
-.roadmapDescription {
-  font-size: var(--font-size-md);
-  color: var(--fg-3);
-  line-height: 1.5;
-}
-
-// ==========================================
-// Mobile
-// ==========================================
 
 @include mobile {
-  .root {
-    gap: var(--space-6);
-    padding-bottom: var(--space-2);
-  }
-
-  .hero {
-    padding: var(--space-2) var(--space-4) 0px;
-  }
-
-  .orb1 {
-    width: 300px;
-    height: 220px;
-  }
-
-  .orb2 {
-    width: 260px;
-    height: 200px;
-  }
-
-  .title {
-    font-size: var(--display-md);
-  }
-
-  .tagline {
-    font-size: 16px;
-  }
-
-  .cardGrid {
-    --cols: 2;
-    --gap: var(--space-3);
+  .page {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
   }
 }
