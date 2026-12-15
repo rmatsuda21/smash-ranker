@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+  <rect x="8" y="10" width="144" height="18" rx="3" class="tool-tile" fill="#2b2b2b" />
+  <circle cx="19" cy="19" r="4.5" class="tool-accent" fill="#e0528a" />
+  <rect x="29" y="17.75" width="36" height="2.5" rx="1.25" class="tool-bar" fill="#575757" />
+  <rect x="122" y="15.5" width="22" height="7" rx="3.5" class="tool-figure" fill="#6e6e6e" />
+  <g class="tool-hop">
+    <rect x="8" y="33" width="68" height="47" rx="3" class="tool-lead" fill="#4d2436" stroke="#e0528a" stroke-width="1" />
+    <rect x="16" y="40" width="36" height="22" rx="2" class="tool-accent" fill="#e0528a" />
+    <rect x="16" y="69" width="30" height="3" rx="1.5" class="tool-bar" fill="#575757" />
+  </g>
+  <g class="tool-hop" style="--delay: 0.08s">
+    <rect x="81" y="33" width="14" height="47" rx="3" class="tool-tile" fill="#2b2b2b" />
+    <circle cx="88" cy="41" r="3" class="tool-figure" fill="#6e6e6e" />
+  </g>
+  <g class="tool-hop" style="--delay: 0.16s">
+    <rect x="100" y="33" width="14" height="47" rx="3" class="tool-tile" fill="#2b2b2b" />
+    <circle cx="107" cy="41" r="3" class="tool-figure" fill="#6e6e6e" />
+  </g>
+  <g class="tool-hop" style="--delay: 0.24s">
+    <rect x="119" y="33" width="14" height="47" rx="3" class="tool-tile" fill="#2b2b2b" />
+    <circle cx="126" cy="41" r="3" class="tool-figure" fill="#6e6e6e" />
+  </g>
+  <g class="tool-hop" style="--delay: 0.32s">
+    <rect x="138" y="33" width="14" height="47" rx="3" class="tool-tile" fill="#2b2b2b" />
+    <circle cx="145" cy="41" r="3" class="tool-figure" fill="#6e6e6e" />
+  </g>
+</svg>

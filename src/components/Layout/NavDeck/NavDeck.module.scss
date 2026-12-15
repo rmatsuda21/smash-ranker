@@ -1,0 +1,220 @@
+@use "@/_theme" as *;
+
+// Fast out of the corner, then a long settle.
+$deal: cubic-bezier(0.2, 0.9, 0.25, 1);
+
+// How far the panel reaches past the header's buttons it grows around.
+$edge: var(--space-2);
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-popover);
+  background: rgb(0 0 0 / 0.4);
+  touch-action: none;
+  animation: fade-in 0.2s ease-out;
+
+  [data-theme="light"] & {
+    background: rgb(20 20 30 / 0.15);
+  }
+
+  &.closing {
+    animation: fade-out 0.18s ease-in forwards;
+  }
+}
+
+// Under the header (--z-modal), so the burger stays where it is and turns
+// into the panel's close button.
+.panel {
+  position: fixed;
+  top: var(--space-1);
+  right: var(--space-3);
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(640px, 100vw - var(--space-6));
+  max-height: calc(100dvh - var(--space-2));
+  // Room for the header's buttons.
+  padding-top: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-float);
+  animation: grow 0.32s $deal;
+
+  &.closing {
+    animation: shrink 0.18s ease-in forwards;
+  }
+}
+
+.scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-1) var(--space-3) var(--space-4);
+  // Sideways too, or the cards flying in from the right show a scrollbar.
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--fg-1);
+  text-decoration: none;
+  transition: background-color var(--duration-base) var(--ease-standard);
+  animation: deal 0.42s $deal calc(var(--n) * 28ms) backwards;
+
+  &:hover {
+    background: var(--bg-raised);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+  }
+
+  &[aria-current] {
+    border-color: var(--brand);
+    // Faint, so the drawing on it keeps its colors.
+    background: color-mix(in srgb, var(--brand) 12%, transparent);
+  }
+}
+
+.title {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-md);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.caption {
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  color: var(--fg-1);
+  font-size: var(--font-size-md);
+  font-weight: 800;
+  text-decoration: none;
+  transition: color var(--duration-base) var(--ease-standard);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: var(--brand-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  &[aria-current] {
+    background: color-mix(in srgb, var(--brand) 12%, transparent);
+    box-shadow: inset 0 0 0 1px var(--brand);
+  }
+}
+
+@include mobile {
+  .panel {
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100dvh - var(--space-8));
+    padding-top: 40px;
+    border-width: 0 0 1px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .scroll {
+    padding: var(--space-1) var(--space-2) var(--space-4);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+
+// The negative insets leave room for the shadow.
+@keyframes grow {
+  from {
+    clip-path: inset(0 $edge calc(100% - 44px) calc(100% - 48px) round 20px);
+  }
+
+  to {
+    clip-path: inset(-40px -40px -40px -40px round 20px);
+  }
+}
+
+@keyframes shrink {
+  from {
+    clip-path: inset(0 round 12px);
+  }
+
+  to {
+    opacity: 0;
+    clip-path: inset(0 $edge calc(100% - 44px) calc(100% - 48px) round 20px);
+  }
+}
+
+// Each card flies out of the corner the panel grew from.
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translate(60px, -60px) rotate(8deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .panel,
+  .card {
+    animation: none;
+
+    &.closing {
+      visibility: hidden;
+      animation: none;
+    }
+  }
+}

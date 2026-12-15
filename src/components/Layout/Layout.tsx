@@ -7,7 +7,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useDismissOnEscape } from "@/hooks/useDismiss";
 
 import { HamburgerButton } from "./HamburgerButton/HamburgerButton";
-import { NavOverlay } from "./NavOverlay/NavOverlay";
+import { NavDeck } from "./NavDeck/NavDeck";
 import { SettingsModal } from "./SettingsModal/SettingsModal";
 import { StockConfetti } from "./StockConfetti/StockConfetti";
 import { useDateBasedEgg } from "@/hooks/useDateBasedEgg";
@@ -104,7 +104,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
     setIsNavOpen(false);
   }, []);
 
-  useDismissOnEscape({ enabled: isNavOpen, onDismiss: closeNav });
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const dismissNav = useCallback(() => {
+    setIsNavOpen(false);
+    burgerRef.current?.focus();
+  }, []);
+
+  useDismissOnEscape({ enabled: isNavOpen, onDismiss: dismissNav });
 
   return (
     <div className={styles.root}>
@@ -122,7 +129,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <img src="/favicon.svg" alt={t`Smash Ranker`} />
           </span>
         </Link>
-        <div className={styles.actions}>
+        <div className={styles.actions} ref={actionsRef}>
           {user && (
             <Link
               href="/me"
@@ -140,11 +147,16 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           >
             <FaGear />
           </button>
-          <HamburgerButton isOpen={isNavOpen} onClick={toggleNav} />
+          <HamburgerButton
+            ref={burgerRef}
+            isOpen={isNavOpen}
+            onClick={toggleNav}
+          />
         </div>
       </nav>
+      {/* Before the page, so Tab goes from the burger into the menu. */}
+      <NavDeck isOpen={isNavOpen} onClose={closeNav} actionsRef={actionsRef} />
       <main>{children}</main>
-      <NavOverlay isOpen={isNavOpen} onClose={closeNav} />
       <SettingsModal isOpen={isSettingsOpen} onClose={closeSettings} />
       <StockConfetti
         flightId={confettiFlight}

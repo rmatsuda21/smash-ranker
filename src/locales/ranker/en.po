@@ -45,7 +45,7 @@ msgid "{0, plural, one {# entrant} other {# entrants}}"
 msgstr ""
 
 #. placeholder {0}: scenes.length
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:216
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:208
 msgid "{0, plural, one {# image ready, in one zip file.} other {# images ready, in one zip file.}}"
 msgstr ""
 
@@ -225,7 +225,7 @@ msgstr ""
 msgid "A built-in template opens as a copy: saving makes a new template of your own."
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:48
+#: src/components/shared/SiteFooter/SiteFooter.tsx:51
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr ""
 
@@ -406,7 +406,7 @@ msgid "Animation"
 msgstr ""
 
 #: src/components/top8/AnimationPreview/AnimationPreview.tsx:135
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:142
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:143
 msgid "Animation preview"
 msgstr ""
 
@@ -651,7 +651,7 @@ msgstr ""
 #~ msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
 #~ msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:45
+#: src/components/shared/SiteFooter/SiteFooter.tsx:48
 #: src/components/top8/InfoPanel/InfoPanel.tsx:74
 msgid "Buy me a coffee"
 msgstr ""
@@ -924,7 +924,7 @@ msgstr ""
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:208
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:287
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:310
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:161
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:160
 msgid "Close"
 msgstr ""
 
@@ -1046,31 +1046,31 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: src/components/predict/ExportBar/ExportBar.tsx:107
+#: src/components/predict/ExportBar/ExportBar.tsx:100
 #: src/components/predict/InviteShareButton/InviteShareButton.tsx:42
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:127
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:120
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:210
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:238
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:250
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:230
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:243
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:422
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:216
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:215
 msgid "Copied!"
 msgstr ""
 
-#: src/components/predict/ExportBar/ExportBar.tsx:106
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:126
+#: src/components/predict/ExportBar/ExportBar.tsx:99
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:119
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:209
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:237
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:249
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:215
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:229
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:242
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:214
 msgid "Copy"
 msgstr ""
 
-#: src/components/predict/ExportBar/ExportBar.tsx:108
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:128
+#: src/components/predict/ExportBar/ExportBar.tsx:101
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:121
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:211
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:239
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:251
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:231
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:244
 msgid "Copy failed"
 msgstr ""
 
@@ -1115,11 +1115,11 @@ msgstr ""
 msgid "Couldn't log you in"
 msgstr ""
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:186
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:185
 msgid "Couldn't make the image to share."
 msgstr ""
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:123
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:122
 msgid "Couldn't open the share sheet. Try Download instead."
 msgstr ""
 
@@ -1140,7 +1140,7 @@ msgstr ""
 msgid "Couldn't reach start.gg. Check your connection and try again."
 msgstr ""
 
-#: src/hooks/useCustomFonts.ts:144
+#: src/hooks/useCustomFonts.ts:147
 msgid "Couldn't remove the font. Try again."
 msgstr ""
 
@@ -1442,17 +1442,17 @@ msgstr ""
 msgid "Down, then across"
 msgstr ""
 
-#: src/components/predict/ExportBar/ExportBar.tsx:102
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:122
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:232
+#: src/components/predict/ExportBar/ExportBar.tsx:95
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:115
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:224
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:245
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:200
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:210
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:238
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:201
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:209
 msgid "Download"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:232
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:224
 msgid "Download all"
 msgstr ""
 
@@ -1523,7 +1523,7 @@ msgstr ""
 
 #. placeholder {0}: images.length + 1
 #. placeholder {1}: scenes.length
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:222
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:214
 msgid "Drawing {0} of {1}..."
 msgstr ""
 
@@ -1715,6 +1715,10 @@ msgstr ""
 #~ msgid "Every slot draws this card. Pick a part to change it, or add one from the list."
 #~ msgstr ""
 
+#: src/components/Layout/NavDeck/NavDeck.tsx:46
+msgid "Every tool in one place"
+msgstr ""
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:111
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:114
 msgid "Export"
@@ -1762,8 +1766,8 @@ msgstr ""
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:221
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:369
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:183
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:226
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:175
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:219
 msgid "Failed to generate image"
 msgstr ""
 
@@ -1771,7 +1775,7 @@ msgstr ""
 msgid "Failed to load more sets"
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:166
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:167
 msgid "Failed to make the animation"
 msgstr ""
 
@@ -1959,8 +1963,8 @@ msgstr ""
 msgid "Generating prediction"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:207
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:219
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:199
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:212
 msgid "Generating preview..."
 msgstr ""
 
@@ -2073,7 +2077,7 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:35
+#: src/components/shared/SiteFooter/SiteFooter.tsx:38
 msgid "Help & feedback"
 msgstr ""
 
@@ -2104,7 +2108,7 @@ msgstr ""
 msgid "Hold while dragging to stop it snapping"
 msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:24
+#: src/components/Layout/NavDeck/NavDeck.tsx:45
 msgid "Home"
 msgstr ""
 
@@ -2608,6 +2612,10 @@ msgstr ""
 #~ msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73, via TournamentStreamHelper"
 #~ msgstr ""
 
+#: src/components/Layout/NavDeck/NavDeck.tsx:132
+msgid "Menu"
+msgstr ""
+
 #: src/components/studio/Inspector/ElementInspector.tsx:391
 msgid "Middle"
 msgstr ""
@@ -2668,7 +2676,7 @@ msgstr ""
 msgid "Move the selected part by 1"
 msgstr ""
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:180
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:179
 msgid "Move your mouse over the card"
 msgstr ""
 
@@ -3309,7 +3317,7 @@ msgid "Player card"
 msgstr ""
 
 #. placeholder {0}: data.tag
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:172
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:171
 msgid "Player card for {0}"
 msgstr ""
 
@@ -3419,7 +3427,6 @@ msgstr ""
 msgid "Prediction size"
 msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:30
 #: src/components/predict/PredictApp/PredictApp.tsx:94
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
@@ -3437,8 +3444,8 @@ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:176
 #: src/components/results/ResultsApp/ResultsApp.tsx:307
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:253
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:212
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
 msgstr ""
 
@@ -3497,7 +3504,6 @@ msgstr ""
 msgid "Rank the entrants before it starts"
 msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:25
 #: src/hooks/useDocumentTitle.ts:23
 msgid "Ranker"
 msgstr ""
@@ -3519,12 +3525,11 @@ msgstr ""
 msgid "Reading your tournaments: {0} of {total}"
 msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:26
 #: src/hooks/useDocumentTitle.ts:26
 msgid "Recap"
 msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:27
+#: src/components/Layout/NavDeck/NavDeck.tsx:38
 #: src/hooks/useDocumentTitle.ts:27
 msgid "Recap {recapYear}"
 msgstr ""
@@ -3652,7 +3657,7 @@ msgstr ""
 #~ msgid "Rendering video... {percent}%"
 #~ msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:149
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:150
 msgid "Rendering... {percent}%"
 msgstr ""
 
@@ -4002,9 +4007,9 @@ msgstr ""
 msgid "Shape"
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:261
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:254
 #: src/components/top8/SocialShareButton/SocialShareButton.tsx:50
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:201
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:200
 msgid "Share"
 msgstr ""
 
@@ -4189,8 +4194,8 @@ msgstr ""
 msgid "Smash Ball"
 msgstr ""
 
-#: src/components/Layout/Layout.tsx:122
-#: src/components/shared/SiteFooter/SiteFooter.tsx:18
+#: src/components/Layout/Layout.tsx:129
+#: src/components/shared/SiteFooter/SiteFooter.tsx:21
 #: src/hooks/useDocumentTitle.ts:56
 msgid "Smash Ranker"
 msgstr ""
@@ -4485,7 +4490,7 @@ msgstr ""
 msgid "Tap or click the bar to add a color. Drag a stop to move it."
 msgstr ""
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:178
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:177
 msgid "Tap the card, then tilt your phone"
 msgstr ""
 
@@ -4613,7 +4618,7 @@ msgstr ""
 msgid "Templates you save here or in the Ranker show up in this list."
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:25
+#: src/components/shared/SiteFooter/SiteFooter.tsx:28
 #: src/hooks/useDocumentTitle.ts:31
 msgid "Terms of Service"
 msgstr ""
@@ -4759,7 +4764,7 @@ msgstr ""
 msgid "Thickness"
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:156
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:157
 msgid "This browser cannot make this kind of video. Try another format."
 msgstr ""
 
@@ -4873,13 +4878,12 @@ msgstr ""
 msgid "Thumbnail"
 msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:29
 #: src/consts/home.ts:43
 #: src/hooks/useDocumentTitle.ts:28
 msgid "Thumbnail Maker"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:201
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:193
 msgid "Thumbnail preview"
 msgstr ""
 
@@ -4901,7 +4905,6 @@ msgstr ""
 #~ msgid "Thumbnails load matches from start.gg only for now. You can still fill in the match by hand."
 #~ msgstr ""
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:28
 #: src/hooks/useDocumentTitle.ts:24
 msgid "Tier List"
 msgstr ""
@@ -5153,7 +5156,7 @@ msgstr ""
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:88
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:351
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:191
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
 #: src/components/user/UserPage/UserPage.tsx:227
 #: src/pages/oauthCallback.tsx:127
@@ -5543,7 +5546,7 @@ msgstr ""
 msgid "Your main"
 msgstr ""
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:156
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:155
 #: src/components/user/ProfileHead/ProfileHead.tsx:35
 msgid "Your player card"
 msgstr ""
@@ -5588,6 +5591,7 @@ msgstr ""
 msgid "Your upcoming tournaments"
 msgstr ""
 
+#: src/components/Layout/NavDeck/NavDeck.tsx:39
 #: src/components/user/ProfileHead/ProfileHead.tsx:209
 msgid "Your year, told as a story"
 msgstr ""

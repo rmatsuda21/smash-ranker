@@ -45,7 +45,7 @@ msgid "{0, plural, one {# entrant} other {# entrants}}"
 msgstr "{0, plural, other {#人}}"
 
 #. placeholder {0}: scenes.length
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:216
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:208
 msgid "{0, plural, one {# image ready, in one zip file.} other {# images ready, in one zip file.}}"
 msgstr "{0, plural, other {#枚の画像をzipファイルにまとめました。}}"
 
@@ -225,7 +225,7 @@ msgstr "7位"
 msgid "A built-in template opens as a copy: saving makes a new template of your own."
 msgstr "組み込みテンプレートはコピーとして開きます。保存すると自分の新しいテンプレートになります。"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:48
+#: src/components/shared/SiteFooter/SiteFooter.tsx:51
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr "ファンが作った非公式サイトです。任天堂や各大会プラットフォームとは関係ありません。"
 
@@ -406,7 +406,7 @@ msgid "Animation"
 msgstr "アニメーション"
 
 #: src/components/top8/AnimationPreview/AnimationPreview.tsx:135
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:142
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:143
 msgid "Animation preview"
 msgstr "アニメーションのプレビュー"
 
@@ -651,7 +651,7 @@ msgstr "最多"
 #~ msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
 #~ msgstr "いちばん大会に出た月：<0>{0}</0>（{1}大会）"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:45
+#: src/components/shared/SiteFooter/SiteFooter.tsx:48
 #: src/components/top8/InfoPanel/InfoPanel.tsx:74
 msgid "Buy me a coffee"
 msgstr "一杯だけよ"
@@ -924,7 +924,7 @@ msgstr "クライアントID"
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:208
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:287
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:310
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:161
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:160
 msgid "Close"
 msgstr "閉じる"
 
@@ -1046,31 +1046,31 @@ msgstr "コントラスト"
 msgid "Copied"
 msgstr "コピー完了"
 
-#: src/components/predict/ExportBar/ExportBar.tsx:107
+#: src/components/predict/ExportBar/ExportBar.tsx:100
 #: src/components/predict/InviteShareButton/InviteShareButton.tsx:42
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:127
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:120
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:210
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:238
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:250
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:230
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:243
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:422
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:216
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:215
 msgid "Copied!"
 msgstr "コピー完了"
 
-#: src/components/predict/ExportBar/ExportBar.tsx:106
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:126
+#: src/components/predict/ExportBar/ExportBar.tsx:99
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:119
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:209
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:237
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:249
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:215
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:229
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:242
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:214
 msgid "Copy"
 msgstr "コピー"
 
-#: src/components/predict/ExportBar/ExportBar.tsx:108
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:128
+#: src/components/predict/ExportBar/ExportBar.tsx:101
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:121
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:211
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:239
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:251
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:231
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:244
 msgid "Copy failed"
 msgstr "コピー失敗"
 
@@ -1115,11 +1115,11 @@ msgstr "このページを読み込めませんでした"
 msgid "Couldn't log you in"
 msgstr "ログインできませんでした"
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:186
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:185
 msgid "Couldn't make the image to share."
 msgstr "共有する画像を作成できませんでした。"
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:123
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:122
 msgid "Couldn't open the share sheet. Try Download instead."
 msgstr "共有メニューを開けませんでした。ダウンロードをお試しください。"
 
@@ -1140,7 +1140,7 @@ msgstr "start.ggから大会を取得できませんでした。少し待って�
 msgid "Couldn't reach start.gg. Check your connection and try again."
 msgstr "start.ggに接続できませんでした。接続を確認して、もう一度お試しください。"
 
-#: src/hooks/useCustomFonts.ts:144
+#: src/hooks/useCustomFonts.ts:147
 msgid "Couldn't remove the font. Try again."
 msgstr "フォントを削除できませんでした。もう一度お試しください。"
 
@@ -1442,17 +1442,17 @@ msgstr "ダブルス"
 msgid "Down, then across"
 msgstr "縦に並べてから横へ"
 
-#: src/components/predict/ExportBar/ExportBar.tsx:102
-#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:122
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:232
+#: src/components/predict/ExportBar/ExportBar.tsx:95
+#: src/components/results/ResultsExportBar/ResultsExportBar.tsx:115
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:224
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:245
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:200
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:210
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:238
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:201
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:209
 msgid "Download"
 msgstr "ダウンロード"
 
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:232
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:224
 msgid "Download all"
 msgstr "まとめてダウンロード"
 
@@ -1523,7 +1523,7 @@ msgstr "縁取りをつける"
 
 #. placeholder {0}: images.length + 1
 #. placeholder {1}: scenes.length
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:222
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:214
 msgid "Drawing {0} of {1}..."
 msgstr "{1}枚中{0}枚目を作成中..."
 
@@ -1715,6 +1715,10 @@ msgstr "イベントの全試合が新しい順に並びます。試合を選ぶ
 #~ msgid "Every slot draws this card. Pick a part to change it, or add one from the list."
 #~ msgstr "すべての枠がこのカードで描かれます。パーツを選んで編集するか、リストから追加してください。"
 
+#: src/components/Layout/NavDeck/NavDeck.tsx:46
+msgid "Every tool in one place"
+msgstr "すべてのツールはここから"
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:111
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:114
 msgid "Export"
@@ -1762,8 +1766,8 @@ msgstr "大会データを取得できませんでした"
 
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:221
 #: src/components/results/ResultsPreview/ResultsPreview.tsx:369
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:183
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:226
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:175
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:219
 msgid "Failed to generate image"
 msgstr "画像を作れませんでした"
 
@@ -1771,7 +1775,7 @@ msgstr "画像を作れませんでした"
 msgid "Failed to load more sets"
 msgstr "試合の追加読み込みに失敗しました"
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:166
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:167
 msgid "Failed to make the animation"
 msgstr "アニメーションの作成に失敗しました"
 
@@ -1959,8 +1963,8 @@ msgstr "画像を作成"
 msgid "Generating prediction"
 msgstr "予想作成中"
 
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:207
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:219
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:199
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:212
 msgid "Generating preview..."
 msgstr "プレビュー作成中..."
 
@@ -2073,7 +2077,7 @@ msgstr "あと一歩"
 msgid "Height"
 msgstr "高さ"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:35
+#: src/components/shared/SiteFooter/SiteFooter.tsx:38
 msgid "Help & feedback"
 msgstr "ヘルプ・ご意見"
 
@@ -2104,7 +2108,7 @@ msgstr "Hiveeへのリクエストが多すぎます。しばらくしてから�
 msgid "Hold while dragging to stop it snapping"
 msgstr "ドラッグ中に押すとスナップしません"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:24
+#: src/components/Layout/NavDeck/NavDeck.tsx:45
 msgid "Home"
 msgstr "ホーム"
 
@@ -2608,6 +2612,10 @@ msgstr "DXの立ち絵・アイコン（Efisio、Cjag、Cahalan、Radzo73）"
 #~ msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73, via TournamentStreamHelper"
 #~ msgstr "DXのレンダー・アイコン（Efisio、Cjag、Cahalan、Radzo73）、TournamentStreamHelper経由"
 
+#: src/components/Layout/NavDeck/NavDeck.tsx:132
+msgid "Menu"
+msgstr "メニュー"
+
 #: src/components/studio/Inspector/ElementInspector.tsx:391
 msgid "Middle"
 msgstr "中央"
@@ -2668,7 +2676,7 @@ msgstr "テキストの移動とグリッド"
 msgid "Move the selected part by 1"
 msgstr "選択中のパーツを1ずつ移動"
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:180
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:179
 msgid "Move your mouse over the card"
 msgstr "カードの上でマウスを動かしてみよう"
 
@@ -3309,7 +3317,7 @@ msgid "Player card"
 msgstr "プレイヤーカード"
 
 #. placeholder {0}: data.tag
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:172
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:171
 msgid "Player card for {0}"
 msgstr "{0}のプレイヤーカード"
 
@@ -3419,7 +3427,6 @@ msgstr "順位予想"
 msgid "Prediction size"
 msgstr "予想人数"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:30
 #: src/components/predict/PredictApp/PredictApp.tsx:94
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
@@ -3437,8 +3444,8 @@ msgstr "所属"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:176
 #: src/components/results/ResultsApp/ResultsApp.tsx:307
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:253
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:212
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
 msgstr "プレビュー"
 
@@ -3497,7 +3504,6 @@ msgstr "順位の見出し"
 msgid "Rank the entrants before it starts"
 msgstr "始まる前に順位を予想"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:25
 #: src/hooks/useDocumentTitle.ts:23
 msgid "Ranker"
 msgstr "リザルト作成"
@@ -3519,12 +3525,11 @@ msgstr "占い中..."
 msgid "Reading your tournaments: {0} of {total}"
 msgstr "大会を読み込み中：{0} / {total}"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:26
 #: src/hooks/useDocumentTitle.ts:26
 msgid "Recap"
 msgstr "大会振り返り"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:27
+#: src/components/Layout/NavDeck/NavDeck.tsx:38
 #: src/hooks/useDocumentTitle.ts:27
 msgid "Recap {recapYear}"
 msgstr "{recapYear}年の振り返り"
@@ -3652,7 +3657,7 @@ msgstr "最後の選手を削除"
 #~ msgid "Rendering video... {percent}%"
 #~ msgstr "動画を作成中... {percent}%"
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:149
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:150
 msgid "Rendering... {percent}%"
 msgstr "作成中... {percent}%"
 
@@ -4002,9 +4007,9 @@ msgstr "影の縦ずれ"
 msgid "Shape"
 msgstr "図形"
 
-#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:261
+#: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:254
 #: src/components/top8/SocialShareButton/SocialShareButton.tsx:50
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:201
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:200
 msgid "Share"
 msgstr "シェア"
 
@@ -4189,8 +4194,8 @@ msgstr "縮小する最小サイズ"
 msgid "Smash Ball"
 msgstr "スマッシュボール"
 
-#: src/components/Layout/Layout.tsx:122
-#: src/components/shared/SiteFooter/SiteFooter.tsx:18
+#: src/components/Layout/Layout.tsx:129
+#: src/components/shared/SiteFooter/SiteFooter.tsx:21
 #: src/hooks/useDocumentTitle.ts:56
 msgid "Smash Ranker"
 msgstr "スマッシュランカー"
@@ -4485,7 +4490,7 @@ msgstr "参加者をタップして予想に追加"
 msgid "Tap or click the bar to add a color. Drag a stop to move it."
 msgstr "バーをタップまたはクリックで色を追加、つまみをドラッグで移動できます。"
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:178
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:177
 msgid "Tap the card, then tilt your phone"
 msgstr "カードをタップして、スマホを傾けてみよう"
 
@@ -4613,7 +4618,7 @@ msgstr "テンプレ"
 msgid "Templates you save here or in the Ranker show up in this list."
 msgstr "ここやRankerで保存したテンプレートがこのリストに表示されます。"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:25
+#: src/components/shared/SiteFooter/SiteFooter.tsx:28
 #: src/hooks/useDocumentTitle.ts:31
 msgid "Terms of Service"
 msgstr "利用規約"
@@ -4759,7 +4764,7 @@ msgstr "{0} の試合一覧です。試合を選ぶと内容が入力され、�
 msgid "Thickness"
 msgstr "太さ"
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:156
+#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:157
 msgid "This browser cannot make this kind of video. Try another format."
 msgstr "このブラウザではこの形式の動画を作成できません。別のフォーマットをお試しください。"
 
@@ -4873,13 +4878,12 @@ msgstr "このスロットの専用カードを破棄し、共通カードに戻
 msgid "Thumbnail"
 msgstr "サムネイル"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:29
 #: src/consts/home.ts:43
 #: src/hooks/useDocumentTitle.ts:28
 msgid "Thumbnail Maker"
 msgstr "サムネ作成"
 
-#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:201
+#: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:193
 msgid "Thumbnail preview"
 msgstr "サムネイルのプレビュー"
 
@@ -4901,7 +4905,6 @@ msgstr "試合の読み込みは現在start.ggとHiveeのみ対応していま�
 #~ msgid "Thumbnails load matches from start.gg only for now. You can still fill in the match by hand."
 #~ msgstr "試合の読み込みは現在start.ggのみ対応しています。手入力でも作成できます。"
 
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:28
 #: src/hooks/useDocumentTitle.ts:24
 msgid "Tier List"
 msgstr "キャラランク作成"
@@ -5153,7 +5156,7 @@ msgstr "優勝者スポットライト"
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:88
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:351
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:192
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:191
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
 #: src/components/user/UserPage/UserPage.tsx:227
 #: src/pages/oauthCallback.tsx:127
@@ -5543,7 +5546,7 @@ msgstr "最近出場した大会"
 msgid "Your main"
 msgstr "メインキャラ"
 
-#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:156
+#: src/components/user/PlayerCardModal/PlayerCardModal.tsx:155
 #: src/components/user/ProfileHead/ProfileHead.tsx:35
 msgid "Your player card"
 msgstr "マイプレイヤーカード"
@@ -5588,6 +5591,7 @@ msgstr "出た大会をまとめてチェック"
 msgid "Your upcoming tournaments"
 msgstr "出場予定の大会"
 
+#: src/components/Layout/NavDeck/NavDeck.tsx:39
 #: src/components/user/ProfileHead/ProfileHead.tsx:209
 msgid "Your year, told as a story"
 msgstr "あなたの一年をストーリーで"

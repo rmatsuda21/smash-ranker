@@ -1,3 +1,4 @@
+import cn from "classnames";
 import { Link } from "wouter";
 import { Trans } from "@lingui/react/macro";
 import { FaDiscord, FaFileLines } from "react-icons/fa6";
@@ -8,12 +9,14 @@ import { LastUpdateTracker } from "@/components/home/LastUpdateTracker";
 import styles from "./SiteFooter.module.scss";
 
 type Props = {
+  // No dots between the links, for a place so narrow that they wrap.
+  compact?: boolean;
   onNavigate?: () => void;
 };
 
-export const SiteFooter = ({ onNavigate }: Props) => {
+export const SiteFooter = ({ compact = false, onNavigate }: Props) => {
   return (
-    <footer className={styles.footer}>
+    <footer className={cn(styles.footer, compact && styles.compact)}>
       <p className={styles.copyright}>
         &copy; {new Date().getFullYear()} <Trans>Smash Ranker</Trans>
       </p>
