@@ -94,15 +94,15 @@ msgstr ""
 msgid "Cool"
 msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:194
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:186
 msgid "Copied!"
 msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:193
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:185
 msgid "Copy"
 msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:195
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:187
 msgid "Copy failed"
 msgstr ""
 
@@ -122,7 +122,7 @@ msgstr ""
 #~ msgid "Design"
 #~ msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:189
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:181
 msgid "Download"
 msgstr ""
 
@@ -162,7 +162,7 @@ msgstr ""
 msgid "Extra Light"
 msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:170
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:162
 msgid "Failed to generate image"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgstr ""
 msgid "Game"
 msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:163
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:155
 msgid "Generating preview..."
 msgstr ""
 
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Pastel"
 msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:156
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:148
 msgid "Preview"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgstr ""
 #~ msgid "This will reset everything to the default state, including tiers and all character placements."
 #~ msgstr ""
 
-#: src/components/tierlist/TierExportModal/TierExportModal.tsx:178
+#: src/components/tierlist/TierExportModal/TierExportModal.tsx:170
 msgid "Tier list preview"
 msgstr ""
 
