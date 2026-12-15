@@ -379,7 +379,8 @@ function buildGraphic(
             },
           })
         : null,
-      // Player name
+      // Player name. A sponsor too long for the row gives way to the name:
+      // each is cut on its own, or the two are drawn over each other.
       h(
         "div",
         {
@@ -387,12 +388,11 @@ function buildGraphic(
             display: "flex",
             alignItems: "center",
             flex: 1,
+            minWidth: 0,
             fontSize: 13,
             fontWeight: 800,
             color: palette.textSecondary,
             overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap" as const,
           },
         },
         player.prefix
@@ -400,16 +400,33 @@ function buildGraphic(
               "span",
               {
                 style: {
+                  flexShrink: 1,
+                  minWidth: 0,
                   fontWeight: 400,
                   fontSize: 11,
                   color: palette.textMuted,
-                  marginRight: 2,
+                  marginRight: 4,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap" as const,
                 },
               },
               player.prefix,
             )
           : null,
-        player.name,
+        h(
+          "span",
+          {
+            style: {
+              flexShrink: 0,
+              maxWidth: player.prefix ? "80%" : "100%",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap" as const,
+            },
+          },
+          player.name,
+        ),
       ),
     );
   });
