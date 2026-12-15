@@ -5,7 +5,7 @@ import * as countryList from "country-list";
 
 import { t } from "@lingui/core/macro";
 import { graphql } from "@/gql";
-import type { EventStandingsQuery, PlayerSetsQuery } from "@/gql/graphql";
+import type { EntrantsSetsQuery, EventStandingsQuery } from "@/gql/graphql";
 import {
   CharacerData,
   LineupSource,
@@ -46,7 +46,6 @@ import {
 } from "@/utils/startgg/loadCache";
 import { isEventCompleted } from "@/utils/startgg/placement";
 import { getLineupNotice } from "@/utils/top8/lineupNotice";
-import { getUserAccessToken } from "@/utils/auth/session";
 import {
   canLogInForOwnLimit,
   describeStartggError,
@@ -70,7 +69,7 @@ type Standings = NonNullable<Event["standings"]>["nodes"];
 type StandingNode = NonNullable<Standings>[number];
 type StoredImagesMap = Map<string, string>;
 type Sets = NonNullable<
-  NonNullable<NonNullable<PlayerSetsQuery["entrant"]>["paginatedSets"]>["nodes"]
+  NonNullable<NonNullable<EntrantsSetsQuery["a"]>["paginatedSets"]>["nodes"]
 >;
 type Participant = NonNullable<
   NonNullable<NonNullable<StandingNode>["entrant"]>["participants"]
@@ -169,9 +168,80 @@ const EventStandingsQueryDoc = graphql(`
 // Asked of the entrant rather than of the event's set list filtered by
 // entrant, and with the pick as a plain value: the same sets for about a
 // quarter fewer objects, and a faster answer.
-const PlayerSetsQueryDoc = graphql(`
-  query PlayerSets($entrantId: ID!) {
-    entrant(id: $entrantId) {
+//
+// Up to four entrants a request, the unused ones switched off. start.gg
+// counts the objects that come back (1000 at most): four players of a top 8
+// are 470 to 780 of them (measured on Genesis, Kagaribi, Port Priority and a
+// 41-player local), eight are over the limit more often than not.
+const EntrantsSetsQueryDoc = graphql(`
+  query EntrantsSets(
+    $a: ID!
+    $b: ID!
+    $c: ID!
+    $d: ID!
+    $hasB: Boolean!
+    $hasC: Boolean!
+    $hasD: Boolean!
+  ) {
+    a: entrant(id: $a) {
+      id
+      paginatedSets(perPage: 50, page: 1, filters: { hideEmpty: true }) {
+        nodes {
+          games {
+            selections {
+              selectionType
+              selectionValue
+              entrant {
+                id
+              }
+              participant {
+                id
+              }
+            }
+          }
+        }
+      }
+    }
+    b: entrant(id: $b) @include(if: $hasB) {
+      id
+      paginatedSets(perPage: 50, page: 1, filters: { hideEmpty: true }) {
+        nodes {
+          games {
+            selections {
+              selectionType
+              selectionValue
+              entrant {
+                id
+              }
+              participant {
+                id
+              }
+            }
+          }
+        }
+      }
+    }
+    c: entrant(id: $c) @include(if: $hasC) {
+      id
+      paginatedSets(perPage: 50, page: 1, filters: { hideEmpty: true }) {
+        nodes {
+          games {
+            selections {
+              selectionType
+              selectionValue
+              entrant {
+                id
+              }
+              participant {
+                id
+              }
+            }
+          }
+        }
+      }
+    }
+    d: entrant(id: $d) @include(if: $hasD) {
+      id
       paginatedSets(perPage: 50, page: 1, filters: { hideEmpty: true }) {
         nodes {
           games {
@@ -191,6 +261,12 @@ const PlayerSetsQueryDoc = graphql(`
     }
   }
 `);
+
+const LOOKUP_BATCH_SIZE = 4;
+const LOOKUP_ALIASES = ["a", "b", "c", "d"] as const;
+
+const isTooComplex = (message: string | undefined): boolean =>
+  /complexity/i.test(message ?? "");
 
 const upgradeToHttps = (url: string): string => {
   if (url.startsWith("http://")) {
@@ -475,50 +551,68 @@ const getLineup = async (
 // has to be told: it looks the same as nobody having reported any.
 type LookupReport = { rateLimited: boolean };
 
-// The characters an entrant used, most used first: one list for a single
-// player, one per member (in the order of `memberIds`) for a team.
-const fetchEntrantCharacters = async (
+// The sets of up to `LOOKUP_BATCH_SIZE` entrants, by entrant id, in one
+// request. One that start.gg refuses as too large (players with long runs
+// of best-of-five sets) is asked again as two halves. An entrant whose sets
+// could not be read is left out.
+const fetchEntrantSets = async (
   client: Client,
   slug: string,
-  entrantId: string,
-  memberIds: string[] = [],
+  entrantIds: string[],
   report?: LookupReport,
-): Promise<string[][]> => {
-  const memberCount = Math.max(memberIds.length, 1);
+): Promise<Map<string, Sets>> => {
+  const found = new Map<string, Sets>();
+  if (entrantIds.length === 0) return found;
+
+  const [a, b = a, c = a, d = a] = entrantIds;
   const result = await client
-    .query(PlayerSetsQueryDoc, { entrantId })
+    .query(EntrantsSetsQueryDoc, {
+      a,
+      b,
+      c,
+      d,
+      hasB: entrantIds.length > 1,
+      hasC: entrantIds.length > 2,
+      hasD: entrantIds.length > 3,
+    })
     .toPromise();
 
-  const nodes = result.data?.entrant?.paginatedSets?.nodes;
-
-  if (result.error || !nodes) {
-    if (result.error) {
-      const { kind } = describeStartggError(result.error);
-      if (kind === "rate_limited") {
-        // Reported once for the whole batch by the caller: a load over the
-        // limit fails every lookup at once.
-        if (report) report.rateLimited = true;
-      } else if (kind !== "network") {
-        // Per-entrant character fetches are best-effort; transient start.gg
-        // flakes shouldn't inflate Sentry exception counts. Warning level
-        // keeps the trail without a noisy alert.
-        logWarning("player characters fetch failed", {
-          area: "tournament-fetch",
-          tournament_platform: "startgg",
-          tournament_slug: slug,
-          entrant_id: entrantId,
-          step: "player-characters",
-          failure_kind: kind,
-          error: result.error.message,
-        });
-      }
+  if (result.error && !result.data) {
+    if (isTooComplex(result.error.message) && entrantIds.length > 1) {
+      const half = Math.ceil(entrantIds.length / 2);
+      const halves = await Promise.all([
+        fetchEntrantSets(client, slug, entrantIds.slice(0, half), report),
+        fetchEntrantSets(client, slug, entrantIds.slice(half), report),
+      ]);
+      return new Map(halves.flatMap((part) => [...part]));
     }
-    return Array.from({ length: memberCount }, () => []);
+
+    const { kind } = describeStartggError(result.error);
+    if (kind === "rate_limited") {
+      // Reported once for the whole load by the caller.
+      if (report) report.rateLimited = true;
+    } else if (kind !== "network") {
+      // Character lookups are best-effort; transient start.gg flakes
+      // shouldn't inflate Sentry exception counts. Warning level keeps the
+      // trail without a noisy alert.
+      logWarning("player characters fetch failed", {
+        area: "tournament-fetch",
+        tournament_platform: "startgg",
+        tournament_slug: slug,
+        entrant_count: entrantIds.length,
+        step: "player-characters",
+        failure_kind: kind,
+        error: result.error.message,
+      });
+    }
+    return found;
   }
 
-  return countCharacterUsage(nodes, entrantId, memberIds).map(
-    sortCharactersByUsage,
-  );
+  entrantIds.forEach((entrantId, index) => {
+    const nodes = result.data?.[LOOKUP_ALIASES[index]]?.paginatedSets?.nodes;
+    if (nodes) found.set(entrantId, nodes);
+  });
+  return found;
 };
 
 // One count per member. A team's picks rarely name their player (start.gg
@@ -593,26 +687,40 @@ type MemberCharacters = {
   teammates?: CharacerData[][];
 };
 
+// The characters each of `players` used, most used first, in their order.
+// One request for every `LOOKUP_BATCH_SIZE` players, sent together.
 const fetchMemberCharacters = async (
   client: Client,
   slug: string,
-  player: PlayerInfo,
+  players: PlayerInfo[],
   memberIds: Map<string, string[]>,
   report?: LookupReport,
-): Promise<MemberCharacters> => {
-  const [first, ...rest] = await fetchEntrantCharacters(
-    client,
-    slug,
-    player.entrantId,
-    memberIds.get(player.entrantId),
-    report,
+): Promise<MemberCharacters[]> => {
+  const batches: string[][] = [];
+  for (let i = 0; i < players.length; i += LOOKUP_BATCH_SIZE) {
+    batches.push(
+      players.slice(i, i + LOOKUP_BATCH_SIZE).map((p) => p.entrantId),
+    );
+  }
+  const answers = await Promise.all(
+    batches.map((batch) => fetchEntrantSets(client, slug, batch, report)),
   );
-  return {
-    player: toCharacters(first),
-    teammates: player.teammates?.map((_, index) =>
-      toCharacters(rest[index] ?? []),
-    ),
-  };
+  const sets = new Map(answers.flatMap((answer) => [...answer]));
+
+  return players.map((player) => {
+    // One list for a single player, one per member for a team.
+    const [first = [], ...rest] = countCharacterUsage(
+      sets.get(player.entrantId) ?? [],
+      player.entrantId,
+      memberIds.get(player.entrantId) ?? [],
+    ).map(sortCharactersByUsage);
+    return {
+      player: toCharacters(first),
+      teammates: player.teammates?.map((_, index) =>
+        toCharacters(rest[index] ?? []),
+      ),
+    };
+  });
 };
 
 const addCharactersToPlayers = async (
@@ -622,72 +730,27 @@ const addCharactersToPlayers = async (
   memberIds: Map<string, string[]>,
   report: LookupReport,
 ): Promise<void> => {
-  await Promise.all(
-    players.map(async (player) => {
-      const characters = await fetchMemberCharacters(
-        client,
-        slug,
-        player,
-        memberIds,
-        report,
-      );
-      player.characters = characters.player;
-      player.teammates?.forEach((teammate, index) => {
-        const found = characters.teammates?.[index];
-        if (found) teammate.characters = found;
-      });
-    }),
+  const characters = await fetchMemberCharacters(
+    client,
+    slug,
+    players,
+    memberIds,
+    report,
   );
-};
-
-// How many of the players the graphic is not showing are looked up at a time
-// once it is on screen.
-const BACKGROUND_CHUNK_SIZE = 6;
-
-// Characters for the players the design has no slot for yet (a load fetches
-// 32 players so a bigger template can be switched to without loading again).
-// They are filled in a few at a time after the graphic is up, and the work
-// stops as soon as another tournament starts loading, so loads in quick
-// succession do not pile requests up against start.gg's 80 a minute.
-const addCharactersInBackground = async (
-  client: Client,
-  slug: string,
-  players: PlayerInfo[],
-  memberIds: Map<string, string[]>,
-): Promise<void> => {
-  let cancelled = false;
-  const unsubscribe = usePlayerStore.subscribe((state) => {
-    if (state.fetching) cancelled = true;
+  players.forEach((player, index) => {
+    player.characters = characters[index].player;
+    player.teammates?.forEach((teammate, member) => {
+      const found = characters[index].teammates?.[member];
+      if (found) teammate.characters = found;
+    });
   });
-
-  const report: LookupReport = { rateLimited: false };
-  try {
-    for (let i = 0; i < players.length; i += BACKGROUND_CHUNK_SIZE) {
-      const chunk = players.slice(i, i + BACKGROUND_CHUNK_SIZE);
-      const characters = await Promise.all(
-        chunk.map((player) =>
-          fetchMemberCharacters(client, slug, player, memberIds, report),
-        ),
-      );
-      // Over the limit: more requests would only keep it there.
-      if (cancelled || report.rateLimited) return;
-
-      usePlayerStore.getState().dispatch({
-        type: "FILL_PLAYER_CHARACTERS",
-        payload: Object.fromEntries(
-          chunk.map((player, index) => [player.entrantId, characters[index]]),
-        ),
-      });
-    }
-  } finally {
-    unsubscribe();
-  }
 };
 
-// Players whose characters have not been looked up, for a visitor who is not
-// logged in. Everyone without a login shares the app's start.gg token and its
-// 80 requests a minute, so they are looked up only when the design grows to
-// show them (a bigger template, a higher player count), not after every load.
+// Players whose characters have not been looked up: the ones the design has
+// no slot for (a load reads 32 players in its one standings request, so a
+// bigger template can be switched to without loading again). Most designs
+// show eight, so the others are looked up only when the design grows to show
+// them (a bigger template, a higher player count), not after every load.
 type DeferredLookups = {
   loadId: number;
   client: Client;
@@ -739,10 +802,11 @@ const fillCharactersForSlots = async (slotCount: number): Promise<void> => {
   };
   if (deferred.players.length === 0) setDeferred(null);
 
-  const characters = await Promise.all(
-    players.map((player) =>
-      fetchMemberCharacters(client, slug, player, memberIds),
-    ),
+  const characters = await fetchMemberCharacters(
+    client,
+    slug,
+    players,
+    memberIds,
   );
   if (!isCurrentTournamentLoad(loadId)) return;
   usePlayerStore.getState().dispatch({
@@ -797,7 +861,7 @@ export const useFetchResult = () => {
   const { showToast } = useToast();
 
   // `playerCount` players are loaded; the first `visibleCount` (the design's
-  // slots) get their characters before the graphic is shown, the rest after.
+  // slots) get their characters, the rest when the design shows them.
   const fetchResult = async (
     slug: string,
     playerCount: number = 8,
@@ -961,20 +1025,14 @@ export const useFetchResult = () => {
       });
 
       if (laterPlayers.length > 0 && !report.rateLimited) {
-        if (getUserAccessToken()) {
-          // The user's own token and its own limit. fetchPlayerCharacters
-          // reports its own failures and never throws.
-          void addCharactersInBackground(client, slug, laterPlayers, memberIds);
-        } else {
-          setDeferred({
-            loadId,
-            client,
-            slug,
-            players: laterPlayers,
-            firstSlot: visibleCount,
-            memberIds,
-          });
-        }
+        setDeferred({
+          loadId,
+          client,
+          slug,
+          players: laterPlayers,
+          firstSlot: visibleCount,
+          memberIds,
+        });
       }
     } catch (error) {
       if (!isCurrentTournamentLoad(loadId)) return;

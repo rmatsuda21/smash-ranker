@@ -158,7 +158,24 @@ export const useFetchHivee = () => {
       const iconName = event.community.icon_url
         ? tournamentImageName(event.community.name, "profile")
         : tournamentImageName(event.title, "banner");
-      const [standings, matches, iconSrc] = await Promise.all([
+      // Seeds are what order there is before the bracket starts, and decide
+      // between players still in it while it is played. A finished bracket
+      // needs the entrants only for who is on each team, so it loads
+      // without them if that request fails.
+      const entrantsRequest =
+        program.state === "ended"
+          ? fetchHiveeEntrants(eventId).catch((error) => {
+              logWarning("hivee entrants fetch failed", {
+                area: "ranker",
+                tournament_platform: "hivee",
+                failure_kind: failureKindOf(error),
+                error: failureDetail(error),
+              });
+              return [];
+            })
+          : fetchHiveeEntrants(eventId);
+      // Sent together: none of them waits on another's answer.
+      const [standings, matches, entrants, iconSrc] = await Promise.all([
         fetchHiveeStandings(program.id),
         // Characters are a bonus: the graphic loads without them.
         fetchHiveeCompletedMatches(eventId).catch((error) => {
@@ -170,25 +187,9 @@ export const useFetchHivee = () => {
           });
           return [];
         }),
+        entrantsRequest,
         iconUrl ? storeIcon(iconUrl, iconName) : undefined,
       ]);
-
-      // Seeds are what order there is before the bracket starts, and decide
-      // between players still in it while it is played. A finished bracket
-      // needs the entrants only for who is on each team, so it loads
-      // without them if that request fails.
-      const entrants =
-        program.state === "ended"
-          ? await fetchHiveeEntrants(eventId).catch((error) => {
-              logWarning("hivee entrants fetch failed", {
-                area: "ranker",
-                tournament_platform: "hivee",
-                failure_kind: failureKindOf(error),
-                error: failureDetail(error),
-              });
-              return [];
-            })
-          : await fetchHiveeEntrants(eventId);
       if (!isCurrentTournamentLoad(loadId)) return;
 
       const { rows, lineup, entrantCount } = buildHiveeLineup(
