@@ -5,7 +5,7 @@ import { TournamentInfo } from "@/types/top8/Tournament";
 export const SAMPLE_TOURNAMENT: TournamentInfo = {
   tournamentName: "Takibi #69",
   eventName: "Ultimate Singles",
-  date: new Date(2026, 10, 21).toISOString(),
+  date: new Date(1999, 10, 7).toISOString(),
   location: {
     city: "Chiba",
     state: "Chiba",
