@@ -1,9 +1,10 @@
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 
 import {
   DropDownItem,
   DropDownSelect,
 } from "@/components/shared/DropDownSelect/DropDownSelect";
+import { useFontOptions } from "@/hooks/useFontOptions";
 import { useFontStore } from "@/store/fontStore";
 import { FontOption } from "@/components/top8/DesignEditor/FontSelect/FontOption";
 import { loadFamily } from "@/utils/fonts/fontLoader";
@@ -29,19 +30,10 @@ export const TextFontSelect = ({
   placeholder,
   className,
 }: Props) => {
-  const fonts = useFontStore((state) => state.fonts);
   const fetching = useFontStore((state) => state.fetching);
   const error = useFontStore((state) => state.error);
 
-  const options = useMemo(
-    () =>
-      Array.from(fonts).map((font) => ({
-        value: font.fontFamily,
-        id: font.fontFamily,
-        display: font.fontFamily,
-      })),
-    [fonts],
-  );
+  const options = useFontOptions();
 
   const handleChange = useCallback(
     (fontFamily: string) => {

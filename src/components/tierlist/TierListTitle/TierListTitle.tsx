@@ -5,6 +5,7 @@ import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 
 import { LabelFont, TitleAlign } from "@/types/tierlist/TierList";
+import { useFontStore } from "@/store/fontStore";
 import { labelFontFamilyCss } from "@/utils/tierlist/labelFont";
 
 import styles from "./TierListTitle.module.scss";
@@ -22,6 +23,8 @@ export const TierListTitle = ({
   titleAlign,
   onChangeTitle,
 }: Props) => {
+  // Which fonts need one standing in for Japanese is known with the catalog.
+  useFontStore((state) => state.fetching);
   const { _ } = useLingui();
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState(title);

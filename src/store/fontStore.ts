@@ -20,6 +20,9 @@ export type Font = {
   fontFamily: string;
   id?: string;
   weights: number[];
+  /** Missing on the user's own fonts. */
+  category?: string;
+  japanese?: boolean;
   isCustom?: boolean;
 };
 
@@ -157,13 +160,7 @@ Promise.allSettled([fetchCatalog(), loadCustomFontsFromDB()])
     const dispatch = useFontStore.getState().dispatch;
 
     const catalogFonts: Font[] =
-      catalogResult.status === "fulfilled"
-        ? catalogResult.value.map((meta) => ({
-            fontFamily: meta.fontFamily,
-            id: meta.id,
-            weights: meta.weights,
-          }))
-        : [];
+      catalogResult.status === "fulfilled" ? catalogResult.value : [];
     const customFonts =
       customResult.status === "fulfilled" ? customResult.value : [];
 

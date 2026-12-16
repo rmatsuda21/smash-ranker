@@ -11,7 +11,7 @@ import { SmartText } from "@/components/top8/SmartText/SmartText";
 import { resolveColor } from "@/utils/top8/resolveColor";
 import { resolveTextFill } from "@/utils/top8/textColor";
 import { resolveElementText } from "@/utils/top8/resolveElementText";
-import { composeFontStyle } from "@/utils/fonts/fontLoader";
+import { composeFontStyle, fontStack } from "@/utils/fonts/fontLoader";
 import { getElementKey } from "../elementKey";
 import { getWrappedTextFontSize } from "../layout/measureElement";
 
@@ -29,7 +29,7 @@ const resolveTextProps = (
     width: element.size?.width,
     height: element.size?.height,
     text: resolveElementText(element, context),
-    fontFamily,
+    fontFamily: fontStack(fontFamily),
     fontSize: element.fontSize ?? 20,
     // Always through `composeFontStyle`: Konva's `fontStyle` carries both
     // weight and italic.

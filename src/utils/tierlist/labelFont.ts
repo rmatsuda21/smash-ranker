@@ -1,3 +1,5 @@
+import { fontStack } from "@/utils/fonts/fontLoader";
+
 export const DEFAULT_LABEL_FONT_FAMILY = "M PLUS Rounded 1c";
 
 // Lists saved before the font picker hold a CSS font stack of system fonts
@@ -7,7 +9,7 @@ export const isLegacyFontStack = (family: string): boolean =>
 
 /** The stored label font as a CSS `font-family` value. */
 export const labelFontFamilyCss = (family: string): string =>
-  isLegacyFontStack(family) ? family : `"${family}", sans-serif`;
+  isLegacyFontStack(family) ? family : `${fontStack(family)}, sans-serif`;
 
 /** The stored label font as a name to show in the UI. */
 export const labelFontDisplayName = (family: string): string =>

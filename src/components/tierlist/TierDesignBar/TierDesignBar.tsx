@@ -25,6 +25,7 @@ import { Slider } from "@/components/shared/Slider/Slider";
 import { Popover } from "@/components/shared/Popover/Popover";
 import { FieldGroup } from "@/components/top8/EditorForm/EditorForm";
 import { TextFontSelect } from "@/components/shared/TextFontSelect/TextFontSelect";
+import { getFont } from "@/utils/fonts/fontLoader";
 import { useFontStore } from "@/store/fontStore";
 import { pickClosestWeight } from "@/utils/fonts/weightFallback";
 import {
@@ -100,11 +101,7 @@ export const TierDesignBar = ({ className }: Props) => {
 
   // The weights the chosen font actually ships, so every option in the
   // weight list looks different from the others.
-  const fontWeights = useFontStore(
-    (state) =>
-      Array.from(state.fonts).find((f) => f.fontFamily === labelFont.family)
-        ?.weights,
-  );
+  const fontWeights = useFontStore(() => getFont(labelFont.family)?.weights);
   const weights = isLegacyFontStack(labelFont.family)
     ? LEGACY_WEIGHTS
     : (fontWeights ?? [labelFont.weight]);
@@ -116,9 +113,7 @@ export const TierDesignBar = ({ className }: Props) => {
   }));
 
   const handleFontChange = (family: string) => {
-    const shipped = Array.from(useFontStore.getState().fonts).find(
-      (f) => f.fontFamily === family,
-    )?.weights;
+    const shipped = getFont(family)?.weights;
     dispatch({
       type: "SET_LABEL_FONT",
       font: {

@@ -10,7 +10,7 @@ import type {
   TextElementConfig,
 } from "@/types/top8/Design";
 import type { ElementFactoryContext } from "@/types/top8/ElementFactory";
-import { composeFontStyle } from "@/utils/fonts/fontLoader";
+import { composeFontStyle, fontStack } from "@/utils/fonts/fontLoader";
 import { evaluateElementCondition } from "@/utils/top8/evaluateElementCondition";
 import { resolveElementText } from "@/utils/top8/resolveElementText";
 import { getMemberContext, getTeamMember } from "@/utils/top8/teamMember";
@@ -40,7 +40,7 @@ export const getWrappedTextFontSize = (
   return fitWrappedFontSize({
     text: resolveElementText(element, context),
     fontSize,
-    fontFamily,
+    fontFamily: fontStack(fontFamily),
     fontStyle: composeFontStyle(
       fontFamily,
       element.fontWeight,
@@ -80,7 +80,7 @@ export const getElementMainSize = (
       return measureTextBoxWidth({
         text,
         fontSize: textEl.fontSize ?? 20,
-        fontFamily,
+        fontFamily: fontStack(fontFamily),
         fontStyle: composeFontStyle(
           fontFamily,
           textEl.fontWeight,
@@ -196,7 +196,7 @@ export const getElementMainSize = (
       return measureTextBoxHeight({
         text: resolveElementText(element, context),
         fontSize: getWrappedTextFontSize(element, context),
-        fontFamily,
+        fontFamily: fontStack(fontFamily),
         fontStyle: composeFontStyle(
           fontFamily,
           element.fontWeight,
@@ -213,7 +213,7 @@ export const getElementMainSize = (
       return fitText({
         text: resolveElementText(element, context),
         fontSize: element.fontSize ?? 20,
-        fontFamily,
+        fontFamily: fontStack(fontFamily),
         fontStyle: composeFontStyle(
           fontFamily,
           element.fontWeight,

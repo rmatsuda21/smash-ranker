@@ -2,7 +2,7 @@ export const FONTSOURCE_API = "https://api.fontsource.org/v1/fonts";
 
 export const FONTSOURCE_CATALOG_URL = (() => {
   const url = new URL(FONTSOURCE_API);
-  url.searchParams.set("subsets", "japanese");
+  url.searchParams.set("subsets", "latin");
   return url.toString();
 })();
 
@@ -15,5 +15,5 @@ export const fontsourceCanvasCssUrl = (id: string, weight: number): string =>
   `${packageUrl(id)}/${weight}.css`;
 
 /** The Latin letters of a font alone (about 10 KB), for its name in a list. */
-export const fontsourcePreviewFileUrl = (id: string): string =>
-  `${packageUrl(id)}/files/${id}-latin-400-normal.woff2`;
+export const fontsourcePreviewFileUrl = (id: string, weight: number): string =>
+  `${packageUrl(id)}/files/${id}-latin-${weight}-normal.woff2`;

@@ -1,4 +1,5 @@
 import { fontsourcePreviewFileUrl } from "./fontsourceUrls";
+import { pickClosestWeight } from "./weightFallback";
 
 // A font's name in a picker is drawn with a face of its own, under a family
 // name nothing else uses. Under the font's real name it would replace the
@@ -16,13 +17,16 @@ export const isPreviewFace = (face: FontFace): boolean =>
 export const isPreviewReady = (id: string): boolean => ready.has(id);
 
 /** Resolves once the preview can be drawn. A failed load can be tried again. */
-export const loadPreviewFont = (id: string): Promise<void> => {
+export const loadPreviewFont = (
+  id: string,
+  weights: number[],
+): Promise<void> => {
   const existing = previews.get(id);
   if (existing) return existing;
 
   const face = new FontFace(
     previewFamily(id),
-    `url("${fontsourcePreviewFileUrl(id)}") format("woff2")`,
+    `url("${fontsourcePreviewFileUrl(id, pickClosestWeight(400, weights))}") format("woff2")`,
   );
   const promise = face.load().then(
     () => {

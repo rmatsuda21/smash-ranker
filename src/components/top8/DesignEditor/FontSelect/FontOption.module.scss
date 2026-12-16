@@ -1,18 +1,31 @@
 .fontOption {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   width: 100%;
   // The same height whatever font the name is in.
   height: 1.5em;
   line-height: 1.5em;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+  // The list has thousands of rows, and only a few are ever in view.
+  content-visibility: auto;
 }
 
 .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .waiting .name {
   opacity: 0;
+}
+
+.tag {
+  flex-shrink: 0;
+  font-family: var(--font-family, inherit);
+  font-size: var(--font-size-xs);
+  opacity: 0.6;
 }

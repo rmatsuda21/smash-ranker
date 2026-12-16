@@ -1,7 +1,8 @@
-import { useFontStore } from "@/store/fontStore";
+import { type Font, useFontStore } from "@/store/fontStore";
 import { logWarning } from "@/utils/observability/log";
 
 import { fontsourceCanvasCssUrl } from "./fontsourceUrls";
+import { getJapaneseFallback, hasJapanese } from "./japaneseFallback";
 import { pickClosestWeight } from "./weightFallback";
 
 // Always loaded with a font: what Konva measures lines from, and what nearly
@@ -53,9 +54,36 @@ const injectCanvasCss = (cssUrl: string): Promise<void> => {
   return promise;
 };
 
-const findFontMeta = (family: string) => {
-  const fonts = useFontStore.getState().fonts;
-  return Array.from(fonts).find((f) => f.fontFamily === family);
+let indexed: { fonts: Set<Font>; byFamily: Map<string, Font> } | undefined;
+
+/** A font on offer by its family name. The catalog has over 2,000, and this
+ *  is asked for every text that is laid out, so it is looked up in a map. */
+export const getFont = (family: string): Font | undefined => {
+  const { fonts } = useFontStore.getState();
+  if (indexed?.fonts !== fonts) {
+    indexed = {
+      fonts,
+      byFamily: new Map(Array.from(fonts, (font) => [font.fontFamily, font])),
+    };
+  }
+  return indexed.byFamily.get(family);
+};
+
+const fallbackOf = (family: string): string | null => {
+  const font = getFont(family);
+  return font ? getJapaneseFallback(font) : null;
+};
+
+const quote = (family: string) => `"${family.replace(/["\\]/g, "\\$&")}"`;
+
+/**
+ * The family to draw text with, as CSS: the font, then the one that stands in
+ * for its missing Japanese. Everything that draws or measures text in a font
+ * the user picked goes through this; the plain name is only for looking up.
+ */
+export const fontStack = (family: string): string => {
+  const fallback = fallbackOf(family);
+  return fallback ? `${quote(family)}, ${quote(fallback)}` : quote(family);
 };
 
 export const isLoaded = (family: string): boolean => {
@@ -67,7 +95,7 @@ export const isLoaded = (family: string): boolean => {
 export const getWeights = (family: string): number[] => {
   const custom = customFamilies.get(family);
   if (custom) return custom;
-  const meta = findFontMeta(family);
+  const meta = getFont(family);
   return meta?.weights ?? [400];
 };
 
@@ -188,7 +216,8 @@ export const reportFontFailure = (
  * Fonts come in small files by character, and only basic Latin is loaded by
  * default. Pass the characters about to be drawn as `text` (see
  * `collectCharacters`); one that was not asked for shows in a fallback font
- * until the browser has fetched it. Nothing is fetched twice.
+ * until the browser has fetched it. Nothing is fetched twice. Japanese text in
+ * a font without Japanese loads the font standing in for it (`fontStack`).
  */
 export const loadFamily = (
   family: string,
@@ -212,7 +241,7 @@ export const loadFamily = (
 
       if (customFamilies.has(family)) return;
 
-      const meta = findFontMeta(family);
+      const meta = getFont(family);
       const id = meta?.id;
       if (!meta || !id) {
         // Family isn't in the Fontsource catalog (custom font without
@@ -232,12 +261,17 @@ export const loadFamily = (
           ]
         : meta.weights;
 
-      await Promise.all(
-        wanted.map((weight) =>
-          injectCanvasCss(fontsourceCanvasCssUrl(id, weight)),
-        ),
-      );
-      await loadFaces(family, wanted, BASIC_TEXT + text);
+      const fallback = hasJapanese(text) ? fallbackOf(family) : null;
+      await Promise.all([
+        Promise.all(
+          wanted.map((weight) =>
+            injectCanvasCss(fontsourceCanvasCssUrl(id, weight)),
+          ),
+        ).then(() => loadFaces(family, wanted, BASIC_TEXT + text)),
+        // The weights drawn with are this font's, so they are the ones the
+        // browser looks for in the fallback. It reports its own failure.
+        fallback && loadFamily(fallback, wanted, text).catch(() => undefined),
+      ]);
       loadedFamilies.add(family);
     } catch (error) {
       reportFontFailure(family, error, "load");

@@ -2,17 +2,16 @@ import { memo, useEffect, useRef, useState } from "react";
 import cn from "classnames";
 
 import { DropDownItem } from "@/components/shared/DropDownSelect/DropDownSelect";
-import { useFontStore } from "@/store/fontStore";
+import { getFont } from "@/utils/fonts/fontLoader";
 import {
   isPreviewReady,
   loadPreviewFont,
   previewFamily,
 } from "@/utils/fonts/previewFont";
+import { onceNearViewport } from "@/utils/nearViewport";
 
 import styles from "./FontOption.module.scss";
 
-// Rows this close to the visible part of the list load ahead of the scroll.
-const LOAD_MARGIN = "200px 0px";
 // After this long a font's name is shown in the app's own font.
 const MAX_WAIT_MS = 1500;
 
@@ -30,18 +29,18 @@ type Status = "waiting" | "ready" | "plain";
 export const FontOption = memo(({ option }: Props) => {
   const ref = useRef<HTMLSpanElement>(null);
   const fontFamily = option.value;
+  // Not subscribed to: the options are made again when the fonts change.
   // Fonts with no id are the user's own, already loaded under their name.
-  const fontId = useFontStore(
-    (state) =>
-      Array.from(state.fonts).find((f) => f.fontFamily === fontFamily)?.id,
-  );
+  const font = getFont(fontFamily);
+  const fontId = font?.id;
   const [status, setStatus] = useState<Status>(() =>
     !fontId || isPreviewReady(fontId) ? "ready" : "waiting",
   );
 
   useEffect(() => {
     const row = ref.current;
-    if (!fontId || !row || isPreviewReady(fontId)) {
+    const list = row?.closest('[role="listbox"]');
+    if (!fontId || !row || !list || isPreviewReady(fontId)) {
       setStatus("ready");
       return;
     }
@@ -57,26 +56,20 @@ export const FontOption = memo(({ option }: Props) => {
       setStatus((prev) => (prev === "waiting" ? next : prev));
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        timer = setTimeout(() => settle("plain"), MAX_WAIT_MS);
-        loadPreviewFont(fontId).then(
-          () => settle("ready"),
-          () => settle("plain"),
-        );
-      },
-      { root: row.closest('[role="listbox"]'), rootMargin: LOAD_MARGIN },
-    );
-    observer.observe(row);
+    const stopWaiting = onceNearViewport(row, list, () => {
+      timer = setTimeout(() => settle("plain"), MAX_WAIT_MS);
+      loadPreviewFont(fontId, getFont(fontFamily)?.weights ?? []).then(
+        () => settle("ready"),
+        () => settle("plain"),
+      );
+    });
 
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      observer.disconnect();
+      stopWaiting();
     };
-  }, [fontId]);
+  }, [fontId, fontFamily]);
 
   const family = fontId ? previewFamily(fontId) : fontFamily;
 
@@ -93,6 +86,11 @@ export const FontOption = memo(({ option }: Props) => {
       }
     >
       <span className={styles.name}>{option.display}</span>
+      {font?.japanese && (
+        <span className={styles.tag} lang="ja">
+          日本語
+        </span>
+      )}
     </span>
   );
 });

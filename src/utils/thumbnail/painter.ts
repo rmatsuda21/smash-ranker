@@ -12,7 +12,7 @@ import type {
   ThumbnailTextStyle,
 } from "@/types/thumbnail/Thumbnail";
 import { getArtBounds } from "@/utils/artBounds";
-import { pickWeight } from "@/utils/fonts/fontLoader";
+import { fontStack, pickWeight } from "@/utils/fonts/fontLoader";
 import { getLogoPlace } from "@/utils/thumbnail/logoPlace";
 import { getTextPlace } from "@/utils/thumbnail/textPlace";
 import {
@@ -599,6 +599,6 @@ export const drawLogo = (p: Painter, x: number, y: number, size: number) => {
 
 // The lettering's font: the chosen family at the heaviest weight it ships.
 export const thumbnailFont = (font: string) => ({
-  family: `"${font}", "M PLUS Rounded 1c", sans-serif`,
+  family: `${fontStack(font)}, "M PLUS Rounded 1c", sans-serif`,
   weight: pickWeight(font, 900),
 });
