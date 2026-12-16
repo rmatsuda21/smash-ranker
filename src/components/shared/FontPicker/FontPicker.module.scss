@@ -1,0 +1,348 @@
+@use "@/_theme" as *;
+
+// The height of a row: `ROW_HEIGHT` in FontPickerPanel.tsx.
+$row: 36px;
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--font-size-md);
+}
+
+.trigger {
+  cursor: pointer;
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--input-padding-sm);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--fg-1);
+  text-align: start;
+  transition: background-color var(--duration-base) var(--ease-standard);
+
+  &:hover:not(:disabled) {
+    background: var(--gray-4);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+// Fonts differ in how tall their lines are; the line here does not.
+.triggerName,
+.name {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  line-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.waiting {
+  opacity: 0;
+}
+
+.triggerIcon {
+  flex-shrink: 0;
+  width: 12px;
+  color: var(--fg-2);
+}
+
+.spinner {
+  margin-inline: auto;
+}
+
+.error {
+  margin-top: var(--space-1);
+  color: var(--status-danger);
+  font-size: var(--font-size-sm);
+}
+
+.popover {
+  box-sizing: border-box;
+  width: 340px;
+  padding: 0;
+  overflow: hidden;
+
+  // A sheet at the foot of the screen, which leaves the graphic in view. It
+  // slides up with the on-screen keyboard, and moves for nothing else.
+  @include mobile {
+    top: auto !important;
+    bottom: 0;
+    height: min(
+      var(--sheet-height, 58dvh),
+      calc(100dvh - var(--keyboard, 0px) - var(--space-2))
+    );
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    border-bottom: none;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: translateY(calc(-1 * var(--keyboard, 0px)));
+    transition: transform 0.2s var(--ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  @include mobile {
+    flex: 1;
+  }
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) 0;
+
+  @include mobile {
+    padding: var(--space-3) var(--space-3) 0;
+  }
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-2);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+
+  &:focus-within {
+    border-color: var(--accent-8);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--font-size-md);
+
+    &::placeholder {
+      color: var(--fg-3);
+    }
+
+    // iOS zooms into a field with smaller text.
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  @include mobile {
+    height: 44px;
+  }
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-3);
+}
+
+.clear {
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--fg-2);
+
+  &:hover {
+    background: var(--gray-4);
+  }
+}
+
+.count {
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.done {
+  display: none;
+
+  @include mobile {
+    display: block;
+    cursor: pointer;
+    height: 44px;
+    padding: 0 var(--space-2);
+    background: none;
+    border: none;
+    color: var(--brand-text);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-2);
+
+  @include mobile {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.filter {
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 10px;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--fg-2);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--gray-4);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--accent-3);
+    border-color: var(--accent-7);
+    color: var(--fg-1);
+  }
+
+  @include mobile {
+    height: 36px;
+    padding: 0 14px;
+  }
+}
+
+.list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--border);
+
+  @include mobile {
+    flex: 1;
+    height: auto !important;
+    min-height: 0;
+  }
+}
+
+.rows {
+  position: relative;
+}
+
+.heading,
+.row {
+  position: absolute;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  height: $row;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+}
+
+.heading {
+  align-items: flex-end;
+  padding-bottom: var(--space-1);
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+}
+
+.row {
+  cursor: pointer;
+  user-select: none;
+  color: var(--fg-1);
+  font-size: var(--font-size-lg);
+
+  &:hover {
+    background: var(--gray-4);
+  }
+
+  &.active {
+    background: var(--gray-5);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--accent-3);
+  }
+
+  &.active[aria-selected="true"] {
+    background: var(--accent-4);
+  }
+}
+
+.tag {
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-xs);
+}
+
+.check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--brand-text);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  color: var(--fg-2);
+  font-size: var(--font-size-md);
+}
+
+.reset {
+  cursor: pointer;
+  padding: var(--input-padding-md);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--fg-1);
+  font-size: var(--font-size-md);
+
+  &:hover {
+    background: var(--gray-4);
+  }
+}

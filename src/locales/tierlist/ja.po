@@ -17,7 +17,7 @@ msgstr ""
 msgid "← swipe to scroll →"
 msgstr "← スワイプでスクロール →"
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:436
+#: src/components/tierlist/TierListApp/TierListApp.tsx:445
 msgid "Add Tier"
 msgstr "ランク追加"
 
@@ -26,15 +26,15 @@ msgstr "ランク追加"
 msgid "Alt {i}"
 msgstr "カラー {i}"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:62
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:63
 msgid "Black"
 msgstr "ブラック"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:60
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:61
 msgid "Bold"
 msgstr "ボールド"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:253
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:248
 msgid "Center"
 msgstr "中央"
 
@@ -42,15 +42,15 @@ msgstr "中央"
 msgid "Classic"
 msgstr "クラシック"
 
-#: src/components/tierlist/TierListTitle/TierListTitle.tsx:90
+#: src/components/tierlist/TierListTitle/TierListTitle.tsx:93
 msgid "Click to add title"
 msgstr "クリックでタイトル追加"
 
-#: src/components/tierlist/TierListTitle/TierListTitle.tsx:101
+#: src/components/tierlist/TierListTitle/TierListTitle.tsx:104
 msgid "Click to edit title"
 msgstr "クリックでタイトル編集"
 
-#: src/components/tierlist/TierLabel/TierLabel.tsx:83
+#: src/components/tierlist/TierLabel/TierLabel.tsx:86
 msgid "Click to rename"
 msgstr "クリックで名前変更"
 
@@ -58,7 +58,7 @@ msgstr "クリックで名前変更"
 msgid "Color"
 msgstr "色"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:275
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:270
 msgid "Color Palette"
 msgstr "カラーパレット"
 
@@ -90,7 +90,7 @@ msgstr "ダウンロード"
 msgid "Drag into a tier · Right-click to change costume"
 msgstr "ランクにドラッグ · 右クリックでカラー変更"
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:449
+#: src/components/tierlist/TierListApp/TierListApp.tsx:458
 msgid "Drag to resize · Double-click to reset"
 msgstr "ドラッグで幅を変更 · ダブルクリックでリセット"
 
@@ -98,7 +98,7 @@ msgstr "ドラッグで幅を変更 · ダブルクリックでリセット"
 msgid "Earth"
 msgstr "アース"
 
-#: src/components/tierlist/TierListTitle/TierListTitle.tsx:73
+#: src/components/tierlist/TierListTitle/TierListTitle.tsx:76
 msgid "Enter title"
 msgstr "タイトルを入力"
 
@@ -110,11 +110,11 @@ msgstr "全キャラが未ランクに戻ります。ランクの枠はそのま
 msgid "Every character is ranked. Drag one back here."
 msgstr "全キャラ配置済み。ここにドラッグで戻せます。"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:61
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:62
 msgid "Extra Bold"
 msgstr "エクストラボールド"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:55
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:56
 msgid "Extra Light"
 msgstr "エクストラライト"
 
@@ -122,23 +122,23 @@ msgstr "エクストラライト"
 msgid "Failed to generate image"
 msgstr "画像を作れませんでした"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:189
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:184
 msgid "Fancy"
 msgstr "ファンシー"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:373
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:368
 msgid "Font Family"
 msgstr "フォント"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:397
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:392
 msgid "Font Size"
 msgstr "フォントサイズ"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:382
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:377
 msgid "Font Weight"
 msgstr "フォントウェイト"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:146
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:141
 msgid "Game"
 msgstr "ゲーム"
 
@@ -146,31 +146,31 @@ msgstr "ゲーム"
 msgid "Generating preview..."
 msgstr "プレビュー作成中..."
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:199
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:194
 msgid "Image Style"
 msgstr "画像スタイル"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:301
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:296
 msgid "Label Font"
 msgstr "ラベルフォント"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:159
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:154
 msgid "Layout"
 msgstr "レイアウト"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:242
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:237
 msgid "Left"
 msgstr "左"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:56
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:57
 msgid "Light"
 msgstr "ライト"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:216
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:211
 msgid "Main Art"
 msgstr "立ち絵"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:58
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:59
 msgid "Medium"
 msgstr "ミディアム"
 
@@ -190,7 +190,7 @@ msgstr "上に移動"
 msgid "Neon"
 msgstr "ネオン"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:57
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:58
 msgid "Normal"
 msgstr "ノーマル"
 
@@ -206,7 +206,7 @@ msgstr "パステル"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:264
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:259
 msgid "Right"
 msgstr "右"
 
@@ -214,11 +214,11 @@ msgstr "右"
 msgid "Save Image"
 msgstr "保存"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:59
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:60
 msgid "Semi-Bold"
 msgstr "セミボールド"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:172
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:167
 msgid "Side"
 msgstr "サイド"
 
@@ -230,11 +230,11 @@ msgstr "初期化"
 msgid "Start over?"
 msgstr "初期化しますか?"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:215
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:210
 msgid "Stock"
 msgstr "ストック"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:54
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:55
 msgid "Thin"
 msgstr "シン"
 
@@ -242,7 +242,7 @@ msgstr "シン"
 msgid "Tier list preview"
 msgstr "キャラランクのプレビュー"
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:445
+#: src/components/tierlist/TierListApp/TierListApp.tsx:454
 msgid "Tier list width"
 msgstr "キャラランクの幅"
 
@@ -254,11 +254,11 @@ msgstr "ランク設定"
 msgid "Tiers, the title, the palette and every character placement go back to the defaults."
 msgstr "ランク・タイトル・パレット・キャラの配置が初期状態に戻ります。"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:227
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:222
 msgid "Title Alignment"
 msgstr "タイトル配置"
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:180
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:175
 msgid "Top"
 msgstr "トップ"
 

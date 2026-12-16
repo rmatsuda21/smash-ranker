@@ -195,7 +195,7 @@ msgstr "<0>{0}</0>の常連、これまでに{1}回出場"
 msgid "A short clip that loops seamlessly."
 msgstr "途切れずにループする短い動画です。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:394
+#: src/components/studio/StudioApp/StudioApp.tsx:395
 msgid "A slot is one player's place in the graphic: slot 1 is the winner."
 msgstr "スロットはグラフィック内の1人分の枠です。スロット1が優勝者です。"
 
@@ -248,11 +248,11 @@ msgid "Add the second player's name, character and flag from the Add menu in the
 msgstr "2人目の名前・キャラクター・国旗は、プレイヤーカードのステップの追加メニューから追加できます。"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:138
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:139
 msgid "Add to favorites: {0}"
 msgstr "お気に入りに追加: {0}"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:62
+#: src/components/studio/StudioApp/StudioApp.tsx:63
 msgid "Add what goes around the cards: the background, the tournament's name, date and logo."
 msgstr "カードのまわりに置くものを追加します。背景、大会名、日付、ロゴなど。"
 
@@ -280,7 +280,7 @@ msgstr "上端に揃える"
 msgid "Alignment"
 msgstr "揃え"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
 #: src/components/user/UserPage/UserPage.tsx:318
 msgid "All"
 msgstr "すべて"
@@ -297,6 +297,10 @@ msgstr "すべて大文字"
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:78
 msgid "All current predictions will be removed."
 msgstr "今の予想はすべて消えます。"
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:87
+msgid "All fonts"
+msgstr "すべてのフォント"
 
 #: src/components/thumbnail/SetList/SetList.tsx:75
 msgid "All sets"
@@ -316,8 +320,8 @@ msgstr "アンバー"
 msgid "Angle"
 msgstr "角度"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:55
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:111
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:57
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:112
 msgid "Animated"
 msgstr "アニメーション"
 
@@ -400,12 +404,12 @@ msgstr "ホームに戻る"
 msgid "Back to plain text"
 msgstr "プレーンテキストに戻る"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:263
+#: src/components/studio/StudioApp/StudioApp.tsx:264
 msgid "Back to the Ranker"
 msgstr "Rankerに戻る"
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:137
-#: src/components/studio/StudioApp/StudioApp.tsx:61
+#: src/components/studio/StudioApp/StudioApp.tsx:62
 msgid "Backdrop and titles"
 msgstr "背景とタイトル"
 
@@ -529,7 +533,7 @@ msgstr "前面へ"
 msgid "Built in"
 msgstr "組み込み"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:402
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:409
 msgid "Built-in"
 msgstr "標準テンプレ"
 
@@ -648,7 +652,7 @@ msgstr "上下の中央に置く"
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:172
-#: src/hooks/top8/useFetchChallonge.ts:60
+#: src/hooks/top8/useFetchChallonge.ts:61
 msgid "Challonge API error: {0}"
 msgstr "Challonge APIエラー: {0}"
 
@@ -668,11 +672,11 @@ msgstr "優勝: {champion}"
 msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
 msgstr "色、フォント、背景を大会に合わせて変えられます。大会情報と文言は「大会情報」「テキスト」タブで編集できます。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:420
+#: src/components/studio/StudioApp/StudioApp.tsx:421
 msgid "Changes here reach every slot that has no card of its own."
 msgstr "ここでの変更は、専用カードを持たないすべてのスロットに反映されます。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:418
+#: src/components/studio/StudioApp/StudioApp.tsx:419
 msgid "Changes here stay on this slot's card."
 msgstr "ここでの変更はこのスロットのカードだけに反映されます。"
 
@@ -789,6 +793,10 @@ msgstr "選手をリセットしますか？"
 msgid "Clear Predictions?"
 msgstr "予想をクリアしますか？"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:229
+msgid "Clear search"
+msgstr "検索をクリア"
+
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:232
 msgid "Click a text on the thumbnail to pick it. Styles are kept for each template."
 msgstr "サムネイル上のテキストをクリックして選べます。スタイルはテンプレートごとに保存されます。"
@@ -893,7 +901,7 @@ msgid "Compact"
 msgstr "コンパクト"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:216
-#: src/hooks/top8/useFetchTonamel.ts:215
+#: src/hooks/top8/useFetchTonamel.ts:216
 msgid "Competition not found"
 msgstr "大会が見つかりませんでした"
 
@@ -966,11 +974,11 @@ msgstr "角の丸み"
 msgid "Corners"
 msgstr "角"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:191
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:193
 msgid "Couldn't delete the template. Try again."
 msgstr "テンプレートを削除できませんでした。もう一度お試しください。"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:215
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:217
 msgid "Couldn't load the template. Try again."
 msgstr "テンプレートを読み込めませんでした。もう一度お試しください。"
 
@@ -1024,8 +1032,8 @@ msgstr "「{fontFamily}」を保存できませんでした。もう一度お試
 msgid "Couldn't save {0}. Try again."
 msgstr "{0}を保存できませんでした。もう一度お試しください。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:222
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:271
+#: src/components/studio/StudioApp/StudioApp.tsx:223
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:278
 msgid "Couldn't save the template. Try again."
 msgstr "テンプレートを保存できませんでした。もう一度お試しください。"
 
@@ -1168,11 +1176,11 @@ msgid "Delete template"
 msgstr "テンプレを削除"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:149
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:150
 msgid "Delete template: {0}"
 msgstr "テンプレを削除: {0}"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:302
 msgid "Delete Template?"
 msgstr "テンプレを削除しますか？"
 
@@ -1197,7 +1205,7 @@ msgstr "デザイン"
 msgid "Design the card each player is drawn on."
 msgstr "プレイヤー1人分のカードをデザインします。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:52
+#: src/components/studio/StudioApp/StudioApp.tsx:53
 msgid "Design the card each player is drawn on. Click a part to change it, drag it to move it, or add one."
 msgstr "プレイヤー1人分のカードをデザインします。パーツをクリックして編集、ドラッグで移動、または新しく追加できます。"
 
@@ -1227,6 +1235,11 @@ msgstr "サイズ"
 msgid "Display"
 msgstr "表示"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:187
+msgctxt "font style"
+msgid "Display"
+msgstr "デザイン"
+
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:82
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:83
 msgid "Display options"
@@ -1240,6 +1253,7 @@ msgstr "区切り線"
 msgid "Don't show again"
 msgstr "次回から表示しない"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:239
 #: src/components/top8/Ranker/Ranker.tsx:122
 #: src/utils/tour/runTour.ts:123
 msgid "Done"
@@ -1259,8 +1273,8 @@ msgstr "ドット"
 msgid "Double elimination"
 msgstr "ダブルエリミネーション"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:71
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
+#: src/components/studio/StudioApp/StudioApp.tsx:72
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:56
 #: src/consts/top8/templateCatalog.ts:83
 #: src/consts/top8/templateCatalog.ts:377
 #: src/consts/top8/templateCatalog.ts:390
@@ -1399,11 +1413,11 @@ msgstr "画像に表示されるテキストを編集できます。"
 msgid "Editing is paused while you preview."
 msgstr "プレビュー中は編集できません。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:425
+#: src/components/studio/StudioApp/StudioApp.tsx:426
 msgid "Editing slot {slotNumber}'s own card"
 msgstr "スロット{slotNumber}の専用カードを編集中"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:427
+#: src/components/studio/StudioApp/StudioApp.tsx:428
 msgid "Editing the shared card"
 msgstr "共通カードを編集中"
 
@@ -1522,11 +1536,11 @@ msgstr "エクスポート"
 msgid "Export video"
 msgstr "動画を書き出す"
 
-#: src/hooks/top8/useFetchChallonge.ts:176
+#: src/hooks/top8/useFetchChallonge.ts:180
 msgid "Failed to fetch Challonge tournament"
 msgstr "Challongeの大会を取得できませんでした"
 
-#: src/hooks/top8/useFetchHivee.ts:260
+#: src/hooks/top8/useFetchHivee.ts:265
 msgid "Failed to fetch Hivee tournament"
 msgstr "Hiveeの大会を取得できませんでした"
 
@@ -1541,7 +1555,7 @@ msgstr "選手のリザルトを取得できませんでした"
 msgid "Failed to fetch seeds"
 msgstr "シード情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchTonamel.ts:270
+#: src/hooks/top8/useFetchTonamel.ts:272
 msgid "Failed to fetch Tonamel tournament"
 msgstr "Tonamelの大会を取得できませんでした"
 
@@ -1551,9 +1565,9 @@ msgstr "Tonamelの大会を取得できませんでした"
 msgid "Failed to fetch tournament"
 msgstr "大会情報を取得できませんでした"
 
-#: src/hooks/top8/useFetchResult.ts:946
-#: src/hooks/top8/useFetchResult.ts:1050
-#: src/hooks/top8/useFetchResult.ts:1052
+#: src/hooks/top8/useFetchResult.ts:947
+#: src/hooks/top8/useFetchResult.ts:1053
+#: src/hooks/top8/useFetchResult.ts:1055
 msgid "Failed to fetch tournament data"
 msgstr "大会データを取得できませんでした"
 
@@ -1576,7 +1590,7 @@ msgstr "アニメーションの作成に失敗しました"
 msgid "Familiar faces"
 msgstr "おなじみの相手"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:56
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:58
 msgid "Favorites"
 msgstr "お気に入り"
 
@@ -1618,11 +1632,15 @@ msgstr "並べ方"
 msgid "Filled with"
 msgstr "塗り"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:243
+msgid "Filters"
+msgstr "絞り込み"
+
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:53
 msgid "Find a tournament on start.gg"
 msgstr "start.ggで大会を探す"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:215
+#: src/components/studio/StudioApp/StudioApp.tsx:216
 msgid "Find it under Saved in the Ranker's templates."
 msgstr "Rankerのテンプレートの「保存済み」にあります。"
 
@@ -1675,6 +1693,10 @@ msgstr "フォント「{fontFamily}」は追加済みです。"
 #: src/components/studio/Inspector/ElementInspector.tsx:320
 msgid "Font size"
 msgstr "文字サイズ"
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:273
+msgid "Fonts"
+msgstr "フォント"
 
 #: src/consts/top8/textLabels.ts:22
 msgid "Footer"
@@ -1745,7 +1767,7 @@ msgstr "プレビュー作成中..."
 msgid "Gets smaller when there is no room"
 msgstr "スペースが足りないときに縮む"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:447
+#: src/components/studio/StudioApp/StudioApp.tsx:448
 msgid "Give slot {slotNumber} its own card"
 msgstr "スロット{slotNumber}に専用カードを作る"
 
@@ -1802,7 +1824,11 @@ msgstr "グループ"
 msgid "Habits"
 msgstr "傾向"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:408
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:188
+msgid "Handwriting"
+msgstr "手書き"
+
+#: src/components/studio/StudioApp/StudioApp.tsx:409
 msgid "Has its own card"
 msgstr "専用のカードあり"
 
@@ -1914,7 +1940,7 @@ msgid "In its row or column"
 msgstr "行・列の中での扱い"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:127
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:104
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:105
 msgid "In use"
 msgstr "使用中"
 
@@ -1940,7 +1966,7 @@ msgstr "変数を挿入…"
 msgid "Inside"
 msgstr "入れ先"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:144
+#: src/components/studio/StudioApp/StudioApp.tsx:145
 msgid "It replaces what is in the studio now. Changes you have not saved are lost."
 msgstr "スタジオの現在の内容が置き換えられます。保存していない変更は失われます。"
 
@@ -1948,6 +1974,7 @@ msgstr "スタジオの現在の内容が置き換えられます。保存して
 msgid "Its own color"
 msgstr "個別の色"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:250
 #: src/components/top8/SettingsPanel/LanguagePicker.tsx:22
 msgid "Japanese"
 msgstr "日本語"
@@ -2014,7 +2041,7 @@ msgstr "最新の結果 · 画像を作る"
 #: src/components/studio/Inspector/LayoutCards.tsx:110
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:131
 #: src/components/studio/PartsList/AddMenu.tsx:80
-#: src/components/studio/StudioApp/StudioApp.tsx:56
+#: src/components/studio/StudioApp/StudioApp.tsx:57
 msgid "Layout"
 msgstr "レイアウト"
 
@@ -2109,11 +2136,11 @@ msgid "Load older sets"
 msgstr "前の試合を読み込む"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:98
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:99
 msgid "Load template: {0}"
 msgstr "テンプレを読み込む: {0}"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:287
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:294
 msgid "Load Template?"
 msgstr "テンプレを読み込みますか？"
 
@@ -2125,7 +2152,7 @@ msgstr "大会を読み込みますか？"
 msgid "Loading"
 msgstr "読み込み中"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:349
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:356
 msgid "Loading a template replaces your current design."
 msgstr "テンプレを読み込むと、今のデザインは上書きされます。"
 
@@ -2210,7 +2237,7 @@ msgstr "start.ggでログイン中..."
 msgid "Logo"
 msgstr "ロゴ"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:68
+#: src/components/studio/StudioApp/StudioApp.tsx:69
 msgid "Long names"
 msgstr "長い名前"
 
@@ -2275,7 +2302,7 @@ msgstr "画像を作る"
 msgid "Make your own Top 8 template"
 msgstr "自分だけのTop 8テンプレートを作る"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:439
+#: src/components/studio/StudioApp/StudioApp.tsx:440
 msgid "Makes a copy of the shared card for this slot alone, to make the winner look different, for example."
 msgstr "共通カードをこのスロット専用にコピーします。優勝者だけ見た目を変えたいときなどに使います。"
 
@@ -2349,6 +2376,10 @@ msgstr "モード"
 msgid "Mono"
 msgstr "モノクロ"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:189
+msgid "Monospace"
+msgstr "等幅"
+
 #: src/components/user/ProfileHead/ProfileHead.tsx:126
 msgid "More"
 msgstr "その他"
@@ -2404,7 +2435,7 @@ msgstr "淡色"
 msgid "My recap"
 msgstr "自分の戦績"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:377
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:384
 msgid "My Templates"
 msgstr "マイテンプレ"
 
@@ -2449,7 +2480,7 @@ msgid "Next tournament"
 msgstr "次の大会"
 
 #. placeholder {0}: _(nextStep.label)
-#: src/components/studio/StudioApp/StudioApp.tsx:351
+#: src/components/studio/StudioApp/StudioApp.tsx:352
 msgid "Next: {0}"
 msgstr "次へ：{0}"
 
@@ -2480,6 +2511,10 @@ msgstr "この選手の試合データが見つかりません。"
 msgid "No finished tournaments on your start.gg account yet. Paste any event's link to recap a player's run."
 msgstr "start.ggアカウントに終了した大会はまだありません。イベントのURLを貼り付ければ、選手の戦績を振り返れます。"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:278
+msgid "No fonts match"
+msgstr "一致するフォントがありません"
+
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:32
 msgid "No placements yet."
 msgstr "順位はまだありません。"
@@ -2493,7 +2528,7 @@ msgstr "選手が見つかりません"
 msgid "No preview available"
 msgstr "プレビューを表示できません"
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:313
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:321
 msgid "No results found"
 msgstr "見つかりませんでした"
 
@@ -2513,7 +2548,7 @@ msgstr "該当する試合がありません。絞り込みを変えてみてく
 msgid "No sets reported yet."
 msgstr "まだ試合の記録がありません。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:69
+#: src/components/studio/StudioApp/StudioApp.tsx:70
 msgid "No sponsor, one character"
 msgstr "スポンサーなし・1キャラ"
 
@@ -2626,7 +2661,7 @@ msgstr "オンライン"
 msgid "Opacity"
 msgstr "不透明度"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:323
+#: src/components/studio/StudioApp/StudioApp.tsx:324
 msgid "Open"
 msgstr "開く"
 
@@ -2656,7 +2691,7 @@ msgstr "start.ggで開く"
 msgid "Open template editor"
 msgstr "テンプレエディタを開く"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:142
+#: src/components/studio/StudioApp/StudioApp.tsx:143
 msgid "Open this template?"
 msgstr "このテンプレートを開きますか？"
 
@@ -2882,7 +2917,7 @@ msgstr "ピクセル比"
 msgid "Place a card for every player on the canvas."
 msgstr "全プレイヤーのカードをキャンバスに配置します。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:57
+#: src/components/studio/StudioApp/StudioApp.tsx:58
 msgid "Place a card for every player on the canvas. Drag a slot to move it and pull a corner to resize it."
 msgstr "全プレイヤーのカードをキャンバスに配置します。スロットをドラッグして移動、角を引いてサイズを変更できます。"
 
@@ -2941,7 +2976,7 @@ msgid "Player 2 (right)"
 msgstr "プレイヤー2（右）"
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:125
-#: src/components/studio/StudioApp/StudioApp.tsx:51
+#: src/components/studio/StudioApp/StudioApp.tsx:52
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:107
 #: src/components/user/ProfileHead/ProfileHead.tsx:38
 msgid "Player card"
@@ -3156,6 +3191,10 @@ msgstr "大会振り返り"
 msgid "Recap {recapYear}"
 msgstr "{recapYear}年の振り返り"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:84
+msgid "Recent"
+msgstr "最近使ったフォント"
+
 #: src/components/user/ProfileStats/ProfileStats.tsx:210
 msgid "Recent sets"
 msgstr "最近のセット"
@@ -3184,8 +3223,8 @@ msgid "Red"
 msgstr "レッド"
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:26
-#: src/components/studio/StudioApp/StudioApp.tsx:308
 #: src/components/studio/StudioApp/StudioApp.tsx:309
+#: src/components/studio/StudioApp/StudioApp.tsx:310
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:265
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
@@ -3234,7 +3273,7 @@ msgid "Remove color"
 msgstr "色を削除"
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:137
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:138
 msgid "Remove from favorites: {0}"
 msgstr "お気に入りから削除: {0}"
 
@@ -3387,12 +3426,16 @@ msgstr "行"
 msgid "Rules"
 msgstr "罫線"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:185
+msgid "Sans serif"
+msgstr "ゴシック体"
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:407
 #: src/utils/thumbnail/thumbnailTour.ts:92
 msgid "Save"
 msgstr "保存"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:357
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
 msgid "Save Design"
 msgstr "デザインを保存"
 
@@ -3409,8 +3452,8 @@ msgid "Save or share"
 msgstr "保存・シェア"
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:27
-#: src/components/studio/StudioApp/StudioApp.tsx:326
-#: src/components/studio/StudioApp/StudioApp.tsx:355
+#: src/components/studio/StudioApp/StudioApp.tsx:327
+#: src/components/studio/StudioApp/StudioApp.tsx:356
 msgid "Save template"
 msgstr "テンプレートを保存"
 
@@ -3418,11 +3461,11 @@ msgstr "テンプレートを保存"
 msgid "Save Template"
 msgstr "テンプレを保存"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:366
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:373
 msgid "Save your current design as a template to reuse it later."
 msgstr "今のデザインをテンプレにしておけば、あとで使い回せます。"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:57
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:59
 msgid "Saved"
 msgstr "保存済み"
 
@@ -3441,6 +3484,11 @@ msgstr "画面"
 msgid "Search assets"
 msgstr "素材を検索"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:209
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:210
+msgid "Search fonts"
+msgstr "フォントを検索"
+
 #: src/components/predict/EntrantPoolPanel/EntrantPoolPanel.tsx:51
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:46
 msgid "Search players..."
@@ -3455,8 +3503,8 @@ msgstr "大会を検索"
 msgid "Search variables…"
 msgstr "変数を検索…"
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:296
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:297
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:304
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:305
 msgid "Search..."
 msgstr "検索..."
 
@@ -3541,6 +3589,10 @@ msgstr "選択済み"
 msgid "Send backward"
 msgstr "背面へ"
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:186
+msgid "Serif"
+msgstr "明朝体"
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:44
 msgid "server"
 msgstr "サーバー"
@@ -3620,13 +3672,17 @@ msgstr "シードを調整中..."
 #: src/components/studio/Inspector/ElementInspector.tsx:215
 #: src/components/studio/Inspector/ElementInspector.tsx:967
 #: src/components/studio/PartsList/PartsList.tsx:213
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:325
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:332
 msgid "Show"
 msgstr "表示"
 
 #: src/components/studio/PartsList/PartsList.tsx:216
 msgid "Show {name}"
 msgstr "{name}を表示"
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:281
+msgid "Show all fonts"
+msgstr "すべてのフォントを表示"
 
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
 msgid "Show help"
@@ -3645,7 +3701,7 @@ msgstr "もっと見る（{total}人中{0}人）"
 msgid "Show more upsets"
 msgstr "アップセットをもっと見る"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:397
+#: src/components/studio/StudioApp/StudioApp.tsx:398
 msgid "Show the card of slot"
 msgstr "表示するスロット"
 
@@ -3678,7 +3734,7 @@ msgstr "シグナル"
 msgid "Single elimination"
 msgstr "シングルエリミネーション"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:53
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:55
 msgid "Singles"
 msgstr "シングルス"
 
@@ -3828,7 +3884,7 @@ msgstr "順位表"
 msgid "Star"
 msgstr "星"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:371
 msgid "Star a template to keep it here."
 msgstr "テンプレに星を付けるとここに表示されます。"
 
@@ -3870,11 +3926,11 @@ msgstr "start.gg ID"
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr "start.ggで現在問題が発生しています。しばらくしてからもう一度お試しください。"
 
-#: src/hooks/top8/useFetchResult.ts:999
+#: src/hooks/top8/useFetchResult.ts:1002
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直すか、start.ggでログインしてください。"
 
-#: src/hooks/top8/useFetchResult.ts:1000
+#: src/hooks/top8/useFetchResult.ts:1003
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr "start.ggへのリクエストが多すぎるため、一部のキャラクターを取得できませんでした。1分ほど待ってから大会を読み込み直してください。"
 
@@ -3904,11 +3960,11 @@ msgstr "戦績"
 
 #. placeholder {0}: stepIndex + 1
 #. placeholder {1}: STEPS.length
-#: src/components/studio/StudioApp/StudioApp.tsx:335
+#: src/components/studio/StudioApp/StudioApp.tsx:336
 msgid "Step {0} of {1}"
 msgstr "ステップ {0} / {1}"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:278
+#: src/components/studio/StudioApp/StudioApp.tsx:279
 msgid "Steps"
 msgstr "ステップ"
 
@@ -3916,13 +3972,13 @@ msgstr "ステップ"
 msgid "Stock icons"
 msgstr "ストックアイコン"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:269
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:276
 #: src/hooks/useAssetUpload.ts:49
 #: src/hooks/useCustomFonts.ts:106
 msgid "Storage for Smash Ranker is full in this browser. Remove some saved images, fonts or templates and try again."
 msgstr "このブラウザでスマッシュランカーが使える保存容量がいっぱいです。保存した画像、フォント、テンプレートをいくつか削除して、もう一度お試しください。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:218
+#: src/components/studio/StudioApp/StudioApp.tsx:219
 msgid "Storage is full. Delete a saved template or image."
 msgstr "ストレージがいっぱいです。保存済みのテンプレートか画像を削除してください。"
 
@@ -3937,6 +3993,10 @@ msgstr "濃さ"
 #: src/consts/top8/colorLabels.ts:66
 msgid "Strip"
 msgstr "帯"
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:86
+msgid "Suggested"
+msgstr "おすすめ"
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:56
 msgid "Support"
@@ -4085,7 +4145,7 @@ msgstr "テンプレデザインの着想元"
 msgid "Template motion"
 msgstr "テンプレートの動き"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:269
+#: src/components/studio/StudioApp/StudioApp.tsx:270
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:393
 msgid "Template name"
 msgstr "テンプレ名"
@@ -4099,11 +4159,11 @@ msgstr "テンプレ名"
 msgid "Template preview"
 msgstr "テンプレのプレビュー"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:213
+#: src/components/studio/StudioApp/StudioApp.tsx:214
 msgid "Template saved"
 msgstr "テンプレートを保存しました"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:237
+#: src/components/studio/StudioApp/StudioApp.tsx:238
 #: src/hooks/useDocumentTitle.ts:29
 msgid "Template Studio"
 msgstr "テンプレートスタジオ"
@@ -4206,7 +4266,7 @@ msgstr "リザルトをテンプレに"
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr "start.ggのログインがうまくいきませんでした。何も変わっていません。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:240
+#: src/components/studio/StudioApp/StudioApp.tsx:241
 msgid "The studio needs a wider screen for now. Open it on a computer or a tablet held sideways."
 msgstr "スタジオは今のところ広い画面が必要です。パソコンか、横向きのタブレットで開いてください。"
 
@@ -4261,7 +4321,7 @@ msgid "This didn't load."
 msgstr "読み込めませんでした。"
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:252
-#: src/hooks/top8/useFetchHivee.ts:150
+#: src/hooks/top8/useFetchHivee.ts:151
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
 msgid "This event has no bracket to load."
@@ -4320,7 +4380,7 @@ msgid "This template shows only the first player of a team."
 msgstr "このテンプレートに表示されるのは、チームの先頭のプレイヤーだけです。"
 
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:35
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:296
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:303
 msgid "This template will be permanently deleted."
 msgstr "このテンプレは完全に削除されます。"
 
@@ -4336,11 +4396,11 @@ msgstr "保存したテンプレ、カスタムフォント、素材、デザイ
 msgid "This will reset all player data for this slot."
 msgstr "この枠の選手情報がすべてリセットされます。"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:70
+#: src/components/studio/StudioApp/StudioApp.tsx:71
 msgid "Three characters"
 msgstr "3キャラ"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:436
+#: src/components/studio/StudioApp/StudioApp.tsx:437
 msgid "Throws away this slot's own card and draws the shared one again."
 msgstr "このスロットの専用カードを破棄し、共通カードに戻します。"
 
@@ -4394,7 +4454,7 @@ msgstr "開発者設定を切り替え"
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:207
-#: src/hooks/top8/useFetchTonamel.ts:73
+#: src/hooks/top8/useFetchTonamel.ts:74
 msgid "Tonamel API error: {0}"
 msgstr "Tonamel APIエラー: {0}"
 
@@ -4554,7 +4614,7 @@ msgstr "大会名"
 #: src/hooks/predict/useFetchPredictionEntrants.ts:130
 #: src/hooks/results/useFetchResultsEntrantPool.ts:84
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
-#: src/hooks/top8/useFetchResult.ts:906
+#: src/hooks/top8/useFetchResult.ts:907
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -4620,7 +4680,7 @@ msgstr "優勝者スポットライト"
 msgid "Try again"
 msgstr "もう一度試す"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:364
+#: src/components/studio/StudioApp/StudioApp.tsx:365
 msgid "Try it with"
 msgstr "データを切り替え"
 
@@ -4648,7 +4708,7 @@ msgstr "各スロットに2人表示する(ダブルス)"
 msgid "Type"
 msgstr "形式"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:67
+#: src/components/studio/StudioApp/StudioApp.tsx:68
 msgid "Typical"
 msgstr "標準"
 
@@ -4657,18 +4717,18 @@ msgid "Ultimate"
 msgstr "SP"
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
-#: src/components/studio/StudioApp/StudioApp.tsx:298
 #: src/components/studio/StudioApp/StudioApp.tsx:299
+#: src/components/studio/StudioApp/StudioApp.tsx:300
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:255
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:316
+#: src/components/studio/StudioApp/StudioApp.tsx:317
 msgid "Unsaved changes"
 msgstr "未保存の変更があります"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:271
+#: src/components/studio/StudioApp/StudioApp.tsx:272
 msgid "Untitled template"
 msgstr "無題のテンプレート"
 
@@ -4722,7 +4782,7 @@ msgstr "URL"
 msgid "Use {left} and {right}"
 msgstr "{left} と {right} を使う"
 
-#: src/components/studio/StudioApp/StudioApp.tsx:445
+#: src/components/studio/StudioApp/StudioApp.tsx:446
 msgid "Use the shared card"
 msgstr "共通のカードを使う"
 
@@ -4950,13 +5010,17 @@ msgstr "ブラウザがこのサイトのデータ保存をブロックしてい
 msgid "Your career on a foil card, ready to share"
 msgstr "あなたの戦績をホイルカードに。そのまま共有できます"
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:288
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
 msgid "Your current design will be overwritten!"
 msgstr "今のデザインは上書きされます！"
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:22
 msgid "Your first bracket is still ahead of you"
 msgstr "最初の大会はこれから"
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:85
+msgid "Your fonts"
+msgstr "アップロードしたフォント"
 
 #: src/utils/top8/rankerTour.ts:46
 msgid "Your graphic"

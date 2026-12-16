@@ -32,6 +32,9 @@ const isTextEntry = (el: Element | null): el is HTMLElement => {
  * space. iOS does not resize the page for the keyboard (it only shrinks the
  * visual viewport and scrolls), so a `100dvh` layout ends up half covered
  * there; Android resizes the page itself, and the same code path covers it.
+ *
+ * A field inside `data-own-keyboard` is left out: what holds it is over the
+ * page and makes its own room for the keyboard (`useKeyboardInset`).
  */
 export const useVirtualKeyboard = (
   scope: RefObject<HTMLElement | null>,
@@ -64,6 +67,7 @@ export const useVirtualKeyboard = (
       const open =
         isTextEntry(active) &&
         Boolean(scope.current?.contains(active)) &&
+        !active.closest("[data-own-keyboard]") &&
         baseline.height - viewport.height > KEYBOARD_MIN_HEIGHT;
 
       if (open) {

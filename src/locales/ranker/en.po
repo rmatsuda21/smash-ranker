@@ -195,7 +195,7 @@ msgstr ""
 msgid "A short clip that loops seamlessly."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:394
+#: src/components/studio/StudioApp/StudioApp.tsx:395
 msgid "A slot is one player's place in the graphic: slot 1 is the winner."
 msgstr ""
 
@@ -248,11 +248,11 @@ msgid "Add the second player's name, character and flag from the Add menu in the
 msgstr ""
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:138
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:139
 msgid "Add to favorites: {0}"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:62
+#: src/components/studio/StudioApp/StudioApp.tsx:63
 msgid "Add what goes around the cards: the background, the tournament's name, date and logo."
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 msgid "Alignment"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
 #: src/components/user/UserPage/UserPage.tsx:318
 msgid "All"
 msgstr ""
@@ -296,6 +296,10 @@ msgstr ""
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:78
 msgid "All current predictions will be removed."
+msgstr ""
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:87
+msgid "All fonts"
 msgstr ""
 
 #: src/components/thumbnail/SetList/SetList.tsx:75
@@ -316,8 +320,8 @@ msgstr ""
 msgid "Angle"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:55
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:111
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:57
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:112
 msgid "Animated"
 msgstr ""
 
@@ -400,12 +404,12 @@ msgstr ""
 msgid "Back to plain text"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:263
+#: src/components/studio/StudioApp/StudioApp.tsx:264
 msgid "Back to the Ranker"
 msgstr ""
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:137
-#: src/components/studio/StudioApp/StudioApp.tsx:61
+#: src/components/studio/StudioApp/StudioApp.tsx:62
 msgid "Backdrop and titles"
 msgstr ""
 
@@ -529,7 +533,7 @@ msgstr ""
 msgid "Built in"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:402
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:409
 msgid "Built-in"
 msgstr ""
 
@@ -648,7 +652,7 @@ msgstr ""
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:172
-#: src/hooks/top8/useFetchChallonge.ts:60
+#: src/hooks/top8/useFetchChallonge.ts:61
 msgid "Challonge API error: {0}"
 msgstr ""
 
@@ -668,11 +672,11 @@ msgstr ""
 msgid "Change the colors, font and background to match your event. The Tournament and Texts tabs hold the event details and the wording."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:420
+#: src/components/studio/StudioApp/StudioApp.tsx:421
 msgid "Changes here reach every slot that has no card of its own."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:418
+#: src/components/studio/StudioApp/StudioApp.tsx:419
 msgid "Changes here stay on this slot's card."
 msgstr ""
 
@@ -789,6 +793,10 @@ msgstr ""
 msgid "Clear Predictions?"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:229
+msgid "Clear search"
+msgstr ""
+
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:232
 msgid "Click a text on the thumbnail to pick it. Styles are kept for each template."
 msgstr ""
@@ -893,7 +901,7 @@ msgid "Compact"
 msgstr ""
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:216
-#: src/hooks/top8/useFetchTonamel.ts:215
+#: src/hooks/top8/useFetchTonamel.ts:216
 msgid "Competition not found"
 msgstr ""
 
@@ -966,11 +974,11 @@ msgstr ""
 msgid "Corners"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:191
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:193
 msgid "Couldn't delete the template. Try again."
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:215
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:217
 msgid "Couldn't load the template. Try again."
 msgstr ""
 
@@ -1024,8 +1032,8 @@ msgstr ""
 msgid "Couldn't save {0}. Try again."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:222
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:271
+#: src/components/studio/StudioApp/StudioApp.tsx:223
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:278
 msgid "Couldn't save the template. Try again."
 msgstr ""
 
@@ -1168,11 +1176,11 @@ msgid "Delete template"
 msgstr ""
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:149
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:150
 msgid "Delete template: {0}"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:302
 msgid "Delete Template?"
 msgstr ""
 
@@ -1197,7 +1205,7 @@ msgstr ""
 msgid "Design the card each player is drawn on."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:52
+#: src/components/studio/StudioApp/StudioApp.tsx:53
 msgid "Design the card each player is drawn on. Click a part to change it, drag it to move it, or add one."
 msgstr ""
 
@@ -1227,6 +1235,11 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:187
+msgctxt "font style"
+msgid "Display"
+msgstr ""
+
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:82
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:83
 msgid "Display options"
@@ -1240,6 +1253,7 @@ msgstr ""
 msgid "Don't show again"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:239
 #: src/components/top8/Ranker/Ranker.tsx:122
 #: src/utils/tour/runTour.ts:123
 msgid "Done"
@@ -1259,8 +1273,8 @@ msgstr ""
 msgid "Double elimination"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:71
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:54
+#: src/components/studio/StudioApp/StudioApp.tsx:72
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:56
 #: src/consts/top8/templateCatalog.ts:83
 #: src/consts/top8/templateCatalog.ts:377
 #: src/consts/top8/templateCatalog.ts:390
@@ -1399,11 +1413,11 @@ msgstr ""
 msgid "Editing is paused while you preview."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:425
+#: src/components/studio/StudioApp/StudioApp.tsx:426
 msgid "Editing slot {slotNumber}'s own card"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:427
+#: src/components/studio/StudioApp/StudioApp.tsx:428
 msgid "Editing the shared card"
 msgstr ""
 
@@ -1522,11 +1536,11 @@ msgstr ""
 msgid "Export video"
 msgstr ""
 
-#: src/hooks/top8/useFetchChallonge.ts:176
+#: src/hooks/top8/useFetchChallonge.ts:180
 msgid "Failed to fetch Challonge tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchHivee.ts:260
+#: src/hooks/top8/useFetchHivee.ts:265
 msgid "Failed to fetch Hivee tournament"
 msgstr ""
 
@@ -1541,7 +1555,7 @@ msgstr ""
 msgid "Failed to fetch seeds"
 msgstr ""
 
-#: src/hooks/top8/useFetchTonamel.ts:270
+#: src/hooks/top8/useFetchTonamel.ts:272
 msgid "Failed to fetch Tonamel tournament"
 msgstr ""
 
@@ -1551,9 +1565,9 @@ msgstr ""
 msgid "Failed to fetch tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:946
-#: src/hooks/top8/useFetchResult.ts:1050
-#: src/hooks/top8/useFetchResult.ts:1052
+#: src/hooks/top8/useFetchResult.ts:947
+#: src/hooks/top8/useFetchResult.ts:1053
+#: src/hooks/top8/useFetchResult.ts:1055
 msgid "Failed to fetch tournament data"
 msgstr ""
 
@@ -1576,7 +1590,7 @@ msgstr ""
 msgid "Familiar faces"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:56
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:58
 msgid "Favorites"
 msgstr ""
 
@@ -1618,11 +1632,15 @@ msgstr ""
 msgid "Filled with"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:243
+msgid "Filters"
+msgstr ""
+
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:53
 msgid "Find a tournament on start.gg"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:215
+#: src/components/studio/StudioApp/StudioApp.tsx:216
 msgid "Find it under Saved in the Ranker's templates."
 msgstr ""
 
@@ -1674,6 +1692,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:320
 msgid "Font size"
+msgstr ""
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:273
+msgid "Fonts"
 msgstr ""
 
 #: src/consts/top8/textLabels.ts:22
@@ -1745,7 +1767,7 @@ msgstr ""
 msgid "Gets smaller when there is no room"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:447
+#: src/components/studio/StudioApp/StudioApp.tsx:448
 msgid "Give slot {slotNumber} its own card"
 msgstr ""
 
@@ -1802,7 +1824,11 @@ msgstr ""
 msgid "Habits"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:408
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:188
+msgid "Handwriting"
+msgstr ""
+
+#: src/components/studio/StudioApp/StudioApp.tsx:409
 msgid "Has its own card"
 msgstr ""
 
@@ -1914,7 +1940,7 @@ msgid "In its row or column"
 msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:127
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:104
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:105
 msgid "In use"
 msgstr ""
 
@@ -1940,7 +1966,7 @@ msgstr ""
 msgid "Inside"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:144
+#: src/components/studio/StudioApp/StudioApp.tsx:145
 msgid "It replaces what is in the studio now. Changes you have not saved are lost."
 msgstr ""
 
@@ -1948,6 +1974,7 @@ msgstr ""
 msgid "Its own color"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:250
 #: src/components/top8/SettingsPanel/LanguagePicker.tsx:22
 msgid "Japanese"
 msgstr ""
@@ -2014,7 +2041,7 @@ msgstr ""
 #: src/components/studio/Inspector/LayoutCards.tsx:110
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:131
 #: src/components/studio/PartsList/AddMenu.tsx:80
-#: src/components/studio/StudioApp/StudioApp.tsx:56
+#: src/components/studio/StudioApp/StudioApp.tsx:57
 msgid "Layout"
 msgstr ""
 
@@ -2109,11 +2136,11 @@ msgid "Load older sets"
 msgstr ""
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:98
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:99
 msgid "Load template: {0}"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:287
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:294
 msgid "Load Template?"
 msgstr ""
 
@@ -2125,7 +2152,7 @@ msgstr ""
 msgid "Loading"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:349
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:356
 msgid "Loading a template replaces your current design."
 msgstr ""
 
@@ -2210,7 +2237,7 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:68
+#: src/components/studio/StudioApp/StudioApp.tsx:69
 msgid "Long names"
 msgstr ""
 
@@ -2275,7 +2302,7 @@ msgstr ""
 msgid "Make your own Top 8 template"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:439
+#: src/components/studio/StudioApp/StudioApp.tsx:440
 msgid "Makes a copy of the shared card for this slot alone, to make the winner look different, for example."
 msgstr ""
 
@@ -2349,6 +2376,10 @@ msgstr ""
 msgid "Mono"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:189
+msgid "Monospace"
+msgstr ""
+
 #: src/components/user/ProfileHead/ProfileHead.tsx:126
 msgid "More"
 msgstr ""
@@ -2404,7 +2435,7 @@ msgstr ""
 msgid "My recap"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:377
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:384
 msgid "My Templates"
 msgstr ""
 
@@ -2449,7 +2480,7 @@ msgid "Next tournament"
 msgstr ""
 
 #. placeholder {0}: _(nextStep.label)
-#: src/components/studio/StudioApp/StudioApp.tsx:351
+#: src/components/studio/StudioApp/StudioApp.tsx:352
 msgid "Next: {0}"
 msgstr ""
 
@@ -2480,6 +2511,10 @@ msgstr ""
 msgid "No finished tournaments on your start.gg account yet. Paste any event's link to recap a player's run."
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:278
+msgid "No fonts match"
+msgstr ""
+
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:32
 msgid "No placements yet."
 msgstr ""
@@ -2493,7 +2528,7 @@ msgstr ""
 msgid "No preview available"
 msgstr ""
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:313
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:321
 msgid "No results found"
 msgstr ""
 
@@ -2513,7 +2548,7 @@ msgstr ""
 msgid "No sets reported yet."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:69
+#: src/components/studio/StudioApp/StudioApp.tsx:70
 msgid "No sponsor, one character"
 msgstr ""
 
@@ -2626,7 +2661,7 @@ msgstr ""
 msgid "Opacity"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:323
+#: src/components/studio/StudioApp/StudioApp.tsx:324
 msgid "Open"
 msgstr ""
 
@@ -2656,7 +2691,7 @@ msgstr ""
 msgid "Open template editor"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:142
+#: src/components/studio/StudioApp/StudioApp.tsx:143
 msgid "Open this template?"
 msgstr ""
 
@@ -2882,7 +2917,7 @@ msgstr ""
 msgid "Place a card for every player on the canvas."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:57
+#: src/components/studio/StudioApp/StudioApp.tsx:58
 msgid "Place a card for every player on the canvas. Drag a slot to move it and pull a corner to resize it."
 msgstr ""
 
@@ -2941,7 +2976,7 @@ msgid "Player 2 (right)"
 msgstr ""
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:125
-#: src/components/studio/StudioApp/StudioApp.tsx:51
+#: src/components/studio/StudioApp/StudioApp.tsx:52
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:107
 #: src/components/user/ProfileHead/ProfileHead.tsx:38
 msgid "Player card"
@@ -3156,6 +3191,10 @@ msgstr ""
 msgid "Recap {recapYear}"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:84
+msgid "Recent"
+msgstr ""
+
 #: src/components/user/ProfileStats/ProfileStats.tsx:210
 msgid "Recent sets"
 msgstr ""
@@ -3184,8 +3223,8 @@ msgid "Red"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:26
-#: src/components/studio/StudioApp/StudioApp.tsx:308
 #: src/components/studio/StudioApp/StudioApp.tsx:309
+#: src/components/studio/StudioApp/StudioApp.tsx:310
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:265
 #: src/components/top8/Ranker/Header/Header.tsx:44
 msgid "Redo"
@@ -3234,7 +3273,7 @@ msgid "Remove color"
 msgstr ""
 
 #. placeholder {0}: template.name
-#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:137
+#: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:138
 msgid "Remove from favorites: {0}"
 msgstr ""
 
@@ -3387,12 +3426,16 @@ msgstr ""
 msgid "Rules"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:185
+msgid "Sans serif"
+msgstr ""
+
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:407
 #: src/utils/thumbnail/thumbnailTour.ts:92
 msgid "Save"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:357
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
 msgid "Save Design"
 msgstr ""
 
@@ -3409,8 +3452,8 @@ msgid "Save or share"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:27
-#: src/components/studio/StudioApp/StudioApp.tsx:326
-#: src/components/studio/StudioApp/StudioApp.tsx:355
+#: src/components/studio/StudioApp/StudioApp.tsx:327
+#: src/components/studio/StudioApp/StudioApp.tsx:356
 msgid "Save template"
 msgstr ""
 
@@ -3418,11 +3461,11 @@ msgstr ""
 msgid "Save Template"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:366
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:373
 msgid "Save your current design as a template to reuse it later."
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:57
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:59
 msgid "Saved"
 msgstr ""
 
@@ -3441,6 +3484,11 @@ msgstr ""
 msgid "Search assets"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:209
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:210
+msgid "Search fonts"
+msgstr ""
+
 #: src/components/predict/EntrantPoolPanel/EntrantPoolPanel.tsx:51
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:46
 msgid "Search players..."
@@ -3455,8 +3503,8 @@ msgstr ""
 msgid "Search variables…"
 msgstr ""
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:296
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:297
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:304
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:305
 msgid "Search..."
 msgstr ""
 
@@ -3541,6 +3589,10 @@ msgstr ""
 msgid "Send backward"
 msgstr ""
 
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:186
+msgid "Serif"
+msgstr ""
+
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:44
 msgid "server"
 msgstr ""
@@ -3620,12 +3672,16 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:215
 #: src/components/studio/Inspector/ElementInspector.tsx:967
 #: src/components/studio/PartsList/PartsList.tsx:213
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:325
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:332
 msgid "Show"
 msgstr ""
 
 #: src/components/studio/PartsList/PartsList.tsx:216
 msgid "Show {name}"
+msgstr ""
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:281
+msgid "Show all fonts"
 msgstr ""
 
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
@@ -3645,7 +3701,7 @@ msgstr ""
 msgid "Show more upsets"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:397
+#: src/components/studio/StudioApp/StudioApp.tsx:398
 msgid "Show the card of slot"
 msgstr ""
 
@@ -3678,7 +3734,7 @@ msgstr ""
 msgid "Single elimination"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:53
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:55
 msgid "Singles"
 msgstr ""
 
@@ -3828,7 +3884,7 @@ msgstr ""
 msgid "Star"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:371
 msgid "Star a template to keep it here."
 msgstr ""
 
@@ -3870,11 +3926,11 @@ msgstr ""
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:999
+#: src/hooks/top8/useFetchResult.ts:1002
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:1000
+#: src/hooks/top8/useFetchResult.ts:1003
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr ""
 
@@ -3904,11 +3960,11 @@ msgstr ""
 
 #. placeholder {0}: stepIndex + 1
 #. placeholder {1}: STEPS.length
-#: src/components/studio/StudioApp/StudioApp.tsx:335
+#: src/components/studio/StudioApp/StudioApp.tsx:336
 msgid "Step {0} of {1}"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:278
+#: src/components/studio/StudioApp/StudioApp.tsx:279
 msgid "Steps"
 msgstr ""
 
@@ -3916,13 +3972,13 @@ msgstr ""
 msgid "Stock icons"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:269
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:276
 #: src/hooks/useAssetUpload.ts:49
 #: src/hooks/useCustomFonts.ts:106
 msgid "Storage for Smash Ranker is full in this browser. Remove some saved images, fonts or templates and try again."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:218
+#: src/components/studio/StudioApp/StudioApp.tsx:219
 msgid "Storage is full. Delete a saved template or image."
 msgstr ""
 
@@ -3936,6 +3992,10 @@ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:66
 msgid "Strip"
+msgstr ""
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:86
+msgid "Suggested"
 msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:56
@@ -4085,7 +4145,7 @@ msgstr ""
 msgid "Template motion"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:269
+#: src/components/studio/StudioApp/StudioApp.tsx:270
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:393
 msgid "Template name"
 msgstr ""
@@ -4099,11 +4159,11 @@ msgstr ""
 msgid "Template preview"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:213
+#: src/components/studio/StudioApp/StudioApp.tsx:214
 msgid "Template saved"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:237
+#: src/components/studio/StudioApp/StudioApp.tsx:238
 #: src/hooks/useDocumentTitle.ts:29
 msgid "Template Studio"
 msgstr ""
@@ -4206,7 +4266,7 @@ msgstr ""
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:240
+#: src/components/studio/StudioApp/StudioApp.tsx:241
 msgid "The studio needs a wider screen for now. Open it on a computer or a tablet held sideways."
 msgstr ""
 
@@ -4261,7 +4321,7 @@ msgid "This didn't load."
 msgstr ""
 
 #: src/hooks/predict/useFetchPredictionEntrants.ts:252
-#: src/hooks/top8/useFetchHivee.ts:150
+#: src/hooks/top8/useFetchHivee.ts:151
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
 msgid "This event has no bracket to load."
@@ -4320,7 +4380,7 @@ msgid "This template shows only the first player of a team."
 msgstr ""
 
 #: src/components/top8/SocialPostComposer/TemplateSelector.tsx:35
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:296
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:303
 msgid "This template will be permanently deleted."
 msgstr ""
 
@@ -4336,11 +4396,11 @@ msgstr ""
 msgid "This will reset all player data for this slot."
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:70
+#: src/components/studio/StudioApp/StudioApp.tsx:71
 msgid "Three characters"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:436
+#: src/components/studio/StudioApp/StudioApp.tsx:437
 msgid "Throws away this slot's own card and draws the shared one again."
 msgstr ""
 
@@ -4394,7 +4454,7 @@ msgstr ""
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:207
-#: src/hooks/top8/useFetchTonamel.ts:73
+#: src/hooks/top8/useFetchTonamel.ts:74
 msgid "Tonamel API error: {0}"
 msgstr ""
 
@@ -4554,7 +4614,7 @@ msgstr ""
 #: src/hooks/predict/useFetchPredictionEntrants.ts:130
 #: src/hooks/results/useFetchResultsEntrantPool.ts:84
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
-#: src/hooks/top8/useFetchResult.ts:906
+#: src/hooks/top8/useFetchResult.ts:907
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -4620,7 +4680,7 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:364
+#: src/components/studio/StudioApp/StudioApp.tsx:365
 msgid "Try it with"
 msgstr ""
 
@@ -4648,7 +4708,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:67
+#: src/components/studio/StudioApp/StudioApp.tsx:68
 msgid "Typical"
 msgstr ""
 
@@ -4657,18 +4717,18 @@ msgid "Ultimate"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
-#: src/components/studio/StudioApp/StudioApp.tsx:298
 #: src/components/studio/StudioApp/StudioApp.tsx:299
+#: src/components/studio/StudioApp/StudioApp.tsx:300
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:255
 #: src/components/top8/Ranker/Header/Header.tsx:35
 msgid "Undo"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:316
+#: src/components/studio/StudioApp/StudioApp.tsx:317
 msgid "Unsaved changes"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:271
+#: src/components/studio/StudioApp/StudioApp.tsx:272
 msgid "Untitled template"
 msgstr ""
 
@@ -4722,7 +4782,7 @@ msgstr ""
 msgid "Use {left} and {right}"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:445
+#: src/components/studio/StudioApp/StudioApp.tsx:446
 msgid "Use the shared card"
 msgstr ""
 
@@ -4950,12 +5010,16 @@ msgstr ""
 msgid "Your career on a foil card, ready to share"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:288
+#: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
 msgid "Your current design will be overwritten!"
 msgstr ""
 
 #: src/components/user/EmptyProfile/EmptyProfile.tsx:22
 msgid "Your first bracket is still ahead of you"
+msgstr ""
+
+#: src/components/shared/FontPicker/FontPickerPanel.tsx:85
+msgid "Your fonts"
 msgstr ""
 
 #: src/utils/top8/rankerTour.ts:46

@@ -37,6 +37,7 @@
     "@sentry/node": "^10.52.0",
     "@sentry/react": "^10.52.0",
     "@sentry/vite-plugin": "^5.2.1",
+    "@tanstack/react-virtual": "^3.15.2",
     "@types/country-list": "^2.1.4",
     "@vercel/analytics": "^1.6.1",
     "@vercel/flags-core": "^1.11.1",
