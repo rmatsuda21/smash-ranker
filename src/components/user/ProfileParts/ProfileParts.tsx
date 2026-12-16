@@ -260,8 +260,8 @@ export const EventLine = ({
 }) => {
   const { t, i18n } = useLingui();
   const format = (options: Intl.DateTimeFormatOptions) =>
-    event.startAt
-      ? new Intl.DateTimeFormat(i18n.locale, options).format(event.startAt)
+    event.day
+      ? new Intl.DateTimeFormat(i18n.locale, options).format(event.day)
       : "";
   const shortDate = format({ month: "short", day: "numeric" });
   const when =

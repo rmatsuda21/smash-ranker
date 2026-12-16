@@ -129,6 +129,7 @@ const build = (spec: Spec, year: number): Recap => {
       id: `e${t}`,
       name: "Singles",
       startAt,
+      day: startAt,
       numEntrants: isBest ? spec.best.entrants : spec.entrants,
       isOnline: city === null,
       isSide: false,

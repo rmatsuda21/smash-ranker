@@ -28,6 +28,7 @@ import {
   saveTournamentImage,
   tournamentImageName,
 } from "@/utils/top8/tournamentImages";
+import { TONAMEL_TIMEZONE, venueDate } from "@/utils/venueDate";
 
 interface TonamelPlacement {
   place: number;
@@ -187,9 +188,9 @@ const parseTournamentInfo = async (
   return {
     tournamentName: competition.name,
     eventName: competition.game?.name || "",
-    date: competition.competitionStartAt
-      ? new Date(competition.competitionStartAt * 1000).toISOString()
-      : new Date().toISOString(),
+    date:
+      venueDate(competition.competitionStartAt, TONAMEL_TIMEZONE) ||
+      new Date().toISOString(),
     location: {},
     entrants: competition.currentEntry,
     url: `https://tonamel.com/competition/${slug}`,

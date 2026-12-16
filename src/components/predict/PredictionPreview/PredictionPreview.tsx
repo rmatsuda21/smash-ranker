@@ -17,6 +17,7 @@ import { ExportBar } from "@/components/predict/ExportBar/ExportBar";
 import type { PredictionPalette } from "@/types/predict/PredictionPalette";
 import { logError, logEvent, logWarning } from "@/utils/observability/log";
 import { requestIdOf } from "@/utils/observability/requestId";
+import { imageDate } from "@/utils/venueDate";
 
 import styles from "./PredictionPreview.module.scss";
 
@@ -78,7 +79,7 @@ export const PredictionPreview = ({ cacheRef }: Props) => {
   const payload = {
     tournamentName,
     eventName,
-    tournamentDate,
+    tournamentDate: imageDate(tournamentDate),
     tournamentIconUrl,
     palette,
     locale: i18n.locale,

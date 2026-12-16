@@ -6,6 +6,9 @@ export type UserEvent = {
   slug: string;
   // Milliseconds since epoch.
   startAt: number | null;
+  // The day it was held where it took place, for showing and grouping (see
+  // utils/venueDate.ts); `startAt` is for what has started.
+  day: number | null;
   numEntrants: number;
   isOnline: boolean;
   isCompleted: boolean;

@@ -6,6 +6,7 @@ import type { UserEvent } from "@/types/user/UserEvent";
 import { startggClient } from "@/utils/startgg/client";
 import { finalPlacement } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
+import { venueDay } from "@/utils/venueDate";
 
 // Looked up by slug rather than `currentUser` so the result is the same
 // whichever token the request ends up going out with.
@@ -56,6 +57,7 @@ const UserEventsQueryDoc = graphql(`
             city
             addrState
             countryCode
+            timezone
             images(type: "profile") {
               url
             }
@@ -79,6 +81,9 @@ const toUserEvent = (node: EventNode): UserEvent | null => {
     name: node.name || "",
     slug: node.slug,
     startAt: node.startAt ? node.startAt * 1000 : null,
+    day: node.startAt
+      ? venueDay(node.startAt * 1000, node.tournament.timezone)
+      : null,
     numEntrants: node.numEntrants ?? 0,
     isOnline: Boolean(node.isOnline),
     isCompleted: node.state === "COMPLETED",

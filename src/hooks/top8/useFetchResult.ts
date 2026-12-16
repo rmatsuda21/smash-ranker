@@ -55,6 +55,7 @@ import {
   beginTournamentLoad,
   isCurrentTournamentLoad,
 } from "@/utils/top8/loadGuard";
+import { venueDate } from "@/utils/venueDate";
 
 interface TournamentImage {
   url: string;
@@ -92,6 +93,7 @@ const EventStandingsQueryDoc = graphql(`
         addrState
         city
         countryCode
+        timezone
         url(tab: "", relative: false)
         images(type: "profile") {
           url
@@ -831,9 +833,8 @@ const buildTournamentInfo = (
 ): TournamentInfo => {
   const tournament = event.tournament;
 
-  const eventDate = event.startAt
-    ? new Date(event.startAt * 1000).toISOString()
-    : new Date().toISOString();
+  const eventDate =
+    venueDate(event.startAt, tournament?.timezone) || new Date().toISOString();
 
   const entrantCount =
     event.entrants?.pageInfo?.total || event.teamRosterSize?.maxPlayers || 0;

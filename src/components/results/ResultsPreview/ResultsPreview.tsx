@@ -22,6 +22,7 @@ import type {
 } from "@/types/results/SetListDisplay";
 import { logError, logEvent, logWarning } from "@/utils/observability/log";
 import { requestIdOf } from "@/utils/observability/requestId";
+import { imageDate } from "@/utils/venueDate";
 
 import styles from "./ResultsPreview.module.scss";
 
@@ -89,7 +90,7 @@ const buildPayload = (
 ) => ({
   tournamentName,
   eventName,
-  tournamentDate,
+  tournamentDate: imageDate(tournamentDate),
   tournamentIconUrl,
   tournamentCountry,
   numEntrants,

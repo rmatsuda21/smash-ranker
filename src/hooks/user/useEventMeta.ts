@@ -3,9 +3,9 @@ import { useLingui } from "@lingui/react";
 
 import type { UserEvent } from "@/types/user/UserEvent";
 
-const formatEventDate = (startAt: number | null, locale: string) =>
-  startAt
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(startAt)
+const formatEventDate = (day: number | null, locale: string) =>
+  day
+    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(day)
     : "";
 
 // "Mar 3, 2026 · Brooklyn, NY", with the event name first when asked.
@@ -14,7 +14,7 @@ export const useEventMeta = () => {
   return (event: UserEvent, { withName = true } = {}): string =>
     [
       withName ? event.name : "",
-      formatEventDate(event.startAt, i18n.locale),
+      formatEventDate(event.day, i18n.locale),
       event.isOnline
         ? _(msg`Online`)
         : [event.tournament.city, event.tournament.state]

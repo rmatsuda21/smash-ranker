@@ -114,7 +114,7 @@ const mostCommon = <T>(
 
 type Tournament = {
   info: RecapEvent["tournament"];
-  startAt: number;
+  day: number;
   events: RecapEvent[];
 };
 
@@ -151,22 +151,20 @@ export const computeRecap = (
   for (const event of events) {
     const entry = byTournament.get(event.tournament.id) ?? {
       info: event.tournament,
-      startAt: event.startAt,
+      day: event.day,
       events: [],
     };
     entry.events.push(event);
-    entry.startAt = Math.min(entry.startAt, event.startAt);
+    entry.day = Math.min(entry.day, event.day);
     byTournament.set(event.tournament.id, entry);
   }
-  const tournaments = [...byTournament.values()].sort(
-    (a, b) => a.startAt - b.startAt,
-  );
+  const tournaments = [...byTournament.values()].sort((a, b) => a.day - b.day);
 
   // Attendance by week.
   const yearStart = new Date(year, 0, 1).getTime();
   const weeks = Array.from({ length: WEEKS }, () => false);
   for (const tournament of tournaments) {
-    const week = Math.floor((tournament.startAt - yearStart) / (7 * DAY_MS));
+    const week = Math.floor((tournament.day - yearStart) / (7 * DAY_MS));
     weeks[Math.min(WEEKS - 1, Math.max(0, week))] = true;
   }
   const streak = { start: 0, length: 0 };
@@ -179,8 +177,8 @@ export const computeRecap = (
     }
   });
 
-  const month = mostCommon(tournaments, (t) => new Date(t.startAt).getMonth());
-  const weekday = mostCommon(tournaments, (t) => new Date(t.startAt).getDay());
+  const month = mostCommon(tournaments, (t) => new Date(t.day).getMonth());
+  const weekday = mostCommon(tournaments, (t) => new Date(t.day).getDay());
   const series = mostCommon(tournaments, (t) => seriesName(t.info.name));
 
   const icons: Recap["icons"] = [];
@@ -505,7 +503,7 @@ export const computeRecap = (
           name: bestEvent.tournament.name,
           iconUrl: bestEvent.tournament.iconUrl,
           city: bestEvent.tournament.city,
-          startAt: bestEvent.startAt,
+          day: bestEvent.day,
           sets: sets
             .filter((set) => set.eventId === bestEvent.id)
             .map((set) => ({

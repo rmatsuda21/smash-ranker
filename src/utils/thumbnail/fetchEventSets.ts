@@ -11,6 +11,7 @@ import { isEventCompleted } from "@/utils/startgg/placement";
 import { makeSide } from "@/utils/thumbnail/match";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
 import { startggLoadError } from "@/utils/startgg/describeError";
+import { venueDate } from "@/utils/venueDate";
 
 const ThumbnailEventMetaQueryDoc = graphql(`
   query ThumbnailEventMeta($slug: String!) {
@@ -25,6 +26,7 @@ const ThumbnailEventMetaQueryDoc = graphql(`
       tournament {
         id
         name
+        timezone
         images {
           id
           url
@@ -183,7 +185,7 @@ export const fetchThumbnailEventMeta = async (
     tournamentId: event.tournament?.id ? String(event.tournament.id) : "",
     tournamentName: event.tournament?.name ?? "",
     eventName: event.name ?? "",
-    date: event.startAt ? new Date(event.startAt * 1000).toISOString() : "",
+    date: venueDate(event.startAt, event.tournament?.timezone),
     iconUrl: icon?.url?.replace("http://", "https://") ?? "",
     iconKey: icon?.id ?? "",
     game: getGameForStartggVideogame(event.videogame?.id)?.id ?? null,

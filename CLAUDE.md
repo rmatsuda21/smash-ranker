@@ -533,6 +533,13 @@ Every tool remembers the events it loaded and offers them again under its URL fi
 - **Menu** — `useRecentTournamentMenu` (`src/hooks/`) and `RecentTournamentMenu` (`src/components/shared/`), used by `TournamentUrlInput` and the ranker's `TournamentLoader`. It opens when the field is focused, shows the newest 10 of the platforms the tool loads (`platforms`), narrows to what is typed (names or slug), and closes once the field holds a loadable link. Arrow keys, Enter and Escape work; a pick loads at once (the ranker still asks first) and logs `recent_tournament_pick`.
 - **The user's own tournaments** — a field given `ownEvents` (`useToolEvents("past" | "upcoming")`, `src/hooks/user/`, the home page's request, also what `ToolLanding` lists) shows up to five of them above the recent ones, under "Your latest tournaments", with the placement in place of the remove button; a recent entry for the same event is left out. A pick calls `onLoad(url, event)`. Only `/results` passes them so far: a pick opens on the user's own run and logs `tool_link_click` with `source: "url_menu"`.
 
+### Event dates
+
+A tournament is dated by the day it is held where it takes place, for every viewer. The tools store a date as an ISO string and show its day in the viewer's timezone, so a loader stores noon, viewer's time, on the venue's day: `venueDate(startAt, tournament.timezone)` (`src/utils/venueDate.ts`; Tonamel and Hivee events are dated in Japan time, and a Challonge tournament, which has no timezone, keeps the viewer's day). **Do not store `new Date(event.startAt * 1000)` as a tool's date.**
+
+- **Lists of events** (`UserEvent`, `RecapEvent`) carry both: `day` for showing, grouping and filtering by year, `startAt` only for what has started.
+- **Image functions** read a payload's date in UTC, so the previews send it through `imageDate`.
+
 ### Events not started or still being played
 
 What start.gg returns for an unfinished event, and the one place that handles each part:
@@ -565,7 +572,7 @@ Tournament data can be loaded from **start.gg**, **Challonge**, **Tonamel**, or 
   - **Slug** — `<event>` or `<event>/<program id>`, where the event is its UUID or the name in a short URL (turned into the id by `/resolve`) and the program is the link's `?p=`.
   - **Programs** — an event is a list of programs (qualifier, main bracket, side bracket) joined by `feeder`. `pickFinalProgram` follows a link to the program its top finishers moved on to (`feeder.rank_from` 1), whose standings are combined with the qualifier's; a side bracket (fed from a lower rank) is loaded as itself. `/predict` takes its field from the first program of that chain, since a final bracket has no entrants until its qualifier ends.
   - **Characters** — from the completed matches of the phases the standings cover, most played first. `HIVEE_CHARACTER_IDS` (`src/consts/hivee/characters.ts`) maps Hivee's codes to start.gg character ids; `color` is the costume.
-  - **Dates** — Hivee gives UTC times and no timezone. `src/utils/hivee/date.ts`: `hiveeTimezone` (Japan time for an event in Japan or with no country) is the tournament page's timezone, and `hiveeEventDate` is the date the tools store, placed on the event's day in Japan so a viewer elsewhere does not get the day before. **Do not store `new Date(event.starts_at)` as a tool's date.**
+  - **Dates** — Hivee gives UTC times and no timezone (see Event dates for the rule). `src/utils/hivee/date.ts`: `hiveeTimezone` (Japan time for an event in Japan or with no country) is the tournament page's timezone, and `hiveeEventDate` is the date the tools store, placed on the event's day in Japan so a viewer elsewhere does not get the day before. **Do not store `new Date(event.starts_at)` as a tool's date.**
   - **Icons** are WebP, which satori cannot read: `toSatoriImage` (`api/_lib/satoriImage.ts`) turns a WebP tournament icon into PNG first, in both image functions.
 
 The Vite dev server includes dev proxy plugins (`vite.config.ts`) for start.gg login (`authDevProxy`, runs `api/_handlers/auth.ts`), Challonge (`challongeDevProxy`) and Tonamel (`tonamelDevProxy`, `tonamelImageProxy`) that proxy `/api/challonge`, `/api/tonamel`, and `/api/tonamel-image` requests locally, so loading works with both `bun dev` and `bun run dev:vercel`.

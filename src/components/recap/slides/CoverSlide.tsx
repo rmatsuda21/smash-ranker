@@ -176,7 +176,7 @@ export const CoverSlide = ({ recap }: { recap: Recap }) => {
     if (best) {
       const place = formatOrdinal(best.placement, locale);
       const entrants = best.entrants;
-      const date = new Date(best.startAt).toLocaleDateString(locale, {
+      const date = new Date(best.day).toLocaleDateString(locale, {
         month: "short",
         day: "numeric",
       });

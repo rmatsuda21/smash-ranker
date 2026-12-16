@@ -101,7 +101,7 @@ export const computeCareerStats = (
   const visits = [...tournaments.values()];
 
   const weekday = mostCommon(visits, (visit) =>
-    String(new Date(visit.startAt!).getDay()),
+    String(new Date(visit.day!).getDay()),
   );
 
   const offline = visits.filter((visit) => !visit.isOnline);

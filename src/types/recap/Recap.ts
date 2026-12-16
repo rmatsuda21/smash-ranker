@@ -4,6 +4,8 @@ export type RecapEvent = {
   name: string;
   // Milliseconds since epoch.
   startAt: number;
+  // The day it was held where it took place (see utils/venueDate.ts).
+  day: number;
   numEntrants: number;
   isOnline: boolean;
   // Redemption, amateur and team brackets: they count as showing up, not
@@ -191,8 +193,7 @@ export type Recap = {
     // Where and when it was, for the cover's feature box.
     iconUrl: string | null;
     city: string | null;
-    // Milliseconds since epoch.
-    startAt: number;
+    day: number;
     sets: RecapRunSet[];
   } | null;
   bracketWins: number;

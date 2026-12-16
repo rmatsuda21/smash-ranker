@@ -22,6 +22,7 @@ import {
 } from "@/utils/startgg/loadCache";
 import { isEventCompleted } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
+import { venueDate } from "@/utils/venueDate";
 
 const ResultsEventMetaQueryDoc = graphql(`
   query ResultsEventMeta($slug: String!) {
@@ -37,6 +38,7 @@ const ResultsEventMetaQueryDoc = graphql(`
         id
         name
         countryCode
+        timezone
         url(tab: "", relative: false)
         images {
           url
@@ -85,9 +87,7 @@ const fetchStartgg = async (
   const event = metaResult.data.event;
   const tournamentName = event.tournament?.name || "";
   const eventName = event.name || "";
-  const tournamentDate = event.startAt
-    ? new Date(event.startAt * 1000).toISOString()
-    : "";
+  const tournamentDate = venueDate(event.startAt, event.tournament?.timezone);
   const tournamentUrl = event.tournament?.url || "";
   const tournamentId = event.tournament?.id ? String(event.tournament.id) : "";
   const tournamentIconUrl =

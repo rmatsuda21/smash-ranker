@@ -75,8 +75,8 @@ export const getYearRows = (
 
   const seen = new Set<string>();
   for (const event of events) {
-    if (event.startAt === null || event.startAt > now) continue;
-    const date = new Date(event.startAt);
+    if (event.day === null || isUpcoming(event, now)) continue;
+    const date = new Date(event.day);
     const entry = row(date.getFullYear());
     if (!seen.has(event.tournament.id)) {
       seen.add(event.tournament.id);
@@ -112,7 +112,7 @@ export type MonthGroup = {
 export const groupByMonth = (events: UserEvent[]): MonthGroup[] => {
   const groups: MonthGroup[] = [];
   for (const event of events) {
-    const date = event.startAt === null ? null : new Date(event.startAt);
+    const date = event.day === null ? null : new Date(event.day);
     const month = date
       ? new Date(date.getFullYear(), date.getMonth(), 1).getTime()
       : null;

@@ -181,8 +181,7 @@ const Profile = ({
       filterEvents(events, query).filter(
         (event) =>
           year === null ||
-          (event.startAt !== null &&
-            new Date(event.startAt).getFullYear() === year),
+          (event.day !== null && new Date(event.day).getFullYear() === year),
       ),
     [events, query, year],
   );

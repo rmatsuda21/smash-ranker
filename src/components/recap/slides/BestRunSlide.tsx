@@ -133,7 +133,7 @@ export const BestRunSlide = ({ recap }: { recap: Recap }) => {
     (sum, set) => sum + (set.score?.theirs ?? 0),
     0,
   );
-  const when = new Date(run.startAt).toLocaleDateString(i18n.locale, {
+  const when = new Date(run.day).toLocaleDateString(i18n.locale, {
     month: "short",
     day: "numeric",
   });

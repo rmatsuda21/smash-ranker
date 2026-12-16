@@ -7,6 +7,7 @@ import { reportLoadFailure } from "@/utils/loadError";
 import { startggClient } from "@/utils/startgg/client";
 import { finalPlacement } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
+import { venueDay } from "@/utils/venueDate";
 
 const RecapEventsQueryDoc = graphql(`
   query RecapEvents(
@@ -49,6 +50,7 @@ const RecapEventsQueryDoc = graphql(`
             name
             city
             countryCode
+            timezone
             lat
             lng
             endAt
@@ -121,6 +123,7 @@ const RecapEventQueryDoc = graphql(`
         name
         city
         countryCode
+        timezone
         lat
         lng
         endAt
@@ -149,6 +152,7 @@ const toRecapEvent = (node: EventNode): RecapEvent | null => {
     id: String(node.id),
     name: node.name || "",
     startAt: node.startAt * 1000,
+    day: venueDay(node.startAt * 1000, node.tournament.timezone),
     numEntrants: node.numEntrants ?? 0,
     isOnline: Boolean(node.isOnline),
     isSide: SIDE_EVENT.test(node.name || "") || node.type === TEAM_EVENT_TYPE,
@@ -273,11 +277,10 @@ export const fetchRecapEvents = async (
   now: number = Date.now(),
 ): Promise<RecapEvent[]> => {
   const from = new Date(year, 0, 1).getTime();
-  const until = Math.min(new Date(year + 1, 0, 1).getTime(), now);
   const events: RecapEvent[] = [];
   const listedIds = new Set<string>();
   const inYear = (event: RecapEvent) =>
-    event.startAt >= from && event.startAt < until;
+    new Date(event.day).getFullYear() === year && event.startAt < now;
   // Asked for alongside the first page.
   const played = fetchPlayedEventIds(player.playerId, game, from);
   // Reported with the unlisted events, once the listed ones are in.

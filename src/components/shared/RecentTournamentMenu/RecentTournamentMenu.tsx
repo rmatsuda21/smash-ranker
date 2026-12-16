@@ -128,7 +128,7 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
                 <span className={styles.text}>
                   <span className={styles.name}>{event.tournament.name}</span>
                   <span className={styles.meta}>
-                    {[event.name, formatDate(event.startAt, i18n.locale)]
+                    {[event.name, formatDate(event.day, i18n.locale)]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

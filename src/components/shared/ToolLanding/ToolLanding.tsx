@@ -180,10 +180,7 @@ export const ToolLanding = ({
                               {event.tournament.name}
                             </span>
                             <span className={styles.rowMeta}>
-                              {[
-                                event.name,
-                                formatDate(event.startAt, i18n.locale),
-                              ]
+                              {[event.name, formatDate(event.day, i18n.locale)]
                                 .filter(Boolean)
                                 .join(" · ")}
                             </span>

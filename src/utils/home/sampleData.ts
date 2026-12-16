@@ -19,6 +19,7 @@ const sampleEvent = (
   name: "Ultimate Singles",
   slug: `tournament/sample-${id}/event/ultimate-singles`,
   startAt: Date.now() - daysAgo * DAY,
+  day: Date.now() - daysAgo * DAY,
   numEntrants,
   isOnline: false,
   isCompleted: daysAgo > 0,

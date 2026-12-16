@@ -32,6 +32,7 @@ import {
 } from "@/utils/hivee/api";
 import { MISSING_SEED_FALLBACK } from "@/consts/seeds";
 import { pickFinalProgram, pickFirstProgram } from "@/utils/hivee/programs";
+import { TONAMEL_TIMEZONE, venueDate } from "@/utils/venueDate";
 
 // Event metadata, plus what fetchEventEntrants needs to plan its pages.
 const EventMetaQueryDoc = graphql(`
@@ -44,6 +45,7 @@ const EventMetaQueryDoc = graphql(`
       tournament {
         id
         name
+        timezone
         url(tab: "", relative: false)
         images {
           url
@@ -132,9 +134,7 @@ const fetchStartgg = async (
   onState(isEventCompleted(event.state));
   const tournamentName = event.tournament?.name || "";
   const eventName = event.name || "";
-  const tournamentDate = event.startAt
-    ? new Date(event.startAt * 1000).toISOString()
-    : "";
+  const tournamentDate = venueDate(event.startAt, event.tournament?.timezone);
   const tournamentUrl = event.tournament?.url || "";
   const tournamentId = event.tournament?.id ? String(event.tournament.id) : "";
   const tournamentIconUrl =
@@ -230,9 +230,7 @@ const fetchTonamelEntrants = async (slug: string): Promise<FetchResult> => {
   return {
     tournamentName: competition.name,
     eventName: competition.game?.name || "",
-    tournamentDate: competition.competitionStartAt
-      ? new Date(competition.competitionStartAt * 1000).toISOString()
-      : "",
+    tournamentDate: venueDate(competition.competitionStartAt, TONAMEL_TIMEZONE),
     tournamentUrl: `https://tonamel.com/competition/${slug}`,
     tournamentIconUrl: "",
     tournamentId: "",
