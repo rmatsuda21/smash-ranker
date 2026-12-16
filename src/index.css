@@ -71,7 +71,6 @@
 :root {
   --nav-height: 60px;
 
-  --font-size-2xs: 9px;
   --font-size-xs: 10px;
   --font-size-sm: 12px;
   --font-size-md: 14px;
@@ -79,12 +78,10 @@
   --font-size-xl: 18px;
   --title-size: 20px;
   --display-md: 32px;
-  --display-lg: 40px;
 
   --input-padding-sm: 4px 8px;
   --input-padding-md: 6px 12px;
   --input-padding-lg: 8px 16px;
-  --form-gap: 12px;
 
   /* Spacing scale (pure 4px grid; snap close values aggressively) */
   --space-1: 4px;
@@ -127,8 +124,6 @@
   font-optical-sizing: auto;
 
   @media (prefers-reduced-motion: reduce) {
-    --transition-duration: 0s;
-    --transition-delay: 0s;
     * {
       transition: none !important;
     }
@@ -174,7 +169,6 @@
   --brand: var(--accent-9);
   --brand-text: var(--accent-9);
   --brand-hover: var(--accent-10);
-  --brand-active: var(--accent-11);
   --brand-soft: var(--accent-3);
   --brand-softer: var(--accent-2);
   --brand-outline: var(--accent-5);

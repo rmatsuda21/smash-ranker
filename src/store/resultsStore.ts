@@ -85,7 +85,6 @@ type ResultsAction =
       type: "FETCH_FALLBACK_SUCCESS";
       payload: { entrantId: string; characterId: string | null };
     }
-  | { type: "CLEAR_SELECTION" }
   | { type: "SET_LIST_LAYOUT"; payload: SetListLayout }
   | { type: "SET_LIST_STYLE"; payload: SetListStyle }
   | { type: "RESET" };
@@ -203,13 +202,6 @@ const resultsReducer = (
           ...state.fallbackCharacters,
           [action.payload.entrantId]: action.payload.characterId,
         },
-      };
-
-    case "CLEAR_SELECTION":
-      return {
-        selectedEntrantId: null,
-        playerResults: null,
-        fallbackCharacters: {},
       };
 
     case "SET_LIST_LAYOUT":

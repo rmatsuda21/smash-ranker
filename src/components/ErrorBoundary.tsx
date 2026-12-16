@@ -9,7 +9,6 @@ import styles from "./ErrorBoundary.module.scss";
 
 interface Props {
   children: ReactNode;
-  fallback?: ReactNode;
   // "app" covers the whole window (the root boundary); "page" sits inside the
   // layout, so the header and navigation stay usable.
   variant?: "app" | "page";
@@ -94,7 +93,6 @@ export class ErrorBoundary extends Component<Props, State> {
     const { error, chunkError, reloading, eventId, resetStep } = this.state;
     if (!error) return this.props.children;
     if (reloading) return null;
-    if (this.props.fallback) return this.props.fallback;
 
     return (
       <div

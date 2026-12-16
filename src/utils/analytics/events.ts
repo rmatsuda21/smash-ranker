@@ -8,8 +8,6 @@
 //   - Booleans prefixed with `is_` / `has_`
 //   - Time fields suffixed with `_ms` (relative) or `_at` (absolute ISO)
 
-export type TournamentPlatform = "startgg" | "challonge" | "tonamel" | "hivee";
-
 // Why a load failed. `not_found` and `unsupported` are the user's input;
 // the rest say something about us or the platform.
 export type FetchFailureKind =
@@ -21,12 +19,6 @@ export type FetchFailureKind =
   | "rate_limited"
   | "upstream"
   | "network";
-
-// Why an export or upload failed.
-export type ExportFailureKind =
-  "blob_null" | "render_threw" | "duplicate_family" | "invalid_font";
-
-export type FailureKind = FetchFailureKind | ExportFailureKind;
 
 export type ExportSurface =
   | "predict"

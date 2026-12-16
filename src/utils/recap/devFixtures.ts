@@ -292,7 +292,5 @@ const SPECS: Record<string, Spec> = {
   },
 };
 
-export const RECAP_FIXTURES = Object.keys(SPECS);
-
 export const buildRecapFixture = (name: string, year: number): Recap | null =>
   SPECS[name] ? build(SPECS[name], year) : null;

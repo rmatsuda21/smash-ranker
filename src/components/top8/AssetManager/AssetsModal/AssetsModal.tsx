@@ -11,7 +11,7 @@ import { Button } from "@/components/shared/Button/Button";
 import { useAssetDB } from "@/hooks/useAssetDb";
 import { useAssetUpload } from "@/hooks/useAssetUpload";
 import { useConfirmation } from "@/hooks/useConfirmation";
-import { DBAsset, Store } from "@/types/Repository";
+import { DBAsset } from "@/types/Repository";
 
 import { AssetGrid } from "./AssetGrid/AssetGrid";
 import { AssetPreview } from "./AssetPreview/AssetPreview";
@@ -23,7 +23,6 @@ type Props = {
   onClose: () => void;
   onSelect?: (src: string) => void;
   selectedSrc?: string;
-  repository?: Store<DBAsset>;
 };
 
 const hasFiles = (e: React.DragEvent) =>
@@ -34,7 +33,6 @@ export const AssetsModal = ({
   onClose,
   onSelect,
   selectedSrc,
-  repository,
 }: Props) => {
   const { _ } = useLingui();
   const [selectedAssetSrc, setSelectedAssetSrc] = useState<string>(
@@ -52,7 +50,7 @@ export const AssetsModal = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const { assets, uploadAsset, deleteAsset, refresh } = useAssetDB(repository);
+  const { assets, uploadAsset, deleteAsset, refresh } = useAssetDB();
   const upload = useAssetUpload(uploadAsset);
 
   // Newest first, narrowed by the search box.

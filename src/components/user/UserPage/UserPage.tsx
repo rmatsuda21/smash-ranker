@@ -178,7 +178,7 @@ const Profile = ({
 
   const matches = useMemo(
     () =>
-      filterEvents(events, "all", query).filter(
+      filterEvents(events, query).filter(
         (event) =>
           year === null ||
           (event.startAt !== null &&

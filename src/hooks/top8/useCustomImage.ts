@@ -261,7 +261,6 @@ export const useCustomImage = ({
   offset: { x: offsetX, y: offsetY } = { x: 0, y: 0 },
   cropOffset: { x: cropOffsetX, y: cropOffsetY } = { x: 0, y: 0 },
   cropScale = 1,
-  flipX = false,
   fitFigure = false,
   centreFigure = false,
   tone,
@@ -277,7 +276,6 @@ export const useCustomImage = ({
   offset: { x: number; y: number };
   cropOffset?: { x: number; y: number };
   cropScale?: number;
-  flipX?: boolean;
   /** Sizes the figure, not the file: it is made smaller when it would cover
    *  more than `MAX_FIGURE_COVER` of the box. */
   fitFigure?: boolean;
@@ -429,10 +427,6 @@ export const useCustomImage = ({
         targetCtx.clearRect(0, 0, target.width, target.height);
         targetCtx.translate(shiftX, shiftY);
         targetCtx.scale(scale, scale);
-        if (flipX) {
-          targetCtx.translate(width, 0);
-          targetCtx.scale(-1, 1);
-        }
         if (bakedTone && SUPPORTS_CANVAS_FILTER) {
           targetCtx.filter = toneToCssFilter(bakedTone);
         }
@@ -531,7 +525,6 @@ export const useCustomImage = ({
     cropScale,
     fillMode,
     align,
-    flipX,
     fitFigure,
     centreFigure,
     scale,

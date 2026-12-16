@@ -118,7 +118,6 @@
 }
 
 :root {
-  --amber-7: hsl(from #f59e0b h calc(s * 0.98 + 2) calc(l * 0.92));
   --amber-9: #f59e0b;
   --crimson-9: #e5484d;
 }

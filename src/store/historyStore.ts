@@ -40,7 +40,6 @@ interface HistoryActions {
    *  own and has to survive an undo (characters looked up in the
    *  background). */
   rebase: (scope: HistoryScope, update: (data: unknown) => unknown) => void;
-  clearHistory: () => void;
 }
 
 type HistoryStore = HistoryState & HistoryActions;
@@ -140,8 +139,6 @@ export const useHistoryStore = create<HistoryStore>()((set, get) => ({
         : entry;
     set({ past: past.map(apply), future: future.map(apply) });
   },
-
-  clearHistory: () => set({ past: [], future: [], lastRecordAt: 0 }),
 }));
 
 /** Every value the history holds, each once: neighbouring steps share most

@@ -124,14 +124,6 @@ export const getPlayerTextRoles = (
 /** Which text a color is for: an editable text, or a player text role. */
 export type TextColorTarget = { textId: string } | { role: TextRole };
 
-export const getTextColor = (
-  design: Design,
-  target: TextColorTarget,
-): string | undefined =>
-  "textId" in target
-    ? design.textPalette?.[target.textId]?.color
-    : design.textColors?.[target.role];
-
 /** The design with a text's own color set, or with `null` handed back to
  *  the design's color. An editable text the design does not have is left
  *  alone. */

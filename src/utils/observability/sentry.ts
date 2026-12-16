@@ -190,5 +190,3 @@ export const captureMessage = (
 // Used by createRoot()'s onUncaughtError / onCaughtError / onRecoverableError
 // hooks (React 19). Captures errors that escape <ErrorBoundary>.
 export const reactErrorHandler = Sentry.reactErrorHandler();
-
-export { Sentry };

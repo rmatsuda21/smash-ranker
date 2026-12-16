@@ -66,14 +66,6 @@ msgstr "{homeName}で{homeCount}大会。地元で知らない人はいない。
 msgid "{mainGames} of your {recorded} recorded games were on {mainName}. Nobody else got a look in."
 msgstr "記録のある{recorded}ゲームのうち{mainGames}ゲームが{mainName}。浮気はほとんどなし。"
 
-#: src/components/recap/slides/BestRunSlide.tsx:155
-#~ msgid "{name}<0/>of {entrants}"
-#~ msgstr "{name}<0/>{entrants}人中"
-
-#: src/components/recap/slides/BestRunSlide.tsx:149
-#~ msgid "{name}<0/>of {entrants} · seeded {seed}"
-#~ msgstr "{name}<0/>{entrants}人中 · シード{seed}"
-
 #: src/components/recap/slides/RoadSlide.tsx:110
 msgid "{offline}% offline"
 msgstr "オフ大会 {offline}%"
@@ -119,10 +111,6 @@ msgstr "勝率{winPercent}%"
 msgid "{winRate}% of those sets won"
 msgstr "勝率{winRate}%"
 
-#: src/components/recap/slides/MainSlide.tsx:151
-#~ msgid "{winRate}% of those sets won<0/>Picked in {share}% of your recorded games ({games})"
-#~ msgstr "勝率{winRate}%<0/>記録のある全ゲームの{share}%で使用（{games}ゲーム）"
-
 #: src/components/recap/slides/CoverSlide.tsx:208
 msgid "{year} type — {typeName}"
 msgstr "{year}年のタイプ「{typeName}」"
@@ -143,10 +131,6 @@ msgstr "<0>{favoriteWins}勝0敗</0> · 無敗の相手"
 msgid "<0>{nemesisWins}–{nemesisLosses}</0> · toughest opponent"
 msgstr "<0>{nemesisWins}勝{nemesisLosses}敗</0> · 天敵"
 
-#: src/components/recap/slides/UpsetSlide.tsx:82
-#~ msgid "<0>{score} at {tournament}.</0> Nobody had that on their bracket."
-#~ msgstr "<0>{tournament}で{score}。</0>誰も予想していなかった一戦。"
-
 #: src/components/recap/slides/GrindSlide.tsx:96
 msgid "<0>{seriesTitle}</0>, {seriesCount} times. The series you entered most."
 msgstr "<0>{seriesTitle}</0>に{seriesCount}回。いちばん通った大会。"
@@ -158,10 +142,6 @@ msgstr "<0>移動距離 約{distance}km。</0>"
 #: src/components/recap/slides/RoadSlide.tsx:88
 msgid "<0>About {distance} km travelled.</0> That is {laps} laps of the planet."
 msgstr "<0>移動距離 約{distance}km。</0>地球{laps}周分。"
-
-#: src/components/recap/slides/UpsetSlide.tsx:89
-#~ msgid "<0>At {tournament}.</0> Nobody had that on their bracket."
-#~ msgstr "<0>{tournament}にて。</0>誰も予想していなかった一戦。"
 
 #: src/components/recap/slides/CoverSlide.tsx:492
 msgid "<0>Couldn't copy the cover.</0> Save it, then add it to your post."
@@ -286,10 +266,6 @@ msgstr "完了"
 msgid "Drag to spin · pinch or double-tap to zoom"
 msgstr "ドラッグで回転 · ピンチかダブルタップで拡大"
 
-#: src/components/recap/slides/RoadSlide.tsx:120
-#~ msgid "Drag to spin · pinch to zoom"
-#~ msgstr "ドラッグで回転 · ピンチで拡大"
-
 #: src/components/recap/slides/rival/RivalTape.tsx:106
 msgid "Every set in {year}, newest first"
 msgstr "{year}年の全対戦（新しい順）"
@@ -397,10 +373,6 @@ msgstr "一途"
 #: src/components/recap/slides/UpsetSlide.tsx:119
 msgid "More upsets ({upsetCount} in all)"
 msgstr "ほかのアップセット（全{upsetCount}回）"
-
-#: src/components/recap/slides/TypeSlide.tsx:165
-#~ msgid "Move your mouse over the card to catch the foil."
-#~ msgstr "カードの上でマウスを動かすとホロが光ります。"
 
 #: src/components/recap/slides/CoverSlide.tsx:372
 msgid "My {year} Smash recap: {wins}–{losses} in sets across {tournaments} tournaments. Player type: {typeName}."
@@ -531,10 +503,6 @@ msgstr "対戦セット"
 msgid "Sets won"
 msgstr "勝利数"
 
-#: src/components/recap/slides/RecordSlide.tsx:105
-#~ msgid "sets won in a row, your best streak"
-#~ msgstr "連勝。今年の最長記録"
-
 #: src/components/recap/slides/CoverSlide.tsx:561
 msgid "Share"
 msgstr "シェア"
@@ -610,10 +578,6 @@ msgstr "このアカウントにはstart.ggに{askedName}の大会がないた�
 #: src/components/recap/slides/TypeSlide.tsx:116
 msgid "Three countries or ten cities in one year."
 msgstr "1年で3か国、または10都市で戦う。"
-
-#: src/components/recap/slides/TypeSlide.tsx:163
-#~ msgid "Tilt your phone to catch the foil."
-#~ msgstr "スマホを傾けるとホロが光ります。"
 
 #: src/components/recap/slides/BestRunSlide.tsx:405
 msgid "top 3"

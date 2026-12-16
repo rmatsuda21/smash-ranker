@@ -68,13 +68,9 @@ msgid "{0} <0>({1})</0> beat {2} <1>({3})</1>"
 msgstr ""
 
 #. placeholder {0}: visibleAssets.length
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:299
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:297
 msgid "{0} assets"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:488
-#~ msgid "{0} games"
-#~ msgstr ""
 
 #. placeholder {0}: file.name
 #: src/hooks/useAssetUpload.ts:26
@@ -88,17 +84,9 @@ msgid "{0} of {1} selected"
 msgstr ""
 
 #. placeholder {0}: markedIds.size
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:297
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:295
 msgid "{0} selected"
 msgstr ""
-
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:219
-#~ msgid "{0} size"
-#~ msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:207
-#~ msgid "{0} tournaments here, {1} cities in all"
-#~ msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:239
 msgid "{hiddenCount} more"
@@ -107,18 +95,6 @@ msgstr ""
 #: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
 msgid "{name} variants"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:79
-#~ msgid "{playerCount} Players (Dark)"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:80
-#~ msgid "{playerCount} Players (Light)"
-#~ msgstr ""
-
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:240
-#~ msgid "{value} fps"
-#~ msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:365
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:42
@@ -138,10 +114,6 @@ msgstr ""
 msgid "<0>{0} weeks</0> in a row with a tournament, at your longest"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:397
-#~ msgid "<0>{0}–{1}</0> over your last {2} sets"
-#~ msgstr ""
-
 #. placeholder {0}: setStats.deciders.wins
 #. placeholder {1}: setStats.deciders.losses
 #: src/components/user/ProfileStats/ProfileStats.tsx:239
@@ -157,10 +129,6 @@ msgstr ""
 msgid "<0>{weekday}</0> is tournament day"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:360
-#~ msgid "<0>{weekdayName}</0> is your tournament day"
-#~ msgstr ""
-
 #: src/components/studio/Inspector/LayoutCards.tsx:230
 msgid "0 leaves its parts uncut."
 msgstr ""
@@ -172,10 +140,6 @@ msgstr ""
 #: src/consts/top8/templateCatalog.ts:75
 msgid "16 Player Variant"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:126
-#~ msgid "16 Players (Light)"
-#~ msgstr ""
 
 #: src/components/top8/SocialPostComposer/PlatformPreview.tsx:105
 msgid "1s"
@@ -193,14 +157,6 @@ msgstr ""
 msgid "3rd"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:133
-#~ msgid "4 Players (Dark)"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:145
-#~ msgid "4 Players (Light)"
-#~ msgstr ""
-
 #: src/consts/top8/colorLabels.ts:13
 msgid "4th"
 msgstr ""
@@ -213,14 +169,6 @@ msgstr ""
 msgid "7th"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:127
-#~ msgid "8 Players (Dark)"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:139
-#~ msgid "8 Players (Light)"
-#~ msgstr ""
-
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:192
 msgid "A built-in template opens as a copy: saving makes a new template of your own."
 msgstr ""
@@ -232,10 +180,6 @@ msgstr ""
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:315
 msgid "A GIF plays anywhere, but the file is large and has fewer colors."
 msgstr ""
-
-#: src/components/studio/Inspector/ElementInspector.tsx:346
-#~ msgid "A gradient"
-#~ msgstr ""
 
 #: src/hooks/useDbNotices.ts:21
 msgid "A newer version of Smash Ranker is open in another tab. Reload this tab to keep saving."
@@ -312,17 +256,9 @@ msgstr ""
 msgid "Add what goes around the cards: the background, the tournament's name, date and logo."
 msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:66
-#~ msgid "Adding a little sparkle to the win column..."
-#~ msgstr ""
-
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:154
 msgid "Against the top {UPSET_SEED_COUNT} seeds"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:272
-#~ msgid "Ahead of the field"
-#~ msgstr ""
 
 #: src/components/studio/Inspector/AlignButtons.tsx:65
 msgid "Align to the bottom edge"
@@ -345,7 +281,7 @@ msgid "Alignment"
 msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:52
-#: src/components/user/UserPage/UserPage.tsx:319
+#: src/components/user/UserPage/UserPage.tsx:318
 msgid "All"
 msgstr ""
 
@@ -366,14 +302,6 @@ msgstr ""
 msgid "All sets"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournamentsShell.tsx:31
-#~ msgid "All tournaments & stats"
-#~ msgstr ""
-
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:67
-#~ msgid "Almost there, just one more stock..."
-#~ msgstr ""
-
 #: src/components/studio/Inspector/ElementInspector.tsx:118
 msgid "Always"
 msgstr ""
@@ -393,14 +321,6 @@ msgstr ""
 msgid "Animated"
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:229
-#~ msgid "Animated video"
-#~ msgstr ""
-
-#: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:229
-#~ msgid "Animated video or GIF"
-#~ msgstr ""
-
 #: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:16
 msgid "Animation"
 msgstr ""
@@ -419,21 +339,17 @@ msgid "Any entrant's run as an image"
 msgstr ""
 
 #. placeholder {0}: markedIds.size
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:93
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:91
 msgid "Are you sure you want to delete {0} assets?"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:75
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:73
 msgid "Are you sure you want to delete this asset?"
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:740
 msgid "Art"
 msgstr ""
-
-#: src/components/top8/TournamentConfig/TournamentEditor.tsx:158
-#~ msgid "Art style"
-#~ msgstr ""
 
 #: src/consts/games.ts:13
 #: src/hooks/studio/useElementTypeLabel.ts:14
@@ -444,18 +360,13 @@ msgstr ""
 msgid "Asking start.gg for your tournaments"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:34
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:256
-#~ msgid "Asking start.gg very nicely..."
-#~ msgstr ""
-
 #: src/components/results/ResultsApp/ResultsApp.tsx:44
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:365
 msgid "Asking very nicely..."
 msgstr ""
 
 #: src/components/top8/AssetManager/AssetManager.tsx:36
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:258
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:256
 msgid "Assets"
 msgstr ""
 
@@ -523,24 +434,12 @@ msgstr ""
 msgid "Bars"
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:60
-#~ msgid "Beat your seed"
-#~ msgstr ""
-
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:64
-#~ msgid "Below your seed"
-#~ msgstr ""
-
 #. placeholder {0}: formatOrdinal(career.bestFinish.placement!, i18n.locale)
 #. placeholder {1}: career.bestFinish.numEntrants
 #. placeholder {2}: career.bestFinish.tournament.name
 #: src/components/user/ProfileStats/ProfileStats.tsx:319
 msgid "Best run: <0>{0} of {1}</0> at {2}"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:367
-#~ msgid "Biggest bracket: <0>{0} entrants</0> at {1}"
-#~ msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:131
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:151
@@ -603,10 +502,6 @@ msgstr ""
 msgid "Bracket"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:178
-#~ msgid "Bracket company"
-#~ msgstr ""
-
 #: src/consts/home.ts:50
 msgid "Bracket predictions"
 msgstr ""
@@ -643,20 +538,16 @@ msgstr ""
 msgid "Burst"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:406
+#: src/components/user/UserPage/UserPage.tsx:405
 msgid "busiest"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:333
-#~ msgid "Busiest month ever: <0>{0}</0> with {1} tournaments"
-#~ msgstr ""
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:48
 #: src/components/top8/InfoPanel/InfoPanel.tsx:74
 msgid "Buy me a coffee"
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:60
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:61
 msgid "Calculating upset odds..."
 msgstr ""
 
@@ -664,7 +555,7 @@ msgstr ""
 msgid "Call the bracket before it's played: rank who you think places where, and share your picks."
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:62
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:63
 msgid "Calling it for the record..."
 msgstr ""
 
@@ -731,7 +622,7 @@ msgstr ""
 msgid "Cards"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:291
+#: src/components/user/UserPage/UserPage.tsx:290
 msgid "Career"
 msgstr ""
 
@@ -754,10 +645,6 @@ msgstr ""
 #: src/components/studio/Inspector/AlignButtons.tsx:57
 msgid "Center top to bottom"
 msgstr ""
-
-#: src/components/studio/Inspector/ElementInspector.tsx:300
-#~ msgid "Centre"
-#~ msgstr ""
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:172
@@ -810,10 +697,6 @@ msgstr ""
 msgid "Character Border"
 msgstr ""
 
-#: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:63
-#~ msgid "Character float"
-#~ msgstr ""
-
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:76
 msgid "Character motion"
 msgstr ""
@@ -846,15 +729,11 @@ msgstr ""
 msgid "Characters to a row, then the space between them. 0 fits as many as there is room for."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:303
-#~ msgid "Check your connection and reload the page."
-#~ msgstr ""
-
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:341
 msgid "Check your connection and try again."
 msgstr ""
 
-#: src/components/ErrorBoundary.tsx:113
+#: src/components/ErrorBoundary.tsx:111
 msgid "Check your connection, then reload the page."
 msgstr ""
 
@@ -922,7 +801,7 @@ msgstr ""
 #: src/components/studio/Inspector/Inspector.tsx:68
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:112
 #: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:208
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:287
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:285
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:310
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:160
 msgid "Close"
@@ -1013,12 +892,8 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:172
-#~ msgid "Competing since {sinceYear}"
-#~ msgstr ""
-
 #: src/hooks/predict/useFetchPredictionEntrants.ts:216
-#: src/hooks/top8/useFetchTonamel.ts:214
+#: src/hooks/top8/useFetchTonamel.ts:215
 msgid "Competition not found"
 msgstr ""
 
@@ -1030,7 +905,7 @@ msgstr ""
 msgid "Conic"
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:57
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:58
 msgid "Consulting Master Hand..."
 msgstr ""
 
@@ -1107,7 +982,7 @@ msgstr ""
 msgid "Couldn't load this event"
 msgstr ""
 
-#: src/components/ErrorBoundary.tsx:106
+#: src/components/ErrorBoundary.tsx:104
 msgid "Couldn't load this page"
 msgstr ""
 
@@ -1127,12 +1002,8 @@ msgstr ""
 msgid "Couldn't reach Hivee. Check your connection and try again."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:295
-#~ msgid "Couldn't reach start.gg"
-#~ msgstr ""
-
-#: src/components/shared/ToolLanding/ToolLanding.tsx:203
-#: src/components/user/UserPage/UserPage.tsx:221
+#: src/components/shared/ToolLanding/ToolLanding.tsx:200
+#: src/components/user/UserPage/UserPage.tsx:220
 msgid "Couldn't reach start.gg for your tournaments. Try again in a bit."
 msgstr ""
 
@@ -1162,11 +1033,6 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:40
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:59
-#~ msgid "Counting stocks..."
-#~ msgstr ""
-
 #: src/components/predict/PredictApp/PredictApp.tsx:35
 msgid "Counting the contenders..."
 msgstr ""
@@ -1193,27 +1059,6 @@ msgstr ""
 #: src/consts/top8/textLabels.ts:15
 msgid "Country Header"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:120
-#: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:157
-#~ msgid "Create"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:102
-#~ msgid "Create a minimal template with a specific player count."
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:108
-#~ msgid "Create a standings template with a specific player count."
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:246
-#~ msgid "Create New Template"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:181
-#~ msgid "Create Template"
-#~ msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:17
 msgid "Created by"
@@ -1249,25 +1094,9 @@ msgstr ""
 msgid "Custom images"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateGroup.tsx:102
-#~ msgid "Custom Minimal"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:99
-#~ msgid "Custom Minimal Template"
-#~ msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateGroup.tsx:102
-#~ msgid "Custom player count"
-#~ msgstr ""
-
 #: src/components/studio/Inspector/ElementInspector.tsx:126
 msgid "Custom rule"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:101
-#~ msgid "Custom Standings Template"
-#~ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:780
 msgid "Cut at the card's edges"
@@ -1318,7 +1147,7 @@ msgid "Delete"
 msgstr ""
 
 #. placeholder {0}: markedIds.size
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:320
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:318
 msgid "Delete ({0})"
 msgstr ""
 
@@ -1326,11 +1155,11 @@ msgstr ""
 msgid "Delete {name}"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:74
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:72
 msgid "Delete Asset"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:91
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:89
 msgid "Delete Assets"
 msgstr ""
 
@@ -1355,7 +1184,7 @@ msgstr ""
 msgid "Deselect"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:306
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:304
 msgid "Deselect All"
 msgstr ""
 
@@ -1485,14 +1314,6 @@ msgstr ""
 msgid "Drag a character or the logo to move it, scroll over it to resize it. Click a text to style it."
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:258
-#~ msgid "Drag a character to move it, scroll over it to resize it. Click a text to style it."
-#~ msgstr ""
-
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:247
-#~ msgid "Drag a character to move it. Scroll over it to resize it."
-#~ msgstr ""
-
 #: src/components/studio/PartsList/SlotList.tsx:51
 msgid "Drag a slot to move it, pull a corner to resize it. Slot 1 is the winner."
 msgstr ""
@@ -1500,10 +1321,6 @@ msgstr ""
 #: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:245
 msgid "Drag a stop to move it."
 msgstr ""
-
-#: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
-#~ msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely."
-#~ msgstr ""
 
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
 msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely. The arrow keys nudge the text you clicked last."
@@ -1527,14 +1344,6 @@ msgstr ""
 msgid "Drawing {0} of {1}..."
 msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:61
-#~ msgid "Drawing the matchups..."
-#~ msgstr ""
-
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:62
-#~ msgid "Drawing this one by hand..."
-#~ msgstr ""
-
 #: src/components/studio/Inspector/LayoutCards.tsx:372
 msgid "Drawn as"
 msgstr ""
@@ -1547,7 +1356,7 @@ msgstr ""
 msgid "Drop images here, or upload them. Up to 2MB each."
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:355
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:353
 msgid "Drop images to upload"
 msgstr ""
 
@@ -1617,14 +1426,6 @@ msgstr ""
 msgid "Enter {0}..."
 msgstr ""
 
-#: src/components/top8/TemplateEditor/CreateMinimalTemplateModal/CreateMinimalTemplateModal.tsx:156
-#~ msgid "Enter a number from {MIN_PLAYERS} to {MAX_PLAYERS}."
-#~ msgstr ""
-
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:157
-#~ msgid "Enter a start.gg, Challonge, or Tonamel event URL"
-#~ msgstr ""
-
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:235
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr ""
@@ -1642,15 +1443,11 @@ msgstr ""
 msgid "Entrants"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:183
-#~ msgid "entrants across every bracket you've been in"
-#~ msgstr ""
-
-#: src/components/ErrorBoundary.tsx:138
+#: src/components/ErrorBoundary.tsx:136
 msgid "Erase saved designs and settings?"
 msgstr ""
 
-#: src/components/ErrorBoundary.tsx:146
+#: src/components/ErrorBoundary.tsx:144
 msgid "Error code"
 msgstr ""
 
@@ -1703,17 +1500,13 @@ msgstr ""
 msgid "Every graphic your Smash tournament needs, from one bracket link."
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:294
+#: src/components/user/UserPage/UserPage.tsx:293
 msgid "Every month you played. Pick a year to see it."
 msgstr ""
 
 #: src/utils/thumbnail/thumbnailTour.ts:54
 msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
 msgstr ""
-
-#: src/components/studio/Inspector/DocumentInspector.tsx:121
-#~ msgid "Every slot draws this card. Pick a part to change it, or add one from the list."
-#~ msgstr ""
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:46
 msgid "Every tool in one place"
@@ -1748,24 +1541,24 @@ msgstr ""
 msgid "Failed to fetch seeds"
 msgstr ""
 
-#: src/hooks/top8/useFetchTonamel.ts:269
+#: src/hooks/top8/useFetchTonamel.ts:270
 msgid "Failed to fetch Tonamel tournament"
 msgstr ""
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:357
+#: src/hooks/predict/useFetchPredictionEntrants.ts:355
 #: src/hooks/results/useFetchResultsEntrantPool.ts:263
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:124
 msgid "Failed to fetch tournament"
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:945
-#: src/hooks/top8/useFetchResult.ts:1049
-#: src/hooks/top8/useFetchResult.ts:1051
+#: src/hooks/top8/useFetchResult.ts:946
+#: src/hooks/top8/useFetchResult.ts:1050
+#: src/hooks/top8/useFetchResult.ts:1052
 msgid "Failed to fetch tournament data"
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:221
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:369
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:222
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:370
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:175
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:219
 msgid "Failed to generate image"
@@ -1778,10 +1571,6 @@ msgstr ""
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:167
 msgid "Failed to make the animation"
 msgstr ""
-
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:139
-#~ msgid "Failed to make the video"
-#~ msgstr ""
 
 #: src/components/user/ProfileStats/ProfileStats.tsx:364
 msgid "Familiar faces"
@@ -1837,29 +1626,13 @@ msgstr ""
 msgid "Find it under Saved in the Ranker's templates."
 msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:64
-#~ msgid "Finding a font that says \"I'm cracked\"..."
-#~ msgstr ""
-
 #: src/components/results/ResultsApp/ResultsApp.tsx:45
 msgid "Finding everyone who showed up..."
 msgstr ""
 
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:72
-#~ msgid "Finish"
-#~ msgstr ""
-
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:56
 msgid "Finished"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:293
-#~ msgid "Finished above your seed in <0>{0}</0> of {1} brackets"
-#~ msgstr ""
-
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:62
-#~ msgid "Finished on seed"
-#~ msgstr ""
 
 #: src/components/studio/StudioStage/StudioStage.tsx:344
 msgid "Fit"
@@ -1959,7 +1732,7 @@ msgstr ""
 msgid "Generate Graphic"
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:261
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:262
 msgid "Generating prediction"
 msgstr ""
 
@@ -1968,17 +1741,9 @@ msgstr ""
 msgid "Generating preview..."
 msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:394
-#~ msgid "Generating recap"
-#~ msgstr ""
-
 #: src/components/studio/Inspector/LayoutCards.tsx:254
 msgid "Gets smaller when there is no room"
 msgstr ""
-
-#: src/components/studio/StudioApp/StudioApp.tsx:424
-#~ msgid "Give it its own card"
-#~ msgstr ""
 
 #: src/components/studio/StudioApp/StudioApp.tsx:447
 msgid "Give slot {slotNumber} its own card"
@@ -1991,10 +1756,6 @@ msgstr ""
 #: src/components/user/ProfileParts/ProfileParts.tsx:93
 msgid "Going through your recent sets"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:383
-#~ msgid "Going through your recent sets..."
-#~ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:595
 #: src/components/studio/Inspector/ElementInspector.tsx:620
@@ -2026,10 +1787,6 @@ msgstr ""
 #: src/hooks/studio/useElementTypeLabel.ts:17
 msgid "Grid"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:448
-#~ msgid "Grid view"
-#~ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:37
 msgid "Ground"
@@ -2112,10 +1869,6 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:200
-#~ msgid "Home turf"
-#~ msgstr ""
-
 #. placeholder {0}: career.homeTurf.label
 #. placeholder {1}: career.cityCount
 #: src/components/user/ProfileStats/ProfileStats.tsx:471
@@ -2159,10 +1912,6 @@ msgstr ""
 #: src/components/studio/Inspector/LayoutCards.tsx:248
 msgid "In its row or column"
 msgstr ""
-
-#: src/components/studio/Inspector/DocumentInspector.tsx:128
-#~ msgid "In this template these slots have a card of their own, which the studio cannot edit yet: {ownCardSlots}"
-#~ msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:127
 #: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:104
@@ -2253,21 +2002,9 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:306
-#~ msgid "Last 12 months"
-#~ msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:408
-#~ msgid "Last-game sets"
-#~ msgstr ""
-
 #: src/components/home/Scoreboard/Scoreboard.tsx:135
 msgid "Lately"
 msgstr ""
-
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:144
-#~ msgid "Latest"
-#~ msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:156
 msgid "Latest result · make its graphics"
@@ -2337,10 +2074,6 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:447
-#~ msgid "List view"
-#~ msgstr ""
-
 #: src/consts/top8/colorLabels.ts:43
 msgid "Lit Tube"
 msgstr ""
@@ -2404,10 +2137,6 @@ msgstr ""
 msgid "Loading Configs..."
 msgstr ""
 
-#: src/components/user/EventList/EventList.tsx:120
-#~ msgid "Loading more from start.gg..."
-#~ msgstr ""
-
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:82
 msgid "Loading results"
 msgstr ""
@@ -2438,13 +2167,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:61
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:62
 msgid "Locking in picks..."
 msgstr ""
-
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:62
-#~ msgid "Locking in the recap..."
-#~ msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:211
 msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
@@ -2485,10 +2210,6 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:154
-#~ msgid "Logo image"
-#~ msgstr ""
-
 #: src/components/studio/StudioApp/StudioApp.tsx:68
 msgid "Long names"
 msgstr ""
@@ -2526,10 +2247,6 @@ msgstr ""
 msgid "Lower values reduce file size at the cost of detail."
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:460
-#~ msgid "Mains"
-#~ msgstr ""
-
 #: src/utils/thumbnail/thumbnailTour.ts:38
 msgid "Make a \"Player A vs Player B\" thumbnail for a match video. This tour takes less than a minute."
 msgstr ""
@@ -2561,10 +2278,6 @@ msgstr ""
 #: src/components/studio/StudioApp/StudioApp.tsx:439
 msgid "Makes a copy of the shared card for this slot alone, to make the winner look different, for example."
 msgstr ""
-
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:63
-#~ msgid "Making the upsets look extra dramatic..."
-#~ msgstr ""
 
 #: src/components/top8/AssetManager/AssetManager.tsx:32
 #: src/components/top8/AssetSelector/AssetPicker.tsx:136
@@ -2600,17 +2313,9 @@ msgstr ""
 msgid "Melee and Rivals 2 asset packs"
 msgstr ""
 
-#: src/components/top8/InfoPanel/InfoPanel.tsx:174
-#~ msgid "Melee asset packs"
-#~ msgstr ""
-
 #: src/components/top8/InfoPanel/InfoPanel.tsx:153
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
 msgstr ""
-
-#: src/components/top8/InfoPanel/InfoPanel.tsx:129
-#~ msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73, via TournamentStreamHelper"
-#~ msgstr ""
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:132
 msgid "Menu"
@@ -2694,7 +2399,6 @@ msgstr ""
 
 #: src/components/home/HomeParts/HomeParts.tsx:100
 #: src/components/home/HomeParts/HomeParts.tsx:101
-#: src/components/user/EventRow/EventRow.tsx:66
 #: src/components/user/ProfileParts/ProfileParts.tsx:239
 #: src/components/user/ProfileParts/ProfileParts.tsx:240
 msgid "My recap"
@@ -2703,10 +2407,6 @@ msgstr ""
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:377
 msgid "My Templates"
 msgstr ""
-
-#: src/components/Layout/NavOverlay/NavOverlay.tsx:25
-#~ msgid "My Tournaments"
-#~ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:187
 #: src/components/studio/PartsList/AddMenu.tsx:32
@@ -2776,18 +2476,9 @@ msgstr ""
 msgid "No completed sets found for this player."
 msgstr ""
 
-#: src/components/shared/ToolLanding/ToolLanding.tsx:213
+#: src/components/shared/ToolLanding/ToolLanding.tsx:210
 msgid "No finished tournaments on your start.gg account yet. Paste any event's link to recap a player's run."
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:219
-#~ msgid "No in-person tournaments yet"
-#~ msgstr ""
-
-#: src/hooks/predict/useFetchPredictionEntrants.ts:141
-#: src/hooks/results/useFetchResultsEntrantPool.ts:121
-#~ msgid "No phases found for this event"
-#~ msgstr ""
 
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:32
 msgid "No placements yet."
@@ -2834,17 +2525,9 @@ msgstr ""
 msgid "No tournament here"
 msgstr ""
 
-#: src/components/user/EventList/EventList.tsx:103
-#~ msgid "No tournaments match \"{query}\"."
-#~ msgstr ""
-
-#: src/components/user/UserPage/UserPage.tsx:484
+#: src/components/user/UserPage/UserPage.tsx:483
 msgid "No tournaments match."
 msgstr ""
-
-#: src/components/user/EventList/EventList.tsx:76
-#~ msgid "No tournaments on your start.gg account yet."
-#~ msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:178
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
@@ -2854,7 +2537,7 @@ msgstr ""
 msgid "no, token not accepted"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:401
+#: src/components/user/UserPage/UserPage.tsx:400
 msgid "none"
 msgstr ""
 
@@ -2871,7 +2554,7 @@ msgstr ""
 msgid "Not started yet"
 msgstr ""
 
-#: src/components/shared/ToolLanding/ToolLanding.tsx:208
+#: src/components/shared/ToolLanding/ToolLanding.tsx:205
 msgid "Nothing coming up on your start.gg account. Paste any tournament's link to predict it."
 msgstr ""
 
@@ -2887,18 +2570,6 @@ msgstr ""
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:358
 msgid "of {0}"
 msgstr ""
-
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:48
-#~ msgid "of {numEntrants} entrants"
-#~ msgstr ""
-
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:78
-#~ msgid "of the bracket"
-#~ msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:278
-#~ msgid "of the bracket finishes behind you, on average"
-#~ msgstr ""
 
 #: src/components/user/ProfileStats/ProfileStats.tsx:175
 msgid "of your games"
@@ -2992,10 +2663,6 @@ msgstr ""
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:106
 msgid "Open your player card"
 msgstr ""
-
-#: src/components/shared/FileUploader/FileUploader.tsx:156
-#~ msgid "Or drag and drop"
-#~ msgstr "Or drag and drop"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:72
 msgid "Organizer"
@@ -3111,14 +2778,6 @@ msgstr ""
 msgid "Past the top"
 msgstr ""
 
-#: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:174
-#~ msgid "Paste a start.gg event link to fill in its matches"
-#~ msgstr ""
-
-#: src/components/results/ResultsApp/ResultsApp.tsx:192
-#~ msgid "Paste a start.gg event URL, pick a player, and generate a shareable recap of their run."
-#~ msgstr ""
-
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:246
 msgid "Paste a start.gg or Hivee event link to fill in its matches"
 msgstr ""
@@ -3132,10 +2791,6 @@ msgstr ""
 msgid "Paste a start.gg or Hivee event link to list its sets, each with its players, characters and round filled in. You can also skip this and type a match in yourself."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:199
-#~ msgid "Paste a start.gg or Hivee event URL, pick a player, and generate a shareable recap of their run."
-#~ msgstr ""
-
 #: src/utils/top8/rankerTour.ts:42
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr ""
@@ -3143,10 +2798,6 @@ msgstr ""
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste a tournament URL"
 msgstr ""
-
-#: src/components/predict/PredictApp/PredictApp.tsx:97
-#~ msgid "Paste a tournament URL to predict placements and share your picks."
-#~ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:151
 #: src/components/results/ResultsApp/ResultsApp.tsx:273
@@ -3180,18 +2831,10 @@ msgstr ""
 msgid "Pause"
 msgstr ""
 
-#: src/components/top8/Canvas/Canvas.tsx:243
-#~ msgid "Pause animation"
-#~ msgstr ""
-
 #: src/components/tournament/BracketTab/BracketTab.tsx:565
 #: src/components/tournament/BracketTab/BracketTab.tsx:581
 msgid "Phase"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/TemplateEditor.tsx:288
-#~ msgid "Photo Booth"
-#~ msgstr ""
 
 #: src/components/thumbnail/SetList/SetList.tsx:157
 msgid "Pick a character"
@@ -3258,10 +2901,6 @@ msgstr ""
 msgid "Placement Stroke"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:227
-#~ msgid "Placements, the top 8 bracket and upsets show up here once sets are reported on start.gg."
-#~ msgstr ""
-
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:253
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr ""
@@ -3269,14 +2908,6 @@ msgstr ""
 #: src/components/top8/AnimationPreview/AnimationPreview.tsx:195
 msgid "Play"
 msgstr ""
-
-#: src/components/top8/Canvas/Canvas.tsx:243
-#~ msgid "Play animation"
-#~ msgstr ""
-
-#: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:62
-#~ msgid "Play on canvas"
-#~ msgstr ""
 
 #: src/components/user/ProfileHead/ProfileHead.tsx:202
 msgid "Play your {year} recap"
@@ -3379,7 +3010,7 @@ msgstr ""
 msgid "PNG is lossless, quality only applies to JPEG and WebP."
 msgstr ""
 
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:59
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:60
 msgid "Polishing trophies..."
 msgstr ""
 
@@ -3413,7 +3044,6 @@ msgstr ""
 
 #: src/components/home/HomeParts/HomeParts.tsx:79
 #: src/components/home/HomeParts/HomeParts.tsx:80
-#: src/components/user/EventRow/EventRow.tsx:47
 #: src/components/user/ProfileParts/ProfileParts.tsx:218
 #: src/components/user/ProfileParts/ProfileParts.tsx:219
 msgid "Predict"
@@ -3454,10 +3084,6 @@ msgstr ""
 #: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:30
 msgid "Preview animation"
 msgstr ""
-
-#: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:137
-#~ msgid "Preview of your saved template"
-#~ msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:193
 msgid "Previous tournament"
@@ -3512,11 +3138,7 @@ msgstr ""
 msgid "Reading the bracket upside down..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:35
-#~ msgid "Reading the bracket..."
-#~ msgstr ""
-
-#: src/components/predict/PredictionPreview/PredictionPreview.tsx:58
+#: src/components/predict/PredictionPreview/PredictionPreview.tsx:59
 msgid "Reading the tea leaves..."
 msgstr ""
 
@@ -3534,10 +3156,6 @@ msgstr ""
 msgid "Recap {recapYear}"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:42
-#~ msgid "Recapping the run..."
-#~ msgstr ""
-
 #: src/components/user/ProfileStats/ProfileStats.tsx:210
 msgid "Recent sets"
 msgstr ""
@@ -3548,7 +3166,7 @@ msgid "Recent tournaments"
 msgstr ""
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:158
-#: src/components/shared/ToolLanding/ToolLanding.tsx:226
+#: src/components/shared/ToolLanding/ToolLanding.tsx:223
 msgid "Recently loaded"
 msgstr ""
 
@@ -3581,15 +3199,11 @@ msgstr ""
 msgid "Regenerate Thumbnails"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:352
-#~ msgid "Regular at <0>{0}</0> ({1} times)"
-#~ msgstr ""
-
-#: src/components/ErrorBoundary.tsx:127
+#: src/components/ErrorBoundary.tsx:125
 msgid "Reload page"
 msgstr ""
 
-#: src/components/ErrorBoundary.tsx:115
+#: src/components/ErrorBoundary.tsx:113
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
 msgstr ""
 
@@ -3641,22 +3255,6 @@ msgstr ""
 msgid "Remove last player"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:400
-#~ msgid "Remove Teammate"
-#~ msgstr ""
-
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:202
-#~ msgid "Remove Teammate?"
-#~ msgstr ""
-
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:119
-#~ msgid "Rendering video... {0}%"
-#~ msgstr ""
-
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:122
-#~ msgid "Rendering video... {percent}%"
-#~ msgstr ""
-
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:150
 msgid "Rendering... {percent}%"
 msgstr ""
@@ -3669,10 +3267,6 @@ msgstr ""
 msgid "Reorder {label}"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:134
-#~ msgid "Replace"
-#~ msgstr ""
-
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:275
 msgid "Replay tour"
 msgstr ""
@@ -3680,11 +3274,6 @@ msgstr ""
 #: src/components/top8/SettingsPanel/TourReplayButton.tsx:27
 msgid "Replay Tour"
 msgstr ""
-
-#: src/components/results/ResultsApp/ResultsApp.tsx:39
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:58
-#~ msgid "Replaying the bracket..."
-#~ msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:189
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:138
@@ -3696,7 +3285,7 @@ msgstr ""
 msgid "Reset animation"
 msgstr ""
 
-#: src/components/ErrorBoundary.tsx:136
+#: src/components/ErrorBoundary.tsx:134
 msgid "Reset app data"
 msgstr ""
 
@@ -3713,7 +3302,7 @@ msgstr ""
 msgid "Reset size"
 msgstr ""
 
-#: src/components/ErrorBoundary.tsx:140
+#: src/components/ErrorBoundary.tsx:138
 msgid "Resetting…"
 msgstr ""
 
@@ -3746,10 +3335,6 @@ msgstr ""
 #: src/consts/top8/templateCatalog.ts:334
 msgid "Riso"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:437
-#~ msgid "Rival"
-#~ msgstr ""
 
 #: src/consts/games.ts:55
 msgid "Rivals 2"
@@ -3849,8 +3434,8 @@ msgstr ""
 msgid "Screen"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:266
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:267
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:264
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:265
 #: src/components/top8/AssetSelector/AssetPicker.tsx:74
 #: src/components/top8/AssetSelector/AssetPicker.tsx:75
 msgid "Search assets"
@@ -3861,8 +3446,8 @@ msgstr ""
 msgid "Search players..."
 msgstr ""
 
+#: src/components/user/UserPage/UserPage.tsx:444
 #: src/components/user/UserPage/UserPage.tsx:445
-#: src/components/user/UserPage/UserPage.tsx:446
 msgid "Search tournaments"
 msgstr ""
 
@@ -3886,10 +3471,6 @@ msgstr ""
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:329
 msgid "See the bracket"
 msgstr ""
-
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:269
-#~ msgid "See the top 8 bracket"
-#~ msgstr ""
 
 #: src/components/results/PlayerSummary/PlayerSummary.tsx:127
 msgid "seed"
@@ -3922,11 +3503,6 @@ msgstr ""
 msgid "Seeded {0}: finished on seed"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetPreview/AssetPreview.tsx:207
-#: src/components/top8/AssetSelector/AssetSelector.tsx:91
-#~ msgid "Select"
-#~ msgstr ""
-
 #. placeholder {0}: asset.fileName
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:115
 msgid "Select {0}"
@@ -3936,11 +3512,11 @@ msgstr ""
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr ""
 
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:357
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:358
 msgid "Select a player first."
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:308
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:306
 msgid "Select All"
 msgstr ""
 
@@ -4056,7 +3632,7 @@ msgstr ""
 msgid "Show help"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:495
+#: src/components/user/UserPage/UserPage.tsx:494
 msgid "Show more"
 msgstr ""
 
@@ -4073,16 +3649,12 @@ msgstr ""
 msgid "Show the card of slot"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:282
-#~ msgid "Show the player in slot"
-#~ msgstr ""
-
 #: src/components/studio/Inspector/Inspector.tsx:46
 msgid "Show the whole graphic larger"
 msgstr ""
 
 #. placeholder {0}: picked.year
-#: src/components/user/UserPage/UserPage.tsx:433
+#: src/components/user/UserPage/UserPage.tsx:432
 msgid "Showing {0}. Show all years"
 msgstr ""
 
@@ -4093,10 +3665,6 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:366
 msgid "Shrink to fit"
 msgstr ""
-
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:65
-#~ msgid "Shrinking the tag that's way too long..."
-#~ msgstr ""
 
 #: src/components/top8/DesignEditor/DesignEditor.tsx:129
 msgid "Side by side"
@@ -4126,10 +3694,6 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:236
-#~ msgid "Sizes and colors are kept for each template."
-#~ msgstr ""
-
 #: src/utils/tour/runTour.ts:180
 msgid "Skip tour"
 msgstr ""
@@ -4151,32 +3715,12 @@ msgstr ""
 msgid "Sleeve"
 msgstr ""
 
-#: src/components/studio/StudioApp/StudioApp.tsx:392
-#~ msgid "Slot"
-#~ msgstr ""
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: slotIndex + 1
 #: src/components/studio/Inspector/DocumentInspector.tsx:127
 #: src/components/studio/PartsList/SlotList.tsx:40
 msgid "Slot {0}"
 msgstr ""
-
-#: src/components/studio/StudioApp/StudioApp.tsx:413
-#~ msgid "Slot {slotNumber} draws the shared card"
-#~ msgstr ""
-
-#: src/components/studio/StudioApp/StudioApp.tsx:306
-#~ msgid "Slot {slotNumber} draws the shared card. Edits here change every slot that does."
-#~ msgstr ""
-
-#: src/components/studio/StudioApp/StudioApp.tsx:411
-#~ msgid "Slot {slotNumber} has its own card"
-#~ msgstr ""
-
-#: src/components/studio/StudioApp/StudioApp.tsx:301
-#~ msgid "Slot {slotNumber} has its own card. Edits here change only this slot."
-#~ msgstr ""
 
 #: src/components/studio/PartsList/SlotList.tsx:19
 msgid "Slots"
@@ -4212,19 +3756,11 @@ msgstr ""
 msgid "Solid"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:386
-#~ msgid "Some of your results didn't load, so these stats are incomplete."
-#~ msgstr ""
-
 #: src/components/user/ProfileParts/ProfileParts.tsx:102
 msgid "Some of your results didn't load, so this page is incomplete."
 msgstr ""
 
-#: src/components/user/EventList/EventList.tsx:127
-#~ msgid "Some tournaments didn't load."
-#~ msgstr ""
-
-#: src/components/ErrorBoundary.tsx:108
+#: src/components/ErrorBoundary.tsx:106
 msgid "Something went wrong"
 msgstr ""
 
@@ -4258,10 +3794,6 @@ msgstr ""
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:60
 msgid "Sponsor"
 msgstr ""
-
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:41
-#~ msgid "Sponsors"
-#~ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:65
 msgid "Spot Color"
@@ -4330,20 +3862,6 @@ msgstr ""
 msgid "start.gg"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:227
-#~ msgid "start.gg and Hivee"
-#~ msgstr ""
-
-#: src/components/tournament/BracketTab/BracketTab.tsx:359
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:225
-#: src/components/tournament/StandingsTab/StandingsTab.tsx:29
-#~ msgid "start.gg didn't answer. Reload to try again."
-#~ msgstr ""
-
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:304
-#~ msgid "start.gg has no tournament with this id. It may have been deleted or made private."
-#~ msgstr ""
-
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:96
 msgid "start.gg ID"
 msgstr ""
@@ -4352,11 +3870,11 @@ msgstr ""
 msgid "start.gg is having trouble right now. Try again in a moment."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:998
+#: src/hooks/top8/useFetchResult.ts:999
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again, or log in with start.gg."
 msgstr ""
 
-#: src/hooks/top8/useFetchResult.ts:999
+#: src/hooks/top8/useFetchResult.ts:1000
 msgid "start.gg is receiving too many requests, so some characters are missing. Wait a minute and load the tournament again."
 msgstr ""
 
@@ -4367,15 +3885,6 @@ msgstr ""
 #: src/utils/startgg/describeError.ts:35
 msgid "start.gg is receiving too many requests. Wait a minute and try again."
 msgstr ""
-
-#: src/components/results/ResultsApp/ResultsApp.tsx:218
-#~ msgid "start.gg only"
-#~ msgstr ""
-
-#: src/components/user/UserPage/UserPage.tsx:285
-#: src/components/user/UserPage/UserPage.tsx:288
-#~ msgid "start.gg profile"
-#~ msgstr ""
 
 #: src/utils/startgg/describeError.ts:41
 msgid "start.gg refused this request as too large. Try again."
@@ -4389,7 +3898,7 @@ msgstr ""
 msgid "State"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:259
+#: src/components/user/UserPage/UserPage.tsx:258
 msgid "Stats"
 msgstr ""
 
@@ -4416,10 +3925,6 @@ msgstr ""
 #: src/components/studio/StudioApp/StudioApp.tsx:218
 msgid "Storage is full. Delete a saved template or image."
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:189
-#~ msgid "Streak"
-#~ msgstr ""
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:157
 msgid "Streams"
@@ -4476,11 +3981,6 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:446
 msgid "Tallest the lines may get"
 msgstr ""
-
-#: src/components/results/ResultsApp/ResultsApp.tsx:41
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:60
-#~ msgid "Tallying the damage..."
-#~ msgstr ""
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:126
 msgid "Tap entrants to add predictions"
@@ -4662,10 +4162,6 @@ msgstr ""
 msgid "Texts"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:44
-#~ msgid "That file could not be read as an image."
-#~ msgstr ""
-
 #: src/components/user/ProfileStats/ProfileStats.tsx:350
 msgid "That's you. On average <0><1/></0> of the bracket finishes behind you."
 msgstr ""
@@ -4706,10 +4202,6 @@ msgstr ""
 msgid "The standings in a template"
 msgstr ""
 
-#: src/pages/oauthCallback.tsx:62
-#~ msgid "The start.gg login didn't go through. Nothing was changed — you can try again from the home page."
-#~ msgstr ""
-
 #: src/pages/oauthCallback.tsx:110
 msgid "The start.gg login didn't go through. Nothing was changed."
 msgstr ""
@@ -4721,10 +4213,6 @@ msgstr ""
 #: src/components/studio/Inspector/LayoutCards.tsx:414
 msgid "The teammate's"
 msgstr ""
-
-#: src/components/tournament/BracketTab/BracketTab.tsx:170
-#~ msgid "The top 8 hasn't been played yet."
-#~ msgstr ""
 
 #: src/utils/thumbnail/thumbnailTour.ts:74
 msgid "The two players: names, sponsors, characters and costumes, and the round they played."
@@ -4768,21 +4256,11 @@ msgstr ""
 msgid "This browser cannot make this kind of video. Try another format."
 msgstr ""
 
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:129
-#~ msgid "This browser cannot make videos. Try a current version of Chrome, Edge or Safari."
-#~ msgstr ""
-
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:26
 msgid "This didn't load."
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:359
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:225
-#: src/components/tournament/StandingsTab/StandingsTab.tsx:29
-#~ msgid "This didn't load. Reload to try again."
-#~ msgstr ""
-
-#: src/hooks/predict/useFetchPredictionEntrants.ts:254
+#: src/hooks/predict/useFetchPredictionEntrants.ts:252
 #: src/hooks/top8/useFetchHivee.ts:150
 #: src/utils/hivee/eventData.ts:38
 #: src/utils/thumbnail/fetchHiveeSets.ts:57
@@ -4829,10 +4307,6 @@ msgstr ""
 msgid "This login was started in another browser or app, or it has expired. Log in again from here to stay logged in on this browser."
 msgstr ""
 
-#: src/components/studio/Inspector/ElementInspector.tsx:331
-#~ msgid "This shape is filled with a gradient."
-#~ msgstr ""
-
 #: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:18
 msgid "This template moves. Preview it to adjust the speed and loop, then export it as a video or GIF."
 msgstr ""
@@ -4857,10 +4331,6 @@ msgstr ""
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:161
 msgid "This will permanently delete all saved templates, custom fonts, uploaded assets, and design settings. The page will reload."
 msgstr ""
-
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:203
-#~ msgid "This will remove the second player from this slot."
-#~ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:213
 msgid "This will reset all player data for this slot."
@@ -4901,10 +4371,6 @@ msgstr ""
 msgid "Thumbnails load matches from start.gg and Hivee only for now. You can still fill in the match by hand."
 msgstr ""
 
-#: src/hooks/thumbnail/useLoadThumbnailEvent.ts:30
-#~ msgid "Thumbnails load matches from start.gg only for now. You can still fill in the match by hand."
-#~ msgstr ""
-
 #: src/hooks/useDocumentTitle.ts:24
 msgid "Tier List"
 msgstr ""
@@ -4928,7 +4394,7 @@ msgstr ""
 
 #. placeholder {0}: res.status
 #: src/hooks/predict/useFetchPredictionEntrants.ts:207
-#: src/hooks/top8/useFetchTonamel.ts:72
+#: src/hooks/top8/useFetchTonamel.ts:73
 msgid "Tonamel API error: {0}"
 msgstr ""
 
@@ -4936,10 +4402,6 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:390
 msgid "Top"
 msgstr ""
-
-#: src/components/home/RecentTournaments/RecentTournaments.tsx:75
-#~ msgid "Top {topPercent}%"
-#~ msgstr ""
 
 #: src/components/predict/PredictionCountSelector/PredictionCountSelector.tsx:27
 msgid "Top 16"
@@ -4965,7 +4427,6 @@ msgstr ""
 #: src/components/home/HomeParts/HomeParts.tsx:90
 #: src/components/home/HomeParts/HomeParts.tsx:91
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:443
-#: src/components/user/EventRow/EventRow.tsx:57
 #: src/components/user/ProfileParts/ProfileParts.tsx:229
 #: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
@@ -5090,10 +4551,10 @@ msgstr ""
 msgid "Tournament Name"
 msgstr ""
 
-#: src/hooks/predict/useFetchPredictionEntrants.ts:128
-#: src/hooks/results/useFetchResultsEntrantPool.ts:82
+#: src/hooks/predict/useFetchPredictionEntrants.ts:130
+#: src/hooks/results/useFetchResultsEntrantPool.ts:84
 #: src/hooks/thumbnail/useLoadThumbnailEvent.ts:69
-#: src/hooks/top8/useFetchResult.ts:905
+#: src/hooks/top8/useFetchResult.ts:906
 #: src/utils/hivee/api.ts:40
 #: src/utils/hivee/api.ts:84
 msgid "Tournament not found"
@@ -5113,11 +4574,7 @@ msgstr ""
 msgid "Tournament Recap"
 msgstr ""
 
-#: src/hooks/results/useFetchResultsEntrantPool.ts:139
-#~ msgid "Tournament results are start.gg-only for now. Paste a start.gg event URL to continue."
-#~ msgstr ""
-
-#: src/components/results/ResultsPreview/ResultsPreview.tsx:384
+#: src/components/results/ResultsPreview/ResultsPreview.tsx:385
 msgid "Tournament results graphic"
 msgstr ""
 
@@ -5140,8 +4597,8 @@ msgid "Tournament URL"
 msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:125
-#: src/components/user/UserPage/UserPage.tsx:245
-#: src/components/user/UserPage/UserPage.tsx:422
+#: src/components/user/UserPage/UserPage.tsx:244
+#: src/components/user/UserPage/UserPage.tsx:421
 msgid "Tournaments"
 msgstr ""
 
@@ -5158,7 +4615,7 @@ msgstr ""
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:191
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
-#: src/components/user/UserPage/UserPage.tsx:227
+#: src/components/user/UserPage/UserPage.tsx:226
 #: src/pages/oauthCallback.tsx:127
 msgid "Try again"
 msgstr ""
@@ -5167,10 +4624,6 @@ msgstr ""
 msgid "Try it with"
 msgstr ""
 
-#: src/consts/top8/templateCatalog.ts:268
-#~ msgid "Tsukimi"
-#~ msgstr ""
-
 #: src/utils/thumbnail/thumbnailTour.ts:68
 msgid "Turn on Move text to drag the names, the round and the event name where you want them. Grid shows lines to place things by."
 msgstr ""
@@ -5178,10 +4631,6 @@ msgstr ""
 #: src/utils/top8/rankerTour.ts:37
 msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
 msgstr ""
-
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:233
-#~ msgid "Twitter"
-#~ msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:39
 msgid "Twitter handle"
@@ -5232,7 +4681,7 @@ msgid "Up next · call the bracket"
 msgstr ""
 
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:54
-#: src/components/user/EventRow/EventRow.tsx:86
+#: src/components/user/EventRow/EventRow.tsx:29
 #: src/components/user/ProfileParts/ProfileParts.tsx:165
 msgid "Upcoming"
 msgstr ""
@@ -5243,17 +4692,9 @@ msgid "Updated {0}"
 msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:57
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:281
+#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:279
 msgid "Upload"
 msgstr "Upload"
-
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:136
-#~ msgid "Upload a logo"
-#~ msgstr ""
-
-#: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:249
-#~ msgid "Upload Assets"
-#~ msgstr ""
 
 #: src/components/top8/DesignEditor/CustomFontManager/CustomFontManager.tsx:99
 msgid "Upload font"
@@ -5293,10 +4734,6 @@ msgstr ""
 msgid "Use this image"
 msgstr ""
 
-#: src/components/thumbnail/LookPanel/LookPanel.tsx:134
-#~ msgid "Using the tournament's icon from start.gg."
-#~ msgstr ""
-
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:201
 msgid "Using the tournament's icon."
 msgstr ""
@@ -5316,10 +4753,6 @@ msgstr ""
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:150
 msgid "Video"
 msgstr ""
-
-#: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:115
-#~ msgid "Video preview"
-#~ msgstr ""
 
 #: src/consts/home.ts:44
 msgid "Video thumbnails"
@@ -5362,10 +4795,6 @@ msgstr ""
 msgid "Watch"
 msgstr ""
 
-#: src/components/user/StatsBoard/StatsBoard.tsx:194
-#~ msgid "weeks in a row with a tournament, at your longest"
-#~ msgstr ""
-
 #: src/utils/top8/rankerTour.ts:36
 msgid "Welcome to the Ranker"
 msgstr ""
@@ -5373,10 +4802,6 @@ msgstr ""
 #: src/utils/thumbnail/thumbnailTour.ts:37
 msgid "Welcome to the Thumbnail Maker"
 msgstr ""
-
-#: src/components/user/StatsBoard/StatsBoard.tsx:419
-#~ msgid "when it goes the distance. Best win streak: {0}"
-#~ msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:362
 msgid "When it is too long"
@@ -5479,7 +4904,7 @@ msgstr ""
 msgid "With X and Y at 0 the shadow is a glow."
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:415
+#: src/components/user/UserPage/UserPage.tsx:414
 msgid "won one"
 msgstr ""
 
@@ -5501,7 +4926,7 @@ msgstr ""
 msgid "Y position"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:306
+#: src/components/user/UserPage/UserPage.tsx:305
 msgid "Year"
 msgstr ""
 
@@ -5571,17 +4996,9 @@ msgstr ""
 msgid "Your run, set by set"
 msgstr ""
 
-#: src/components/user/UserPage/UserPage.tsx:381
-#~ msgid "Your stats"
-#~ msgstr ""
-
 #: src/utils/thumbnail/thumbnailTour.ts:62
 msgid "Your thumbnail"
 msgstr ""
-
-#: src/components/user/EventList/EventList.tsx:70
-#~ msgid "Your tournaments"
-#~ msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:66
 msgid "Your tournaments, in one place"

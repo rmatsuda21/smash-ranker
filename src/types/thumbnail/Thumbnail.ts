@@ -1,5 +1,3 @@
-import type { GameId } from "@/types/Game";
-
 export type ThumbnailTemplateId =
   "split" | "slash" | "banner" | "night" | "card";
 
@@ -116,5 +114,3 @@ export type ThumbnailEvent = {
 };
 
 export type ThumbnailSetFilter = "stream" | "top8" | "all";
-
-export type ThumbnailGame = GameId;

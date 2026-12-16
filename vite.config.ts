@@ -133,7 +133,6 @@ export default defineConfig(() => {
       // in via dynamic `import("../api/...")` calls and the optimizer follows
       // that edge.
       exclude: [
-        "@flags-sdk/vercel",
         "@vercel/flags-core",
         "flags",
         "@vercel/node",

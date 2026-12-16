@@ -21,14 +21,6 @@ msgstr "第1条（本規約への同意）"
 msgid "10. Privacy and data"
 msgstr "第10条（プライバシーとデータ）"
 
-#: src/pages/tos.tsx:300
-#~ msgid "10. Reporting infringement or abuse"
-#~ msgstr "第10条（権利侵害・不正利用の報告）"
-
-#: src/pages/tos.tsx:322
-#~ msgid "11. Changes to these terms"
-#~ msgstr "第11条（本規約の変更）"
-
 #: src/pages/tos.tsx:349
 msgid "11. Reporting infringement or abuse"
 msgstr "第11条（権利侵害・不正利用の報告）"
@@ -77,10 +69,6 @@ msgstr "ホームに戻る"
 msgid "Clearing this site's data in your browser removes everything stored on your device."
 msgstr "ブラウザで本サービスのサイトデータを削除すると、お使いの端末に保存された情報はすべて削除されます。"
 
-#: src/pages/tos.tsx:337
-#~ msgid "Clearing this site's data in your browser, or using Reset app data in the settings, removes everything stored on your device."
-#~ msgstr ""
-
 #: src/pages/tos.tsx:286
 msgid "Except in cases of intentional misconduct or gross negligence on their part, the developer of Smash Ranker is not liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, data, or goodwill, arising from your use of the site or any graphic created with it. If you are dissatisfied with Smash Ranker, your only remedy is to stop using it."
 msgstr "運営者は、運営者の故意または重大な過失による場合を除き、本サービスまたは本サービスで作成した画像の利用に起因して生じた間接損害、付随的損害、特別損害、結果的損害、懲罰的損害、ならびに逸失利益、データの消失および信用の毀損について、責任を負いません。本サービスにご満足いただけない場合の唯一の対処方法は、本サービスの利用を中止することです。"
@@ -96,10 +84,6 @@ msgstr "個人または団体に対する嫌がらせ、脅迫、誹謗中傷に
 #: src/pages/tos.tsx:352
 msgid "If you believe content created, hosted, or cached by Smash Ranker infringes your rights, or you would like to report abuse, please email <0>{CONTACT_EMAIL}</0>. Include a description of the content, where it appears (a URL if possible), the reason for your report, and your contact information. Reports will be reviewed and content removed where appropriate."
 msgstr "本サービスで作成、掲載またはキャッシュされたコンテンツがご自身の権利を侵害していると思われる場合や、不正利用を報告したい場合は、<0>{CONTACT_EMAIL}</0>までメールでご連絡ください。その際は、対象となるコンテンツの説明、掲載場所（可能であればURL）、報告の理由およびご連絡先を記載してください。いただいた報告は運営者が確認し、必要に応じてコンテンツを削除します。"
-
-#: src/pages/tos.tsx:322
-#~ msgid "If you log in with start.gg, the site receives your public start.gg profile and an access token, which is kept in your browser and used to load your tournaments from start.gg. A cookie keeps you logged in. Logging out removes both."
-#~ msgstr "start.ggでログインした場合、本サービスはstart.ggの公開プロフィールとアクセストークンを受け取ります。アクセストークンはお使いのブラウザに保存され、start.ggから参加大会を読み込むために使用されます。ログイン状態の維持にはCookieを使用します。ログアウトすると、いずれも削除されます。"
 
 #: src/pages/tos.tsx:322
 msgid "If you log in with start.gg, the site receives your public start.gg profile and an access token, which is kept in your browser and used to load your tournaments from start.gg. A cookie keeps you logged in. Logging out removes both. While you are logged in, error reports also carry the code from your start.gg profile address, so a problem with your account can be looked into."

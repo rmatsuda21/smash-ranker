@@ -7,5 +7,3 @@ export const TOUR_TARGET = {
   EDITOR: "editor",
   EXPORT: "export",
 } as const;
-
-export type TourTarget = (typeof TOUR_TARGET)[keyof typeof TOUR_TARGET];

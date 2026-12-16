@@ -1,14 +1,5 @@
 @use "@/_theme" as *;
 
-.captureContainer {
-  position: fixed;
-  left: -9999px;
-  top: 0;
-  width: 380px;
-  pointer-events: none;
-  opacity: 0;
-}
-
 .loading {
   display: flex;
   justify-content: center;

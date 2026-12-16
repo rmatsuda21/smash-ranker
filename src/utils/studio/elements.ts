@@ -232,9 +232,6 @@ export const cloneElement = (element: ElementConfig): ElementConfig => {
 export type ElementRow = {
   element: ElementConfig;
   depth: number;
-  /** Whether it can move one step to the front or to the back. */
-  canRaise: boolean;
-  canLower: boolean;
 };
 
 /** The elements as a list reads them: front first, children under their
@@ -249,8 +246,6 @@ export const listElements = (
     rows.push({
       element,
       depth,
-      canRaise: index < elements.length - 1,
-      canLower: index > 0,
     });
     const kids = childrenOf(element);
     if (kids) rows.push(...listElements(kids, depth + 1));

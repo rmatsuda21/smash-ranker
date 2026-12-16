@@ -26,10 +26,6 @@ msgstr ""
 msgid "Alt {i}"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:47
-#~ msgid "Arial"
-#~ msgstr ""
-
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:62
 msgid "Black"
 msgstr ""
@@ -42,25 +38,9 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
-#: src/components/tierlist/CharacterPool/CharacterPool.tsx:25
-#~ msgid "Character Collection"
-#~ msgstr ""
-
-#: src/components/tierlist/TierSidePanel/TierSidePanel.tsx:19
-#~ msgid "Characters"
-#~ msgstr ""
-
 #: src/consts/tierlist/tierPalettes.ts:15
 msgid "Classic"
 msgstr ""
-
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:183
-#~ msgid "Clear"
-#~ msgstr ""
-
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:207
-#~ msgid "Clear Tiers"
-#~ msgstr ""
 
 #: src/components/tierlist/TierListTitle/TierListTitle.tsx:90
 msgid "Click to add title"
@@ -74,10 +54,6 @@ msgstr ""
 msgid "Click to rename"
 msgstr ""
 
-#: src/components/tierlist/TierSidePanel/TierSidePanel.tsx:89
-#~ msgid "Close panel"
-#~ msgstr ""
-
 #: src/components/tierlist/TierSettings/TierSettings.tsx:85
 msgid "Color"
 msgstr ""
@@ -85,10 +61,6 @@ msgstr ""
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:275
 msgid "Color Palette"
 msgstr ""
-
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:54
-#~ msgid "Comic Sans"
-#~ msgstr ""
 
 #: src/consts/tierlist/tierPalettes.ts:63
 msgid "Cool"
@@ -106,21 +78,9 @@ msgstr ""
 msgid "Copy failed"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:50
-#~ msgid "Courier"
-#~ msgstr ""
-
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:46
-#~ msgid "Default"
-#~ msgstr ""
-
 #: src/components/tierlist/TierSettings/TierSettings.tsx:110
 msgid "Delete"
 msgstr ""
-
-#: src/components/tierlist/TierSidePanel/TierSidePanel.tsx:20
-#~ msgid "Design"
-#~ msgstr ""
 
 #: src/components/tierlist/TierExportModal/TierExportModal.tsx:181
 msgid "Download"
@@ -145,10 +105,6 @@ msgstr ""
 #: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:73
 msgid "Every character goes back to the unranked roster. Your tiers stay as they are."
 msgstr ""
-
-#: src/components/tierlist/CharacterPool/CharacterPool.tsx:56
-#~ msgid "Every character is ranked. Drag one back here to unrank it."
-#~ msgstr ""
 
 #: src/components/tierlist/CharacterPool/CharacterPool.tsx:59
 msgid "Every character is ranked. Drag one back here."
@@ -190,25 +146,13 @@ msgstr ""
 msgid "Generating preview..."
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:49
-#~ msgid "Georgia"
-#~ msgstr ""
-
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:199
 msgid "Image Style"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:48
-#~ msgid "Impact"
-#~ msgstr ""
-
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:301
 msgid "Label Font"
 msgstr ""
-
-#: src/components/tierlist/TierDesignEditor/TierDesignEditor.tsx:101
-#~ msgid "Label Position"
-#~ msgstr ""
 
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:159
 msgid "Layout"
@@ -262,18 +206,6 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:190
-#~ msgid "Reset"
-#~ msgstr ""
-
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:217
-#~ msgid "Reset All"
-#~ msgstr ""
-
-#: src/components/tierlist/TierListApp/TierListApp.tsx:397
-#~ msgid "Reset width"
-#~ msgstr ""
-
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:264
 msgid "Right"
 msgstr ""
@@ -285,10 +217,6 @@ msgstr ""
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:59
 msgid "Semi-Bold"
 msgstr ""
-
-#: src/components/tierlist/TierListSettings/TierListSettings.tsx:96
-#~ msgid "Settings"
-#~ msgstr ""
 
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:172
 msgid "Side"
@@ -310,14 +238,6 @@ msgstr ""
 msgid "Thin"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:209
-#~ msgid "This will move all characters back to the unranked pool. Your tiers will remain."
-#~ msgstr ""
-
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:219
-#~ msgid "This will reset everything to the default state, including tiers and all character placements."
-#~ msgstr ""
-
 #: src/components/tierlist/TierExportModal/TierExportModal.tsx:170
 msgid "Tier list preview"
 msgstr ""
@@ -330,17 +250,9 @@ msgstr ""
 msgid "Tier settings"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:223
-#~ msgid "Tiers, names, colors and every character placement go back to the defaults."
-#~ msgstr ""
-
 #: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:83
 msgid "Tiers, the title, the palette and every character placement go back to the defaults."
 msgstr ""
-
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:56
-#~ msgid "Times"
-#~ msgstr ""
 
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:227
 msgid "Title Alignment"
@@ -349,10 +261,6 @@ msgstr ""
 #: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:180
 msgid "Top"
 msgstr ""
-
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:60
-#~ msgid "Trebuchet"
-#~ msgstr ""
 
 #: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:51
 msgid "Unrank all"
@@ -365,10 +273,6 @@ msgstr ""
 #: src/components/tierlist/CharacterPool/CharacterPool.tsx:32
 msgid "Unranked"
 msgstr ""
-
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:62
-#~ msgid "Verdana"
-#~ msgstr ""
 
 #: src/consts/tierlist/tierPalettes.ts:47
 msgid "Warm"

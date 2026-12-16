@@ -1,14 +1,7 @@
 import type { UserEvent } from "@/types/user/UserEvent";
 import type { UserSet } from "@/types/user/UserSet";
 
-export type MonthActivity = {
-  // First day of the month, milliseconds since epoch.
-  month: number;
-  count: number;
-};
-
 export type CareerStats = {
-  eventCount: number;
   tournamentCount: number;
   // Sum of bracket sizes: everyone the user has shared a bracket with.
   entrantsFaced: number;
@@ -18,19 +11,12 @@ export type CareerStats = {
   // Average share of the bracket the user finished ahead of, 0–100.
   outplacedPercent: number | null;
   bestFinish: UserEvent | null;
-  biggestBracket: UserEvent | null;
-  seedBeaten: { beaten: number; seeded: number };
-  firstEventAt: number | null;
-  // The twelve months up to now, oldest first.
-  activity: MonthActivity[];
-  busiestMonth: MonthActivity | null;
   longestWeeklyStreak: number;
   // 0 = Sunday.
   favoriteWeekday: number | null;
   homeTurf: { label: string; count: number } | null;
   cityCount: number;
   series: { name: string; count: number } | null;
-  offlinePercent: number | null;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -60,11 +46,6 @@ export const seriesName = (tournamentName: string): string =>
     .replace(/[\s\-–—:|@!]+$/u, "")
     .trim();
 
-const monthStart = (time: number): number => {
-  const date = new Date(time);
-  return new Date(date.getFullYear(), date.getMonth(), 1).getTime();
-};
-
 const longestStreak = (weekIndexes: number[]): number => {
   const weeks = [...new Set(weekIndexes)].sort((a, b) => a - b);
   let best = 0;
@@ -76,23 +57,6 @@ const longestStreak = (weekIndexes: number[]): number => {
     previous = week;
   }
   return best;
-};
-
-// The placement a seed is expected to reach in double elimination, where
-// places are shared in tiers: 5th–6th both read 5, 9th–12th all read 9.
-export const expectedPlacement = (seed: number): number => {
-  if (seed <= 4) return seed;
-  let tierStart = 5;
-  let tierSize = 2;
-  let tiersAtSize = 0;
-  while (seed >= tierStart + tierSize) {
-    tierStart += tierSize;
-    if (++tiersAtSize === 2) {
-      tierSize *= 2;
-      tiersAtSize = 0;
-    }
-  }
-  return tierStart;
 };
 
 export const computeCareerStats = (
@@ -127,28 +91,6 @@ export const computeCareerStats = (
     return event.numEntrants > best.numEntrants ? event : best;
   }, null);
 
-  const biggestBracket = played.reduce<UserEvent | null>(
-    (best, event) =>
-      !best || event.numEntrants > best.numEntrants ? event : best,
-    null,
-  );
-
-  const seeded = placed.filter((event) => event.seed !== null);
-
-  const activity: MonthActivity[] = [];
-  const today = new Date(now);
-  for (let back = 11; back >= 0; back--) {
-    activity.push({
-      month: new Date(
-        today.getFullYear(),
-        today.getMonth() - back,
-        1,
-      ).getTime(),
-      count: 0,
-    });
-  }
-  const activityByMonth = new Map(activity.map((m) => [m.month, m]));
-
   // Count a tournament once even when the user entered several events.
   const tournaments = new Map<string, UserEvent>();
   for (const event of played) {
@@ -157,20 +99,6 @@ export const computeCareerStats = (
     }
   }
   const visits = [...tournaments.values()];
-
-  const perMonth = new Map<number, number>();
-  for (const visit of visits) {
-    const month = monthStart(visit.startAt!);
-    perMonth.set(month, (perMonth.get(month) ?? 0) + 1);
-    const slot = activityByMonth.get(month);
-    if (slot) slot.count++;
-  }
-  let busiestMonth: MonthActivity | null = null;
-  for (const [month, count] of perMonth) {
-    if (!busiestMonth || count > busiestMonth.count) {
-      busiestMonth = { month, count };
-    }
-  }
 
   const weekday = mostCommon(visits, (visit) =>
     String(new Date(visit.startAt!).getDay()),
@@ -189,10 +117,7 @@ export const computeCareerStats = (
     (visit) => seriesName(visit.tournament.name) || null,
   );
 
-  const startTimes = played.map((event) => event.startAt!);
-
   return {
-    eventCount: played.length,
     tournamentCount: visits.length,
     entrantsFaced: played.reduce((sum, event) => sum + event.numEntrants, 0),
     wins: placed.filter((event) => event.placement === 1).length,
@@ -200,16 +125,6 @@ export const computeCareerStats = (
     top8s: placed.filter((event) => event.placement! <= 8).length,
     outplacedPercent,
     bestFinish,
-    biggestBracket,
-    seedBeaten: {
-      beaten: seeded.filter(
-        (event) => event.placement! < expectedPlacement(event.seed!),
-      ).length,
-      seeded: seeded.length,
-    },
-    firstEventAt: startTimes.length ? Math.min(...startTimes) : null,
-    activity,
-    busiestMonth,
     longestWeeklyStreak: longestStreak(
       visits.map((visit) => Math.floor(visit.startAt! / WEEK_MS)),
     ),
@@ -220,9 +135,6 @@ export const computeCareerStats = (
       series && series.count > 1
         ? { name: series.key, count: series.count }
         : null,
-    offlinePercent: visits.length
-      ? (offline.length / visits.length) * 100
-      : null,
   };
 };
 

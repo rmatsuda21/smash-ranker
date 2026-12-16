@@ -56,13 +56,6 @@ export const getTeamMembers = (
   return members;
 };
 
-/** The player at `index` of the team (0 is the slot's own player). */
-export const getMemberAt = (
-  player: PlayerInfo | undefined,
-  index: number,
-): TeammateInfo | undefined =>
-  index === 0 ? player : player?.teammates?.[index - 1];
-
 /**
  * Players saved before teams could be any size kept their second player
  * under `teammate`. The same list when no player has one.

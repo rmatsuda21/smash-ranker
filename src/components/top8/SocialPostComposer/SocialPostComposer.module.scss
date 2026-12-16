@@ -172,10 +172,6 @@
 /* ----- Body / textarea -----
    Body and image now live inside `.mainCol` next to the avatar column,
    so they don't need the old 68px left-pad-to-align-with-avatar hack. */
-.bodyWrap {
-  padding: 0;
-}
-
 .bodyEditor {
   min-height: 60px;
   background: transparent;
@@ -304,12 +300,6 @@
 }
 
 /* ----- Template picker ----- */
-.templateSection {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
 .templateSelector {
   display: flex;
   flex-direction: column;
@@ -319,13 +309,6 @@
 .templateActions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-}
-
-.templateHeaderRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
 }
 
@@ -371,44 +354,6 @@
     background-color: var(--gray-3);
     color: var(--status-danger);
   }
-}
-
-.saveTrigger {
-  align-self: flex-start;
-  border: none;
-  background: transparent;
-  color: var(--brand-text);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  cursor: pointer;
-  padding: 4px 0;
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:disabled {
-    color: var(--fg-muted);
-    cursor: not-allowed;
-    text-decoration: none;
-  }
-}
-
-.saveForm {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-}
-
-.saveInput {
-  flex: 1;
-  min-width: 0;
-}
-
-.saveActions {
-  display: flex;
-  gap: var(--space-2);
 }
 
 /* ----- Footer / actions ----- */
@@ -464,11 +409,4 @@
     background-color: var(--gray-3);
     color: var(--fg-1);
   }
-}
-
-.spinnerWrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-8);
 }

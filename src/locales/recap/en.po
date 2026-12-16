@@ -66,14 +66,6 @@ msgstr ""
 msgid "{mainGames} of your {recorded} recorded games were on {mainName}. Nobody else got a look in."
 msgstr ""
 
-#: src/components/recap/slides/BestRunSlide.tsx:155
-#~ msgid "{name}<0/>of {entrants}"
-#~ msgstr ""
-
-#: src/components/recap/slides/BestRunSlide.tsx:149
-#~ msgid "{name}<0/>of {entrants} · seeded {seed}"
-#~ msgstr ""
-
 #: src/components/recap/slides/RoadSlide.tsx:110
 msgid "{offline}% offline"
 msgstr ""
@@ -119,10 +111,6 @@ msgstr ""
 msgid "{winRate}% of those sets won"
 msgstr ""
 
-#: src/components/recap/slides/MainSlide.tsx:151
-#~ msgid "{winRate}% of those sets won<0/>Picked in {share}% of your recorded games ({games})"
-#~ msgstr ""
-
 #: src/components/recap/slides/CoverSlide.tsx:208
 msgid "{year} type — {typeName}"
 msgstr ""
@@ -143,10 +131,6 @@ msgstr ""
 msgid "<0>{nemesisWins}–{nemesisLosses}</0> · toughest opponent"
 msgstr ""
 
-#: src/components/recap/slides/UpsetSlide.tsx:82
-#~ msgid "<0>{score} at {tournament}.</0> Nobody had that on their bracket."
-#~ msgstr ""
-
 #: src/components/recap/slides/GrindSlide.tsx:96
 msgid "<0>{seriesTitle}</0>, {seriesCount} times. The series you entered most."
 msgstr ""
@@ -158,10 +142,6 @@ msgstr ""
 #: src/components/recap/slides/RoadSlide.tsx:88
 msgid "<0>About {distance} km travelled.</0> That is {laps} laps of the planet."
 msgstr ""
-
-#: src/components/recap/slides/UpsetSlide.tsx:89
-#~ msgid "<0>At {tournament}.</0> Nobody had that on their bracket."
-#~ msgstr ""
 
 #: src/components/recap/slides/CoverSlide.tsx:492
 msgid "<0>Couldn't copy the cover.</0> Save it, then add it to your post."
@@ -286,10 +266,6 @@ msgstr ""
 msgid "Drag to spin · pinch or double-tap to zoom"
 msgstr ""
 
-#: src/components/recap/slides/RoadSlide.tsx:120
-#~ msgid "Drag to spin · pinch to zoom"
-#~ msgstr ""
-
 #: src/components/recap/slides/rival/RivalTape.tsx:106
 msgid "Every set in {year}, newest first"
 msgstr ""
@@ -397,10 +373,6 @@ msgstr ""
 #: src/components/recap/slides/UpsetSlide.tsx:119
 msgid "More upsets ({upsetCount} in all)"
 msgstr ""
-
-#: src/components/recap/slides/TypeSlide.tsx:165
-#~ msgid "Move your mouse over the card to catch the foil."
-#~ msgstr ""
 
 #: src/components/recap/slides/CoverSlide.tsx:372
 msgid "My {year} Smash recap: {wins}–{losses} in sets across {tournaments} tournaments. Player type: {typeName}."
@@ -531,10 +503,6 @@ msgstr ""
 msgid "Sets won"
 msgstr ""
 
-#: src/components/recap/slides/RecordSlide.tsx:105
-#~ msgid "sets won in a row, your best streak"
-#~ msgstr ""
-
 #: src/components/recap/slides/CoverSlide.tsx:561
 msgid "Share"
 msgstr ""
@@ -610,10 +578,6 @@ msgstr ""
 #: src/components/recap/slides/TypeSlide.tsx:116
 msgid "Three countries or ten cities in one year."
 msgstr ""
-
-#: src/components/recap/slides/TypeSlide.tsx:163
-#~ msgid "Tilt your phone to catch the foil."
-#~ msgstr ""
 
 #: src/components/recap/slides/BestRunSlide.tsx:405
 msgid "top 3"

@@ -6,7 +6,8 @@ import { Button } from "@/components/shared/Button/Button";
 
 import styles from "./ConfirmableButton.module.scss";
 
-const DEFAULT_DWELL_MS = 1500;
+// How long the confirm / fail overlay stays visible.
+const DWELL_MS = 1500;
 
 type ButtonVariant = "solid" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -16,16 +17,13 @@ type Status = "idle" | "confirmed" | "failed";
 type Props = {
   icon: ReactNode;
   label: ReactNode;
-  /** Shown briefly after a successful action. Defaults to a check icon. */
-  confirmIcon?: ReactNode;
+  /** Shown briefly after a successful action, beside a check icon. */
   confirmLabel: ReactNode;
   /**
    * Shown briefly when the action fails (returns `false` or throws).
-   * Defaults to an X-circle icon. Pair with `failLabel` to opt in to
-   * the failed state — without a `failLabel`, failures stay silent (the
-   * button just goes back to idle), preserving the original behavior.
+   * Without it, failures stay silent (the button just goes back to idle),
+   * preserving the original behavior.
    */
-  failIcon?: ReactNode;
   failLabel?: ReactNode;
   /**
    * Called on click. The button shows its confirm state when the promise
@@ -38,8 +36,6 @@ type Props = {
   size?: ButtonSize;
   disabled?: boolean;
   className?: string;
-  /** How long the confirm / fail overlay stays visible. */
-  dwellMs?: number;
   /** Optional aria-label override (defaults to the label as text). */
   ariaLabel?: string;
 };
@@ -58,16 +54,13 @@ type Props = {
 export const ConfirmableButton = ({
   icon,
   label,
-  confirmIcon = <FaCircleCheck />,
   confirmLabel,
-  failIcon = <FaCircleXmark />,
   failLabel,
   onAction,
   variant = "outline",
   size = "md",
   disabled,
   className,
-  dwellMs = DEFAULT_DWELL_MS,
   ariaLabel,
 }: Props) => {
   const [status, setStatus] = useState<Status>("idle");
@@ -106,7 +99,7 @@ export const ConfirmableButton = ({
     timeoutRef.current = setTimeout(() => {
       setStatus("idle");
       timeoutRef.current = null;
-    }, dwellMs);
+    }, DWELL_MS);
   };
 
   const showingOverlay = status !== "idle";
@@ -132,13 +125,13 @@ export const ConfirmableButton = ({
         </span>
         {status === "confirmed" && (
           <span className={styles.overlay}>
-            {confirmIcon}
+            <FaCircleCheck />
             {confirmLabel}
           </span>
         )}
         {status === "failed" && (
           <span className={styles.overlay}>
-            {failIcon}
+            <FaCircleXmark />
             {failLabel}
           </span>
         )}

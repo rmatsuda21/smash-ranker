@@ -31,7 +31,6 @@ type Props = {
   onChange: (next: { text: string; matches: TokenMatch[] }) => void;
   ctx: AnalysisContext;
   className?: string;
-  textareaClassName?: string;
   placeholder?: string;
   ariaLabel?: string;
   spellCheck?: boolean;
@@ -97,7 +96,6 @@ export const TokenHighlightEditor = ({
   onChange,
   ctx,
   className,
-  textareaClassName,
   placeholder,
   ariaLabel,
   spellCheck = false,
@@ -295,7 +293,7 @@ export const TokenHighlightEditor = ({
       </div>
       <textarea
         ref={textareaRef}
-        className={cn(styles.textarea, textareaClassName)}
+        className={styles.textarea}
         value={text}
         placeholder={placeholder}
         aria-label={ariaLabel}

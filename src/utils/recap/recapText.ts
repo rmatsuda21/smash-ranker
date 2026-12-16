@@ -25,20 +25,6 @@ export const hueOf = (name: string): number => {
   return hue;
 };
 
-// start.gg's round names are English; these are their Japanese readings.
-export const roundLabel = (round: string, locale: string): string => {
-  if (!locale.startsWith("ja")) return round;
-  return round
-    .replace("Grand Final Reset", "グランドファイナル リセット")
-    .replace("Grand Final", "グランドファイナル")
-    .replace(/Round (\d+)/, "$1回戦")
-    .replace("Quarter-Final", "準々決勝")
-    .replace("Semi-Final", "準決勝")
-    .replace("Final", "決勝")
-    .replace("Winners", "勝者側")
-    .replace("Losers", "敗者側");
-};
-
 export const countryName = (code: string, locale: string): string => {
   try {
     return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code;

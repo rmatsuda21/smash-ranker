@@ -4,7 +4,6 @@ export type FontMeta = {
   fontFamily: string;
   id: string;
   weights: number[];
-  isVariable: boolean;
 };
 
 type FontsourceFontResponse = {
@@ -26,7 +25,6 @@ const mapResponse = (data: FontsourceFontResponse): FontMeta => ({
   id: data.id,
   weights:
     data.weights.length > 0 ? [...data.weights].sort((a, b) => a - b) : [400],
-  isVariable: data.variable,
 });
 
 export const fetchCatalog = async (): Promise<FontMeta[]> => {

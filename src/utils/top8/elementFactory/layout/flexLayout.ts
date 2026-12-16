@@ -20,10 +20,8 @@ const FLEX_EPSILON = 0.01;
 
 interface FlexChildInfo {
   element: ElementConfig;
-  originalIndex: number;
   mainSize: number;
   crossSize: number;
-  isFlexible: boolean;
   flexGrow: boolean;
   flexShrink: boolean;
 }
@@ -138,20 +136,18 @@ const collectVisibleChildren = (
   direction: "row" | "column",
   context: ElementFactoryContext,
 ): FlexChildInfo[] =>
-  elements.reduce<FlexChildInfo[]>((acc, child, i) => {
+  elements.reduce<FlexChildInfo[]>((acc, child) => {
     if (child.hidden || !evaluateElementCondition(child.conditions, context)) {
       return acc;
     }
     acc.push({
       element: child,
-      originalIndex: i,
       mainSize: getElementMainSize(child, direction, context),
       // A team member is as big as the template it is drawn with.
       crossSize: getElementCrossSize(
         child.type === "teamMembers" ? child.elementTemplate : child,
         direction,
       ),
-      isFlexible: !!(child.flex?.grow || child.flex?.shrink),
       flexGrow: !!child.flex?.grow,
       flexShrink: !!child.flex?.shrink,
     });

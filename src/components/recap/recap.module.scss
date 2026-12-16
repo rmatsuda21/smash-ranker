@@ -177,10 +177,6 @@ $land: cubic-bezier(0.2, 1.3, 0.4, 1);
   animation: rise 0.55s $settle both;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
-.pop {
-  animation: pop 0.4s $spring both;
-  animation-delay: calc(var(--i, 0) * 90ms);
-}
 .shake {
   animation: shake 0.38s linear both;
   animation-delay: var(--shake, 0.5s);

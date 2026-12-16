@@ -4,12 +4,7 @@ import isEqual from "lodash/isEqual";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { Stage } from "konva/lib/Stage";
 
-import {
-  AnimationSettings,
-  ElementConfig,
-  Design,
-  PlayerDesign,
-} from "@/types/top8/Design";
+import { AnimationSettings, Design, PlayerDesign } from "@/types/top8/Design";
 import type { GradientColorStop } from "@/types/top8/Gradient";
 import { kagaribiDesign } from "@/designs/kagaribi";
 import { useHistoryStore, registerHistoryScope } from "@/store/historyStore";
@@ -36,19 +31,9 @@ export type CanvasAction =
    *  drawn in when that changes too. */
   | { type: "SET_DESIGN"; payload: Design; font?: string }
   | { type: "SET_STAGE_REF"; payload: Stage | null }
-  | { type: "ADD_TOURNAMENT_ELEMENT"; payload: ElementConfig }
-  | {
-      type: "EDIT_TOURNAMENT_ELEMENT";
-      payload: { index: number; element: ElementConfig };
-    }
   | {
       type: "UPDATE_PLAYER_CONFIG";
       payload: { index: number; config: Partial<PlayerDesign> };
-    }
-  | { type: "UPDATE_BASE_PLAYER_CONFIG"; payload: Partial<PlayerDesign> }
-  | {
-      type: "UPDATE_BASE_ELEMENT_CONFIG";
-      payload: { index: number; element: ElementConfig };
     }
   | { type: "SET_EDITABLE"; payload: boolean }
   | { type: "CLEAR_BACKGROUND_IMG" }
@@ -157,34 +142,6 @@ const canvasReducer = (
       };
     case "SET_STAGE_REF":
       return { stageRef: action.payload };
-    case "ADD_TOURNAMENT_ELEMENT":
-      return {
-        design: {
-          ...state.design,
-          tournament: {
-            ...state.design.tournament,
-            elements: [
-              ...(state.design.tournament?.elements ?? []),
-              action.payload,
-            ],
-          },
-        },
-      };
-    case "EDIT_TOURNAMENT_ELEMENT":
-      return {
-        design: {
-          ...state.design,
-          tournament: {
-            ...state.design.tournament,
-            elements:
-              state.design.tournament?.elements?.map((element, index) =>
-                index === action.payload.index
-                  ? action.payload.element
-                  : element,
-              ) ?? [],
-          },
-        },
-      };
     case "UPDATE_PLAYER_CONFIG":
       return {
         design: {
@@ -192,25 +149,6 @@ const canvasReducer = (
           players: state.design.players.map((player, index) =>
             index === action.payload.index ? action.payload.config : player,
           ),
-        },
-      };
-    case "UPDATE_BASE_PLAYER_CONFIG":
-      return {
-        design: {
-          ...state.design,
-          basePlayer: { ...state.design.basePlayer, ...action.payload },
-        },
-      };
-    case "UPDATE_BASE_ELEMENT_CONFIG":
-      return {
-        design: {
-          ...state.design,
-          basePlayer: {
-            ...state.design.basePlayer,
-            elements: state.design.basePlayer.elements.map((element, index) =>
-              index === action.payload.index ? action.payload.element : element,
-            ),
-          },
         },
       };
     case "SET_EDITABLE":

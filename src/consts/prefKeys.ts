@@ -11,9 +11,6 @@ export const PREF_KEYS = {
   // The feature flags the server last answered with (JSON), used when the
   // flags request is slow or fails.
   FEATURE_FLAGS: "feature-flags",
-  // How tall the home page's tournaments were last time, and at which window
-  // width (JSON), so their placeholder can be as tall.
-  HOME_TOURNAMENTS_HEIGHT: "home-tournaments-height",
   // The costume picked for the recap cover, as "<character id>:<alt>".
   RECAP_COVER_ALT: "recap-cover-alt",
   // Set once the ranker's walkthrough has been shown.

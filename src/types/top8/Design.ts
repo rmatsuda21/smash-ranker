@@ -24,24 +24,6 @@ type Anchor =
   | "rightMiddle"
   | "center";
 
-export type ElementType =
-  | "text"
-  | "smartText"
-  | "image"
-  | "group"
-  | "flexGroup"
-  | "flexGrid"
-  | "rect"
-  | "polygon"
-  | "pattern"
-  | "svg"
-  | "customImage"
-  | "characterImage"
-  | "altCharacterImage"
-  | "customAltCharacterImage"
-  | "tournamentIcon"
-  | "playerFlag";
-
 export type Condition = DesignPlaceholder | RenderCondition;
 
 export type ElementFilterConfig =
@@ -347,7 +329,6 @@ export interface CharacterImageElementConfig
   /** Doubles: whose it is, the player's (the default) or their teammate's.
    *  A teammate element draws nothing for a player without one. */
   member?: TeamMember;
-  usePlayerAvatar?: boolean;
   shadowEnabled?: boolean;
   fillMode?: ImageFillMode;
   cropScaleMultiplier?: number;
@@ -505,7 +486,6 @@ export interface LayerDesign {
 }
 
 export interface PlayerDesign extends BaseElementConfig {
-  frame?: ImageElementConfig | SvgElementConfig | CustomImageElementConfig;
   elements: ElementConfig[];
   size: { width: number; height: number };
   scale: { x: number; y: number };
