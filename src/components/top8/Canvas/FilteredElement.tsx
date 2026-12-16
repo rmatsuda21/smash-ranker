@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 
+import { useTextMetricsVersion } from "@/hooks/top8/useTextMetricsVersion";
 import { ElementFilterConfig } from "@/types/top8/Design";
 import { FilteredGroup } from "@/components/top8/Canvas/FilteredGroup";
 import { AssetLoadBoundary } from "@/components/top8/Canvas/AssetLoadBoundary";
@@ -34,6 +35,12 @@ export const FilteredElement = ({ children, ...rest }: Props) => {
   useEffect(() => {
     return () => clearTimeout(invalidateTimeoutRef.current);
   }, []);
+
+  // Text is drawn again when a font finishes loading.
+  const metricsVersion = useTextMetricsVersion();
+  useEffect(() => {
+    invalidate();
+  }, [metricsVersion, invalidate]);
 
   const prevChildPropsRef = useRef<{
     text?: string;

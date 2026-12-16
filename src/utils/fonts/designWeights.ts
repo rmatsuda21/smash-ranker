@@ -4,8 +4,7 @@ const DEFAULT_WEIGHT = 400;
 
 /**
  * Collects every font weight a design can ask for, so the loader can fetch
- * just those instead of every weight the family ships (Fontsource's static
- * japanese files are ~1 MB per weight).
+ * just those instead of every weight the family ships.
  *
  * Walks the whole design rather than known element types: weights live on
  * text/smartText elements, but those nest inside groups, flex containers

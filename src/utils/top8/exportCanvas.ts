@@ -87,6 +87,19 @@ export const clearStageSelection = () => {
   });
 };
 
+const MAX_FONT_WAIT_MS = 3000;
+
+/** Waits for characters still being downloaded (a name typed a moment ago)
+ *  and for the stage to have drawn them. */
+const settleFonts = async () => {
+  if (document.fonts.status !== "loading") return;
+  await Promise.race([
+    document.fonts.ready,
+    new Promise((resolve) => setTimeout(resolve, MAX_FONT_WAIT_MS)),
+  ]);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+};
+
 const encodePreview = async (
   source: HTMLCanvasElement,
   scale: number,
@@ -114,6 +127,7 @@ export const exportCanvas = async ({
   quality = 1,
   previewPixelRatio,
 }: ExportOptions): Promise<ExportResult | null> => {
+  await settleFonts();
   clearStageSelection();
 
   const canvas = renderStage(stageRef, pixelRatio)._canvas;

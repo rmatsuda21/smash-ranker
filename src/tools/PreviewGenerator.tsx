@@ -16,6 +16,7 @@ import {
 } from "@/utils/top8/samplePlayers";
 import { noCharacters } from "@/utils/top8/playerCharacters";
 import { loadFamily } from "@/utils/fonts/fontLoader";
+import { collectCharacters } from "@/utils/fonts/graphicText";
 import { TournamentInfo } from "@/types/top8/Tournament";
 import { DBTemplate } from "@/types/Repository";
 import { CharacerData, PlayerInfo } from "@/types/top8/Player";
@@ -897,7 +898,11 @@ const PreviewGeneratorApp = () => {
 
     Promise.all(
       uniqueFonts.map(async (family) => {
-        await loadFamily(family);
+        await loadFamily(
+          family,
+          undefined,
+          collectCharacters(TEMPLATES, sampleLineups, sampleTournament),
+        );
         console.log(`Loaded font: ${family}`);
       }),
     )

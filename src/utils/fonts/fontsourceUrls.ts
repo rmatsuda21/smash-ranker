@@ -6,8 +6,14 @@ export const FONTSOURCE_CATALOG_URL = (() => {
   return url.toString();
 })();
 
-export const fontsourceCanvasCssUrl = (id: string): string =>
-  `https://cdn.jsdelivr.net/npm/@fontsource/${id}@latest/japanese.css`;
+const packageUrl = (id: string): string =>
+  `https://cdn.jsdelivr.net/npm/@fontsource/${id}@latest`;
 
-export const fontsourcePreviewCssUrl = (id: string): string =>
-  `https://cdn.jsdelivr.net/npm/@fontsource/${id}@latest/latin-400.css`;
+/** One weight of a font, cut into about 120 small files by `unicode-range`,
+ *  of which only the ones a text needs are downloaded. */
+export const fontsourceCanvasCssUrl = (id: string, weight: number): string =>
+  `${packageUrl(id)}/${weight}.css`;
+
+/** The Latin letters of a font alone (about 10 KB), for its name in a list. */
+export const fontsourcePreviewFileUrl = (id: string): string =>
+  `${packageUrl(id)}/files/${id}-latin-400-normal.woff2`;

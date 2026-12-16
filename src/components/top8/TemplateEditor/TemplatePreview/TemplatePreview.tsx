@@ -22,6 +22,7 @@ import { Spinner } from "@/components/shared/Spinner/Spinner";
 import { useEditorStore } from "@/store/editorStore";
 import { useFontStore } from "@/store/fontStore";
 import { loadFamily } from "@/utils/fonts/fontLoader";
+import { collectCharacters } from "@/utils/fonts/graphicText";
 import { logWarning } from "@/utils/observability/log";
 import { collectDesignFontWeights } from "@/utils/fonts/designWeights";
 import { defaultPreviews } from "@assets/previews";
@@ -200,7 +201,11 @@ const RenderedPreview = (props: Props) => {
     }
     let cancelled = false;
     setIsFontLoaded(false);
-    loadFamily(template.font, collectDesignFontWeights(template.design))
+    loadFamily(
+      template.font,
+      collectDesignFontWeights(template.design),
+      collectCharacters(template.design, samplePlayers, sampleTournament),
+    )
       .then(() => {
         if (!cancelled) setIsFontLoaded(true);
       })

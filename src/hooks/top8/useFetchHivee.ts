@@ -1,4 +1,5 @@
 import { rememberTournament } from "@/store/recentTournamentsStore";
+import { preloadGraphicText } from "@/utils/fonts/graphicText";
 import { hiveeEventDate } from "@/utils/hivee/date";
 import { t } from "@lingui/core/macro";
 
@@ -212,27 +213,31 @@ export const useFetchHivee = () => {
         ),
       );
 
+      const players = toPlayers(
+        rows.slice(0, playerCount),
+        characters,
+        entrantsById,
+      );
+      const tournamentInfo = toTournamentInfo(
+        event,
+        program,
+        entrantCount,
+        slug,
+        iconSrc,
+      );
+      await preloadGraphicText(tournamentInfo, players);
+      if (!isCurrentTournamentLoad(loadId)) return;
+
       tournamentDispatch(
         {
           type: "SET_TOURNAMENT_INFO",
-          payload: toTournamentInfo(
-            event,
-            program,
-            entrantCount,
-            slug,
-            iconSrc,
-          ),
+          payload: tournamentInfo,
         },
         true,
       );
       const game = getGameForHiveeContent(program.content);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
 
-      const players = toPlayers(
-        rows.slice(0, playerCount),
-        characters,
-        entrantsById,
-      );
       playerDispatch({
         type: "FETCH_PLAYERS_SUCCESS",
         payload: padPlayersWithBlanks(players, playerCount),

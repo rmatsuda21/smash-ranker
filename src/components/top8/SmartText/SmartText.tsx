@@ -1,7 +1,9 @@
 import { useMemo } from "react";
-import { Group, Rect, Text } from "react-konva";
+import { Group, Rect } from "react-konva";
 import { type TextConfig } from "konva/lib/shapes/Text";
 
+import { CanvasText } from "@/components/top8/Canvas/CanvasText";
+import { useTextMetricsVersion } from "@/hooks/top8/useTextMetricsVersion";
 import { fitText, type TextAnchor } from "@/utils/top8/textMetrics";
 
 type SmartTextProps = TextConfig & {
@@ -23,7 +25,8 @@ type SmartTextProps = TextConfig & {
  *
  * The fit is computed during render from the props alone, so the text paints
  * once at its final size. That relies on the font already being loaded, which
- * every canvas guarantees before mounting its stage.
+ * every canvas guarantees before mounting its stage; characters that arrive
+ * later are measured again.
  */
 export const SmartText = (props: SmartTextProps) => {
   const {
@@ -48,6 +51,7 @@ export const SmartText = (props: SmartTextProps) => {
   } = props;
   const shrink = overflow !== "ellipsis";
 
+  const metricsVersion = useTextMetricsVersion();
   const fitted = useMemo(
     () =>
       fitText({
@@ -65,6 +69,7 @@ export const SmartText = (props: SmartTextProps) => {
         shrink,
         minFontSize,
       }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- metricsVersion: remeasure once fonts load
     [
       text,
       fontSize,
@@ -79,6 +84,7 @@ export const SmartText = (props: SmartTextProps) => {
       letterSpacing,
       shrink,
       minFontSize,
+      metricsVersion,
     ],
   );
 
@@ -95,7 +101,7 @@ export const SmartText = (props: SmartTextProps) => {
   const hasBackground = Boolean(background && text);
 
   const textNode = (
-    <Text
+    <CanvasText
       x={hasBackground ? 0 : x}
       y={hasBackground ? 0 : y}
       fontSize={fitted.fontSize}

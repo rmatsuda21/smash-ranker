@@ -14,6 +14,7 @@ import { TEMPLATE_FAMILIES } from "@/consts/top8/templateCatalog";
 import { useCanvasStore } from "@/store/canvasStore";
 import { usePlayerStore } from "@/store/playerStore";
 import { useFontStore } from "@/store/fontStore";
+import { useTournamentStore } from "@/store/tournamentStore";
 import {
   TEMPLATE_FILTERS,
   TemplateFilter,
@@ -23,6 +24,7 @@ import { logEvent, logWarning } from "@/utils/observability/log";
 import { isQuotaError } from "@/utils/safeStorage";
 import { useToast } from "@/components/Toast";
 import { loadFamily } from "@/utils/fonts/fontLoader";
+import { collectCharacters } from "@/utils/fonts/graphicText";
 import { collectDesignFontWeights } from "@/utils/fonts/designWeights";
 import { resizePlayerSlots } from "@/utils/top8/playerCount";
 import { useConfirmation } from "@/hooks/useConfirmation";
@@ -227,6 +229,11 @@ export const TemplateEditor = ({ className }: Props) => {
       await loadFamily(
         template.font,
         collectDesignFontWeights(template.design),
+        collectCharacters(
+          template.design,
+          usePlayerStore.getState().players,
+          useTournamentStore.getState().info,
+        ),
       ).catch(() => {
         /* apply the template anyway; the canvas falls back gracefully */
       });

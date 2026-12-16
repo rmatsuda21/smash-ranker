@@ -24,6 +24,7 @@ import { Button } from "@/components/shared/Button/Button";
 import { Spinner } from "@/components/shared/Spinner/Spinner";
 import { useToast } from "@/components/Toast/useToast";
 import { useSaveStudioTemplate } from "@/hooks/studio/useSaveStudioTemplate";
+import { getPreviewData } from "@/utils/studio/previewData";
 import { useStudioFont } from "@/hooks/studio/useStudioFont";
 import { useConfirmation } from "@/hooks/useConfirmation";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -145,7 +146,7 @@ export const StudioApp = () => {
     ),
   });
 
-  const fontFamily = useStudioFont(font, design);
+  const fontFamily = useStudioFont(font, design, getPreviewData(dataset));
   const { save, saving } = useSaveStudioTemplate(previewRef);
 
   useEffect(() => {

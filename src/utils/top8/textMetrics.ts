@@ -5,6 +5,7 @@
  * exactly what Konva will lay out, and results are cached because the same
  * strings are measured again on every layout pass.
  */
+import { isPreviewFace } from "@/utils/fonts/previewFont";
 import { Text as KonvaText, type TextConfig } from "konva/lib/shapes/Text";
 
 const MIN_FONT_SIZE = 8;
@@ -36,7 +37,11 @@ const metricsListeners = new Set<() => void>();
 
 // A measurement taken before a font finished loading used fallback metrics.
 if (typeof document !== "undefined" && document.fonts) {
-  document.fonts.addEventListener("loadingdone", () => {
+  document.fonts.addEventListener("loadingdone", (event) => {
+    // The names in a font picker are not drawn on a canvas.
+    if (event.fontfaces.length > 0 && event.fontfaces.every(isPreviewFace)) {
+      return;
+    }
     for (const cache of caches) cache.clear();
     metricsVersion++;
     for (const listener of metricsListeners) listener();

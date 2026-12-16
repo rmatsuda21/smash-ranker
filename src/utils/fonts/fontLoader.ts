@@ -4,19 +4,17 @@ import { logWarning } from "@/utils/observability/log";
 import { fontsourceCanvasCssUrl } from "./fontsourceUrls";
 import { pickClosestWeight } from "./weightFallback";
 
-// Sample text combining latin + japanese codepoints. Used as a primer for
-// document.fonts.load(); face-by-face loads ensure each weight we need is
-// fetched up front (Fontsource static japanese packages ship one ~1MB WOFF2
-// per weight without unicode-range chunking, so we can't rely on lazy
-// fetch).
-const SAMPLE_TEXT = "Aa1 \u3042\u6f22";
-const SAMPLE_FONT_SPEC = (family: string) => `16px "${family}"`;
+// Always loaded with a font: what Konva measures lines from, and what nearly
+// every text is made of. Anything else is asked for through `text`.
+const BASIC_TEXT = Array.from({ length: 95 }, (_, i) =>
+  String.fromCharCode(32 + i),
+).join("");
 
 const inflight = new Map<string, Promise<void>>();
 // Families outside the catalog, where per-weight tracking isn't possible.
 const fullyLoaded = new Set<string>();
-// Catalog families: which weights have been fetched so far.
-const loadedWeights = new Map<string, Set<number>>();
+// Catalog families that can be drawn, at least in basic Latin.
+const loadedFamilies = new Set<string>();
 const customFamilies = new Map<string, number[]>();
 
 const whenCatalogReady = (): Promise<void> => {
@@ -32,24 +30,28 @@ const whenCatalogReady = (): Promise<void> => {
   });
 };
 
-const injectCanvasCss = (family: string, cssUrl: string): Promise<void> =>
-  new Promise((resolve, reject) => {
-    const existing = document.querySelector(
-      `link[data-canvas-font="${family}"]`,
-    );
-    if (existing) {
-      resolve();
-      return;
-    }
+const stylesheets = new Map<string, Promise<void>>();
 
+const injectCanvasCss = (cssUrl: string): Promise<void> => {
+  const existing = stylesheets.get(cssUrl);
+  if (existing) return existing;
+
+  const promise = new Promise<void>((resolve, reject) => {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = cssUrl;
-    link.setAttribute("data-canvas-font", family);
     link.onload = () => resolve();
-    link.onerror = () => reject(new Error(`Failed to load ${cssUrl}`));
+    link.onerror = () => {
+      // Out of the way, so the next call tries again.
+      link.remove();
+      stylesheets.delete(cssUrl);
+      reject(new Error(`Failed to load ${cssUrl}`));
+    };
     document.head.appendChild(link);
   });
+  stylesheets.set(cssUrl, promise);
+  return promise;
+};
 
 const findFontMeta = (family: string) => {
   const fonts = useFontStore.getState().fonts;
@@ -59,7 +61,7 @@ const findFontMeta = (family: string) => {
 export const isLoaded = (family: string): boolean => {
   if (!family) return false;
   if (customFamilies.has(family)) return true;
-  return fullyLoaded.has(family) || loadedWeights.has(family);
+  return fullyLoaded.has(family) || loadedFamilies.has(family);
 };
 
 export const getWeights = (family: string): number[] => {
@@ -129,46 +131,28 @@ export const registerCustomFamily = (
 export const unregisterCustomFamily = (family: string): void => {
   customFamilies.delete(family);
   fullyLoaded.delete(family);
-  loadedWeights.delete(family);
+  loadedFamilies.delete(family);
 };
 
-// Force the browser to fetch the given weights so Konva can measure and
-// paint with correct metrics. Driven from known weights via
-// document.fonts.load(shorthand, sample) — robust against the FontFace
-// registration timing inside the FontFaceSet.
-const loadWeights = async (
+// Has the browser fetch the files that hold `text`, so Konva can measure and
+// paint with correct metrics. Files already loaded are not fetched again.
+const loadFaces = async (
   family: string,
   weights: number[],
+  text: string,
 ): Promise<void> => {
-  if (weights.length === 0) {
-    try {
-      await document.fonts.load(SAMPLE_FONT_SPEC(family), SAMPLE_TEXT);
-    } catch {
-      /* ignore */
-    }
-    return;
-  }
+  const fonts =
+    weights.length > 0
+      ? weights.map((weight) => `${weight} 16px "${family}"`)
+      : [`16px "${family}"`];
 
   await Promise.all(
-    weights.map((weight) =>
-      document.fonts
-        .load(`${weight} 16px "${family}"`, SAMPLE_TEXT)
-        .catch(() => {
-          /* individual weight failures shouldn't block the rest */
-        }),
+    fonts.map((font) =>
+      document.fonts.load(font, text).catch(() => {
+        /* one file that fails shouldn't block the rest */
+      }),
     ),
   );
-};
-
-const missingWeights = (family: string, wanted: number[]): number[] => {
-  const loaded = loadedWeights.get(family);
-  return loaded ? wanted.filter((w) => !loaded.has(w)) : wanted;
-};
-
-const markLoaded = (family: string, weights: number[]): void => {
-  const loaded = loadedWeights.get(family) ?? new Set<number>();
-  weights.forEach((w) => loaded.add(w));
-  loadedWeights.set(family, loaded);
 };
 
 // A font that fails to load leaves the canvas on fallback metrics. Each
@@ -200,18 +184,24 @@ export const reportFontFailure = (
  * weights a design uses; each is snapped to the closest weight the family
  * ships, matching what `composeFontStyle` picks at render time. Omit it to
  * load every weight, for surfaces where the user can pick any weight.
- * Weights already fetched are never fetched again.
+ *
+ * Fonts come in small files by character, and only basic Latin is loaded by
+ * default. Pass the characters about to be drawn as `text` (see
+ * `collectCharacters`); one that was not asked for shows in a fallback font
+ * until the browser has fetched it. Nothing is fetched twice.
  */
 export const loadFamily = (
   family: string,
   requestedWeights?: number[],
+  text = "",
 ): Promise<void> => {
   if (!family) return Promise.resolve();
   if (customFamilies.has(family)) return Promise.resolve();
 
-  const inflightKey = requestedWeights
-    ? `${family}|${[...new Set(requestedWeights)].sort((a, b) => a - b).join(",")}`
-    : `${family}|*`;
+  const weightsKey = requestedWeights
+    ? [...new Set(requestedWeights)].sort((a, b) => a - b).join(",")
+    : "*";
+  const inflightKey = `${family}|${weightsKey}|${text}`;
 
   const existing = inflight.get(inflightKey);
   if (existing) return existing;
@@ -223,12 +213,13 @@ export const loadFamily = (
       if (customFamilies.has(family)) return;
 
       const meta = findFontMeta(family);
-      if (!meta?.id) {
+      const id = meta?.id;
+      if (!meta || !id) {
         // Family isn't in the Fontsource catalog (custom font without
         // registration, or unknown family). Best-effort: wait for whatever
         // FontFaces are already declared.
         if (fullyLoaded.has(family)) return;
-        await loadWeights(family, []);
+        await loadFaces(family, [], BASIC_TEXT + text);
         fullyLoaded.add(family);
         return;
       }
@@ -240,12 +231,14 @@ export const loadFamily = (
             ),
           ]
         : meta.weights;
-      const missing = missingWeights(family, wanted);
-      if (missing.length === 0) return;
 
-      await injectCanvasCss(family, fontsourceCanvasCssUrl(meta.id));
-      await loadWeights(family, missing);
-      markLoaded(family, missing);
+      await Promise.all(
+        wanted.map((weight) =>
+          injectCanvasCss(fontsourceCanvasCssUrl(id, weight)),
+        ),
+      );
+      await loadFaces(family, wanted, BASIC_TEXT + text);
+      loadedFamilies.add(family);
     } catch (error) {
       reportFontFailure(family, error, "load");
       throw error;

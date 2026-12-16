@@ -4,6 +4,7 @@ import { LineupSource, PlayerInfo } from "@/types/top8/Player";
 import { TournamentInfo } from "@/types/top8/Tournament";
 import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
+import { preloadGraphicText } from "@/utils/fonts/graphicText";
 import {
   assignPlacementsToPlayers,
   padPlayersWithBlanks,
@@ -137,6 +138,10 @@ export const useFetchChallonge = () => {
       if (!isCurrentTournamentLoad(loadId)) return;
 
       const tournamentInfo = parseTournamentInfo(data.tournament);
+      const players = parseParticipants(data.tournament.participants ?? []);
+      await preloadGraphicText(tournamentInfo, players);
+      if (!isCurrentTournamentLoad(loadId)) return;
+
       tournamentDispatch(
         {
           type: "SET_TOURNAMENT_INFO",
@@ -147,7 +152,6 @@ export const useFetchChallonge = () => {
       const game = getGameForName(data.tournament.game_name);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
 
-      const players = parseParticipants(data.tournament.participants ?? []);
       const paddedPlayers = padPlayersWithBlanks(players, playerCount);
       const lineup = getLineup(data.tournament);
       playerDispatch({

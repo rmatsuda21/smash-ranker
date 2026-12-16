@@ -34,7 +34,13 @@ export const fetchCatalog = async (): Promise<FontMeta[]> => {
   }
   const data: FontsourceFontResponse[] = await response.json();
   return data
-    .filter((font) => font.subsets.includes("japanese"))
+    .filter(
+      (font) =>
+        font.subsets.includes("japanese") &&
+        // Listed by the API, but the package their files would be in does
+        // not exist (the Source Han variable fonts).
+        font.subsets.includes("latin"),
+    )
     .map(mapResponse)
     .sort((a, b) => a.fontFamily.localeCompare(b.fontFamily));
 };

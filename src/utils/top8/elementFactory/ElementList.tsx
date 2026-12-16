@@ -13,6 +13,7 @@ import type {
   ElementCreator,
   ElementFactoryContext,
 } from "@/types/top8/ElementFactory";
+import { useTextMetricsVersion } from "@/hooks/top8/useTextMetricsVersion";
 import { evaluateElementCondition } from "@/utils/top8/evaluateElementCondition";
 import { SelectableElement } from "@/components/top8/Canvas/SelectableElement";
 import { FilteredElement } from "@/components/top8/Canvas/FilteredElement";
@@ -248,8 +249,13 @@ type Props = {
  * Pass the parent's whole children array in one list: the index within the
  * list is the fallback React key for elements without an `id`.
  */
-export const ElementList = memo(({ elements, context }: Props) =>
-  perfMeasure("renderElements", () =>
+export const ElementList = memo(({ elements, context }: Props) => {
+  // Layout is measured as it renders, so it is done again once fonts load.
+  useTextMetricsVersion();
+
+  return perfMeasure("renderElements", () =>
     elements.map((element, index) => renderElement(element, index, context)),
-  ),
-);
+  );
+});
+
+ElementList.displayName = "ElementList";

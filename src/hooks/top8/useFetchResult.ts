@@ -16,6 +16,7 @@ import { TournamentInfo } from "@/types/top8/Tournament";
 import { useCanvasStore } from "@/store/canvasStore";
 import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
+import { preloadGraphicText } from "@/utils/fonts/graphicText";
 import {
   assignPlacementsToPlayers,
   padPlayersWithBlanks,
@@ -976,6 +977,8 @@ export const useFetchResult = () => {
       if (!isCurrentTournamentLoad(loadId)) return;
 
       const tournamentInfo = buildTournamentInfo(event, storedImages);
+      await preloadGraphicText(tournamentInfo, players);
+      if (!isCurrentTournamentLoad(loadId)) return;
       const game = getGameForStartggVideogame(event.videogame?.id);
       if (game) tournamentDispatch({ type: "SET_GAME", payload: game.id });
       tournamentDispatch(

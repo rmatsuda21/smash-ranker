@@ -1,8 +1,18 @@
 .fontOption {
   display: block;
   width: 100%;
+  // The same height whatever font the name is in.
+  height: 1.5em;
+  line-height: 1.5em;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  transition: font-family var(--duration-base) var(--ease-out);
+}
+
+.name {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.waiting .name {
+  opacity: 0;
 }

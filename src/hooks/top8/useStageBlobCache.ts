@@ -4,6 +4,7 @@ import { useCanvasStore } from "@/store/canvasStore";
 import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import { useFontStore } from "@/store/fontStore";
+import { subscribeTextMetrics } from "@/utils/top8/textMetrics";
 
 export type StageBlobCacheEntry = {
   key: string;
@@ -75,6 +76,7 @@ export const useStageBlobCache = (): StageBlobCache => {
       useFontStore.subscribe((state, prev) => {
         if (state.displayedFont !== prev.displayedFont) invalidate();
       }),
+      subscribeTextMetrics(invalidate),
     ];
 
     return () => {

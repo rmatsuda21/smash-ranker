@@ -2,6 +2,7 @@ import { assetRepository } from "@/db/repository";
 import type { ThumbnailSide } from "@/types/thumbnail/Thumbnail";
 import { assetIdFromSrc } from "@/utils/assetSrc";
 import { loadFamily } from "@/utils/fonts/fontLoader";
+import { collectCharacters } from "@/utils/fonts/graphicText";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
 import { getCharImgUrl } from "@/utils/top8/getCharImgUrl";
 import type {
@@ -98,6 +99,10 @@ const artUrl = (side: ThumbnailSide): string | null =>
 const load = (src: string | null, afresh = false) =>
   src ? loadImage(src, afresh) : null;
 
+/** What the font is asked for, besides basic Latin. */
+export const sceneCharacters = (scene: ThumbnailScene): string =>
+  collectCharacters(scene.match, scene.look.eventText);
+
 export const loadThumbnailAssets = async (
   scene: ThumbnailScene,
 ): Promise<ThumbnailAssets> => {
@@ -106,7 +111,9 @@ export const loadThumbnailAssets = async (
     load(artUrl(scene.match.sides[1])),
     load(scene.logoSrc, true),
     // The canvas falls back silently to another face if the font is not in.
-    loadFamily(scene.look.font, [900]).catch(() => undefined),
+    loadFamily(scene.look.font, [900], sceneCharacters(scene)).catch(
+      () => undefined,
+    ),
   ]);
   return { art: [left, right], logo };
 };

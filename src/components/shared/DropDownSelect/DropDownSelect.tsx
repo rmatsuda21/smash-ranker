@@ -238,6 +238,14 @@ export const DropDownSelect = <T,>({
   useLayoutEffect(() => {
     if (!isOpen) return;
 
+    // Before the first paint, so the list does not open at its top and jump.
+    const list = windowRef.current;
+    const selected = list?.querySelector('[data-state="checked"]');
+    if (list && selected) {
+      list.scrollTop +=
+        selected.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    }
+
     const rafId = requestAnimationFrame(() => {
       const checked = windowRef.current?.querySelector<HTMLElement>(
         '[data-state="checked"]',

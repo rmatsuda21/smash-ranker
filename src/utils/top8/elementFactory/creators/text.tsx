@@ -1,5 +1,3 @@
-import { Text } from "react-konva";
-
 import type {
   TextElementConfig,
   SmartTextElementConfig,
@@ -8,6 +6,7 @@ import type {
   ElementCreator,
   ElementFactoryContext,
 } from "@/types/top8/ElementFactory";
+import { CanvasText } from "@/components/top8/Canvas/CanvasText";
 import { SmartText } from "@/components/top8/SmartText/SmartText";
 import { resolveColor } from "@/utils/top8/resolveColor";
 import { resolveTextFill } from "@/utils/top8/textColor";
@@ -63,7 +62,7 @@ export const createTextElement: ElementCreator<TextElementConfig> = ({
   index,
   context,
 }) => (
-  <Text
+  <CanvasText
     key={getElementKey(element, index)}
     {...resolveTextProps(element, context)}
     fontSize={getWrappedTextFontSize(element, context)}

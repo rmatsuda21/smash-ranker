@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   loadThumbnailAssets,
   peekThumbnailAssets,
+  sceneCharacters,
 } from "@/utils/thumbnail/assets";
 import type {
   ThumbnailAssets,
@@ -23,6 +24,7 @@ export const useThumbnailAssets = (
     right.alt,
     scene.logoSrc,
     scene.look.font,
+    sceneCharacters(scene),
   ].join("|");
 
   const [state, setState] = useState<{
