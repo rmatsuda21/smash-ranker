@@ -1,0 +1,62 @@
+@use "@/_theme" as *;
+
+.weight {
+  // Every weight at once: the heavy ones are the ones looked for.
+  --menu-max-height: 400px;
+
+  min-width: 0;
+
+  // Plain text until it is pointed at: it sits beside what it describes,
+  // many times over in one panel.
+  button[aria-haspopup] {
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    color: var(--fg-2);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    background-color: transparent;
+    border-color: transparent;
+
+    &:hover:not(:disabled),
+    &[aria-expanded="true"] {
+      color: var(--fg-1);
+      background-color: var(--gray-5);
+    }
+
+    @include mobile {
+      padding-block: var(--space-2);
+      font-size: var(--font-size-md);
+    }
+  }
+
+  // A weight of the user's own.
+  &.custom button[aria-haspopup]:not(:disabled) {
+    color: var(--accent-11);
+    font-weight: 600;
+  }
+}
+
+// The font's own letters, in a box of one size whatever the font.
+.sample {
+  flex-shrink: 0;
+  width: 28px;
+  height: 20px;
+  overflow: hidden;
+  font-size: var(--font-size-lg);
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.number {
+  flex-shrink: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  // Muted on any row, the picked one's accent fill included.
+  opacity: 0.7;
+}

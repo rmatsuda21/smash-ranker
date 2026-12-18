@@ -25,6 +25,7 @@ export const useSceneDesign = (): SceneDesign => {
     (state) => state.design.gradientPalette,
   );
   const textColors = useCanvasStore((state) => state.design.textColors);
+  const textWeights = useCanvasStore((state) => state.design.textWeights);
   const bgAssetId = useCanvasStore((state) => state.design.bgAssetId);
   const bgImageDarkness = useCanvasStore(
     (state) => state.design.bgImageDarkness,
@@ -42,6 +43,7 @@ export const useSceneDesign = (): SceneDesign => {
       textPalette,
       gradientPalette,
       textColors,
+      textWeights,
       bgAssetId,
       bgImageDarkness,
       characterScale,
@@ -52,6 +54,7 @@ export const useSceneDesign = (): SceneDesign => {
       textPalette,
       gradientPalette,
       textColors,
+      textWeights,
       bgAssetId,
       bgImageDarkness,
       characterScale,
@@ -73,6 +76,7 @@ export const usePlayerConfigs = () => {
   const collapsibleBand = useCanvasStore(
     (state) => state.design.collapsibleBand,
   );
+  const textWeights = useCanvasStore((state) => state.design.textWeights);
 
   const fontFamily = useFontStore((state) => state.displayedFont);
   const metricsVersion = useTextMetricsVersion();
@@ -89,6 +93,7 @@ export const usePlayerConfigs = () => {
         unusedIconSpace,
         playerTable,
         collapsibleBand,
+        textWeights,
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- metricsVersion: remeasure once fonts load
     [
@@ -101,6 +106,7 @@ export const usePlayerConfigs = () => {
       unusedIconSpace,
       playerTable,
       collapsibleBand,
+      textWeights,
     ],
   );
 };
@@ -115,6 +121,7 @@ export const useTournamentElements = () => {
   const collapsibleBand = useCanvasStore(
     (state) => state.design.collapsibleBand,
   );
+  const textWeights = useCanvasStore((state) => state.design.textWeights);
   // Only a table or a collapsible band depends on the players; without
   // either, don't subscribe.
   const players = usePlayerStore((state) =>
@@ -128,7 +135,13 @@ export const useTournamentElements = () => {
     () =>
       getTournamentElements(
         elements,
-        { basePlayer, players: playerSlots, playerTable, collapsibleBand },
+        {
+          basePlayer,
+          players: playerSlots,
+          playerTable,
+          collapsibleBand,
+          textWeights,
+        },
         players,
         fontFamily,
       ),
@@ -139,6 +152,7 @@ export const useTournamentElements = () => {
       playerSlots,
       playerTable,
       collapsibleBand,
+      textWeights,
       players,
       fontFamily,
       metricsVersion,

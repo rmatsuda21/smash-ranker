@@ -5,6 +5,7 @@
  * that name the column.
  */
 import type {
+  Design,
   ElementConfig,
   PlayerDesign,
   PlayerTable,
@@ -26,8 +27,9 @@ const measureCell = (
   columnId: string,
   player: PlayerInfo,
   fontFamily: string | undefined,
+  textWeights: Design["textWeights"],
 ): number => {
-  const context = { player, fontFamily };
+  const context = { player, fontFamily, design: { textWeights } };
 
   return config.elements.reduce((widest, element) => {
     if (element.column !== columnId || element.hidden) return widest;
@@ -60,6 +62,7 @@ export const layoutPlayerTable = (
   configs: PlayerDesign[],
   players: PlayerInfo[],
   fontFamily?: string,
+  textWeights?: Design["textWeights"],
 ): TableLayout => {
   const count = Math.min(configs.length, players.length);
 
@@ -73,7 +76,13 @@ export const layoutPlayerTable = (
       for (let i = 0; i < count; i++) {
         content = Math.max(
           content,
-          measureCell(configs[i], column.id, players[i], fontFamily),
+          measureCell(
+            configs[i],
+            column.id,
+            players[i],
+            fontFamily,
+            textWeights,
+          ),
         );
       }
     }

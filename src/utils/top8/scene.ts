@@ -63,6 +63,8 @@ export const getPlayerConfigs = (
   unusedIconSpace = 0,
   playerTable?: Design["playerTable"],
   collapsibleBand?: Design["collapsibleBand"],
+  /** The weights the user gave the players' texts: they decide widths. */
+  textWeights?: Design["textWeights"],
 ): PlayerDesign[] => {
   const laidOut = dynamicPlayerHeight
     ? computeDynamicPlayerLayout(
@@ -72,6 +74,7 @@ export const getPlayerConfigs = (
         dynamicPlayerHeight,
         fontFamily,
         -unusedIconSpace,
+        textWeights,
       ).configs
     : mergePlayerSlots(basePlayer, playerSlots, -unusedIconSpace);
   const configs = closeBand(
@@ -81,7 +84,13 @@ export const getPlayerConfigs = (
 
   if (!playerTable) return configs;
 
-  const layout = layoutPlayerTable(playerTable, configs, players, fontFamily);
+  const layout = layoutPlayerTable(
+    playerTable,
+    configs,
+    players,
+    fontFamily,
+    textWeights,
+  );
   return configs.map((config) => ({
     ...config,
     elements: placeInColumns(config.elements, layout, playerTable.gap, true),
@@ -95,7 +104,7 @@ export const getTournamentElements = (
   elements: ElementConfig[] | undefined,
   design: Pick<
     Design,
-    "basePlayer" | "players" | "playerTable" | "collapsibleBand"
+    "basePlayer" | "players" | "playerTable" | "collapsibleBand" | "textWeights"
   >,
   players: PlayerInfo[],
   fontFamily?: string,
@@ -114,6 +123,7 @@ export const getTournamentElements = (
     mergePlayerSlots(design.basePlayer, design.players),
     players,
     fontFamily,
+    design.textWeights,
   );
   return placeInColumns(closed, layout, playerTable.gap);
 };
@@ -129,6 +139,7 @@ export const getEffectiveCanvasSize = (
     | "players"
     | "dynamicPlayerHeight"
     | "collapsibleBand"
+    | "textWeights"
   >,
   players: PlayerInfo[],
   fontFamily?: string,
@@ -144,6 +155,8 @@ export const getEffectiveCanvasSize = (
         players,
         dynamicPlayerHeight,
         fontFamily,
+        0,
+        design.textWeights,
       ).totalHeightDelta
     : 0;
   const collapsed =

@@ -32,6 +32,7 @@ export function useEffectiveCanvasSize() {
   const collapsibleBand = useCanvasStore(
     (state) => state.design.collapsibleBand,
   );
+  const textWeights = useCanvasStore((state) => state.design.textWeights);
   const players = usePlayerStore((state) => state.players);
   const fontFamily = useFontStore((state) => state.displayedFont);
   const metricsVersion = useTextMetricsVersion();
@@ -46,6 +47,7 @@ export function useEffectiveCanvasSize() {
           basePlayer,
           players: playerSlots ?? [],
           collapsibleBand,
+          textWeights,
         },
         players,
         fontFamily,
@@ -58,6 +60,7 @@ export function useEffectiveCanvasSize() {
       basePlayer,
       playerSlots,
       collapsibleBand,
+      textWeights,
       players,
       fontFamily,
       metricsVersion,

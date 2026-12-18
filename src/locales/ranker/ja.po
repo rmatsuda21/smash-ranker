@@ -88,9 +88,17 @@ msgstr "{1}試合中{0}試合を選択"
 msgid "{0} selected"
 msgstr "{0}件選択中"
 
+#: src/components/top8/TextEditor/TextEditor.tsx:121
+msgid "{fontFamily} comes in one weight. To change the weight, pick another font in the Design tab."
+msgstr "「{fontFamily}」の太さは1種類だけです。太さを変えるには「デザイン」タブで別のフォントを選んでください。"
+
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:239
 msgid "{hiddenCount} more"
 msgstr "ほか{hiddenCount}件"
+
+#: src/components/top8/TextEditor/TextEditor.tsx:104
+msgid "{name} font weight"
+msgstr "{name}の太さ"
 
 #: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
 msgid "{name} variants"
@@ -454,6 +462,11 @@ msgstr "大きなアップセット"
 msgid "Black"
 msgstr "黒"
 
+#: src/consts/fontWeights.ts:16
+msgctxt "font weight"
+msgid "Black"
+msgstr "ブラック"
+
 #: src/components/studio/Inspector/ElementInspector.tsx:793
 msgid "Black and white"
 msgstr "白黒"
@@ -474,6 +487,15 @@ msgstr "Bluesky"
 #: src/components/studio/Inspector/ElementInspector.tsx:908
 msgid "Blur"
 msgstr "ぼかし"
+
+#: src/consts/fontWeights.ts:13
+#~ msgid "Bold"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:14
+msgctxt "font weight"
+msgid "Bold"
+msgstr "ボールド"
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:38
 msgid "Both players side by side, score in the middle"
@@ -1086,7 +1108,7 @@ msgstr "星取表"
 msgid "Custom"
 msgstr "カスタム"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:59
+#: src/components/top8/TextEditor/TextEditor.tsx:66
 msgid "Custom color"
 msgstr "カスタムカラー"
 
@@ -1405,9 +1427,9 @@ msgstr "各セルは行の選手から見たスコアです。"
 msgid "Edit {label}"
 msgstr "{label}を編集"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:122
-msgid "Edit the text content displayed in your graphic."
-msgstr "画像に表示されるテキストを編集できます。"
+#: src/components/top8/TextEditor/TextEditor.tsx:179
+#~ msgid "Edit the text content displayed in your graphic."
+#~ msgstr "画像に表示されるテキストを編集できます。"
 
 #: src/components/top8/AnimationPreview/AnimationPreview.tsx:138
 msgid "Editing is paused while you preview."
@@ -1436,7 +1458,7 @@ msgid "Enlarge preview"
 msgstr "プレビューを拡大"
 
 #. placeholder {0}: translatedName.toLowerCase()
-#: src/components/top8/TextEditor/TextEditor.tsx:141
+#: src/components/top8/TextEditor/TextEditor.tsx:217
 msgid "Enter {0}..."
 msgstr "{0}を入力..."
 
@@ -1535,6 +1557,24 @@ msgstr "エクスポート"
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 msgid "Export video"
 msgstr "動画を書き出す"
+
+#: src/consts/fontWeights.ts:14
+#~ msgid "Extra Bold"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:15
+msgctxt "font weight"
+msgid "Extra Bold"
+msgstr "エクストラボールド"
+
+#: src/consts/fontWeights.ts:8
+#~ msgid "Extra Light"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:9
+msgctxt "font weight"
+msgid "Extra Light"
+msgstr "エクストラライト"
 
 #: src/hooks/top8/useFetchChallonge.ts:180
 msgid "Failed to fetch Challonge tournament"
@@ -1652,7 +1692,7 @@ msgstr "会場に来た人を全員探しています..."
 msgid "Finished"
 msgstr "終了"
 
-#: src/components/studio/StudioStage/StudioStage.tsx:344
+#: src/components/studio/StudioStage/StudioStage.tsx:349
 msgid "Fit"
 msgstr "全体表示"
 
@@ -2084,6 +2124,11 @@ msgstr "文字"
 msgid "Light"
 msgstr "ライト"
 
+#: src/consts/fontWeights.ts:10
+msgctxt "font weight"
+msgid "Light"
+msgstr "ライト"
+
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:48
 msgid "Light sweep"
 msgstr "光の走り"
@@ -2332,6 +2377,15 @@ msgstr "対戦カード"
 msgid "Maximum height"
 msgstr "最大の高さ"
 
+#: src/consts/fontWeights.ts:11
+#~ msgid "Medium"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:12
+msgctxt "font weight"
+msgid "Medium"
+msgstr "ミディアム"
+
 #: src/consts/games.ts:40
 msgid "Melee"
 msgstr "DX"
@@ -2367,6 +2421,10 @@ msgstr "ミント"
 #: src/components/top8/AssetSelector/AssetSelector.tsx:86
 msgid "Missing image"
 msgstr "画像が見つかりません"
+
+#: src/components/shared/FontWeightSelect/FontWeightSelect.tsx:57
+msgid "Mixed"
+msgstr "混在"
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:77
 msgid "Mode"
@@ -2442,7 +2500,7 @@ msgstr "マイテンプレ"
 #: src/components/studio/Inspector/ElementInspector.tsx:187
 #: src/components/studio/PartsList/AddMenu.tsx:32
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:69
-#: src/components/top8/TextEditor/TextEditor.tsx:31
+#: src/components/top8/TextEditor/TextEditor.tsx:38
 #: src/consts/top8/colorLabels.ts:46
 msgid "Name"
 msgstr "名前"
@@ -2528,7 +2586,7 @@ msgstr "選手が見つかりません"
 msgid "No preview available"
 msgstr "プレビューを表示できません"
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:321
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:333
 msgid "No results found"
 msgstr "見つかりませんでした"
 
@@ -2552,7 +2610,7 @@ msgstr "まだ試合の記録がありません。"
 msgid "No sponsor, one character"
 msgstr "スポンサーなし・1キャラ"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:106
+#: src/components/top8/TextEditor/TextEditor.tsx:161
 msgid "No text content defined in this design."
 msgstr "このデザインには編集できるテキストがありません。"
 
@@ -2924,7 +2982,7 @@ msgstr "全プレイヤーのカードをキャンバスに配置します。ス
 #: src/components/studio/PartsList/AddMenu.tsx:34
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:324
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:325
-#: src/components/top8/TextEditor/TextEditor.tsx:33
+#: src/components/top8/TextEditor/TextEditor.tsx:40
 msgid "Placement"
 msgstr "順位"
 
@@ -3024,9 +3082,13 @@ msgstr "選手のリザルトを取得できません。"
 msgid "Player Tag"
 msgstr "選手名"
 
+#: src/components/top8/TextEditor/TextEditor.tsx:232
+msgid "Player Text"
+msgstr "選手テキスト"
+
 #: src/components/top8/TextEditor/TextEditor.tsx:157
-msgid "Player Text Colors"
-msgstr "選手テキストの色"
+#~ msgid "Player Text Colors"
+#~ msgstr "選手テキストの色"
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:52
@@ -3102,7 +3164,7 @@ msgstr "順位予想"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:311
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:312
-#: src/components/top8/TextEditor/TextEditor.tsx:32
+#: src/components/top8/TextEditor/TextEditor.tsx:39
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
 msgstr "所属"
@@ -3237,6 +3299,15 @@ msgstr "テンプレのプレビュー画像をすべて再生成します。"
 #: src/components/top8/SettingsPanel/ThumbnailRegenButton.tsx:42
 msgid "Regenerate Thumbnails"
 msgstr "サムネを再生成"
+
+#: src/consts/fontWeights.ts:10
+#~ msgid "Regular"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:11
+msgctxt "font weight"
+msgid "Regular"
+msgstr "レギュラー"
 
 #: src/components/ErrorBoundary.tsx:125
 msgid "Reload page"
@@ -3503,8 +3574,8 @@ msgstr "大会を検索"
 msgid "Search variables…"
 msgstr "変数を検索…"
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:304
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:305
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:316
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:317
 msgid "Search..."
 msgstr "検索..."
 
@@ -3556,7 +3627,7 @@ msgstr "シード{0}：シードどおりの順位"
 msgid "Select {0}"
 msgstr "{0}を選択"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:125
+#: src/components/top8/TextEditor/TextEditor.tsx:180
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr "項目を選ぶと、大会名や開催日などを自動で入れられます。"
 
@@ -3584,6 +3655,15 @@ msgstr "国選択"
 msgid "Selected"
 msgstr "選択済み"
 
+#: src/consts/fontWeights.ts:12
+#~ msgid "Semi-Bold"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:13
+msgctxt "font weight"
+msgid "Semi-Bold"
+msgstr "セミボールド"
+
 #: src/components/studio/Inspector/ElementInspector.tsx:205
 #: src/components/studio/Inspector/ElementInspector.tsx:206
 msgid "Send backward"
@@ -3600,6 +3680,10 @@ msgstr "サーバー"
 #: src/utils/thumbnail/thumbnailTour.ts:88
 msgid "Set the two side colors, the logo and the font, and give each text its own color, outline and size."
 msgstr "左右の色、ロゴ、フォントを設定し、テキストごとに色・縁取り・サイズを変更できます。"
+
+#: src/components/shared/FontWeightSelect/FontWeightSelect.tsx:82
+msgid "Set to {wanted}. The closest in this font is {shownName}."
+msgstr "指定は{wanted}ですが、このフォントで一番近い{shownName}で表示しています。"
 
 #: src/components/results/SetList/SetList.tsx:72
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:171
@@ -4168,6 +4252,10 @@ msgstr "テンプレートを保存しました"
 msgid "Template Studio"
 msgstr "テンプレートスタジオ"
 
+#: src/components/shared/FontWeightSelect/FontWeightSelect.tsx:102
+msgid "Template's weight"
+msgstr "テンプレの太さ"
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:36
 #: src/utils/thumbnail/thumbnailTour.ts:81
 #: src/utils/top8/rankerTour.ts:58
@@ -4198,7 +4286,7 @@ msgstr "テキスト"
 msgid "Text and shapes"
 msgstr "テキストと図形"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:109
+#: src/components/top8/TextEditor/TextEditor.tsx:164
 msgid "Text content is configured in the design layout."
 msgstr "テキストはデザインレイアウトで設定されます。"
 
@@ -4295,7 +4383,7 @@ msgstr "このIDの大会は見つかりません。削除されたか、非公�
 msgid "There is nothing at this address. The link may be mistyped, or the page may not be available right now."
 msgstr "このアドレスにはページがありません。リンクが間違っているか、現在このページは利用できない可能性があります。"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:159
+#: src/components/top8/TextEditor/TextEditor.tsx:235
 msgid "These apply to every player."
 msgstr "すべての選手に適用されます。"
 
@@ -4311,6 +4399,15 @@ msgstr "{0} の試合一覧です。試合を選ぶと内容が入力され、�
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:186
 msgid "Thickness"
 msgstr "太さ"
+
+#: src/consts/fontWeights.ts:7
+#~ msgid "Thin"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:8
+msgctxt "font weight"
+msgid "Thin"
+msgstr "シン"
 
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:157
 msgid "This browser cannot make this kind of video. Try another format."
@@ -4646,6 +4743,10 @@ msgstr "リザルトは今のところstart.ggとHiveeのみ対応です。start
 msgid "Tournament State"
 msgstr "開催地（都道府県）"
 
+#: src/components/top8/TextEditor/TextEditor.tsx:177
+msgid "Tournament Text"
+msgstr "大会テキスト"
+
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:120
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:158
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
@@ -4786,7 +4887,7 @@ msgstr "{left} と {right} を使う"
 msgid "Use the shared card"
 msgstr "共通のカードを使う"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:68
+#: src/components/top8/TextEditor/TextEditor.tsx:76
 msgid "Use the template's color"
 msgstr "テンプレートの色に戻す"
 
@@ -5085,8 +5186,8 @@ msgstr "あなたのテンプレート"
 msgid "Zoom"
 msgstr "拡大"
 
-#: src/components/studio/StudioStage/StudioStage.tsx:331
-#: src/components/studio/StudioStage/StudioStage.tsx:332
+#: src/components/studio/StudioStage/StudioStage.tsx:336
+#: src/components/studio/StudioStage/StudioStage.tsx:337
 msgid "Zoom in"
 msgstr "拡大"
 
@@ -5094,8 +5195,8 @@ msgstr "拡大"
 msgid "Zoom In"
 msgstr "拡大"
 
-#: src/components/studio/StudioStage/StudioStage.tsx:320
-#: src/components/studio/StudioStage/StudioStage.tsx:321
+#: src/components/studio/StudioStage/StudioStage.tsx:325
+#: src/components/studio/StudioStage/StudioStage.tsx:326
 msgid "Zoom out"
 msgstr "縮小"
 

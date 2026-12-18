@@ -64,9 +64,6 @@ type Props = {
   className?: string;
   placeholder?: string;
   "aria-label"?: string;
-  /** Shown beside the field, level with its first line (the text's color).
-   *  The chips under the field keep the full width. */
-  trailing?: React.ReactNode;
   /** The placeholders offered under the field. The tournament's by default;
    *  a text on a player's card passes the player's. */
   chips?: [DesignPlaceholder, string][];
@@ -78,7 +75,6 @@ export const RichTextInput = ({
   className,
   placeholder = "Enter text...",
   "aria-label": ariaLabel,
-  trailing,
   chips: chipsProp,
 }: Props) => {
   const { i18n } = useLingui();
@@ -249,7 +245,6 @@ export const RichTextInput = ({
         onDragStart={(e) => e.preventDefault()}
         onDrop={(e) => e.preventDefault()}
       />
-      {trailing && <div className={styles.trailing}>{trailing}</div>}
       <div className={styles.chipBar} onMouseDown={keepFocus}>
         {chips.map(([key, label]) => (
           <button

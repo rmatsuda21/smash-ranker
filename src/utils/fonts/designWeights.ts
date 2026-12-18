@@ -34,6 +34,12 @@ export const collectDesignFontWeights = (design: unknown): number[] => {
         ),
       );
     }
+    // What the user gave the players' texts, by role.
+    if (record.textWeights && typeof record.textWeights === "object") {
+      for (const weight of Object.values(record.textWeights)) {
+        if (typeof weight === "number") weights.add(weight);
+      }
+    }
     Object.values(record).forEach(visit);
   };
 

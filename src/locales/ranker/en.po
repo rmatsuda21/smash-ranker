@@ -88,8 +88,16 @@ msgstr ""
 msgid "{0} selected"
 msgstr ""
 
+#: src/components/top8/TextEditor/TextEditor.tsx:121
+msgid "{fontFamily} comes in one weight. To change the weight, pick another font in the Design tab."
+msgstr ""
+
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:239
 msgid "{hiddenCount} more"
+msgstr ""
+
+#: src/components/top8/TextEditor/TextEditor.tsx:104
+msgid "{name} font weight"
 msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
@@ -454,6 +462,11 @@ msgstr ""
 msgid "Black"
 msgstr ""
 
+#: src/consts/fontWeights.ts:16
+msgctxt "font weight"
+msgid "Black"
+msgstr ""
+
 #: src/components/studio/Inspector/ElementInspector.tsx:793
 msgid "Black and white"
 msgstr ""
@@ -473,6 +486,15 @@ msgstr ""
 #: src/components/studio/Inspector/EffectCards.tsx:204
 #: src/components/studio/Inspector/ElementInspector.tsx:908
 msgid "Blur"
+msgstr ""
+
+#: src/consts/fontWeights.ts:13
+#~ msgid "Bold"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:14
+msgctxt "font weight"
+msgid "Bold"
 msgstr ""
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:38
@@ -1086,7 +1108,7 @@ msgstr ""
 msgid "Custom"
 msgstr "Custom"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:59
+#: src/components/top8/TextEditor/TextEditor.tsx:66
 msgid "Custom color"
 msgstr ""
 
@@ -1405,9 +1427,9 @@ msgstr ""
 msgid "Edit {label}"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:122
-msgid "Edit the text content displayed in your graphic."
-msgstr ""
+#: src/components/top8/TextEditor/TextEditor.tsx:179
+#~ msgid "Edit the text content displayed in your graphic."
+#~ msgstr ""
 
 #: src/components/top8/AnimationPreview/AnimationPreview.tsx:138
 msgid "Editing is paused while you preview."
@@ -1436,7 +1458,7 @@ msgid "Enlarge preview"
 msgstr ""
 
 #. placeholder {0}: translatedName.toLowerCase()
-#: src/components/top8/TextEditor/TextEditor.tsx:141
+#: src/components/top8/TextEditor/TextEditor.tsx:217
 msgid "Enter {0}..."
 msgstr ""
 
@@ -1534,6 +1556,24 @@ msgstr ""
 #: src/components/top8/AnimationPreview/AnimationPreview.tsx:240
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:337
 msgid "Export video"
+msgstr ""
+
+#: src/consts/fontWeights.ts:14
+#~ msgid "Extra Bold"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:15
+msgctxt "font weight"
+msgid "Extra Bold"
+msgstr ""
+
+#: src/consts/fontWeights.ts:8
+#~ msgid "Extra Light"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:9
+msgctxt "font weight"
+msgid "Extra Light"
 msgstr ""
 
 #: src/hooks/top8/useFetchChallonge.ts:180
@@ -1652,7 +1692,7 @@ msgstr ""
 msgid "Finished"
 msgstr ""
 
-#: src/components/studio/StudioStage/StudioStage.tsx:344
+#: src/components/studio/StudioStage/StudioStage.tsx:349
 msgid "Fit"
 msgstr ""
 
@@ -2084,6 +2124,11 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
+#: src/consts/fontWeights.ts:10
+msgctxt "font weight"
+msgid "Light"
+msgstr ""
+
 #: src/components/top8/AnimationPreview/AnimationSettingsFields.tsx:48
 msgid "Light sweep"
 msgstr ""
@@ -2332,6 +2377,15 @@ msgstr ""
 msgid "Maximum height"
 msgstr ""
 
+#: src/consts/fontWeights.ts:11
+#~ msgid "Medium"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:12
+msgctxt "font weight"
+msgid "Medium"
+msgstr ""
+
 #: src/consts/games.ts:40
 msgid "Melee"
 msgstr ""
@@ -2366,6 +2420,10 @@ msgstr ""
 
 #: src/components/top8/AssetSelector/AssetSelector.tsx:86
 msgid "Missing image"
+msgstr ""
+
+#: src/components/shared/FontWeightSelect/FontWeightSelect.tsx:57
+msgid "Mixed"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:77
@@ -2442,7 +2500,7 @@ msgstr ""
 #: src/components/studio/Inspector/ElementInspector.tsx:187
 #: src/components/studio/PartsList/AddMenu.tsx:32
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:69
-#: src/components/top8/TextEditor/TextEditor.tsx:31
+#: src/components/top8/TextEditor/TextEditor.tsx:38
 #: src/consts/top8/colorLabels.ts:46
 msgid "Name"
 msgstr ""
@@ -2528,7 +2586,7 @@ msgstr ""
 msgid "No preview available"
 msgstr ""
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:321
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:333
 msgid "No results found"
 msgstr ""
 
@@ -2552,7 +2610,7 @@ msgstr ""
 msgid "No sponsor, one character"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:106
+#: src/components/top8/TextEditor/TextEditor.tsx:161
 msgid "No text content defined in this design."
 msgstr ""
 
@@ -2924,7 +2982,7 @@ msgstr ""
 #: src/components/studio/PartsList/AddMenu.tsx:34
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:324
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:325
-#: src/components/top8/TextEditor/TextEditor.tsx:33
+#: src/components/top8/TextEditor/TextEditor.tsx:40
 msgid "Placement"
 msgstr ""
 
@@ -3024,9 +3082,13 @@ msgstr ""
 msgid "Player Tag"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:157
-msgid "Player Text Colors"
+#: src/components/top8/TextEditor/TextEditor.tsx:232
+msgid "Player Text"
 msgstr ""
+
+#: src/components/top8/TextEditor/TextEditor.tsx:157
+#~ msgid "Player Text Colors"
+#~ msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:52
@@ -3102,7 +3164,7 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:311
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:312
-#: src/components/top8/TextEditor/TextEditor.tsx:32
+#: src/components/top8/TextEditor/TextEditor.tsx:39
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
 msgstr ""
@@ -3236,6 +3298,15 @@ msgstr ""
 
 #: src/components/top8/SettingsPanel/ThumbnailRegenButton.tsx:42
 msgid "Regenerate Thumbnails"
+msgstr ""
+
+#: src/consts/fontWeights.ts:10
+#~ msgid "Regular"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:11
+msgctxt "font weight"
+msgid "Regular"
 msgstr ""
 
 #: src/components/ErrorBoundary.tsx:125
@@ -3503,8 +3574,8 @@ msgstr ""
 msgid "Search variables…"
 msgstr ""
 
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:304
-#: src/components/shared/DropDownSelect/DropDownSelect.tsx:305
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:316
+#: src/components/shared/DropDownSelect/DropDownSelect.tsx:317
 msgid "Search..."
 msgstr ""
 
@@ -3556,7 +3627,7 @@ msgstr ""
 msgid "Select {0}"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:125
+#: src/components/top8/TextEditor/TextEditor.tsx:180
 msgid "Select a field to insert live tournament details, such as its name or date."
 msgstr ""
 
@@ -3584,6 +3655,15 @@ msgstr ""
 msgid "Selected"
 msgstr ""
 
+#: src/consts/fontWeights.ts:12
+#~ msgid "Semi-Bold"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:13
+msgctxt "font weight"
+msgid "Semi-Bold"
+msgstr ""
+
 #: src/components/studio/Inspector/ElementInspector.tsx:205
 #: src/components/studio/Inspector/ElementInspector.tsx:206
 msgid "Send backward"
@@ -3599,6 +3679,10 @@ msgstr ""
 
 #: src/utils/thumbnail/thumbnailTour.ts:88
 msgid "Set the two side colors, the logo and the font, and give each text its own color, outline and size."
+msgstr ""
+
+#: src/components/shared/FontWeightSelect/FontWeightSelect.tsx:82
+msgid "Set to {wanted}. The closest in this font is {shownName}."
 msgstr ""
 
 #: src/components/results/SetList/SetList.tsx:72
@@ -4168,6 +4252,10 @@ msgstr ""
 msgid "Template Studio"
 msgstr ""
 
+#: src/components/shared/FontWeightSelect/FontWeightSelect.tsx:102
+msgid "Template's weight"
+msgstr ""
+
 #: src/components/top8/SidePanel/SidePanelNav.tsx:36
 #: src/utils/thumbnail/thumbnailTour.ts:81
 #: src/utils/top8/rankerTour.ts:58
@@ -4198,7 +4286,7 @@ msgstr ""
 msgid "Text and shapes"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:109
+#: src/components/top8/TextEditor/TextEditor.tsx:164
 msgid "Text content is configured in the design layout."
 msgstr ""
 
@@ -4295,7 +4383,7 @@ msgstr ""
 msgid "There is nothing at this address. The link may be mistyped, or the page may not be available right now."
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:159
+#: src/components/top8/TextEditor/TextEditor.tsx:235
 msgid "These apply to every player."
 msgstr ""
 
@@ -4310,6 +4398,15 @@ msgstr ""
 
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:186
 msgid "Thickness"
+msgstr ""
+
+#: src/consts/fontWeights.ts:7
+#~ msgid "Thin"
+#~ msgstr ""
+
+#: src/consts/fontWeights.ts:8
+msgctxt "font weight"
+msgid "Thin"
 msgstr ""
 
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:157
@@ -4646,6 +4743,10 @@ msgstr ""
 msgid "Tournament State"
 msgstr ""
 
+#: src/components/top8/TextEditor/TextEditor.tsx:177
+msgid "Tournament Text"
+msgstr ""
+
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:120
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:158
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
@@ -4786,7 +4887,7 @@ msgstr ""
 msgid "Use the shared card"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:68
+#: src/components/top8/TextEditor/TextEditor.tsx:76
 msgid "Use the template's color"
 msgstr ""
 
@@ -5085,8 +5186,8 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-#: src/components/studio/StudioStage/StudioStage.tsx:331
-#: src/components/studio/StudioStage/StudioStage.tsx:332
+#: src/components/studio/StudioStage/StudioStage.tsx:336
+#: src/components/studio/StudioStage/StudioStage.tsx:337
 msgid "Zoom in"
 msgstr ""
 
@@ -5094,8 +5195,8 @@ msgstr ""
 msgid "Zoom In"
 msgstr ""
 
-#: src/components/studio/StudioStage/StudioStage.tsx:320
-#: src/components/studio/StudioStage/StudioStage.tsx:321
+#: src/components/studio/StudioStage/StudioStage.tsx:325
+#: src/components/studio/StudioStage/StudioStage.tsx:326
 msgid "Zoom out"
 msgstr ""
 

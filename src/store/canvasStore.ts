@@ -15,7 +15,8 @@ import { resizePlayerSlots } from "@/utils/top8/playerCount";
 import { safeLocalStorage } from "@/utils/safeStorage";
 import { clampCharacterScale } from "@/consts/top8/characterScale";
 import { withEditableGradients } from "@/utils/top8/editableGradients";
-import { setTextColor, type TextColorTarget } from "@/utils/top8/textColor";
+import { setTextColor, type TextTarget } from "@/utils/top8/textColor";
+import { setTextWeight } from "@/utils/top8/textWeight";
 
 const DEFAULT_FONT = "Dela Gothic One";
 
@@ -61,7 +62,13 @@ export type CanvasAction =
   /** A text's own color, or `null` to hand it back to the design's. */
   | {
       type: "SET_TEXT_COLOR";
-      payload: { target: TextColorTarget; color: string | null };
+      payload: { target: TextTarget; color: string | null };
+    }
+  /** A text's own weight, or `null` to hand it back to the design's. Load
+   *  the weight first (`useSetTextWeight`). */
+  | {
+      type: "SET_TEXT_WEIGHT";
+      payload: { target: TextTarget; weight: number | null };
     }
   | {
       type: "UPDATE_TEXT_CONTENT";
@@ -225,13 +232,22 @@ const canvasReducer = (
           action.payload.color,
         ),
       };
+    case "SET_TEXT_WEIGHT":
+      return {
+        design: setTextWeight(
+          state.design,
+          action.payload.target,
+          action.payload.weight,
+        ),
+      };
     case "UPDATE_TEXT_CONTENT":
       return {
         design: {
           ...state.design,
           textPalette: {
             ...state.design.textPalette,
-            // Spread over the entry: it may hold the text's own color.
+            // Spread over the entry: it may hold the text's own color and
+            // weight.
             [action.payload.id]: {
               ...state.design.textPalette?.[action.payload.id],
               ...action.payload.value,

@@ -71,13 +71,18 @@ export const resolveTextFill = (
 const isText = (element: ElementConfig): element is TextElement =>
   element.type === "text" || element.type === "smartText";
 
-const walk = (
+/** Visits every text in `elements`, however deep, including those of the
+ *  template a team's players are drawn with. */
+export const walkTexts = (
   elements: ElementConfig[] | undefined,
   visit: (element: TextElement) => void,
 ) => {
   for (const element of elements ?? []) {
     if (isText(element)) visit(element);
-    if ("elements" in element) walk(element.elements, visit);
+    if ("elements" in element) walkTexts(element.elements, visit);
+    if (element.type === "teamMembers") {
+      walkTexts([element.elementTemplate], visit);
+    }
   }
 };
 
@@ -94,8 +99,8 @@ export const getTemplateTextColor = (
     found = true;
     fill = resolveColor(element.fill, design.colorPalette);
   };
-  walk(design.tournament?.elements, visit);
-  walk(design.background?.elements, visit);
+  walkTexts(design.tournament?.elements, visit);
+  walkTexts(design.background?.elements, visit);
   return fill;
 };
 
@@ -112,8 +117,8 @@ export const getPlayerTextRoles = (
       colors.set(role, resolveColor(element.fill, design.colorPalette));
     }
   };
-  walk(design.basePlayer?.elements, visit);
-  for (const player of design.players ?? []) walk(player.elements, visit);
+  walkTexts(design.basePlayer?.elements, visit);
+  for (const player of design.players ?? []) walkTexts(player.elements, visit);
 
   return TEXT_ROLES.filter((role) => colors.has(role)).map((role) => ({
     role,
@@ -121,15 +126,15 @@ export const getPlayerTextRoles = (
   }));
 };
 
-/** Which text a color is for: an editable text, or a player text role. */
-export type TextColorTarget = { textId: string } | { role: TextRole };
+/** Which text a color or a weight is for: an editable text, or a player text role. */
+export type TextTarget = { textId: string } | { role: TextRole };
 
 /** The design with a text's own color set, or with `null` handed back to
  *  the design's color. An editable text the design does not have is left
  *  alone. */
 export const setTextColor = (
   design: Design,
-  target: TextColorTarget,
+  target: TextTarget,
   color: string | null,
 ): Design => {
   if ("textId" in target) {

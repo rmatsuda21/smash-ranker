@@ -1,4 +1,5 @@
 import type {
+  Design,
   DynamicPlayerHeight,
   ElementConfig,
   FlexGroupElementConfig,
@@ -23,7 +24,7 @@ const findFlexGroup = (
 
 /**
  * How much taller than its configured height a player has to be drawn.
- * `fontFamily` only matters to wrap-based designs, whose line breaks depend
+ * `fontFamily` and `textWeights` only matter to wrap-based designs, whose line breaks depend
  * on measured text.
  */
 export function computePlayerHeightDelta(
@@ -31,13 +32,18 @@ export function computePlayerHeightDelta(
   playerConfig: PlayerDesign,
   player: PlayerInfo | undefined,
   fontFamily: string | undefined,
+  textWeights?: Design["textWeights"],
 ): number {
   if (!player) return 0;
 
   if ("wrapGroupId" in config) {
     const group = findFlexGroup(playerConfig.elements, config.wrapGroupId);
     if (!group) return 0;
-    const height = measureWrappedFlexHeight(group, { player, fontFamily });
+    const height = measureWrappedFlexHeight(group, {
+      player,
+      fontFamily,
+      design: { textWeights },
+    });
     return Math.max(0, Math.ceil(height - (group.size?.height ?? 0)));
   }
 
@@ -194,6 +200,7 @@ export function computeDynamicPlayerLayout(
   fontFamily?: string,
   /** Moves every player down (negative: up) before any growth. */
   offsetY = 0,
+  textWeights?: Design["textWeights"],
 ): { configs: PlayerDesign[]; totalHeightDelta: number } {
   const wrap = "wrapGroupId" in dynamicHeight;
   let cumulativeDelta = 0;
@@ -206,6 +213,7 @@ export function computeDynamicPlayerLayout(
       { ...basePlayer, ...slot },
       players[i],
       fontFamily,
+      textWeights,
     );
 
     configs.push(

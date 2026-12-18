@@ -9,8 +9,6 @@ import {
   FaWandMagicSparkles,
 } from "react-icons/fa6";
 import { Trans } from "@lingui/react/macro";
-import { msg } from "@lingui/core/macro";
-import { type MessageDescriptor } from "@lingui/core";
 import { useLingui } from "@lingui/react";
 
 import cn from "classnames";
@@ -43,6 +41,7 @@ import {
   DEFAULT_PALETTE_ID,
 } from "@/consts/tierlist/tierPalettes";
 
+import { FONT_WEIGHT_LABELS } from "@/consts/fontWeights";
 import {
   ImageDisplayMode,
   TierListLayout,
@@ -50,18 +49,6 @@ import {
 } from "@/types/tierlist/TierList";
 
 import styles from "./TierDesignBar.module.scss";
-
-const WEIGHT_LABELS: Record<number, MessageDescriptor> = {
-  100: msg`Thin`,
-  200: msg`Extra Light`,
-  300: msg`Light`,
-  400: msg`Normal`,
-  500: msg`Medium`,
-  600: msg`Semi-Bold`,
-  700: msg`Bold`,
-  800: msg`Extra Bold`,
-  900: msg`Black`,
-};
 
 // What a system font stack from an older list can be asked for.
 const LEGACY_WEIGHTS = [400, 600, 700, 800, 900];
@@ -109,7 +96,9 @@ export const TierDesignBar = ({ className }: Props) => {
   const fontWeightOptions: DropDownItem<number>[] = weights.map((weight) => ({
     id: String(weight),
     value: weight,
-    display: WEIGHT_LABELS[weight] ? _(WEIGHT_LABELS[weight]) : String(weight),
+    display: FONT_WEIGHT_LABELS[weight]
+      ? _(FONT_WEIGHT_LABELS[weight])
+      : String(weight),
   }));
 
   const handleFontChange = (family: string) => {

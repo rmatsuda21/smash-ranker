@@ -10,10 +10,11 @@ import type {
   TextElementConfig,
 } from "@/types/top8/Design";
 import type { ElementFactoryContext } from "@/types/top8/ElementFactory";
-import { composeFontStyle, fontStack } from "@/utils/fonts/fontLoader";
+import { fontStack } from "@/utils/fonts/fontLoader";
 import { evaluateElementCondition } from "@/utils/top8/evaluateElementCondition";
 import { resolveElementText } from "@/utils/top8/resolveElementText";
 import { getMemberContext, getTeamMember } from "@/utils/top8/teamMember";
+import { getTextFontStyle } from "@/utils/top8/textWeight";
 import { getCharacters } from "@/utils/top8/playerCharacters";
 import {
   fitText,
@@ -41,11 +42,7 @@ export const getWrappedTextFontSize = (
     text: resolveElementText(element, context),
     fontSize,
     fontFamily: fontStack(fontFamily),
-    fontStyle: composeFontStyle(
-      fontFamily,
-      element.fontWeight,
-      element.fontStyle,
-    ),
+    fontStyle: getTextFontStyle(element, context, fontFamily),
     width: element.size.width,
     maxHeight: element.maxHeight,
   });
@@ -81,11 +78,7 @@ export const getElementMainSize = (
         text,
         fontSize: textEl.fontSize ?? 20,
         fontFamily: fontStack(fontFamily),
-        fontStyle: composeFontStyle(
-          fontFamily,
-          textEl.fontWeight,
-          textEl.fontStyle,
-        ),
+        fontStyle: getTextFontStyle(textEl, context, fontFamily),
         width: textEl.size?.width,
         letterSpacing: textEl.letterSpacing,
       });
@@ -197,11 +190,7 @@ export const getElementMainSize = (
         text: resolveElementText(element, context),
         fontSize: getWrappedTextFontSize(element, context),
         fontFamily: fontStack(fontFamily),
-        fontStyle: composeFontStyle(
-          fontFamily,
-          element.fontWeight,
-          element.fontStyle,
-        ),
+        fontStyle: getTextFontStyle(element, context, fontFamily),
         width: element.size.width,
       });
     }
@@ -214,11 +203,7 @@ export const getElementMainSize = (
         text: resolveElementText(element, context),
         fontSize: element.fontSize ?? 20,
         fontFamily: fontStack(fontFamily),
-        fontStyle: composeFontStyle(
-          fontFamily,
-          element.fontWeight,
-          element.fontStyle,
-        ),
+        fontStyle: getTextFontStyle(element, context, fontFamily),
         width: element.size.width,
         anchor: "topLeft",
         letterSpacing: element.letterSpacing,

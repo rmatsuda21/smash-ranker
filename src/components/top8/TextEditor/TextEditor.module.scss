@@ -1,17 +1,19 @@
+@use "@/_theme" as *;
+
 .intro {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-
-  p {
-    margin: 0;
-    font-size: var(--font-size-md);
-    line-height: 1.5;
-    color: var(--fg-1);
-  }
 }
 
-.intro .hint,
+.title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg-1);
+}
+
 .hint {
   margin: 0;
   font-size: var(--font-size-sm);
@@ -32,33 +34,93 @@ section.empty {
   color: var(--fg-2);
 }
 
-.color {
-  position: relative;
-  flex-shrink: 0;
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+// What the text is and how it is drawn on the first line, the field with its
+// words under it. The field is the only box, so it reads as the input.
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+// A text's name, then its weight and color, which line up down the panel.
+.textHeader {
   display: flex;
   align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
 
-  // A text with a color of its own: a dot on the swatch's corner.
-  &.custom::after {
-    content: "";
-    position: absolute;
-    top: -3px;
-    right: -3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--accent-9);
-    box-shadow: 0 0 0 2px var(--bg-app);
-    pointer-events: none;
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @include mobile {
+    min-height: 40px;
   }
 }
 
-.roleRow {
+.textName {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.color {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: 28px;
+}
+
+.color .swatch > :first-child {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-color: var(--gray-8);
+  border-radius: 50%;
+
+  // Room for a finger, without a bigger swatch.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+
+    @include mobile {
+      inset: -12px -8px;
+    }
+  }
+}
+
+// A color of the user's own: a ring around the swatch.
+.custom .swatch > :first-child {
+  box-shadow:
+    0 0 0 2px var(--bg-raised),
+    0 0 0 3.5px var(--accent-9);
+}
+
+// The player texts have no words to edit, so they are lines of one block.
+.roles {
+  padding: 0 var(--space-3);
+  background-color: var(--bg-raised);
+  border-radius: var(--radius-md);
+
+  .textHeader {
+    min-height: 40px;
+
+    @include mobile {
+      min-height: 48px;
+    }
+
+    + .textHeader {
+      border-top: 1px solid var(--border);
+    }
+  }
 }
 
 .roleName {

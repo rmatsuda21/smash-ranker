@@ -1,17 +1,10 @@
 @use "@/_theme" as *;
 
-// The field, anything beside it, then the chips on a row of their own.
+// The field, then the chips on a row of their own.
 .richTextInput {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.trailing {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  height: var(--field-h, 36px);
 }
 
 // Drawn like the other editor fields. Holds text and placeholder pills in
@@ -137,8 +130,7 @@
   flex-wrap: wrap;
   gap: var(--space-1);
 
-  // Open for the field itself (and while a chip has focus), not for what
-  // sits beside the field: its color picker opens inside this element.
+  // Open for the field itself, and while a chip has focus.
   .editor:focus ~ &,
   &:focus-within {
     display: flex;

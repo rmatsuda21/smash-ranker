@@ -34,6 +34,11 @@ type Props<T> = {
   className?: string;
   searchable?: boolean;
   searchPlaceholder?: string;
+  "aria-label"?: string;
+  /** Width of the list, for one wider than its trigger. It then lines up
+   *  with the trigger's right edge. */
+  menuWidth?: number;
+  onOpen?: () => void;
   renderOption?: (
     option: DropDownItem<T>,
     isSelected?: boolean,
@@ -88,6 +93,9 @@ export const DropDownSelect = <T,>({
   className,
   searchable = false,
   searchPlaceholder,
+  "aria-label": ariaLabel,
+  menuWidth,
+  onOpen,
   renderOption,
 }: Props<T>) => {
   const { t } = useLingui();
@@ -124,9 +132,10 @@ export const DropDownSelect = <T,>({
     [onChange],
   );
 
-  const toggleDropdown = useCallback(() => {
-    setIsOpen((prev) => !prev);
-  }, []);
+  const toggleDropdown = () => {
+    if (!isOpen) onOpen?.();
+    setIsOpen(!isOpen);
+  };
 
   const closeDropdown = useCallback(() => {
     // Dismissed from the keyboard (Esc) with focus still inside the list:
@@ -229,6 +238,7 @@ export const DropDownSelect = <T,>({
   const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (!isOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
       e.preventDefault();
+      onOpen?.();
       setIsOpen(true);
     }
   };
@@ -269,6 +279,7 @@ export const DropDownSelect = <T,>({
         onClick={toggleDropdown}
         onKeyDown={handleTriggerKeyDown}
         disabled={disabled || loading}
+        aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? listboxId : undefined}
@@ -285,9 +296,10 @@ export const DropDownSelect = <T,>({
         anchorRef={triggerRef}
         open={isOpen}
         onClose={closeDropdown}
-        placement="bottom-start"
+        placement={menuWidth ? "bottom-end" : "bottom-start"}
         offset={5}
-        matchAnchorWidth
+        minWidth={menuWidth}
+        matchAnchorWidth={!menuWidth}
         className={styles.dropdown}
         role={null}
         onKeyDown={handleKeyDown}

@@ -534,12 +534,19 @@ export interface Design {
     string,
     { color: string; name: string; group?: string }
   >;
-  /** The texts the user can edit in the Texts tab. `color` is one the user
-   *  gave that text, in place of its element's `fill`. */
-  textPalette?: Record<string, { text: string; name: string; color?: string }>;
+  /** The texts the user can edit in the Texts tab. `color` and
+   *  `fontWeight` are ones the user gave that text, in place of its
+   *  element's. */
+  textPalette?: Record<
+    string,
+    { text: string; name: string; color?: string; fontWeight?: number }
+  >;
   /** Colors the user gave the text on a player's card, by what the text
    *  is, in place of each element's `fill`. */
   textColors?: Partial<Record<TextRole, string>>;
+  /** The same for their weights, in place of each element's `fontWeight`:
+   *  the weight asked for, whether or not the font has it. */
+  textWeights?: Partial<Record<TextRole, number>>;
   /** Gradients the user can edit in the Design tab. A gradient fill draws
    *  one of them by naming its key as `paletteId`. */
   gradientPalette?: Record<string, EditableGradient>;

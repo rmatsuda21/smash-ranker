@@ -10,8 +10,9 @@ import { CanvasText } from "@/components/top8/Canvas/CanvasText";
 import { SmartText } from "@/components/top8/SmartText/SmartText";
 import { resolveColor } from "@/utils/top8/resolveColor";
 import { resolveTextFill } from "@/utils/top8/textColor";
+import { getTextFontStyle } from "@/utils/top8/textWeight";
 import { resolveElementText } from "@/utils/top8/resolveElementText";
-import { composeFontStyle, fontStack } from "@/utils/fonts/fontLoader";
+import { fontStack } from "@/utils/fonts/fontLoader";
 import { getElementKey } from "../elementKey";
 import { getWrappedTextFontSize } from "../layout/measureElement";
 
@@ -31,13 +32,8 @@ const resolveTextProps = (
     text: resolveElementText(element, context),
     fontFamily: fontStack(fontFamily),
     fontSize: element.fontSize ?? 20,
-    // Always through `composeFontStyle`: Konva's `fontStyle` carries both
-    // weight and italic.
-    fontStyle: composeFontStyle(
-      fontFamily,
-      element.fontWeight,
-      element.fontStyle,
-    ),
+    // Konva's `fontStyle` carries both weight and italic.
+    fontStyle: getTextFontStyle(element, context, fontFamily),
     fill: resolveTextFill(element, design) ?? "white",
     align: element.align ?? "left",
     shadowColor: resolveColor(element.shadowColor, palette),
