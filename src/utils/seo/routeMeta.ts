@@ -3,13 +3,20 @@ import { decodeInvite } from "../predict/inviteCode.js";
 export type RouteMeta = {
   // The title shared in link previews.
   title: string;
-  // The browser tab's title, when it is shorter than the shared one. The app
-  // sets the same one once it runs (`useDocumentTitle`).
+  // The page's `<title>`, when it is shorter than the shared one. The app
+  // sets the same words once it runs (`useDocumentTitle`), and a search
+  // engine reads the page after that, so the two have to agree.
   tabTitle?: string;
   description: string;
   image: string;
   url: string;
   type: "website" | "article";
+  // A page that should not be in search results: someone's own page, or a
+  // tool that is not released.
+  noindex?: boolean;
+  // What the page is, for search engines' structured data: the site's home
+  // page, or one of its tools.
+  schema?: "site" | "tool";
 };
 
 // The address the site is served at: the bare domain redirects here, so
@@ -20,45 +27,56 @@ const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
 const STATIC_ROUTES: Record<string, RouteMeta> = {
   "/": {
     title: "Smash Ranker — Tournament graphics for Super Smash Bros.",
-    tabTitle: "Smash Ranker",
     description:
-      "Free online tools for Super Smash Bros. tournaments: Top 8 graphics, tier lists, predictions, player recaps and thumbnails. No signup required.",
+      "Free online tools for Super Smash Bros. Ultimate, Melee and Rivals 2 tournaments: Top 8 graphics, tier lists, predictions, player recaps and video thumbnails, filled in from start.gg.",
     image: DEFAULT_IMAGE,
     url: `${SITE}/`,
     type: "website",
+    schema: "site",
   },
   "/ranker": {
-    title: "Ranker | Smash Ranker",
+    title:
+      "Top 8 Graphic Maker for Smash Ultimate, Melee & Rivals 2 | Smash Ranker",
+    tabTitle: "Top 8 Graphic Maker | Smash Ranker",
     description:
-      "Generate Top 8 bracket graphics for your Super Smash Bros. tournament.",
+      "Make a Top 8 results graphic for your Smash Ultimate, Melee or Rivals 2 tournament in seconds. Paste a start.gg, Challonge or Tonamel link, pick a template and download. Free, no signup.",
     image: DEFAULT_IMAGE,
     url: `${SITE}/ranker`,
     type: "website",
+    schema: "tool",
   },
   "/tier": {
-    title: "Tier List | Smash Ranker",
+    title:
+      "Tier List Maker for Smash Ultimate, Melee & Rivals 2 | Smash Ranker",
+    tabTitle: "Tier List Maker | Smash Ranker",
     description:
-      "Build and share Super Smash Bros. tier lists with customizable labels, layout, and image style.",
+      "Drag and drop every Smash Ultimate, Melee or Rivals 2 character into your own tier list, style it and save it as an image. Free, no signup.",
     image: DEFAULT_IMAGE,
     url: `${SITE}/tier`,
     type: "website",
+    schema: "tool",
   },
   "/predict": {
-    title: "Predictions | Smash Ranker",
+    title: "Smash Tournament Prediction Maker | Smash Ranker",
+    tabTitle: "Tournament Predictions | Smash Ranker",
     description:
-      "Make and share your tournament predictions for any Super Smash Bros. tournament.",
+      "Predict the Top 8 of any Super Smash Bros. tournament on start.gg: rank the entrants, share the graphic and invite friends to make their own.",
     image: DEFAULT_IMAGE,
     url: `${SITE}/predict`,
     type: "website",
+    schema: "tool",
   },
   "/thumbnail": {
-    title: "Thumbnail Maker | Smash Ranker",
+    title: "Smash VS Thumbnail Maker for Tournament Videos | Smash Ranker",
+    tabTitle: "Thumbnail Maker | Smash Ranker",
     description:
-      "Make video thumbnails for Super Smash Bros. sets, filled in from start.gg.",
+      "Make player vs player video thumbnails for Super Smash Bros. sets. Load a start.gg event to fill in names, characters and rounds, then save every set at once.",
     image: DEFAULT_IMAGE,
     url: `${SITE}/thumbnail`,
     type: "website",
+    schema: "tool",
   },
+  // Not released (behind a flag), so kept out of search results until it is.
   "/studio": {
     title: "Template Studio | Smash Ranker",
     description:
@@ -66,15 +84,35 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     image: DEFAULT_IMAGE,
     url: `${SITE}/studio`,
     type: "website",
+    noindex: true,
   },
   "/results": {
-    title: "Tournament Recap | Smash Ranker",
-    tabTitle: "Recap | Smash Ranker",
+    title: "Smash Tournament Recap Graphic Maker | Smash Ranker",
+    tabTitle: "Tournament Recap | Smash Ranker",
     description:
-      "Turn a player's tournament run into a shareable graphic: placement, record and every set.",
+      "Turn a player's Super Smash Bros. tournament run into a shareable graphic: placement, record, seed and every set with characters and scores, from a start.gg link.",
     image: DEFAULT_IMAGE,
     url: `${SITE}/results`,
     type: "website",
+    schema: "tool",
+  },
+  // The visitor's own pages: nothing for a search engine to show.
+  "/me": {
+    title: "Profile | Smash Ranker",
+    description:
+      "Your Super Smash Bros. tournament history and stats from start.gg.",
+    image: DEFAULT_IMAGE,
+    url: `${SITE}/me`,
+    type: "website",
+    noindex: true,
+  },
+  "/recap": {
+    title: "Yearly Recap | Smash Ranker",
+    description: "Your year of Super Smash Bros. tournaments, as a story.",
+    image: DEFAULT_IMAGE,
+    url: `${SITE}/recap`,
+    type: "website",
+    noindex: true,
   },
   "/tos": {
     title: "Terms of Service | Smash Ranker",
@@ -105,6 +143,53 @@ const escapeAttr = (value: string): string =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
+// schema.org data for search engines. A data block, not a script that runs.
+const renderSchema = (meta: RouteMeta): string | null => {
+  if (!meta.schema) return null;
+  const app = {
+    "@type": "WebApplication",
+    name:
+      meta.schema === "site"
+        ? "Smash Ranker"
+        : (meta.tabTitle ?? meta.title).split(" | ")[0],
+    url: meta.url,
+    description: meta.description,
+    image: meta.image,
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: ["en", "ja"],
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
+  const graph =
+    meta.schema === "site"
+      ? [
+          {
+            "@type": "WebSite",
+            name: "Smash Ranker",
+            alternateName: "smash-ranker.app",
+            url: `${SITE}/`,
+          },
+          app,
+        ]
+      : [
+          {
+            ...app,
+            isPartOf: {
+              "@type": "WebSite",
+              name: "Smash Ranker",
+              url: `${SITE}/`,
+            },
+          },
+        ];
+  const json = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": graph,
+  }).replace(/</g, "\\u003c");
+  return `<script type="application/ld+json">${json}</script>`;
+};
+
 export const renderHeadTags = (meta: RouteMeta): string => {
   const t = escapeAttr(meta.title);
   const tab = escapeAttr(meta.tabTitle ?? meta.title);
@@ -115,7 +200,11 @@ export const renderHeadTags = (meta: RouteMeta): string => {
   return [
     `<title>${tab}</title>`,
     `<meta name="description" content="${d}" />`,
-    `<link rel="canonical" href="${u}" />`,
+    // A page kept out of search results names no canonical address: the two
+    // together contradict each other.
+    meta.noindex
+      ? `<meta name="robots" content="noindex" />`
+      : `<link rel="canonical" href="${u}" />`,
     `<meta property="og:type" content="${meta.type}" />`,
     `<meta property="og:site_name" content="Smash Ranker" />`,
     `<meta property="og:title" content="${t}" />`,
@@ -128,7 +217,10 @@ export const renderHeadTags = (meta: RouteMeta): string => {
     `<meta name="twitter:title" content="${t}" />`,
     `<meta name="twitter:description" content="${d}" />`,
     `<meta name="twitter:image" content="${i}" />`,
-  ].join("\n    ");
+    renderSchema(meta),
+  ]
+    .filter((tag): tag is string => tag !== null)
+    .join("\n    ");
 };
 
 // `null`: the invite names no tournament we could find (the generic tags are

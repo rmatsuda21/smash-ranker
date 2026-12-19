@@ -15,15 +15,18 @@ type PageName = { name: MessageDescriptor; flag?: FeatureFlagKey };
 
 const recapYear = RECAP_YEAR;
 
-// Each page's name in the browser tab: the menu's words where the menu has
-// the page. The home page and the login return are the site's name alone.
+// Each page's name in its title. A search engine reads the title the app
+// sets, not only the one in the HTML, so a tool is named by what it makes
+// ("Top 8 Graphic Maker", not the menu's "Ranker"). Keep these the same words
+// as the titles the edge middleware writes (`src/utils/seo/routeMeta.ts`).
+// The login return is the site's name alone; the home page adds the tagline.
 const PAGE_NAMES: Record<string, PageName | null> = {
   "/": null,
   "/oauth/callback": null,
-  "/ranker": { name: msg`Ranker` },
-  "/tier": { name: msg`Tier List` },
-  "/predict": { name: msg`Predictions` },
-  "/results": { name: msg`Recap` },
+  "/ranker": { name: msg`Top 8 Graphic Maker` },
+  "/tier": { name: msg`Tier List Maker` },
+  "/predict": { name: msg`Tournament Predictions` },
+  "/results": { name: msg`Tournament Recap` },
   "/recap": { name: msg`Recap ${recapYear}`, flag: "recap-enabled" },
   "/thumbnail": { name: msg`Thumbnail Maker` },
   "/studio": { name: msg`Template Studio`, flag: "studio-enabled" },
@@ -31,6 +34,7 @@ const PAGE_NAMES: Record<string, PageName | null> = {
   "/tos": { name: msg`Terms of Service` },
 };
 
+const TAGLINE = msg`Tournament graphics for Super Smash Bros.`;
 const NOT_FOUND = msg`Page not found`;
 
 const pageName = (
@@ -45,9 +49,14 @@ const pageName = (
   return page.flag && !flags[page.flag] ? NOT_FOUND : page.name;
 };
 
-// Keeps the tab's title on the current page, in the current language. The
+// Keeps the page's title on the current page, in the current language. The
 // edge middleware writes an English one into the HTML for crawlers; this
 // takes over once the app runs.
+//
+// It also keeps the not-found page out of search results: every address
+// answers 200 with the app, so a missing page says so with a `noindex` tag
+// (and without the canonical link the HTML came with, which names another
+// page).
 export const useDocumentTitle = () => {
   const [path] = useLocation();
   const flags = useFeatureFlags();
@@ -55,9 +64,28 @@ export const useDocumentTitle = () => {
 
   const site = _(msg`Smash Ranker`);
   const page = pageName(path, flags);
-  const title = page ? `${_(page)} | ${site}` : site;
+  const title = page
+    ? `${_(page)} | ${site}`
+    : path === "/"
+      ? `${site} — ${_(TAGLINE)}`
+      : site;
+  const notFound = page === NOT_FOUND;
 
   useEffect(() => {
     document.title = title;
   }, [title]);
+
+  useEffect(() => {
+    if (!notFound) return;
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.append(robots);
+    const canonical = document.head.querySelector('link[rel="canonical"]');
+    canonical?.remove();
+    return () => {
+      robots.remove();
+      if (canonical) document.head.append(canonical);
+    };
+  }, [notFound]);
 };

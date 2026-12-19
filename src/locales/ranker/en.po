@@ -1458,7 +1458,7 @@ msgid "Enlarge preview"
 msgstr ""
 
 #. placeholder {0}: translatedName.toLowerCase()
-#: src/components/top8/TextEditor/TextEditor.tsx:217
+#: src/components/top8/TextEditor/TextEditor.tsx:216
 msgid "Enter {0}..."
 msgstr ""
 
@@ -2833,7 +2833,7 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: src/hooks/useDocumentTitle.ts:34
+#: src/hooks/useDocumentTitle.ts:38
 #: src/pages/notFound.tsx:9
 msgid "Page not found"
 msgstr ""
@@ -3082,7 +3082,7 @@ msgstr ""
 msgid "Player Tag"
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:232
+#: src/components/top8/TextEditor/TextEditor.tsx:231
 msgid "Player Text"
 msgstr ""
 
@@ -3158,7 +3158,6 @@ msgstr ""
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
 #: src/consts/home.ts:49
-#: src/hooks/useDocumentTitle.ts:25
 msgid "Predictions"
 msgstr ""
 
@@ -3191,7 +3190,7 @@ msgid "Primary"
 msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:97
-#: src/hooks/useDocumentTitle.ts:30
+#: src/hooks/useDocumentTitle.ts:33
 msgid "Profile"
 msgstr ""
 
@@ -3228,8 +3227,8 @@ msgid "Rank the entrants before it starts"
 msgstr ""
 
 #: src/hooks/useDocumentTitle.ts:23
-msgid "Ranker"
-msgstr ""
+#~ msgid "Ranker"
+#~ msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:47
 msgid "Reading the bracket upside down..."
@@ -3245,11 +3244,11 @@ msgid "Reading your tournaments: {0} of {total}"
 msgstr ""
 
 #: src/hooks/useDocumentTitle.ts:26
-msgid "Recap"
-msgstr ""
+#~ msgid "Recap"
+#~ msgstr ""
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:38
-#: src/hooks/useDocumentTitle.ts:27
+#: src/hooks/useDocumentTitle.ts:30
 msgid "Recap {recapYear}"
 msgstr ""
 
@@ -3880,7 +3879,7 @@ msgstr ""
 
 #: src/components/Layout/Layout.tsx:129
 #: src/components/shared/SiteFooter/SiteFooter.tsx:21
-#: src/hooks/useDocumentTitle.ts:56
+#: src/hooks/useDocumentTitle.ts:67
 msgid "Smash Ranker"
 msgstr ""
 
@@ -4248,7 +4247,7 @@ msgid "Template saved"
 msgstr ""
 
 #: src/components/studio/StudioApp/StudioApp.tsx:238
-#: src/hooks/useDocumentTitle.ts:29
+#: src/hooks/useDocumentTitle.ts:32
 msgid "Template Studio"
 msgstr ""
 
@@ -4267,7 +4266,7 @@ msgid "Templates you save here or in the Ranker show up in this list."
 msgstr ""
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:28
-#: src/hooks/useDocumentTitle.ts:31
+#: src/hooks/useDocumentTitle.ts:34
 msgid "Terms of Service"
 msgstr ""
 
@@ -4383,7 +4382,7 @@ msgstr ""
 msgid "There is nothing at this address. The link may be mistyped, or the page may not be available right now."
 msgstr ""
 
-#: src/components/top8/TextEditor/TextEditor.tsx:235
+#: src/components/top8/TextEditor/TextEditor.tsx:234
 msgid "These apply to every player."
 msgstr ""
 
@@ -4506,7 +4505,7 @@ msgid "Thumbnail"
 msgstr ""
 
 #: src/consts/home.ts:43
-#: src/hooks/useDocumentTitle.ts:28
+#: src/hooks/useDocumentTitle.ts:31
 msgid "Thumbnail Maker"
 msgstr ""
 
@@ -4529,10 +4528,11 @@ msgid "Thumbnails load matches from start.gg and Hivee only for now. You can sti
 msgstr ""
 
 #: src/hooks/useDocumentTitle.ts:24
-msgid "Tier List"
-msgstr ""
+#~ msgid "Tier List"
+#~ msgstr ""
 
 #: src/consts/home.ts:31
+#: src/hooks/useDocumentTitle.ts:27
 msgid "Tier List Maker"
 msgstr ""
 
@@ -4587,6 +4587,10 @@ msgstr ""
 #: src/components/user/ProfileParts/ProfileParts.tsx:229
 #: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
+msgstr ""
+
+#: src/hooks/useDocumentTitle.ts:26
+msgid "Top 8 Graphic Maker"
 msgstr ""
 
 #: src/consts/home.ts:26
@@ -4648,7 +4652,7 @@ msgid "Tour"
 msgstr ""
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:24
-#: src/hooks/useDocumentTitle.ts:40
+#: src/hooks/useDocumentTitle.ts:44
 #: src/utils/social/templateTokens.ts:56
 msgid "Tournament"
 msgstr ""
@@ -4680,6 +4684,10 @@ msgstr ""
 
 #: src/consts/top8/placeholders.ts:44
 msgid "Tournament Full Address"
+msgstr ""
+
+#: src/hooks/useDocumentTitle.ts:37
+msgid "Tournament graphics for Super Smash Bros."
 msgstr ""
 
 #: src/consts/top8/textLabels.ts:39
@@ -4722,12 +4730,17 @@ msgstr ""
 msgid "Tournament page"
 msgstr ""
 
+#: src/hooks/useDocumentTitle.ts:28
+msgid "Tournament Predictions"
+msgstr ""
+
 #: src/consts/home.ts:25
 msgid "Tournament Ranker"
 msgstr ""
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:206
 #: src/consts/home.ts:37
+#: src/hooks/useDocumentTitle.ts:29
 msgid "Tournament Recap"
 msgstr ""
 

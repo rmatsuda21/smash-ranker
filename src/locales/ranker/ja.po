@@ -1458,7 +1458,7 @@ msgid "Enlarge preview"
 msgstr "プレビューを拡大"
 
 #. placeholder {0}: translatedName.toLowerCase()
-#: src/components/top8/TextEditor/TextEditor.tsx:217
+#: src/components/top8/TextEditor/TextEditor.tsx:216
 msgid "Enter {0}..."
 msgstr "{0}を入力..."
 
@@ -2833,7 +2833,7 @@ msgstr "上下の余白"
 msgid "Page"
 msgstr "ページ"
 
-#: src/hooks/useDocumentTitle.ts:34
+#: src/hooks/useDocumentTitle.ts:38
 #: src/pages/notFound.tsx:9
 msgid "Page not found"
 msgstr "ページが見つかりません"
@@ -3082,7 +3082,7 @@ msgstr "選手のリザルトを取得できません。"
 msgid "Player Tag"
 msgstr "選手名"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:232
+#: src/components/top8/TextEditor/TextEditor.tsx:231
 msgid "Player Text"
 msgstr "選手テキスト"
 
@@ -3158,7 +3158,6 @@ msgstr "予想人数"
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
 #: src/consts/home.ts:49
-#: src/hooks/useDocumentTitle.ts:25
 msgid "Predictions"
 msgstr "順位予想"
 
@@ -3191,7 +3190,7 @@ msgid "Primary"
 msgstr "メイン"
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:97
-#: src/hooks/useDocumentTitle.ts:30
+#: src/hooks/useDocumentTitle.ts:33
 msgid "Profile"
 msgstr "マイページ"
 
@@ -3228,8 +3227,8 @@ msgid "Rank the entrants before it starts"
 msgstr "始まる前に順位を予想"
 
 #: src/hooks/useDocumentTitle.ts:23
-msgid "Ranker"
-msgstr "リザルト作成"
+#~ msgid "Ranker"
+#~ msgstr "リザルト作成"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:47
 msgid "Reading the bracket upside down..."
@@ -3245,11 +3244,11 @@ msgid "Reading your tournaments: {0} of {total}"
 msgstr "大会を読み込み中：{0} / {total}"
 
 #: src/hooks/useDocumentTitle.ts:26
-msgid "Recap"
-msgstr "大会振り返り"
+#~ msgid "Recap"
+#~ msgstr "大会振り返り"
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:38
-#: src/hooks/useDocumentTitle.ts:27
+#: src/hooks/useDocumentTitle.ts:30
 msgid "Recap {recapYear}"
 msgstr "{recapYear}年の振り返り"
 
@@ -3880,7 +3879,7 @@ msgstr "スマッシュボール"
 
 #: src/components/Layout/Layout.tsx:129
 #: src/components/shared/SiteFooter/SiteFooter.tsx:21
-#: src/hooks/useDocumentTitle.ts:56
+#: src/hooks/useDocumentTitle.ts:67
 msgid "Smash Ranker"
 msgstr "スマッシュランカー"
 
@@ -4248,7 +4247,7 @@ msgid "Template saved"
 msgstr "テンプレートを保存しました"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:238
-#: src/hooks/useDocumentTitle.ts:29
+#: src/hooks/useDocumentTitle.ts:32
 msgid "Template Studio"
 msgstr "テンプレートスタジオ"
 
@@ -4267,7 +4266,7 @@ msgid "Templates you save here or in the Ranker show up in this list."
 msgstr "ここやRankerで保存したテンプレートがこのリストに表示されます。"
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:28
-#: src/hooks/useDocumentTitle.ts:31
+#: src/hooks/useDocumentTitle.ts:34
 msgid "Terms of Service"
 msgstr "利用規約"
 
@@ -4383,7 +4382,7 @@ msgstr "このIDの大会は見つかりません。削除されたか、非公�
 msgid "There is nothing at this address. The link may be mistyped, or the page may not be available right now."
 msgstr "このアドレスにはページがありません。リンクが間違っているか、現在このページは利用できない可能性があります。"
 
-#: src/components/top8/TextEditor/TextEditor.tsx:235
+#: src/components/top8/TextEditor/TextEditor.tsx:234
 msgid "These apply to every player."
 msgstr "すべての選手に適用されます。"
 
@@ -4506,7 +4505,7 @@ msgid "Thumbnail"
 msgstr "サムネイル"
 
 #: src/consts/home.ts:43
-#: src/hooks/useDocumentTitle.ts:28
+#: src/hooks/useDocumentTitle.ts:31
 msgid "Thumbnail Maker"
 msgstr "サムネ作成"
 
@@ -4529,10 +4528,11 @@ msgid "Thumbnails load matches from start.gg and Hivee only for now. You can sti
 msgstr "試合の読み込みは現在start.ggとHiveeのみ対応しています。手入力でも作成できます。"
 
 #: src/hooks/useDocumentTitle.ts:24
-msgid "Tier List"
-msgstr "キャラランク作成"
+#~ msgid "Tier List"
+#~ msgstr "キャラランク作成"
 
 #: src/consts/home.ts:31
+#: src/hooks/useDocumentTitle.ts:27
 msgid "Tier List Maker"
 msgstr "キャラランク作成"
 
@@ -4588,6 +4588,10 @@ msgstr "TOP8"
 #: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
 msgstr "TOP8画像"
+
+#: src/hooks/useDocumentTitle.ts:26
+msgid "Top 8 Graphic Maker"
+msgstr "TOP8リザルト画像作成"
 
 #: src/consts/home.ts:26
 msgid "Top 8 graphics"
@@ -4648,7 +4652,7 @@ msgid "Tour"
 msgstr "ツアー"
 
 #: src/components/top8/SidePanel/SidePanelNav.tsx:24
-#: src/hooks/useDocumentTitle.ts:40
+#: src/hooks/useDocumentTitle.ts:44
 #: src/utils/social/templateTokens.ts:56
 msgid "Tournament"
 msgstr "大会情報"
@@ -4681,6 +4685,10 @@ msgstr "開催日（MM/DD/YYYY）"
 #: src/consts/top8/placeholders.ts:44
 msgid "Tournament Full Address"
 msgstr "会場住所"
+
+#: src/hooks/useDocumentTitle.ts:37
+msgid "Tournament graphics for Super Smash Bros."
+msgstr "スマブラ大会の画像作成ツール"
 
 #: src/consts/top8/textLabels.ts:39
 msgid "Tournament Info"
@@ -4722,12 +4730,17 @@ msgstr "大会が見つかりませんでした"
 msgid "Tournament page"
 msgstr "大会ページ"
 
+#: src/hooks/useDocumentTitle.ts:28
+msgid "Tournament Predictions"
+msgstr "大会順位予想"
+
 #: src/consts/home.ts:25
 msgid "Tournament Ranker"
 msgstr "リザルト作成"
 
 #: src/components/results/ResultsApp/ResultsApp.tsx:206
 #: src/consts/home.ts:37
+#: src/hooks/useDocumentTitle.ts:29
 msgid "Tournament Recap"
 msgstr "大会振り返り"
 
