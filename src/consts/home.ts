@@ -23,7 +23,7 @@ export const HOME_TOOLS: HomeTool[] = [
     id: "ranker",
     to: "/ranker",
     title: msg`Tournament Ranker`,
-    caption: msg`Top 8 graphics`,
+    caption: msg`Top 8 graphic generator`,
   },
   {
     id: "tier",

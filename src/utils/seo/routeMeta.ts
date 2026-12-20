@@ -23,6 +23,9 @@ export type RouteMeta = {
 // canonical links and share tags name this one.
 const SITE = "https://www.smash-ranker.app";
 const DEFAULT_IMAGE = `${SITE}/og-image.jpg`;
+// A tool's own share image (1200×630, like the default): its finished
+// graphics beside a line about it. Made from `promo/og/tool.html`.
+const toolImage = (tool: string) => `${SITE}/og/${tool}.jpg`;
 
 const STATIC_ROUTES: Record<string, RouteMeta> = {
   "/": {
@@ -39,8 +42,8 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
       "Top 8 Graphic Maker for Smash Ultimate, Melee & Rivals 2 | Smash Ranker",
     tabTitle: "Top 8 Graphic Maker | Smash Ranker",
     description:
-      "Make a Top 8 results graphic for your Smash Ultimate, Melee or Rivals 2 tournament in seconds. Paste a start.gg, Challonge or Tonamel link, pick a template and download. Free, no signup.",
-    image: DEFAULT_IMAGE,
+      "Free Top 8 graphic generator for Smash Ultimate, Melee and Rivals 2 tournaments. Paste a start.gg, Challonge or Tonamel link, pick a template and download your results graphic in seconds. No signup.",
+    image: toolImage("ranker"),
     url: `${SITE}/ranker`,
     type: "website",
     schema: "tool",
@@ -51,7 +54,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     tabTitle: "Tier List Maker | Smash Ranker",
     description:
       "Drag and drop every Smash Ultimate, Melee or Rivals 2 character into your own tier list, style it and save it as an image. Free, no signup.",
-    image: DEFAULT_IMAGE,
+    image: toolImage("tier"),
     url: `${SITE}/tier`,
     type: "website",
     schema: "tool",
@@ -61,7 +64,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     tabTitle: "Tournament Predictions | Smash Ranker",
     description:
       "Predict the Top 8 of any Super Smash Bros. tournament on start.gg: rank the entrants, share the graphic and invite friends to make their own.",
-    image: DEFAULT_IMAGE,
+    image: toolImage("predict"),
     url: `${SITE}/predict`,
     type: "website",
     schema: "tool",
@@ -71,7 +74,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     tabTitle: "Thumbnail Maker | Smash Ranker",
     description:
       "Make player vs player video thumbnails for Super Smash Bros. sets. Load a start.gg event to fill in names, characters and rounds, then save every set at once.",
-    image: DEFAULT_IMAGE,
+    image: toolImage("thumbnail"),
     url: `${SITE}/thumbnail`,
     type: "website",
     schema: "tool",
@@ -91,7 +94,7 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     tabTitle: "Tournament Recap | Smash Ranker",
     description:
       "Turn a player's Super Smash Bros. tournament run into a shareable graphic: placement, record, seed and every set with characters and scores, from a start.gg link.",
-    image: DEFAULT_IMAGE,
+    image: toolImage("results"),
     url: `${SITE}/results`,
     type: "website",
     schema: "tool",

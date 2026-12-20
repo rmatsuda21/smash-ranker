@@ -40,7 +40,7 @@
       ]
     },
     {
-      "source": "/og-image.jpg",
+      "source": "/(og-image\\.jpg|og/.+\\.jpg)",
       "headers": [
         {
           "key": "Cache-Control",

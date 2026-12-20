@@ -4607,13 +4607,17 @@ msgstr "TOP8"
 msgid "Top 8 graphic"
 msgstr "TOP8画像"
 
+#: src/consts/home.ts:26
+msgid "Top 8 graphic generator"
+msgstr "TOP8画像"
+
 #: src/hooks/useDocumentTitle.ts:26
 msgid "Top 8 Graphic Maker"
 msgstr "TOP8リザルト画像作成"
 
 #: src/consts/home.ts:26
-msgid "Top 8 graphics"
-msgstr "TOP8画像"
+#~ msgid "Top 8 graphics"
+#~ msgstr "TOP8画像"
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:281
 msgid "Top 8 so far"
