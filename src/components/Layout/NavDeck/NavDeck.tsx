@@ -14,6 +14,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ToolArt, type ToolArtKind } from "@/components/home/ToolArt/ToolArt";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
 
+import { NavAccount } from "./NavAccount";
 import styles from "./NavDeck.module.scss";
 
 type Card = {
@@ -104,9 +105,10 @@ export const NavDeck = ({ isOpen, onClose, actionsRef }: Props) => {
   useEffect(() => {
     if (!isOpen) return;
     const panel = panelRef.current;
+    // The open page, else the first tool: not the account row above them.
     const link =
       panel?.querySelector<HTMLElement>("[aria-current]") ??
-      panel?.querySelector<HTMLElement>("a");
+      panel?.querySelector<HTMLElement>("[data-card]");
     link?.focus({ preventScroll: true });
   }, [isOpen]);
 
@@ -133,12 +135,14 @@ export const NavDeck = ({ isOpen, onClose, actionsRef }: Props) => {
         inert={!isOpen}
       >
         <div className={styles.scroll}>
+          <NavAccount onNavigate={onClose} />
           <div className={styles.cards}>
             {cards.map((card, i) => (
               <Link
                 key={card.href}
                 href={card.href}
                 className={styles.card}
+                data-card=""
                 aria-current={location === card.href ? "page" : undefined}
                 data-play={turn === i || undefined}
                 onClick={onClose}

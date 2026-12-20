@@ -235,6 +235,10 @@ msgstr ""
 msgid "Accent Color"
 msgstr ""
 
+#: src/components/Layout/NavDeck/NavAccount.tsx:69
+msgid "Account"
+msgstr ""
+
 #: src/components/studio/Inspector/LayoutCards.tsx:290
 msgid "Across, then down"
 msgstr ""
@@ -247,7 +251,7 @@ msgstr ""
 msgid "Add a color"
 msgstr ""
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:206
+#: src/components/top8/PlayersTable/TeamRows.tsx:219
 msgid "Add a player to team {number}"
 msgstr ""
 
@@ -264,12 +268,12 @@ msgstr ""
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:259
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:260
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
-#: src/components/top8/PlayersTable/TeamRows.tsx:211
+#: src/components/top8/PlayersTable/TeamRows.tsx:224
 msgid "Add player"
 msgstr ""
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
-#: src/components/top8/PlayersTable/TeamRows.tsx:211
+#: src/components/top8/PlayersTable/TeamRows.tsx:224
 msgid "Add teammate"
 msgstr ""
 
@@ -1628,7 +1632,7 @@ msgstr ""
 msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
 msgstr ""
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:46
+#: src/components/Layout/NavDeck/NavDeck.tsx:47
 msgid "Every tool in one place"
 msgstr ""
 
@@ -2036,7 +2040,7 @@ msgstr ""
 msgid "Hold while dragging to stop it snapping"
 msgstr ""
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:45
+#: src/components/Layout/NavDeck/NavDeck.tsx:46
 msgid "Home"
 msgstr ""
 
@@ -2137,6 +2141,7 @@ msgid "Join the official server for help, feedback, and updates!"
 msgstr ""
 
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:40
+#: src/components/Layout/NavDeck/NavAccount.tsx:53
 msgid "Jump straight to graphics for your own tournaments"
 msgstr ""
 
@@ -2384,6 +2389,7 @@ msgstr ""
 
 #: src/components/home/HomeParts/HomeParts.tsx:49
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:37
+#: src/components/Layout/NavDeck/NavAccount.tsx:50
 #: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr ""
@@ -2396,9 +2402,14 @@ msgstr ""
 msgid "Log in with start.gg to see every tournament you've entered and make graphics for them in one click."
 msgstr ""
 
+#: src/components/Layout/NavDeck/NavAccount.tsx:91
 #: src/components/user/ProfileHead/ProfileHead.tsx:152
 #: src/components/user/ProfileHead/ProfileHead.tsx:233
 msgid "Log out"
+msgstr ""
+
+#: src/components/Layout/NavDeck/NavAccount.tsx:65
+msgid "Logged out"
 msgstr ""
 
 #: src/pages/oauthCallback.tsx:139
@@ -2525,7 +2536,7 @@ msgstr ""
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
 msgstr ""
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:132
+#: src/components/Layout/NavDeck/NavDeck.tsx:134
 msgid "Menu"
 msgstr ""
 
@@ -2597,11 +2608,11 @@ msgstr ""
 msgid "Move player {number} up"
 msgstr ""
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:120
+#: src/components/top8/PlayersTable/TeamRows.tsx:121
 msgid "Move team {number} down"
 msgstr ""
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:111
+#: src/components/top8/PlayersTable/TeamRows.tsx:112
 msgid "Move team {number} up"
 msgstr ""
 
@@ -3435,7 +3446,7 @@ msgstr ""
 #~ msgid "Recap"
 #~ msgstr ""
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:38
+#: src/components/Layout/NavDeck/NavDeck.tsx:39
 #: src/hooks/useDocumentTitle.ts:30
 msgid "Recap {recapYear}"
 msgstr ""
@@ -4378,11 +4389,11 @@ msgid "Team Name"
 msgstr ""
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:228
-#: src/components/top8/PlayersTable/TeamRows.tsx:93
+#: src/components/top8/PlayersTable/TeamRows.tsx:94
 msgid "Team name (optional)"
 msgstr ""
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:89
+#: src/components/top8/PlayersTable/TeamRows.tsx:90
 msgid "Team name, team {number}"
 msgstr ""
 
@@ -5456,6 +5467,7 @@ msgid "Your predictions"
 msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:94
+#: src/components/Layout/NavDeck/NavAccount.tsx:85
 msgid "Your profile"
 msgstr ""
 
@@ -5492,7 +5504,7 @@ msgstr ""
 msgid "Your upcoming tournaments"
 msgstr ""
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:39
+#: src/components/Layout/NavDeck/NavDeck.tsx:40
 #: src/components/user/ProfileHead/ProfileHead.tsx:209
 msgid "Your year, told as a story"
 msgstr ""

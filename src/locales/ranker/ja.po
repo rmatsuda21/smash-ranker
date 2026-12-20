@@ -235,6 +235,10 @@ msgstr "アクセント"
 msgid "Accent Color"
 msgstr "アクセントカラー"
 
+#: src/components/Layout/NavDeck/NavAccount.tsx:69
+msgid "Account"
+msgstr "アカウント"
+
 #: src/components/studio/Inspector/LayoutCards.tsx:290
 msgid "Across, then down"
 msgstr "横に並べてから下へ"
@@ -247,7 +251,7 @@ msgstr "追加"
 msgid "Add a color"
 msgstr "色を追加"
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:206
+#: src/components/top8/PlayersTable/TeamRows.tsx:219
 msgid "Add a player to team {number}"
 msgstr "チーム{number}にプレイヤーを追加"
 
@@ -264,12 +268,12 @@ msgstr "枠を追加"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:259
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:260
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
-#: src/components/top8/PlayersTable/TeamRows.tsx:211
+#: src/components/top8/PlayersTable/TeamRows.tsx:224
 msgid "Add player"
 msgstr "選手を追加"
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
-#: src/components/top8/PlayersTable/TeamRows.tsx:211
+#: src/components/top8/PlayersTable/TeamRows.tsx:224
 msgid "Add teammate"
 msgstr "チームメイトを追加"
 
@@ -1628,7 +1632,7 @@ msgstr "大会に出たすべての月。年を選ぶとその年だけ表示し
 msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
 msgstr "イベントの全試合が新しい順に並びます。試合を選ぶと内容が入力され、チェックを入れた試合はまとめて保存できます。"
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:46
+#: src/components/Layout/NavDeck/NavDeck.tsx:47
 msgid "Every tool in one place"
 msgstr "すべてのツールはここから"
 
@@ -2036,7 +2040,7 @@ msgstr "Hiveeへのリクエストが多すぎます。しばらくしてから�
 msgid "Hold while dragging to stop it snapping"
 msgstr "ドラッグ中に押すとスナップしません"
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:45
+#: src/components/Layout/NavDeck/NavDeck.tsx:46
 msgid "Home"
 msgstr "ホーム"
 
@@ -2137,6 +2141,7 @@ msgid "Join the official server for help, feedback, and updates!"
 msgstr "公式サーバーで情報発信を行なってます！"
 
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:40
+#: src/components/Layout/NavDeck/NavAccount.tsx:53
 msgid "Jump straight to graphics for your own tournaments"
 msgstr "自分が出た大会の画像をすぐに作れます"
 
@@ -2384,6 +2389,7 @@ msgstr "このツールを使うにはログインが必要です"
 
 #: src/components/home/HomeParts/HomeParts.tsx:49
 #: src/components/home/LoginPrompt/LoginPrompt.tsx:37
+#: src/components/Layout/NavDeck/NavAccount.tsx:50
 #: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
@@ -2396,10 +2402,15 @@ msgstr "大会を読み込むにはstart.ggでのログインが必要です。�
 msgid "Log in with start.gg to see every tournament you've entered and make graphics for them in one click."
 msgstr "start.ggでログインすると、これまで出た大会が一覧で見られて、ワンクリックで画像を作れます。"
 
+#: src/components/Layout/NavDeck/NavAccount.tsx:91
 #: src/components/user/ProfileHead/ProfileHead.tsx:152
 #: src/components/user/ProfileHead/ProfileHead.tsx:233
 msgid "Log out"
 msgstr "ログアウト"
+
+#: src/components/Layout/NavDeck/NavAccount.tsx:65
+msgid "Logged out"
+msgstr "ログアウトしました"
 
 #: src/pages/oauthCallback.tsx:139
 msgid "Logging you in with start.gg..."
@@ -2525,7 +2536,7 @@ msgstr "DXとRivals 2の素材パック"
 msgid "Melee renders & icons, by Efisio, Cjag, Cahalan and Radzo73"
 msgstr "DXの立ち絵・アイコン（Efisio、Cjag、Cahalan、Radzo73）"
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:132
+#: src/components/Layout/NavDeck/NavDeck.tsx:134
 msgid "Menu"
 msgstr "メニュー"
 
@@ -2597,11 +2608,11 @@ msgstr "プレイヤー{number}を下へ移動"
 msgid "Move player {number} up"
 msgstr "プレイヤー{number}を上へ移動"
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:120
+#: src/components/top8/PlayersTable/TeamRows.tsx:121
 msgid "Move team {number} down"
 msgstr "チーム{number}を下へ移動"
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:111
+#: src/components/top8/PlayersTable/TeamRows.tsx:112
 msgid "Move team {number} up"
 msgstr "チーム{number}を上へ移動"
 
@@ -3435,7 +3446,7 @@ msgstr "大会を読み込み中：{0} / {total}"
 #~ msgid "Recap"
 #~ msgstr "大会振り返り"
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:38
+#: src/components/Layout/NavDeck/NavDeck.tsx:39
 #: src/hooks/useDocumentTitle.ts:30
 msgid "Recap {recapYear}"
 msgstr "{recapYear}年の振り返り"
@@ -4378,11 +4389,11 @@ msgid "Team Name"
 msgstr "チーム名"
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:228
-#: src/components/top8/PlayersTable/TeamRows.tsx:93
+#: src/components/top8/PlayersTable/TeamRows.tsx:94
 msgid "Team name (optional)"
 msgstr "チーム名（任意）"
 
-#: src/components/top8/PlayersTable/TeamRows.tsx:89
+#: src/components/top8/PlayersTable/TeamRows.tsx:90
 msgid "Team name, team {number}"
 msgstr "チーム名、チーム{number}"
 
@@ -5456,6 +5467,7 @@ msgid "Your predictions"
 msgstr "あなたの予想"
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:94
+#: src/components/Layout/NavDeck/NavAccount.tsx:85
 msgid "Your profile"
 msgstr "マイページ"
 
@@ -5492,7 +5504,7 @@ msgstr "出た大会をまとめてチェック"
 msgid "Your upcoming tournaments"
 msgstr "出場予定の大会"
 
-#: src/components/Layout/NavDeck/NavDeck.tsx:39
+#: src/components/Layout/NavDeck/NavDeck.tsx:40
 #: src/components/user/ProfileHead/ProfileHead.tsx:209
 msgid "Your year, told as a story"
 msgstr "あなたの一年をストーリーで"

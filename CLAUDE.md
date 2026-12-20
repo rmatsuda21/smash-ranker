@@ -62,6 +62,7 @@ No test runner is configured. Use `bun lint` and `bun build` to validate changes
 The burger in the header opens `NavDeck` (`src/components/Layout/NavDeck/`): a panel that grows out of the burger's corner (the full width on a phone) with a card per tool, its titles and captions from `HOME_TOOLS`. It sits under the header (`--z-popover` against `--z-modal`), so the burger, gear and avatar stay on top of it and the burger closes it. Ordinary links, `aria-current` on the open page, which takes the focus; Escape gives the focus back to the burger.
 
 - **Six cards** — the sixth is the yearly recap when `recap-enabled` is on, with Home as a button under the cards; with the flag off Home is the sixth card. The grid is always full: a new tool needs a thought about that.
+- **Account row** — `NavAccount`, above the cards. Logged out, the start.gg login (`useStartLogin`, back to the page the menu was opened on, query included; hidden where `canShowLogin` is false). Logged in, the player as the link to `/me` and a Log out button, which stays on the page and shows a toast. The focus on opening goes to the open page's card or the first card (`data-card`), not this row.
 - **Drawings** — `ToolArt` (`src/components/home/ToolArt/`, also on `ToolLanding`), inlined SVGs that act out their tool while the card holding them is hovered, focused or marked `data-play`. Where there is no hover the menu marks the cards one after another, once, as it opens (`useCardTurn`).
 
 ### Home page (`/`)
