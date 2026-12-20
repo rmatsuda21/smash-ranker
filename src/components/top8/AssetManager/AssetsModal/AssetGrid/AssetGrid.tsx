@@ -50,10 +50,7 @@ export const AssetGrid = ({
               <Trans>No assets yet</Trans>
             </p>
             <p className={styles.emptyHint}>
-              <Trans>
-                Drop images here, or upload them. Up to 2MB each, 10MB for a GIF
-                or WebP.
-              </Trans>
+              <Trans>Drop images here, or upload them. Up to 10MB each.</Trans>
             </p>
             <Button onClick={onUploadClick}>
               <FaUpload size={12} />
