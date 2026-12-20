@@ -12,16 +12,18 @@ import { renewSessionIfNeeded } from "@/utils/auth/session";
 // Keep a start.gg login alive between visits.
 renewSessionIfNeeded();
 
-function App() {
+// `ssrPath` is the address being rendered when there is no browser: the
+// pages rendered to HTML at build time (`src/prerender.tsx`).
+function App({ ssrPath }: { ssrPath?: string }) {
   // `/ja/...` is the same app in Japanese: the router is based at the
   // address's language, so routes and links are written without one.
-  const base = useLocaleBase();
+  const base = useLocaleBase(ssrPath);
 
   return (
     <ErrorBoundary>
       <ToastProvider>
         <FeatureFlagsProvider>
-          <Router base={base}>
+          <Router base={base} ssrPath={ssrPath}>
             <Layout>
               <PageRouter />
             </Layout>

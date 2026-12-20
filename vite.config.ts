@@ -50,11 +50,14 @@ const zustandEnvRead = () => ({
 });
 
 // https://vite.dev/config/
-export default defineConfig(() => {
-  const shouldAnalyze = process.env.ANALYZE === "true";
+export default defineConfig(({ isSsrBuild }) => {
+  // The second build, of the app as a module that renders pages to HTML
+  // (`scripts/prerender.ts`), uploads and analyzes nothing.
+  const shouldAnalyze = process.env.ANALYZE === "true" && !isSsrBuild;
   // Source-map upload only runs when SENTRY_AUTH_TOKEN is present (CI/Vercel
   // build). Without the token the build still succeeds — local builds skip it.
-  const shouldUploadSentry = Boolean(process.env.SENTRY_AUTH_TOKEN);
+  const shouldUploadSentry =
+    Boolean(process.env.SENTRY_AUTH_TOKEN) && !isSsrBuild;
   // `bun run dev:https` serves the dev site at
   // https://local.smash-ranker.app:5173, the address for testing start.gg
   // login locally: start.gg does not accept `localhost` in a redirect URI.

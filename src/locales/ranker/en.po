@@ -185,7 +185,7 @@ msgstr ""
 msgid "A built-in template opens as a copy: saving makes a new template of your own."
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:51
+#: src/components/shared/SiteFooter/SiteFooter.tsx:52
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr ""
 
@@ -580,7 +580,7 @@ msgstr ""
 msgid "busiest"
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:48
+#: src/components/shared/SiteFooter/SiteFooter.tsx:49
 #: src/components/top8/InfoPanel/InfoPanel.tsx:74
 msgid "Buy me a coffee"
 msgstr ""
@@ -1936,7 +1936,7 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:38
+#: src/components/shared/SiteFooter/SiteFooter.tsx:39
 msgid "Help & feedback"
 msgstr ""
 
@@ -2063,7 +2063,7 @@ msgstr ""
 msgid "Join the official server for help, feedback, and updates!"
 msgstr ""
 
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:39
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:40
 msgid "Jump straight to graphics for your own tournaments"
 msgstr ""
 
@@ -2288,21 +2288,21 @@ msgstr ""
 msgid "Log in once more to finish"
 msgstr ""
 
-#: src/components/shared/LoginGate/LoginGate.tsx:62
+#: src/components/shared/LoginGate/LoginGate.tsx:61
 msgid "Log in to see this tournament"
 msgstr ""
 
-#: src/components/shared/LoginGate/LoginGate.tsx:64
+#: src/components/shared/LoginGate/LoginGate.tsx:63
 msgid "Log in to use this tool"
 msgstr ""
 
 #: src/components/home/HomeParts/HomeParts.tsx:49
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:36
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:37
 #: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr ""
 
-#: src/components/shared/LoginGate/LoginGate.tsx:47
+#: src/components/shared/LoginGate/LoginGate.tsx:46
 msgid "Log in with start.gg to load a tournament. It takes a few seconds, and you come straight back to this page."
 msgstr ""
 
@@ -3967,7 +3967,7 @@ msgid "Smash Ball"
 msgstr ""
 
 #: src/components/Layout/Layout.tsx:129
-#: src/components/shared/SiteFooter/SiteFooter.tsx:21
+#: src/components/shared/SiteFooter/SiteFooter.tsx:22
 #: src/hooks/useDocumentTitle.ts:65
 msgid "Smash Ranker"
 msgstr ""
@@ -3976,7 +3976,7 @@ msgstr ""
 msgid "Smash Ranker is open in another tab with an older version. Close the other tabs to load your saved templates and images."
 msgstr ""
 
-#: src/components/shared/LoginGate/LoginGate.tsx:68
+#: src/components/shared/LoginGate/LoginGate.tsx:67
 msgid "Smash Ranker needs a start.gg login for now. It takes a few seconds, and you come straight back to this page."
 msgstr ""
 
@@ -4358,7 +4358,7 @@ msgstr ""
 msgid "Templates you save here or in the Ranker show up in this list."
 msgstr ""
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:28
+#: src/components/shared/SiteFooter/SiteFooter.tsx:29
 #: src/hooks/useDocumentTitle.ts:34
 msgid "Terms of Service"
 msgstr ""
@@ -4966,9 +4966,12 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#. placeholder {0}: formatRelative(BUILD_DATE, i18n.locale)
 #: src/components/home/LastUpdateTracker.tsx:33
-msgid "Updated {0}"
+#~ msgid "Updated {0}"
+#~ msgstr ""
+
+#: src/components/home/LastUpdateTracker.tsx:51
+msgid "Updated {when}"
 msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:57

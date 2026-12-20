@@ -2,6 +2,8 @@ import { FaClock } from "react-icons/fa6";
 import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 
+import { useIsClient } from "@/hooks/useIsClient";
+
 import styles from "./LastUpdateTracker.module.scss";
 
 const BUILD_DATE = new Date(__BUILD_TIME__);
@@ -21,16 +23,32 @@ const formatRelative = (date: Date, locale: string): string => {
   });
 };
 
+// The day alone, the same wherever and whenever it is read.
+const formatDay = (date: Date, locale: string): string =>
+  date.toLocaleDateString(locale, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
 export const LastUpdateTracker = () => {
   const { i18n } = useLingui();
+  // "2 minutes ago" is only true in a browser, now: a page rendered to HTML
+  // when the site was built says the day.
+  const isClient = useIsClient();
 
   if (Number.isNaN(BUILD_DATE.getTime())) return null;
+
+  const when = isClient
+    ? formatRelative(BUILD_DATE, i18n.locale)
+    : formatDay(BUILD_DATE, i18n.locale);
 
   return (
     <span className={styles.tracker}>
       <FaClock />
       <span>
-        <Trans>Updated {formatRelative(BUILD_DATE, i18n.locale)}</Trans>
+        <Trans>Updated {when}</Trans>
       </span>
     </span>
   );

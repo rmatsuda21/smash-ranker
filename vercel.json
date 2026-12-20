@@ -40,6 +40,15 @@
       ]
     },
     {
+      "source": "/prerender/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(og-image\\.jpg|og/.+\\.jpg)",
       "headers": [
         {

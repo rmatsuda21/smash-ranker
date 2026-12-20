@@ -103,8 +103,11 @@ export const Modal = ({
   isOpen,
   ...props
 }: React.PropsWithChildren<Props>) => {
+  // A closed modal renders nothing at all, not an empty portal: a page
+  // rendered at build time has no document to put one in.
+  if (!isOpen) return null;
   return createPortal(
-    isOpen ? <ModalDialog {...props}>{children}</ModalDialog> : null,
+    <ModalDialog {...props}>{children}</ModalDialog>,
     document.getElementById("root")!.children[0] ||
       document.getElementById("root")!,
   );

@@ -185,7 +185,7 @@ msgstr "7位"
 msgid "A built-in template opens as a copy: saving makes a new template of your own."
 msgstr "組み込みテンプレートはコピーとして開きます。保存すると自分の新しいテンプレートになります。"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:51
+#: src/components/shared/SiteFooter/SiteFooter.tsx:52
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr "ファンが作った非公式サイトです。任天堂や各大会プラットフォームとは関係ありません。"
 
@@ -580,7 +580,7 @@ msgstr "集中線"
 msgid "busiest"
 msgstr "最多"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:48
+#: src/components/shared/SiteFooter/SiteFooter.tsx:49
 #: src/components/top8/InfoPanel/InfoPanel.tsx:74
 msgid "Buy me a coffee"
 msgstr "一杯だけよ"
@@ -1936,7 +1936,7 @@ msgstr "あと一歩"
 msgid "Height"
 msgstr "高さ"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:38
+#: src/components/shared/SiteFooter/SiteFooter.tsx:39
 msgid "Help & feedback"
 msgstr "ヘルプ・ご意見"
 
@@ -2063,7 +2063,7 @@ msgstr "参加"
 msgid "Join the official server for help, feedback, and updates!"
 msgstr "公式サーバーで情報発信を行なってます！"
 
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:39
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:40
 msgid "Jump straight to graphics for your own tournaments"
 msgstr "自分が出た大会の画像をすぐに作れます"
 
@@ -2288,21 +2288,21 @@ msgstr "ログインすると、戦績、最新の結果から画像作成への
 msgid "Log in once more to finish"
 msgstr "もう一度ログインすると完了します"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:62
+#: src/components/shared/LoginGate/LoginGate.tsx:61
 msgid "Log in to see this tournament"
 msgstr "この大会を見るにはログインが必要です"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:64
+#: src/components/shared/LoginGate/LoginGate.tsx:63
 msgid "Log in to use this tool"
 msgstr "このツールを使うにはログインが必要です"
 
 #: src/components/home/HomeParts/HomeParts.tsx:49
-#: src/components/home/LoginPrompt/LoginPrompt.tsx:36
+#: src/components/home/LoginPrompt/LoginPrompt.tsx:37
 #: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:47
+#: src/components/shared/LoginGate/LoginGate.tsx:46
 msgid "Log in with start.gg to load a tournament. It takes a few seconds, and you come straight back to this page."
 msgstr "大会を読み込むにはstart.ggでのログインが必要です。数秒で終わり、ログイン後はこのページに戻ります。"
 
@@ -3967,7 +3967,7 @@ msgid "Smash Ball"
 msgstr "スマッシュボール"
 
 #: src/components/Layout/Layout.tsx:129
-#: src/components/shared/SiteFooter/SiteFooter.tsx:21
+#: src/components/shared/SiteFooter/SiteFooter.tsx:22
 #: src/hooks/useDocumentTitle.ts:65
 msgid "Smash Ranker"
 msgstr "スマッシュランカー"
@@ -3976,7 +3976,7 @@ msgstr "スマッシュランカー"
 msgid "Smash Ranker is open in another tab with an older version. Close the other tabs to load your saved templates and images."
 msgstr "別のタブで古いバージョンのスマッシュランカーが開いています。保存したテンプレートや画像を読み込むには、他のタブを閉じてください。"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:68
+#: src/components/shared/LoginGate/LoginGate.tsx:67
 msgid "Smash Ranker needs a start.gg login for now. It takes a few seconds, and you come straight back to this page."
 msgstr "現在、スマッシュランカーを使うにはstart.ggでのログインが必要です。数秒で終わり、ログイン後はこのページに戻ります。"
 
@@ -4358,7 +4358,7 @@ msgstr "テンプレ"
 msgid "Templates you save here or in the Ranker show up in this list."
 msgstr "ここやRankerで保存したテンプレートがこのリストに表示されます。"
 
-#: src/components/shared/SiteFooter/SiteFooter.tsx:28
+#: src/components/shared/SiteFooter/SiteFooter.tsx:29
 #: src/hooks/useDocumentTitle.ts:34
 msgid "Terms of Service"
 msgstr "利用規約"
@@ -4966,10 +4966,13 @@ msgstr "次の大会 · 順位を予想"
 msgid "Upcoming"
 msgstr "開催予定"
 
-#. placeholder {0}: formatRelative(BUILD_DATE, i18n.locale)
 #: src/components/home/LastUpdateTracker.tsx:33
-msgid "Updated {0}"
-msgstr "更新: {0}"
+#~ msgid "Updated {0}"
+#~ msgstr "更新: {0}"
+
+#: src/components/home/LastUpdateTracker.tsx:51
+msgid "Updated {when}"
+msgstr "更新: {when}"
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:57
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:279

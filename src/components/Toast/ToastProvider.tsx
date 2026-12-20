@@ -59,10 +59,13 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const idRef = useRef(0);
   const removalTimersRef = useRef(new Set<number>());
 
-  const hasHover = useSyncExternalStore(subscribeHover, canHover);
+  // The third argument is the answer with no browser (a page rendered at
+  // build time), which is also what the app starts from on such a page.
+  const hasHover = useSyncExternalStore(subscribeHover, canHover, () => true);
   const documentHidden = useSyncExternalStore(
     subscribeHidden,
     isDocumentHidden,
+    () => false,
   );
 
   // Fades the toast out, then takes it away.

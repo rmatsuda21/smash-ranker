@@ -17,7 +17,8 @@ type Props = {
 export const SiteFooter = ({ compact = false, onNavigate }: Props) => {
   return (
     <footer className={cn(styles.footer, compact && styles.compact)}>
-      <p className={styles.copyright}>
+      {/* The year can differ from the one in a page rendered at build time. */}
+      <p className={styles.copyright} suppressHydrationWarning>
         &copy; {new Date().getFullYear()} <Trans>Smash Ranker</Trans>
       </p>
       <span className={styles.divider}>&middot;</span>
