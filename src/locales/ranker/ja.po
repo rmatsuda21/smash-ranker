@@ -247,6 +247,10 @@ msgstr "追加"
 msgid "Add a color"
 msgstr "色を追加"
 
+#: src/components/top8/PlayersTable/TeamRows.tsx:206
+msgid "Add a player to team {number}"
+msgstr "チーム{number}にプレイヤーを追加"
+
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:264
 msgid "Add a player to this team"
 msgstr "このチームにプレイヤーを追加"
@@ -260,10 +264,12 @@ msgstr "枠を追加"
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:259
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:260
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
+#: src/components/top8/PlayersTable/TeamRows.tsx:211
 msgid "Add player"
 msgstr "選手を追加"
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
+#: src/components/top8/PlayersTable/TeamRows.tsx:211
 msgid "Add teammate"
 msgstr "チームメイトを追加"
 
@@ -362,7 +368,7 @@ msgstr "アニメーション"
 msgid "Animation preview"
 msgstr "アニメーションのプレビュー"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:143
+#: src/components/top8/PlayersTable/PlayersTable.tsx:213
 msgid "another character"
 msgstr "キャラを追加"
 
@@ -767,7 +773,7 @@ msgstr "キャラクターのサイズ"
 msgid "Character tier lists"
 msgstr "キャラランク表"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:90
+#: src/components/top8/PlayersTable/PlayersTable.tsx:129
 msgid "Characters"
 msgstr "キャラクター"
 
@@ -1128,8 +1134,8 @@ msgstr "ストックを数えています。全部です..."
 
 #: src/components/studio/PartsList/AddMenu.tsx:38
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:374
-#: src/components/top8/PlayersTable/PlayerRow.tsx:164
-#: src/components/top8/PlayersTable/PlayersTable.tsx:91
+#: src/components/top8/PlayersTable/PlayerRow.tsx:177
+#: src/components/top8/PlayersTable/PlayersTable.tsx:130
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:228
 msgid "Country"
 msgstr "国"
@@ -1143,7 +1149,7 @@ msgstr "国旗"
 msgid "Country Header"
 msgstr "国の見出し"
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:165
+#: src/components/top8/PlayersTable/PlayerRow.tsx:178
 msgid "Country, player {number}"
 msgstr "国、プレイヤー{number}"
 
@@ -1880,11 +1886,11 @@ msgstr "ゲーム"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:317
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:318
-#: src/components/top8/PlayersTable/PlayerRow.tsx:135
+#: src/components/top8/PlayersTable/PlayerRow.tsx:148
 msgid "Gamer Tag"
 msgstr "選手名"
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:136
+#: src/components/top8/PlayersTable/PlayerRow.tsx:149
 msgid "Gamer Tag, player {number}"
 msgstr "ゲーマータグ、プレイヤー{number}"
 
@@ -2579,17 +2585,25 @@ msgstr "動きの強さ"
 msgid "Move it by 10"
 msgstr "10ずつ移動"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:146
+#: src/components/top8/PlayersTable/PlayersTable.tsx:216
 msgid "move player"
 msgstr "プレイヤーを移動"
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:228
+#: src/components/top8/PlayersTable/PlayerRow.tsx:259
 msgid "Move player {number} down"
 msgstr "プレイヤー{number}を下へ移動"
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:219
+#: src/components/top8/PlayersTable/PlayerRow.tsx:250
 msgid "Move player {number} up"
 msgstr "プレイヤー{number}を上へ移動"
+
+#: src/components/top8/PlayersTable/TeamRows.tsx:120
+msgid "Move team {number} down"
+msgstr "チーム{number}を下へ移動"
+
+#: src/components/top8/PlayersTable/TeamRows.tsx:111
+msgid "Move team {number} up"
+msgstr "チーム{number}を上へ移動"
 
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:45
 msgid "Move text"
@@ -2666,11 +2680,11 @@ msgstr "無敗の相手"
 msgid "Next"
 msgstr "次へ"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:134
+#: src/components/top8/PlayersTable/PlayersTable.tsx:204
 msgid "next cell"
 msgstr "次のセル"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:137
+#: src/components/top8/PlayersTable/PlayersTable.tsx:207
 msgid "next player"
 msgstr "次のプレイヤー"
 
@@ -3129,7 +3143,7 @@ msgstr "ピンク"
 msgid "Pixel Ratio"
 msgstr "ピクセル比"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:104
+#: src/components/top8/PlayersTable/PlayersTable.tsx:143
 msgid "Place"
 msgstr "順位"
 
@@ -3252,7 +3266,7 @@ msgstr "選手テキスト"
 #~ msgid "Player Text Colors"
 #~ msgstr "選手テキストの色"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:101
+#: src/components/top8/PlayersTable/PlayersTable.tsx:140
 #: src/components/top8/PlayersTable/PlayersTableModal.tsx:26
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:52
@@ -3327,14 +3341,14 @@ msgstr "順位予想"
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:329
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:330
-#: src/components/top8/PlayersTable/PlayerRow.tsx:112
-#: src/components/top8/PlayersTable/PlayersTable.tsx:88
+#: src/components/top8/PlayersTable/PlayerRow.tsx:125
+#: src/components/top8/PlayersTable/PlayersTable.tsx:127
 #: src/components/top8/TextEditor/TextEditor.tsx:39
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
 msgstr "所属"
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:113
+#: src/components/top8/PlayersTable/PlayerRow.tsx:126
 msgid "Prefix, player {number}"
 msgstr "所属、プレイヤー{number}"
 
@@ -3535,6 +3549,7 @@ msgid "Remove from favorites: {0}"
 msgstr "お気に入りから削除: {0}"
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:138
+#: src/components/top8/PlayersTable/PlayerRow.tsx:238
 msgid "Remove from team"
 msgstr "チームから外す"
 
@@ -3550,6 +3565,14 @@ msgstr "最後を削除"
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:72
 msgid "Remove last player"
 msgstr "最後の選手を削除"
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:234
+#~ msgid "Remove player {0} from team {number}"
+#~ msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:236
+msgid "Remove player {memberNumber} from team {number}"
+msgstr "チーム{number}からプレイヤー{memberNumber}を外す"
 
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:150
 msgid "Rendering... {percent}%"
@@ -3683,7 +3706,7 @@ msgstr "行"
 msgid "Rules"
 msgstr "罫線"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:140
+#: src/components/top8/PlayersTable/PlayersTable.tsx:210
 msgid "same column"
 msgstr "同じ列"
 
@@ -4305,7 +4328,7 @@ msgstr "テンプレを切り替えますか？"
 msgid "Switching templates will replace what you've typed. Continue?"
 msgstr "テンプレを切り替えると、入力した内容は上書きされます。切り替えますか？"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:89
+#: src/components/top8/PlayersTable/PlayersTable.tsx:128
 msgid "Tag"
 msgstr "タグ"
 
@@ -4355,8 +4378,13 @@ msgid "Team Name"
 msgstr "チーム名"
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:228
+#: src/components/top8/PlayersTable/TeamRows.tsx:93
 msgid "Team name (optional)"
 msgstr "チーム名（任意）"
+
+#: src/components/top8/PlayersTable/TeamRows.tsx:89
+msgid "Team name, team {number}"
+msgstr "チーム名、チーム{number}"
 
 #: src/hooks/studio/useElementTypeLabel.ts:24
 msgid "Team players"
@@ -5079,7 +5107,7 @@ msgstr "標準"
 msgid "Ultimate"
 msgstr "SP"
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:149
+#: src/components/top8/PlayersTable/PlayersTable.tsx:219
 msgid "undo"
 msgstr "元に戻す"
 

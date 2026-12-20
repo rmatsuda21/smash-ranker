@@ -47,10 +47,10 @@ export const TextCell = ({
       onMove?.(up ? -1 : 1, e.currentTarget);
     } else if (down || e.key === "Enter") {
       e.preventDefault();
-      focusCell(e.currentTarget, row + 1, col);
+      focusCell(e.currentTarget, row + 1, 1, col);
     } else if (up) {
       e.preventDefault();
-      focusCell(e.currentTarget, row - 1, col);
+      focusCell(e.currentTarget, row - 1, -1, col);
     }
   };
 

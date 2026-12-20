@@ -6,6 +6,7 @@ import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 
 import { useHistoryStore } from "@/store/historyStore";
+import { usePlayerStore } from "@/store/playerStore";
 import { useTournamentStore } from "@/store/tournamentStore";
 import { flushCellDrafts } from "@/hooks/top8/useCellDraft";
 import { usePlayersTable } from "@/hooks/top8/usePlayersTable";
@@ -14,6 +15,10 @@ import { PlayersTableColumn } from "@/types/top8/PlayersTable";
 import { getRoster } from "@/utils/top8/teamRoster";
 import { TABLE_ATTR, focusSlotSoon } from "@/utils/top8/playersTable/cellFocus";
 import { PlayerRow } from "@/components/top8/PlayersTable/PlayerRow";
+import {
+  AddPlayerRow,
+  TeamNameRow,
+} from "@/components/top8/PlayersTable/TeamRows";
 
 import styles from "./PlayersTable.module.scss";
 
@@ -39,8 +44,19 @@ type Props = {
 export const PlayersTable = ({ className }: Props) => {
   const { _ } = useLingui();
   const game = useTournamentStore((state) => state.game);
-  const { players, rows, count, selectedSlot, patch, select, move } =
-    usePlayersTable();
+  const {
+    players,
+    rows,
+    count,
+    selectedSlot,
+    patch,
+    select,
+    move,
+    setTeamName,
+    addTeamMembers,
+    removeTeamMember,
+    moveTeamMember,
+  } = usePlayersTable();
   const { prime, search } = useKnownPlayers(game);
 
   const handleMove = useCallback(
@@ -48,9 +64,32 @@ export const PlayersTable = ({ className }: Props) => {
       const to = slot + direction;
       if (to < 0 || to >= count) return;
       move(slot, to);
-      focusSlotSoon(from, to, from.getAttribute("data-col") ?? "gamerTag");
+      // The line the move came from: a team's name, or a player on their
+      // own.
+      focusSlotSoon(
+        from,
+        to,
+        from.getAttribute("data-col") ?? "gamerTag",
+        from.getAttribute("data-member") ?? 0,
+      );
     },
     [count, move],
+  );
+
+  const handleMoveMember = useCallback(
+    (slot: number, member: number, direction: -1 | 1, from: Element) => {
+      const team = usePlayerStore.getState().players[slot];
+      const to = member + direction;
+      if (!team || to < 0 || to >= getRoster(team).length) return;
+      moveTeamMember(slot, member, to);
+      focusSlotSoon(
+        from,
+        slot,
+        from.getAttribute("data-col") ?? "gamerTag",
+        to,
+      );
+    },
+    [moveTeamMember],
   );
 
   // Undo and redo are the ranker's own here, in every cell: the page's
@@ -110,22 +149,53 @@ export const PlayersTable = ({ className }: Props) => {
             ))}
             <div role="columnheader" className={styles.cell} />
           </div>
-          {rows.map((line) => (
-            <PlayerRow
-              key={line.key}
-              line={line}
-              player={getRoster(players[line.slot])[line.member]}
-              game={game}
-              columns={COLUMNS}
-              isActive={selectedSlot === line.slot}
-              isLast={line.slot === count - 1}
-              searchKnown={search}
-              onPrimeKnown={prime}
-              onPatch={patch}
-              onFocusSlot={select}
-              onMove={handleMove}
-            />
-          ))}
+          {rows.map((line) => {
+            const isActive = selectedSlot === line.slot;
+            const isLast = line.slot === count - 1;
+            if (line.kind === "team") {
+              return (
+                <TeamNameRow
+                  key={line.key}
+                  line={line}
+                  teamName={players[line.slot].teamName ?? ""}
+                  isActive={isActive}
+                  isLast={isLast}
+                  onChange={setTeamName}
+                  onFocusSlot={select}
+                  onMove={handleMove}
+                />
+              );
+            }
+            if (line.kind === "add") {
+              return (
+                <AddPlayerRow
+                  key={line.key}
+                  line={line}
+                  isActive={isActive}
+                  onAdd={addTeamMembers}
+                  onFocusSlot={select}
+                />
+              );
+            }
+            return (
+              <PlayerRow
+                key={line.key}
+                line={line}
+                player={getRoster(players[line.slot])[line.member]}
+                game={game}
+                columns={COLUMNS}
+                isActive={isActive}
+                isLast={isLast}
+                searchKnown={search}
+                onPrimeKnown={prime}
+                onPatch={patch}
+                onFocusSlot={select}
+                onMove={handleMove}
+                onMoveMember={handleMoveMember}
+                onRemoveMember={removeTeamMember}
+              />
+            );
+          })}
         </div>
       </div>
 

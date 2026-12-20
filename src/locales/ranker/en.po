@@ -247,6 +247,10 @@ msgstr ""
 msgid "Add a color"
 msgstr ""
 
+#: src/components/top8/PlayersTable/TeamRows.tsx:206
+msgid "Add a player to team {number}"
+msgstr ""
+
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:264
 msgid "Add a player to this team"
 msgstr ""
@@ -260,10 +264,12 @@ msgstr ""
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:259
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:260
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
+#: src/components/top8/PlayersTable/TeamRows.tsx:211
 msgid "Add player"
 msgstr ""
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
+#: src/components/top8/PlayersTable/TeamRows.tsx:211
 msgid "Add teammate"
 msgstr ""
 
@@ -362,7 +368,7 @@ msgstr ""
 msgid "Animation preview"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:143
+#: src/components/top8/PlayersTable/PlayersTable.tsx:213
 msgid "another character"
 msgstr ""
 
@@ -767,7 +773,7 @@ msgstr ""
 msgid "Character tier lists"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:90
+#: src/components/top8/PlayersTable/PlayersTable.tsx:129
 msgid "Characters"
 msgstr ""
 
@@ -1128,8 +1134,8 @@ msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:38
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:374
-#: src/components/top8/PlayersTable/PlayerRow.tsx:164
-#: src/components/top8/PlayersTable/PlayersTable.tsx:91
+#: src/components/top8/PlayersTable/PlayerRow.tsx:177
+#: src/components/top8/PlayersTable/PlayersTable.tsx:130
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:228
 msgid "Country"
 msgstr ""
@@ -1143,7 +1149,7 @@ msgstr ""
 msgid "Country Header"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:165
+#: src/components/top8/PlayersTable/PlayerRow.tsx:178
 msgid "Country, player {number}"
 msgstr ""
 
@@ -1880,11 +1886,11 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:317
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:318
-#: src/components/top8/PlayersTable/PlayerRow.tsx:135
+#: src/components/top8/PlayersTable/PlayerRow.tsx:148
 msgid "Gamer Tag"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:136
+#: src/components/top8/PlayersTable/PlayerRow.tsx:149
 msgid "Gamer Tag, player {number}"
 msgstr ""
 
@@ -2579,16 +2585,24 @@ msgstr ""
 msgid "Move it by 10"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:146
+#: src/components/top8/PlayersTable/PlayersTable.tsx:216
 msgid "move player"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:228
+#: src/components/top8/PlayersTable/PlayerRow.tsx:259
 msgid "Move player {number} down"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:219
+#: src/components/top8/PlayersTable/PlayerRow.tsx:250
 msgid "Move player {number} up"
+msgstr ""
+
+#: src/components/top8/PlayersTable/TeamRows.tsx:120
+msgid "Move team {number} down"
+msgstr ""
+
+#: src/components/top8/PlayersTable/TeamRows.tsx:111
+msgid "Move team {number} up"
 msgstr ""
 
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:45
@@ -2666,11 +2680,11 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:134
+#: src/components/top8/PlayersTable/PlayersTable.tsx:204
 msgid "next cell"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:137
+#: src/components/top8/PlayersTable/PlayersTable.tsx:207
 msgid "next player"
 msgstr ""
 
@@ -3129,7 +3143,7 @@ msgstr ""
 msgid "Pixel Ratio"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:104
+#: src/components/top8/PlayersTable/PlayersTable.tsx:143
 msgid "Place"
 msgstr ""
 
@@ -3252,7 +3266,7 @@ msgstr ""
 #~ msgid "Player Text Colors"
 #~ msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:101
+#: src/components/top8/PlayersTable/PlayersTable.tsx:140
 #: src/components/top8/PlayersTable/PlayersTableModal.tsx:26
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:52
@@ -3327,14 +3341,14 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:329
 #: src/components/top8/PlayersEditor/PlayersEditor.tsx:330
-#: src/components/top8/PlayersTable/PlayerRow.tsx:112
-#: src/components/top8/PlayersTable/PlayersTable.tsx:88
+#: src/components/top8/PlayersTable/PlayerRow.tsx:125
+#: src/components/top8/PlayersTable/PlayersTable.tsx:127
 #: src/components/top8/TextEditor/TextEditor.tsx:39
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayerRow.tsx:113
+#: src/components/top8/PlayersTable/PlayerRow.tsx:126
 msgid "Prefix, player {number}"
 msgstr ""
 
@@ -3535,6 +3549,7 @@ msgid "Remove from favorites: {0}"
 msgstr ""
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:138
+#: src/components/top8/PlayersTable/PlayerRow.tsx:238
 msgid "Remove from team"
 msgstr ""
 
@@ -3549,6 +3564,14 @@ msgstr ""
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:71
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:72
 msgid "Remove last player"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:234
+#~ msgid "Remove player {0} from team {number}"
+#~ msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:236
+msgid "Remove player {memberNumber} from team {number}"
 msgstr ""
 
 #: src/components/top8/CanvasDownloader/VideoExportModal/VideoExportModal.tsx:150
@@ -3683,7 +3706,7 @@ msgstr ""
 msgid "Rules"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:140
+#: src/components/top8/PlayersTable/PlayersTable.tsx:210
 msgid "same column"
 msgstr ""
 
@@ -4305,7 +4328,7 @@ msgstr ""
 msgid "Switching templates will replace what you've typed. Continue?"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:89
+#: src/components/top8/PlayersTable/PlayersTable.tsx:128
 msgid "Tag"
 msgstr ""
 
@@ -4355,7 +4378,12 @@ msgid "Team Name"
 msgstr ""
 
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:228
+#: src/components/top8/PlayersTable/TeamRows.tsx:93
 msgid "Team name (optional)"
+msgstr ""
+
+#: src/components/top8/PlayersTable/TeamRows.tsx:89
+msgid "Team name, team {number}"
 msgstr ""
 
 #: src/hooks/studio/useElementTypeLabel.ts:24
@@ -5079,7 +5107,7 @@ msgstr ""
 msgid "Ultimate"
 msgstr ""
 
-#: src/components/top8/PlayersTable/PlayersTable.tsx:149
+#: src/components/top8/PlayersTable/PlayersTable.tsx:219
 msgid "undo"
 msgstr ""
 

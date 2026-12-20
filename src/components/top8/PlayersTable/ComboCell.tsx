@@ -164,14 +164,14 @@ export const ComboCell = ({
       case "ArrowDown":
         e.preventDefault();
         if (open && highlight < options.length - 1) setHighlight(highlight + 1);
-        else if (!open) focusCell(input, row + 1, col);
+        else if (!open) focusCell(input, row + 1, 1, col);
         break;
       case "ArrowUp":
         e.preventDefault();
         if (open && highlight > first) setHighlight(highlight - 1);
         else {
           setTyped(false);
-          focusCell(input, row - 1, col);
+          focusCell(input, row - 1, -1, col);
         }
         break;
       case "Enter":
@@ -179,7 +179,7 @@ export const ComboCell = ({
         if (open && highlight >= 0) pick(options[highlight]);
         else {
           setTyped(false);
-          focusCell(input, row + 1, col);
+          focusCell(input, row + 1, 1, col);
         }
         break;
       case "Escape":

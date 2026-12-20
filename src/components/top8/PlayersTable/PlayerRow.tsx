@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from "react";
 import cn from "classnames";
-import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
+import { FaChevronDown, FaChevronUp, FaXmark } from "react-icons/fa6";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 
@@ -40,6 +40,13 @@ type Props = {
   ) => void;
   onFocusSlot: (slot: number) => void;
   onMove: (slot: number, direction: -1 | 1, from: Element) => void;
+  onMoveMember: (
+    slot: number,
+    member: number,
+    direction: -1 | 1,
+    from: Element,
+  ) => void;
+  onRemoveMember: (slot: number, member: number) => void;
 };
 
 const PlayerRowComponent = ({
@@ -54,17 +61,23 @@ const PlayerRowComponent = ({
   onPatch,
   onFocusSlot,
   onMove,
+  onMoveMember,
+  onRemoveMember,
 }: Props) => {
   const { _ } = useLingui();
-  const { row, slot, member } = line;
-  const isFirst = member === 0;
+  const { row, slot, member, inTeam, isHead } = line;
   const number = slot + 1;
+  const memberNumber = member + 1;
 
   const patch = (fields: Partial<TeammateInfo>) =>
     onPatch(slot, member, fields);
   const focus = () => onFocusSlot(slot);
+  // In a team the keys move the player among its players; the team itself
+  // is moved from its name line.
   const move = (direction: -1 | 1, from: Element) =>
-    onMove(slot, direction, from);
+    inTeam
+      ? onMoveMember(slot, member, direction, from)
+      : onMove(slot, direction, from);
   const cell = { row, slot, member, onFocus: focus, onMove: move };
 
   const tag = useCellDraft(player.gamerTag ?? "", (gamerTag) =>
@@ -184,7 +197,7 @@ const PlayerRowComponent = ({
       role="row"
       className={cn(styles.row, {
         [styles.rowActive]: isActive,
-        [styles.rowMember]: !isFirst,
+        [styles.rowMember]: !isHead,
       })}
     >
       <div
@@ -192,7 +205,7 @@ const PlayerRowComponent = ({
         className={cn(styles.cell, styles.lead)}
         data-area="lead"
       >
-        {isFirst && (
+        {isHead && (
           <span className={styles.placement} data-place={line.placement}>
             {line.placement || "–"}
           </span>
@@ -208,8 +221,26 @@ const PlayerRowComponent = ({
           {cells[column]}
         </div>
       ))}
-      <div role="cell" className={cn(styles.cell, styles.moves)}>
-        {isFirst && (
+      <div
+        role="cell"
+        className={cn(styles.cell, styles.moves, {
+          [styles.removes]: !isHead,
+        })}
+      >
+        {!isHead && line.teamSize > 1 && (
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={() => onRemoveMember(slot, member)}
+            aria-label={_(
+              msg`Remove player ${memberNumber} from team ${number}`,
+            )}
+            title={_(msg`Remove from team`)}
+          >
+            <FaXmark aria-hidden="true" />
+          </button>
+        )}
+        {isHead && (
           <>
             <button
               type="button"

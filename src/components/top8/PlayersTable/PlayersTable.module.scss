@@ -102,6 +102,56 @@
   box-shadow: inset -2px 0 0 var(--border-strong);
 }
 
+// A team's name and its add line: one field across the player columns.
+.wide {
+  grid-column: 2 / 6;
+}
+
+.teamName {
+  font-weight: 700;
+}
+
+.rowTeam {
+  // A team starts a little apart from the one before it.
+  &:not(:nth-child(2)) {
+    margin-top: var(--space-2);
+  }
+}
+
+.rowAdd {
+  --row-h: 36px;
+}
+
+.row:not(.head) .cell > .add {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 100%;
+  min-width: 0;
+  padding-left: var(--space-2);
+  color: var(--fg-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+
+  svg {
+    flex: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  .input {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  &:focus-within {
+    border-style: solid;
+    border-color: var(--accent-9);
+    background-color: var(--bg-input);
+  }
+}
+
 .input {
   flex: 1;
   width: 100%;
@@ -360,12 +410,39 @@
 
 // A narrow table (a phone): a line of six fields would leave each a few
 // letters wide, so a player is a card of two lines, every field named by
-// its placeholder. Moving a player is left to wider screens.
+// its placeholder. Moving a player is left to wider screens; a team's
+// player is still removed, from where a placement would be.
 @container players (max-width: 560px) {
   .head,
-  .moves,
+  .moves:not(.removes),
   .hints {
     display: none;
+  }
+
+  .removes {
+    grid-area: lead;
+
+    button {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .rowMember .lead {
+    display: none;
+  }
+
+  .row.rowTeam,
+  .row.rowAdd {
+    grid-template-areas: "lead wide wide wide";
+  }
+
+  .wide {
+    grid-area: wide;
+  }
+
+  .rowTeam:not(:nth-child(2)) {
+    margin-top: var(--space-1);
   }
 
   .grid {
