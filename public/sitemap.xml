@@ -1,24 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
   <url>
     <loc>https://www.smash-ranker.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/" />
   </url>
   <url>
     <loc>https://www.smash-ranker.app/ranker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/ranker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/ranker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/ranker" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja/ranker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/ranker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/ranker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/ranker" />
   </url>
   <url>
     <loc>https://www.smash-ranker.app/tier</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/tier" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/tier" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/tier" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja/tier</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/tier" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/tier" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/tier" />
   </url>
   <url>
     <loc>https://www.smash-ranker.app/predict</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/predict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/predict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/predict" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja/predict</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/predict" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/predict" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/predict" />
   </url>
   <url>
     <loc>https://www.smash-ranker.app/results</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/results" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/results" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/results" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja/results</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/results" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/results" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/results" />
   </url>
   <url>
     <loc>https://www.smash-ranker.app/thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/thumbnail" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/thumbnail" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/thumbnail" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja/thumbnail</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/thumbnail" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/thumbnail" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/thumbnail" />
   </url>
   <url>
     <loc>https://www.smash-ranker.app/tos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/tos" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/tos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/tos" />
+  </url>
+  <url>
+    <loc>https://www.smash-ranker.app/ja/tos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.smash-ranker.app/tos" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.smash-ranker.app/ja/tos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.smash-ranker.app/tos" />
   </url>
 </urlset>

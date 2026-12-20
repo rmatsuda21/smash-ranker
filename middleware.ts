@@ -73,6 +73,7 @@ const savedLocale = (cookies: string | null) => {
 };
 
 const OG_BLOCK_REGEX = /<!-- og:start -->[\s\S]*?<!-- og:end -->/;
+const HTML_LANG_REGEX = /<html lang="[^"]*"/;
 
 export default async function middleware(request: Request): Promise<Response> {
   const url = new URL(request.url);
@@ -122,7 +123,10 @@ export default async function middleware(request: Request): Promise<Response> {
 
   const headTags = renderHeadTags(result.meta);
   const replacement = `<!-- og:start -->\n    ${headTags}\n    <!-- og:end -->`;
-  const modified = html.replace(OG_BLOCK_REGEX, replacement);
+  const modified = html
+    .replace(OG_BLOCK_REGEX, replacement)
+    // The shell is written in English; a Japanese address says so.
+    .replace(HTML_LANG_REGEX, `<html lang="${result.meta.locale}"`);
 
   return new Response(modified, {
     status: 200,
