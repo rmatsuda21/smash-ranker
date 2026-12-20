@@ -52,21 +52,21 @@ export const PageRouter = () => {
           </Suspense>
         </Route>
         <Route path="/predict">
-          <LoginGate>
+          <LoginGate tool="predict">
             <Suspense>
               <PredictPage />
             </Suspense>
           </LoginGate>
         </Route>
         <Route path="/results">
-          <LoginGate>
+          <LoginGate tool="results">
             <Suspense>
               <ResultsPage />
             </Suspense>
           </LoginGate>
         </Route>
         <Route path="/thumbnail">
-          <LoginGate>
+          <LoginGate tool="thumbnail">
             <Suspense>
               <ThumbnailPage />
             </Suspense>

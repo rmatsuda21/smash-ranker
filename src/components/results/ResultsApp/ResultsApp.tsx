@@ -8,6 +8,7 @@ import { type MessageDescriptor } from "@lingui/core";
 import { Modal } from "@/components/shared/Modal/Modal";
 import { TournamentUrlInput } from "@/components/shared/TournamentUrlInput/TournamentUrlInput";
 import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
+import { TOOL_LANDINGS } from "@/consts/toolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { TournamentIdentity } from "@/components/shared/TournamentIdentity/TournamentIdentity";
 import { useResultsStore } from "@/store/resultsStore";
@@ -202,20 +203,7 @@ export const ResultsApp = () => {
     return (
       <div className={styles.root}>
         <ToolLanding
-          art="recap"
-          title={<Trans>Tournament Recap</Trans>}
-          description={
-            <Trans>
-              One player's run through an event as a shareable graphic:
-              placement, record and every set they played.
-            </Trans>
-          }
-          steps={[
-            <Trans>Load an event</Trans>,
-            <Trans>Pick a player</Trans>,
-            <Trans>Share their run, set by set</Trans>,
-          ]}
-          platforms={EVENT_PLATFORMS}
+          text={TOOL_LANDINGS.results}
           events="past"
           tool="recap"
           surface="results"

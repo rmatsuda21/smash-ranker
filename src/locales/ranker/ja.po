@@ -207,6 +207,10 @@ msgstr "途切れずにループする短い動画です。"
 msgid "A slot is one player's place in the graphic: slot 1 is the winner."
 msgstr "スロットはグラフィック内の1人分の枠です。スロット1が優勝者です。"
 
+#: src/consts/toolLanding.ts:48
+msgid "A video thumbnail for every set of an event: both players, their characters and the round, filled in for you."
+msgstr "大会の各試合の動画サムネイルを作成。両プレイヤー、キャラクター、ラウンド名が自動で入ります。"
+
 #: src/consts/top8/colorLabels.ts:16
 msgid "Accent"
 msgstr "アクセント"
@@ -372,7 +376,7 @@ msgstr "イラスト"
 msgid "Asking start.gg for your tournaments"
 msgstr "start.ggに大会を問い合わせています"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:44
+#: src/components/results/ResultsApp/ResultsApp.tsx:45
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:365
 msgid "Asking very nicely..."
 msgstr "丁寧にお願いしています..."
@@ -577,7 +581,7 @@ msgstr "一杯だけよ"
 msgid "Calculating upset odds..."
 msgstr "アップセットの確率を計算中..."
 
-#: src/components/predict/PredictApp/PredictApp.tsx:96
+#: src/consts/toolLanding.ts:26
 msgid "Call the bracket before it's played: rank who you think places where, and share your picks."
 msgstr "大会が始まる前に順位を予想。誰が何位になるかを並べて、予想をシェアしよう。"
 
@@ -763,11 +767,11 @@ msgstr "接続を確認して、もう一度お試しください。"
 msgid "Check your connection, then reload the page."
 msgstr "接続を確認して、ページを再読み込みしてください。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:56
+#: src/components/results/ResultsApp/ResultsApp.tsx:57
 msgid "Checking if the seed was fair..."
 msgstr "シードが妥当だったか確認中..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:46
+#: src/components/results/ResultsApp/ResultsApp.tsx:47
 msgid "Checking who actually made it past pools..."
 msgstr "予選を本当に抜けた人を確認中..."
 
@@ -1032,7 +1036,7 @@ msgstr "共有メニューを開けませんでした。ダウンロードをお
 msgid "Couldn't reach Hivee. Check your connection and try again."
 msgstr "Hiveeに接続できませんでした。接続を確認して、もう一度お試しください。"
 
-#: src/components/shared/ToolLanding/ToolLanding.tsx:200
+#: src/components/shared/ToolLanding/ToolLanding.tsx:225
 #: src/components/user/UserPage/UserPage.tsx:220
 msgid "Couldn't reach start.gg for your tournaments. Try again in a bit."
 msgstr "start.ggから大会を取得できませんでした。少し待ってからもう一度お試しください。"
@@ -1063,15 +1067,15 @@ msgstr "テンプレートを保存できませんでした。もう一度お試
 msgid "Count"
 msgstr "人数"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:35
+#: src/components/predict/PredictApp/PredictApp.tsx:33
 msgid "Counting the contenders..."
 msgstr "優勝候補を数えています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:48
+#: src/components/results/ResultsApp/ResultsApp.tsx:49
 msgid "Counting the DQs so you don't have to..."
 msgstr "代わりにDQの数を数えています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:54
+#: src/components/results/ResultsApp/ResultsApp.tsx:55
 msgid "Counting the stocks. All of them..."
 msgstr "ストックを数えています。全部です..."
 
@@ -1156,7 +1160,7 @@ msgstr "開催日"
 msgid "Dates"
 msgstr "日程"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:57
+#: src/components/results/ResultsApp/ResultsApp.tsx:58
 msgid "Deciding which loss was \"actually close\"..."
 msgstr "どの負けが「実は惜しかった」か判定中..."
 
@@ -1362,7 +1366,7 @@ msgstr "つまみをドラッグで移動できます。"
 msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely. The arrow keys nudge the text you clicked last."
 msgstr "テキスト、キャラクター、ロゴをドラッグして移動できます。ガイドに吸着します。Altキーを押している間は自由に配置できます。最後にクリックしたテキストは矢印キーで少しずつ動かせます。"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:103
+#: src/consts/toolLanding.ts:29
 msgid "Drag entrants into your predicted order"
 msgstr "参加者を予想順に並べる"
 
@@ -1646,7 +1650,7 @@ msgstr "最少人数"
 msgid "Fighters Header"
 msgstr "キャラの見出し"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:55
+#: src/components/results/ResultsApp/ResultsApp.tsx:56
 msgid "Figuring out who got sent to losers..."
 msgstr "誰が敗者側に落とされたか調べています..."
 
@@ -1684,7 +1688,7 @@ msgstr "start.ggで大会を探す"
 msgid "Find it under Saved in the Ranker's templates."
 msgstr "Rankerのテンプレートの「保存済み」にあります。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:45
+#: src/components/results/ResultsApp/ResultsApp.tsx:46
 msgid "Finding everyone who showed up..."
 msgstr "会場に来た人を全員探しています..."
 
@@ -1945,11 +1949,11 @@ msgstr "ホームは<0>{0}</0>、訪れた街は{1}か所"
 msgid "How far it may reach past each edge"
 msgstr "各辺からはみ出せる距離"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:238
+#: src/components/results/ResultsApp/ResultsApp.tsx:226
 msgid "https://start.gg/tournament/.../event/..."
 msgstr "https://start.gg/tournament/.../event/..."
 
-#: src/components/predict/PredictApp/PredictApp.tsx:33
+#: src/components/predict/PredictApp/PredictApp.tsx:31
 msgid "Hyping up the bracket..."
 msgstr "トナメを盛り上げ中..."
 
@@ -2164,7 +2168,7 @@ msgstr "開催中"
 msgid "Load"
 msgstr "取得"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:102
+#: src/consts/toolLanding.ts:28
 msgid "Load a tournament"
 msgstr "大会を読み込む"
 
@@ -2172,7 +2176,8 @@ msgstr "大会を読み込む"
 msgid "Load a tournament to compose a post."
 msgstr "大会を読み込んで投稿を作成してください。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:214
+#: src/consts/toolLanding.ts:39
+#: src/consts/toolLanding.ts:50
 msgid "Load an event"
 msgstr "イベントを読み込む"
 
@@ -2217,10 +2222,10 @@ msgstr "リザルト読み込み中"
 msgid "Loading sets"
 msgstr "試合を読み込み中"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:124
-#: src/components/predict/PredictApp/PredictApp.tsx:167
-#: src/components/results/ResultsApp/ResultsApp.tsx:244
-#: src/components/results/ResultsApp/ResultsApp.tsx:298
+#: src/components/predict/PredictApp/PredictApp.tsx:109
+#: src/components/predict/PredictApp/PredictApp.tsx:152
+#: src/components/results/ResultsApp/ResultsApp.tsx:232
+#: src/components/results/ResultsApp/ResultsApp.tsx:286
 msgid "Loading tournament"
 msgstr "大会読み込み中"
 
@@ -2251,11 +2256,11 @@ msgstr "ログインすると、戦績、最新の結果から画像作成への
 msgid "Log in once more to finish"
 msgstr "もう一度ログインすると完了します"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:28
+#: src/components/shared/LoginGate/LoginGate.tsx:62
 msgid "Log in to see this tournament"
 msgstr "この大会を見るにはログインが必要です"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:30
+#: src/components/shared/LoginGate/LoginGate.tsx:64
 msgid "Log in to use this tool"
 msgstr "このツールを使うにはログインが必要です"
 
@@ -2264,6 +2269,10 @@ msgstr "このツールを使うにはログインが必要です"
 #: src/pages/oauthCallback.tsx:125
 msgid "Log in with start.gg"
 msgstr "start.ggでログイン"
+
+#: src/components/shared/LoginGate/LoginGate.tsx:47
+msgid "Log in with start.gg to load a tournament. It takes a few seconds, and you come straight back to this page."
+msgstr "大会を読み込むにはstart.ggでのログインが必要です。数秒で終わり、ログイン後はこのページに戻ります。"
 
 #: src/components/user/UserPage/UserPage.tsx:69
 msgid "Log in with start.gg to see every tournament you've entered and make graphics for them in one click."
@@ -2291,11 +2300,11 @@ msgstr "長い名前"
 msgid "Look"
 msgstr "デザイン"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:58
+#: src/components/results/ResultsApp/ResultsApp.tsx:59
 msgid "Looking for the game 5 last stock..."
 msgstr "5戦目ラストストックの名場面を探しています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:49
+#: src/components/results/ResultsApp/ResultsApp.tsx:50
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr "「test」で登録した人を探しています..."
 
@@ -2565,7 +2574,7 @@ msgstr "キャラ情報なし"
 msgid "No completed sets found for this player."
 msgstr "この選手の試合データが見つかりません。"
 
-#: src/components/shared/ToolLanding/ToolLanding.tsx:210
+#: src/components/shared/ToolLanding/ToolLanding.tsx:235
 msgid "No finished tournaments on your start.gg account yet. Paste any event's link to recap a player's run."
 msgstr "start.ggアカウントに終了した大会はまだありません。イベントのURLを貼り付ければ、選手の戦績を振り返れます。"
 
@@ -2647,7 +2656,7 @@ msgstr "未ログイン"
 msgid "Not started yet"
 msgstr "まだ始まっていません"
 
-#: src/components/shared/ToolLanding/ToolLanding.tsx:205
+#: src/components/shared/ToolLanding/ToolLanding.tsx:230
 msgid "Nothing coming up on your start.gg account. Paste any tournament's link to predict it."
 msgstr "start.ggアカウントに出場予定の大会はありません。大会のURLを貼り付ければ、どの大会でも予想できます。"
 
@@ -2697,7 +2706,7 @@ msgstr "1セット1行、タップで詳細を表示"
 msgid "One per line"
 msgstr "1行に1人"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:208
+#: src/consts/toolLanding.ts:37
 msgid "One player's run through an event as a shareable graphic: placement, record and every set they played."
 msgstr "選手ひとりの大会での戦いを、シェアできる画像に。順位、戦績、すべての対戦をまとめます。"
 
@@ -2892,8 +2901,8 @@ msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼�
 msgid "Paste a tournament URL"
 msgstr "大会URLを貼り付け"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:151
-#: src/components/results/ResultsApp/ResultsApp.tsx:273
+#: src/components/predict/PredictApp/PredictApp.tsx:136
+#: src/components/results/ResultsApp/ResultsApp.tsx:261
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:244
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
 msgid "Paste URL"
@@ -2938,7 +2947,7 @@ msgid "Pick a part to change it, or add one from the list."
 msgstr "パーツを選んで編集するか、リストから追加してください。"
 
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
-#: src/components/results/ResultsApp/ResultsApp.tsx:215
+#: src/consts/toolLanding.ts:40
 msgid "Pick a player"
 msgstr "選手を選択"
 
@@ -2953,6 +2962,10 @@ msgstr "選手を選ぶとリザルトが出ます。"
 #: src/components/shared/UrlHint/UrlHint.tsx:32
 msgid "Pick an event"
 msgstr "イベントを選ぶ"
+
+#: src/consts/toolLanding.ts:51
+msgid "Pick the sets and a template"
+msgstr "試合とテンプレートを選ぶ"
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:143
 msgid "Pick where to start. Changing a built-in template is the quickest way to learn how one is put together. What you save shows up under Saved in the Ranker's templates."
@@ -3154,10 +3167,10 @@ msgstr "順位予想"
 msgid "Prediction size"
 msgstr "予想人数"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:94
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
 #: src/consts/home.ts:49
+#: src/consts/toolLanding.ts:25
 msgid "Predictions"
 msgstr "順位予想"
 
@@ -3168,8 +3181,8 @@ msgstr "順位予想"
 msgid "Prefix"
 msgstr "所属"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:176
-#: src/components/results/ResultsApp/ResultsApp.tsx:307
+#: src/components/predict/PredictApp/PredictApp.tsx:161
+#: src/components/results/ResultsApp/ResultsApp.tsx:295
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
@@ -3194,7 +3207,7 @@ msgstr "メイン"
 msgid "Profile"
 msgstr "マイページ"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:31
+#: src/components/predict/PredictApp/PredictApp.tsx:29
 msgid "Pulling entrants..."
 msgstr "参加者を取得中..."
 
@@ -3230,7 +3243,7 @@ msgstr "始まる前に順位を予想"
 #~ msgid "Ranker"
 #~ msgstr "リザルト作成"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:47
+#: src/components/results/ResultsApp/ResultsApp.tsx:48
 msgid "Reading the bracket upside down..."
 msgstr "トーナメント表を逆さまに読んでいます..."
 
@@ -3266,7 +3279,7 @@ msgid "Recent tournaments"
 msgstr "最近読み込んだ大会"
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:158
-#: src/components/shared/ToolLanding/ToolLanding.tsx:223
+#: src/components/shared/ToolLanding/ToolLanding.tsx:248
 msgid "Recently loaded"
 msgstr "最近読み込んだ大会"
 
@@ -3427,7 +3440,7 @@ msgstr "リザルト"
 msgid "Results by round"
 msgstr "ラウンド別の結果"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:53
+#: src/components/results/ResultsApp/ResultsApp.tsx:54
 msgid "Rewatching every set at 2x speed..."
 msgstr "全セットを2倍速で見返しています..."
 
@@ -3479,7 +3492,7 @@ msgstr "ラウンド"
 msgid "Round robin"
 msgstr "総当たり"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:34
+#: src/components/predict/PredictApp/PredictApp.tsx:32
 msgid "Rounding up the squad..."
 msgstr "メンバー集合中..."
 
@@ -3516,6 +3529,10 @@ msgstr "デザインをテンプレとして保存"
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:287
 msgid "Save image"
 msgstr "画像を保存"
+
+#: src/consts/toolLanding.ts:52
+msgid "Save one thumbnail, or all of them as a zip"
+msgstr "1枚ずつ、またはまとめてZIPで保存"
 
 #: src/utils/top8/rankerTour.ts:69
 msgid "Save or share"
@@ -3729,11 +3746,11 @@ msgstr "シェア"
 msgid "Share invite"
 msgstr "招待リンクをコピー"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:104
+#: src/consts/toolLanding.ts:30
 msgid "Share the graphic, or invite friends to predict"
 msgstr "画像をシェア、または友達を予想に招待"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:216
+#: src/consts/toolLanding.ts:41
 msgid "Share their run, set by set"
 msgstr "1試合ずつの戦績をシェア"
 
@@ -3747,7 +3764,7 @@ msgstr "SNSでシェア"
 msgid "Sharp"
 msgstr "とがらせる"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:32
+#: src/components/predict/PredictApp/PredictApp.tsx:30
 msgid "Sharpening the seeds..."
 msgstr "シードを調整中..."
 
@@ -3879,7 +3896,7 @@ msgstr "スマッシュボール"
 
 #: src/components/Layout/Layout.tsx:129
 #: src/components/shared/SiteFooter/SiteFooter.tsx:21
-#: src/hooks/useDocumentTitle.ts:67
+#: src/hooks/useDocumentTitle.ts:65
 msgid "Smash Ranker"
 msgstr "スマッシュランカー"
 
@@ -3887,7 +3904,7 @@ msgstr "スマッシュランカー"
 msgid "Smash Ranker is open in another tab with an older version. Close the other tabs to load your saved templates and images."
 msgstr "別のタブで古いバージョンのスマッシュランカーが開いています。保存したテンプレートや画像を読み込むには、他のタブを閉じてください。"
 
-#: src/components/shared/LoginGate/LoginGate.tsx:34
+#: src/components/shared/LoginGate/LoginGate.tsx:68
 msgid "Smash Ranker needs a start.gg login for now. It takes a few seconds, and you come straight back to this page."
 msgstr "現在、スマッシュランカーを使うにはstart.ggでのログインが必要です。数秒で終わり、ログイン後はこのページに戻ります。"
 
@@ -4117,7 +4134,7 @@ msgstr "タッグチーム"
 msgid "Takes the room left over"
 msgstr "余ったスペースを使う"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:30
+#: src/components/predict/PredictApp/PredictApp.tsx:28
 msgid "Talking to the bracket gods..."
 msgstr "トナメの神に祈り中..."
 
@@ -4505,6 +4522,7 @@ msgid "Thumbnail"
 msgstr "サムネイル"
 
 #: src/consts/home.ts:43
+#: src/consts/toolLanding.ts:47
 #: src/hooks/useDocumentTitle.ts:31
 msgid "Thumbnail Maker"
 msgstr "サムネ作成"
@@ -4738,8 +4756,8 @@ msgstr "大会順位予想"
 msgid "Tournament Ranker"
 msgstr "リザルト作成"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:206
 #: src/consts/home.ts:37
+#: src/consts/toolLanding.ts:36
 #: src/hooks/useDocumentTitle.ts:29
 msgid "Tournament Recap"
 msgstr "大会振り返り"
@@ -5141,7 +5159,7 @@ msgid "Your graphic"
 msgstr "作成中の画像"
 
 #: src/components/shared/RecentTournamentMenu/RecentTournamentMenu.tsx:88
-#: src/components/shared/ToolLanding/ToolLanding.tsx:158
+#: src/components/shared/ToolLanding/ToolLanding.tsx:183
 msgid "Your latest tournaments"
 msgstr "最近出場した大会"
 
@@ -5182,7 +5200,7 @@ msgstr "サムネイル"
 msgid "Your tournaments, in one place"
 msgstr "出た大会をまとめてチェック"
 
-#: src/components/shared/ToolLanding/ToolLanding.tsx:156
+#: src/components/shared/ToolLanding/ToolLanding.tsx:181
 msgid "Your upcoming tournaments"
 msgstr "出場予定の大会"
 

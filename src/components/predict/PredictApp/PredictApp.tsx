@@ -12,6 +12,7 @@ import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { usePredictionStore } from "@/store/predictionStore";
 import { useFetchPredictionEntrants } from "@/hooks/predict/useFetchPredictionEntrants";
+import { TOOL_LANDINGS } from "@/consts/toolLanding";
 import { detectPlatformAndSlug, slugToUrl } from "@/consts/platforms";
 import { decodeInvite } from "@/utils/predict/inviteCode";
 import { InviteShareButton } from "@/components/predict/InviteShareButton/InviteShareButton";
@@ -22,9 +23,6 @@ import {
 } from "@/components/predict/PredictionPreview/PredictionPreview";
 
 import styles from "./PredictApp.module.scss";
-
-// Every platform, in the order the landing screen names them.
-const PREDICT_PLATFORMS = ["startgg", "challonge", "tonamel", "hivee"] as const;
 
 const PREDICT_TAGLINES: MessageDescriptor[] = [
   msg`Talking to the bracket gods...`,
@@ -90,20 +88,7 @@ export const PredictApp = () => {
     return (
       <div className={styles.root}>
         <ToolLanding
-          art="predict"
-          title={<Trans>Predictions</Trans>}
-          description={
-            <Trans>
-              Call the bracket before it's played: rank who you think places
-              where, and share your picks.
-            </Trans>
-          }
-          steps={[
-            <Trans>Load a tournament</Trans>,
-            <Trans>Drag entrants into your predicted order</Trans>,
-            <Trans>Share the graphic, or invite friends to predict</Trans>,
-          ]}
-          platforms={PREDICT_PLATFORMS}
+          text={TOOL_LANDINGS.predict}
           events="upcoming"
           tool="predict"
           surface="predict"

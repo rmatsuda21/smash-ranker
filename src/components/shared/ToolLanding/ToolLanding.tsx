@@ -4,12 +4,13 @@ import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 import { FaChevronRight, FaTrophy } from "react-icons/fa6";
 
-import { ToolArt, type ToolArtKind } from "@/components/home/ToolArt/ToolArt";
+import { ToolArt } from "@/components/home/ToolArt/ToolArt";
 import {
   PlacementChip,
   TournamentIcon,
 } from "@/components/user/EventRow/EventRow";
-import { PLATFORM_LABELS, slugToUrl, type Platform } from "@/consts/platforms";
+import { PLATFORM_LABELS, slugToUrl } from "@/consts/platforms";
+import type { ToolLandingText } from "@/consts/toolLanding";
 import { useToolEvents } from "@/hooks/user/useToolEvents";
 import { useAuthUser } from "@/store/authStore";
 import {
@@ -31,16 +32,17 @@ import styles from "./ToolLanding.module.scss";
 const MAX_ROWS = 4;
 const SKELETON_ROWS = 3;
 
+type IntroProps = {
+  // What the tool says about itself (`TOOL_LANDINGS`).
+  text: ToolLandingText;
+  // Tournaments to start from, beside the rest on a wide screen.
+  side?: ReactNode;
+  // The URL field, and under it whatever the load has to say.
+  children: ReactNode;
+};
+
 type Props = {
-  // The home page's drawing of the tool, so the page reads as the card that
-  // led here.
-  art: ToolArtKind;
-  title: ReactNode;
-  description: ReactNode;
-  // What happens from here, in order: the tool's panes in a few words each.
-  steps: ReactNode[];
-  // The platforms the tool loads.
-  platforms: readonly Platform[];
+  text: ToolLandingText;
   // Which of the logged-in user's events are worth offering: the ones still
   // to come (a prediction) or the ones they played (a recap).
   events: "upcoming" | "past";
@@ -83,16 +85,56 @@ const RecentIcon = ({ item }: { item: RecentTournament }) => (
   </span>
 );
 
+// The landing screen's frame: what the tool makes, a slot for the URL field,
+// the tool's steps, and room beside them for tournaments to start from. Also
+// what `LoginGate` shows someone who is not logged in, with the login in the
+// field's place.
+export const ToolIntro = ({ text, side, children }: IntroProps) => {
+  const { _ } = useLingui();
+  const { platforms } = text;
+
+  return (
+    <div className={styles.root}>
+      <div className={cn(styles.inner, !!side && styles.split)}>
+        <section className={styles.hero}>
+          {/* The drawing plays while its parent is hovered. */}
+          <div className={styles.art}>
+            <ToolArt kind={text.art} />
+          </div>
+          <h1 className={styles.title}>{_(text.title)}</h1>
+          <p className={styles.description}>{_(text.description)}</p>
+          <div className={styles.load}>{children}</div>
+          <p className={styles.platforms}>
+            {platforms.map((platform) => (
+              <span key={platform}>{PLATFORM_LABELS[platform]}</span>
+            ))}
+          </p>
+        </section>
+
+        {side}
+
+        {/* After the tournaments on a phone, under the field beside them. */}
+        <ol className={styles.steps}>
+          {text.steps.map((step, i) => (
+            <li key={i} className={styles.step}>
+              <span className={styles.stepNumber} aria-hidden="true">
+                {i + 1}
+              </span>
+              <span>{_(step)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+};
+
 // What a tool shows before it has a tournament: what it makes, the URL
 // field, and tournaments to start from in one click (the user's own from
 // start.gg, then the ones loaded lately in any tool). Shared by `/predict`
 // and `/results`.
 export const ToolLanding = ({
-  art,
-  title,
-  description,
-  steps,
-  platforms,
+  text,
   events: wanted,
   tool,
   surface,
@@ -101,6 +143,7 @@ export const ToolLanding = ({
   children,
 }: Props) => {
   const { i18n } = useLingui();
+  const { platforms } = text;
   const user = useAuthUser();
   const own = useToolEvents(wanted);
   const { status } = own;
@@ -129,148 +172,121 @@ export const ToolLanding = ({
     onLoad(slugToUrl(item.platform, item.slug));
   };
 
-  return (
-    <div className={styles.root}>
-      <div className={cn(styles.inner, hasSide && styles.split)}>
-        <section className={styles.hero}>
-          {/* The drawing plays while its parent is hovered. */}
-          <div className={styles.art}>
-            <ToolArt kind={art} />
-          </div>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.description}>{description}</p>
-          <div className={styles.load}>{children}</div>
-          <p className={styles.platforms}>
-            {platforms.map((platform) => (
-              <span key={platform}>{PLATFORM_LABELS[platform]}</span>
-            ))}
-          </p>
+  const side = hasSide ? (
+    <aside className={styles.side} aria-busy={mineLoading}>
+      {user && (
+        <section className={styles.group}>
+          <h2 className={styles.groupTitle}>
+            {wanted === "upcoming" ? (
+              <Trans>Your upcoming tournaments</Trans>
+            ) : (
+              <Trans>Your latest tournaments</Trans>
+            )}
+          </h2>
+          {mineLoading ? (
+            <div className={styles.list} aria-hidden="true">
+              {[...Array(SKELETON_ROWS).keys()].map((i) => (
+                <div key={i} className={styles.skeletonRow} />
+              ))}
+            </div>
+          ) : mine.length > 0 ? (
+            <ul className={styles.list}>
+              {mine.map((event) => (
+                <li key={event.id}>
+                  <button
+                    type="button"
+                    className={styles.row}
+                    disabled={fetching}
+                    onClick={() => pickEvent(event)}
+                  >
+                    <TournamentIcon event={event} size={36} />
+                    <span className={styles.rowText}>
+                      <span className={styles.rowName}>
+                        {event.tournament.name}
+                      </span>
+                      <span className={styles.rowMeta}>
+                        {[event.name, formatDate(event.day, i18n.locale)]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    </span>
+                    {wanted === "past" && <PlacementChip event={event} />}
+                    <FaChevronRight
+                      className={styles.rowArrow}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.note}>
+              {status === "error" ? (
+                <Trans>
+                  Couldn't reach start.gg for your tournaments. Try again in a
+                  bit.
+                </Trans>
+              ) : wanted === "upcoming" ? (
+                <Trans>
+                  Nothing coming up on your start.gg account. Paste any
+                  tournament's link to predict it.
+                </Trans>
+              ) : (
+                <Trans>
+                  No finished tournaments on your start.gg account yet. Paste
+                  any event's link to recap a player's run.
+                </Trans>
+              )}
+            </p>
+          )}
         </section>
+      )}
 
-        {hasSide && (
-          <aside className={styles.side} aria-busy={mineLoading}>
-            {user && (
-              <section className={styles.group}>
-                <h2 className={styles.groupTitle}>
-                  {wanted === "upcoming" ? (
-                    <Trans>Your upcoming tournaments</Trans>
-                  ) : (
-                    <Trans>Your latest tournaments</Trans>
-                  )}
-                </h2>
-                {mineLoading ? (
-                  <div className={styles.list} aria-hidden="true">
-                    {[...Array(SKELETON_ROWS).keys()].map((i) => (
-                      <div key={i} className={styles.skeletonRow} />
-                    ))}
-                  </div>
-                ) : mine.length > 0 ? (
-                  <ul className={styles.list}>
-                    {mine.map((event) => (
-                      <li key={event.id}>
-                        <button
-                          type="button"
-                          className={styles.row}
-                          disabled={fetching}
-                          onClick={() => pickEvent(event)}
-                        >
-                          <TournamentIcon event={event} size={36} />
-                          <span className={styles.rowText}>
-                            <span className={styles.rowName}>
-                              {event.tournament.name}
-                            </span>
-                            <span className={styles.rowMeta}>
-                              {[event.name, formatDate(event.day, i18n.locale)]
-                                .filter(Boolean)
-                                .join(" · ")}
-                            </span>
-                          </span>
-                          {wanted === "past" && <PlacementChip event={event} />}
-                          <FaChevronRight
-                            className={styles.rowArrow}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className={styles.note}>
-                    {status === "error" ? (
-                      <Trans>
-                        Couldn't reach start.gg for your tournaments. Try again
-                        in a bit.
-                      </Trans>
-                    ) : wanted === "upcoming" ? (
-                      <Trans>
-                        Nothing coming up on your start.gg account. Paste any
-                        tournament's link to predict it.
-                      </Trans>
-                    ) : (
-                      <Trans>
-                        No finished tournaments on your start.gg account yet.
-                        Paste any event's link to recap a player's run.
-                      </Trans>
-                    )}
-                  </p>
-                )}
-              </section>
-            )}
+      {recent.length > 0 && (
+        <section className={styles.group}>
+          <h2 className={styles.groupTitle}>
+            <Trans>Recently loaded</Trans>
+          </h2>
+          <ul className={styles.list}>
+            {recent.map((item) => (
+              <li key={`${item.platform}:${item.slug}`}>
+                <button
+                  type="button"
+                  className={styles.row}
+                  disabled={fetching}
+                  onClick={() => pickRecent(item)}
+                >
+                  <RecentIcon item={item} />
+                  <span className={styles.rowText}>
+                    <span className={styles.rowName}>
+                      {item.tournamentName || item.eventName}
+                    </span>
+                    <span className={styles.rowMeta}>
+                      {[
+                        item.tournamentName ? item.eventName : "",
+                        formatDate(item.date, i18n.locale),
+                        PLATFORM_LABELS[item.platform],
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
+                  </span>
+                  <FaChevronRight
+                    className={styles.rowArrow}
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </aside>
+  ) : undefined;
 
-            {recent.length > 0 && (
-              <section className={styles.group}>
-                <h2 className={styles.groupTitle}>
-                  <Trans>Recently loaded</Trans>
-                </h2>
-                <ul className={styles.list}>
-                  {recent.map((item) => (
-                    <li key={`${item.platform}:${item.slug}`}>
-                      <button
-                        type="button"
-                        className={styles.row}
-                        disabled={fetching}
-                        onClick={() => pickRecent(item)}
-                      >
-                        <RecentIcon item={item} />
-                        <span className={styles.rowText}>
-                          <span className={styles.rowName}>
-                            {item.tournamentName || item.eventName}
-                          </span>
-                          <span className={styles.rowMeta}>
-                            {[
-                              item.tournamentName ? item.eventName : "",
-                              formatDate(item.date, i18n.locale),
-                              PLATFORM_LABELS[item.platform],
-                            ]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </span>
-                        </span>
-                        <FaChevronRight
-                          className={styles.rowArrow}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </aside>
-        )}
-
-        {/* After the tournaments on a phone, under the field beside them. */}
-        <ol className={styles.steps}>
-          {steps.map((step, i) => (
-            <li key={i} className={styles.step}>
-              <span className={styles.stepNumber} aria-hidden="true">
-                {i + 1}
-              </span>
-              <span>{step}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
+  return (
+    <ToolIntro text={text} side={side}>
+      {children}
+    </ToolIntro>
   );
 };
