@@ -30,7 +30,7 @@ export function authDevProxy(): Plugin {
         }
 
         try {
-          const handler = (await import("../api/_handlers/auth")).default;
+          const handler = (await import("../api/_handlers/auth.ts")).default;
           const mockReq = {
             method: req.method,
             query: {},

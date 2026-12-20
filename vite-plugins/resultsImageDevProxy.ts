@@ -27,7 +27,7 @@ export function resultsImageDevProxy(): Plugin {
         }
 
         try {
-          const handler = (await import("../api/_handlers/results-image"))
+          const handler = (await import("../api/_handlers/results-image.ts"))
             .default;
 
           const mockReq = {

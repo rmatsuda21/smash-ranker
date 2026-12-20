@@ -7,12 +7,12 @@ import { analyzer } from "vite-bundle-analyzer";
 import { lingui } from "@lingui/vite-plugin";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
 
-import { challongeDevProxy } from "./vite-plugins/challongeDevProxy";
-import { tonamelDevProxy } from "./vite-plugins/tonamelDevProxy";
-import { tonamelImageProxy } from "./vite-plugins/tonamelImageProxy";
-import { predictionImageDevProxy } from "./vite-plugins/predictionImageDevProxy";
-import { resultsImageDevProxy } from "./vite-plugins/resultsImageDevProxy";
-import { authDevProxy } from "./vite-plugins/authDevProxy";
+import { challongeDevProxy } from "./vite-plugins/challongeDevProxy.ts";
+import { tonamelDevProxy } from "./vite-plugins/tonamelDevProxy.ts";
+import { tonamelImageProxy } from "./vite-plugins/tonamelImageProxy.ts";
+import { predictionImageDevProxy } from "./vite-plugins/predictionImageDevProxy.ts";
+import { resultsImageDevProxy } from "./vite-plugins/resultsImageDevProxy.ts";
+import { authDevProxy } from "./vite-plugins/authDevProxy.ts";
 
 // Silence Vite's "Failed to load source map for ..." warnings for packages
 // that ship JS with `//# sourceMappingURL=` comments but don't publish the
@@ -63,8 +63,8 @@ export default defineConfig(() => {
   // machine trusts. Make it with mkcert (see .env.example).
   const useHttps = process.env.DEV_HTTPS === "true";
   const devHost = "local.smash-ranker.app";
-  const certFile = path.resolve(__dirname, ".certs/dev.pem");
-  const keyFile = path.resolve(__dirname, ".certs/dev-key.pem");
+  const certFile = path.resolve(import.meta.dirname, ".certs/dev.pem");
+  const keyFile = path.resolve(import.meta.dirname, ".certs/dev-key.pem");
   if (useHttps && !(fs.existsSync(certFile) && fs.existsSync(keyFile))) {
     throw new Error(
       "dev:https needs .certs/dev.pem and .certs/dev-key.pem. Create them with:\n" +
@@ -89,6 +89,9 @@ export default defineConfig(() => {
       __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
     },
     build: {
+      // The browsers Vite 6 built for. Vite 8's own default is newer (it
+      // starts at Safari 16.4), which would drop older iPhones.
+      target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
       // "hidden" emits source maps but strips the //# sourceMappingURL comment
       // so they aren't served to end users — Sentry still uploads & uses them.
       sourcemap: shouldUploadSentry ? ("hidden" as const) : false,
@@ -144,13 +147,13 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "./src"),
-        "@assets": path.resolve(__dirname, "./src/assets"),
-        "@components": path.resolve(__dirname, "./src/components"),
+        "@": path.resolve(import.meta.dirname, "./src"),
+        "@assets": path.resolve(import.meta.dirname, "./src/assets"),
+        "@components": path.resolve(import.meta.dirname, "./src/components"),
         // Vercel injects this virtual module at build time. Locally / in CI
         // it doesn't exist, so map it to a no-op stub that returns undefined.
         "@vercel/flags-definitions": path.resolve(
-          __dirname,
+          import.meta.dirname,
           "./vite-plugins/flagsDefinitionsStub.js",
         ),
       },

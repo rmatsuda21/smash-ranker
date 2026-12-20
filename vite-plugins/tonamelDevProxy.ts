@@ -10,7 +10,7 @@ export function tonamelDevProxy(): Plugin {
         const url = new URL(req.url ?? "/", "http://localhost");
 
         try {
-          const handler = (await import("../api/_handlers/tonamel")).default;
+          const handler = (await import("../api/_handlers/tonamel.ts")).default;
           const mockReq = {
             method: req.method,
             query: Object.fromEntries(url.searchParams),

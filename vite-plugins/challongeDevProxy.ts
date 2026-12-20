@@ -18,7 +18,8 @@ export function challongeDevProxy(): Plugin {
         const url = new URL(req.url ?? "/", "http://localhost");
 
         try {
-          const handler = (await import("../api/_handlers/challonge")).default;
+          const handler = (await import("../api/_handlers/challonge.ts"))
+            .default;
           const mockReq = {
             method: req.method,
             query: Object.fromEntries(url.searchParams),

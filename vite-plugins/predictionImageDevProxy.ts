@@ -15,7 +15,7 @@ export function predictionImageDevProxy(): Plugin {
         const d = url.searchParams.get("d") ?? "";
 
         try {
-          const handler = (await import("../api/_handlers/prediction-image"))
+          const handler = (await import("../api/_handlers/prediction-image.ts"))
             .default;
 
           // Minimal mock of VercelRequest/VercelResponse
