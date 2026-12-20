@@ -27,7 +27,8 @@ export const createZip = async (
 ): Promise<Blob> => {
   const encoder = new TextEncoder();
   const parts: BlobPart[] = [];
-  const directory: Uint8Array[] = [];
+  const directory: BlobPart[] = [];
+  let directorySize = 0;
   let offset = 0;
 
   for (const file of files) {
@@ -55,12 +56,12 @@ export const createZip = async (
     entry.setUint32(24, data.length, true);
     entry.setUint16(28, name.length, true);
     entry.setUint32(42, offset, true);
-    directory.push(new Uint8Array(entry.buffer), name);
+    directory.push(entry.buffer, name);
+    directorySize += entry.byteLength + name.length;
 
     offset += 30 + name.length + data.length;
   }
 
-  const directorySize = directory.reduce((sum, part) => sum + part.length, 0);
   const end = new DataView(new ArrayBuffer(22));
   end.setUint32(0, 0x06054b50, true);
   end.setUint16(8, files.length, true);

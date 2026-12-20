@@ -43,7 +43,7 @@ For larger changes, please open an issue first to discuss the approach.
 
 - **Format with Prettier** before committing: `bunx prettier --write <files>`. It runs on its defaults; there is no config file.
 - **Lint must pass**: `bun lint`. Use `bun lint:fix` to auto-fix what's safe.
-- **Type-check via build**: `bun run build` runs `tsc -b` and Vite's build together. CI runs this on every PR.
+- **Type-check via build**: `bun run build` runs `tsc -b` (TypeScript 7, the native compiler, installed as `ts7`) and Vite's build together. CI runs this on every PR.
 - **No tests are required.** This repo doesn't have a test runner; lint and build are the correctness gates. Visual changes should be checked manually in the browser.
 
 ### TypeScript

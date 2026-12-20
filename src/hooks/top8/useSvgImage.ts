@@ -34,7 +34,7 @@ export const useSvgImage = ({
 }: {
   svgUrl: string;
   palette: Record<string, string>;
-  crossOrigin?: string;
+  crossOrigin?: "anonymous" | "use-credentials";
   onReady?: () => void;
   onError?: (error: Error) => void;
 }): [HTMLImageElement | undefined] => {
