@@ -16,6 +16,9 @@ export const PREF_KEYS = {
   // Set once the ranker's walkthrough has been shown.
   RANKER_TOUR_SEEN: "ranker-tour-seen",
   THUMBNAIL_TOUR_SEEN: "thumbnail-tour-seen",
+  TIER_LIST_TOUR_SEEN: "tier-list-tour-seen",
+  PREDICT_TOUR_SEEN: "predict-tour-seen",
+  RESULTS_TOUR_SEEN: "results-tour-seen",
   STUDIO_WELCOME_SEEN: "studio-welcome-seen",
   // Set once the stored SVGs with no size of their own have been given one.
   STORED_SVGS_SIZED: "stored-svgs-sized",

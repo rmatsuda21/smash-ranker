@@ -388,7 +388,7 @@ msgstr "イラスト"
 msgid "Asking start.gg for your tournaments"
 msgstr "start.ggに大会を問い合わせています"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:47
+#: src/components/results/ResultsApp/ResultsApp.tsx:48
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:373
 msgid "Asking very nicely..."
 msgstr "丁寧にお願いしています..."
@@ -597,6 +597,10 @@ msgstr "アップセットの確率を計算中..."
 msgid "Call the bracket before it's played: rank who you think places where, and share your picks."
 msgstr "大会が始まる前に順位を予想。誰が何位になるかを並べて、予想をシェアしよう。"
 
+#: src/utils/predict/predictTour.ts:17
+msgid "Call the results before the tournament is played, and share your picks as an image."
+msgstr "大会が始まる前に結果を予想して、画像にして共有できます。"
+
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:63
 msgid "Calling it for the record..."
 msgstr "予想を記録に残しています..."
@@ -787,11 +791,11 @@ msgstr "接続を確認して、もう一度お試しください。"
 msgid "Check your connection, then reload the page."
 msgstr "接続を確認して、ページを再読み込みしてください。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:59
+#: src/components/results/ResultsApp/ResultsApp.tsx:60
 msgid "Checking if the seed was fair..."
 msgstr "シードが妥当だったか確認中..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:49
+#: src/components/results/ResultsApp/ResultsApp.tsx:50
 msgid "Checking who actually made it past pools..."
 msgstr "予選を本当に抜けた人を確認中..."
 
@@ -806,6 +810,10 @@ msgstr "レイアウトを選びます。試合内容と色はそのまま引き
 #: src/utils/top8/rankerTour.ts:59
 msgid "Choose a layout. Your players and tournament carry over, so try as many as you like."
 msgstr "レイアウトを選べます。選手と大会情報はそのまま引き継がれるので、いろいろ試してみてください。"
+
+#: src/utils/predict/predictTour.ts:29
+msgid "Choose how many places to call and drag players into order. Auto-fill completes the list by seed, and Generate Graphic makes the image."
+msgstr "予想する順位の数を選び、選手をドラッグして並べ替えます。「シード順で自動入力」で残りが埋まり、「画像を作成」で画像になります。"
 
 #: src/components/top8/AssetSelector/AssetSelector.tsx:87
 msgid "Choose image"
@@ -976,7 +984,7 @@ msgid "Copied"
 msgstr "コピー完了"
 
 #: src/components/predict/ExportBar/ExportBar.tsx:100
-#: src/components/predict/InviteShareButton/InviteShareButton.tsx:42
+#: src/components/predict/InviteShareButton/InviteShareButton.tsx:43
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:120
 #: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:85
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:210
@@ -995,6 +1003,10 @@ msgstr "コピー完了"
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:214
 msgid "Copy"
 msgstr "コピー"
+
+#: src/utils/predict/predictTour.ts:34
+msgid "Copy a link that opens this tournament for someone else to predict."
+msgstr "ほかの人がこの大会を予想できるリンクをコピーします。"
 
 #: src/components/predict/ExportBar/ExportBar.tsx:101
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:121
@@ -1098,11 +1110,11 @@ msgstr "人数"
 msgid "Counting the contenders..."
 msgstr "優勝候補を数えています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:51
+#: src/components/results/ResultsApp/ResultsApp.tsx:52
 msgid "Counting the DQs so you don't have to..."
 msgstr "代わりにDQの数を数えています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:57
+#: src/components/results/ResultsApp/ResultsApp.tsx:58
 msgid "Counting the stocks. All of them..."
 msgstr "ストックを数えています。全部です..."
 
@@ -1193,7 +1205,7 @@ msgstr "開催日"
 msgid "Dates"
 msgstr "日程"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:60
+#: src/components/results/ResultsApp/ResultsApp.tsx:61
 msgid "Deciding which loss was \"actually close\"..."
 msgstr "どの負けが「実は惜しかった」か判定中..."
 
@@ -1371,6 +1383,10 @@ msgstr "ダウンロード設定"
 msgid "Download or copy the finished image. With an event loaded you can save every ticked set at once."
 msgstr "完成した画像をダウンロードまたはコピーできます。イベントを読み込んでいれば、チェックした試合をまとめて保存できます。"
 
+#: src/utils/tierlist/tierListTour.ts:36
+msgid "Download or copy the finished list as an image."
+msgstr "完成したキャラランクを画像としてダウンロードまたはコピーできます。"
+
 #: src/utils/top8/rankerTour.ts:70
 msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
 msgstr "完成した画像のダウンロードやシェアはここから。このツアーはタブの横の歯車からもう一度見られます。"
@@ -1399,6 +1415,10 @@ msgstr "つまみをドラッグで移動できます。"
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
 msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely. The arrow keys nudge the text you clicked last."
 msgstr "テキスト、キャラクター、ロゴをドラッグして移動できます。ガイドに吸着します。Altキーを押している間は自由に配置できます。最後にクリックしたテキストは矢印キーで少しずつ動かせます。"
+
+#: src/utils/tierlist/tierListTour.ts:26
+msgid "Drag characters between tiers and along a row to order them. Each tier's name and color can be changed, and tiers added or removed."
+msgstr "キャラクターをランク間や行の中でドラッグして並べ替えます。各ランクの名前と色を変えたり、ランクを追加・削除したりできます。"
 
 #: src/consts/toolLanding.ts:29
 msgid "Drag entrants into your predicted order"
@@ -1513,8 +1533,8 @@ msgid "Entrant"
 msgstr "参加者"
 
 #: src/components/predict/EntrantPoolPanel/EntrantPoolPanel.tsx:44
-#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:35
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:53
+#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:55
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:74
 #: src/components/studio/PartsList/AddMenu.tsx:63
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:165
 #: src/consts/top8/textLabels.ts:19
@@ -1589,6 +1609,22 @@ msgstr "イベントの全試合が新しい順に並びます。試合を選ぶ
 #: src/components/Layout/NavDeck/NavDeck.tsx:46
 msgid "Every tool in one place"
 msgstr "すべてのツールはここから"
+
+#: src/utils/predict/predictTour.ts:23
+msgid "Everyone entered, in seed order. Search for a player, and pick one to add them to your predictions."
+msgstr "参加者全員がシード順に並んでいます。選手を検索し、選ぶと予想に追加されます。"
+
+#: src/utils/results/resultsTour.ts:23
+msgid "Everyone who entered. Search for a name and pick the player whose run you want."
+msgstr "参加者全員の一覧です。名前で検索して、振り返りたい選手を選びます。"
+
+#: src/utils/tierlist/tierListTour.ts:21
+msgid "Everyone who is not ranked yet. Drag a character into a tier, and right-click one to change its costume."
+msgstr "まだランク付けしていないキャラクターです。ドラッグしてランクに入れます。右クリックでカラーを変更できます。"
+
+#: src/utils/tierlist/tierListTour.ts:20
+msgid "Everyone who is not ranked yet. Drag a character into a tier."
+msgstr "まだランク付けしていないキャラクターです。ドラッグしてランクに入れます。"
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:111
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:114
@@ -1676,7 +1712,7 @@ msgstr "おなじみの相手"
 msgid "Favorites"
 msgstr "お気に入り"
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:94
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:117
 msgid "Fetching opponent data..."
 msgstr "対戦相手のデータを取得中..."
 
@@ -1688,7 +1724,7 @@ msgstr "最少人数"
 msgid "Fighters Header"
 msgstr "キャラの見出し"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:58
+#: src/components/results/ResultsApp/ResultsApp.tsx:59
 msgid "Figuring out who got sent to losers..."
 msgstr "誰が敗者側に落とされたか調べています..."
 
@@ -1726,7 +1762,7 @@ msgstr "start.ggで大会を探す"
 msgid "Find it under Saved in the Ranker's templates."
 msgstr "Rankerのテンプレートの「保存済み」にあります。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:48
+#: src/components/results/ResultsApp/ResultsApp.tsx:49
 msgid "Finding everyone who showed up..."
 msgstr "会場に来た人を全員探しています..."
 
@@ -1837,7 +1873,7 @@ msgid "Gamer Tag, player {number}"
 msgstr "ゲーマータグ、プレイヤー{number}"
 
 #: src/components/predict/ActionBar/ActionBar.tsx:40
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:96
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:119
 msgid "Generate Graphic"
 msgstr "画像を作成"
 
@@ -1992,7 +2028,7 @@ msgstr "ホームは<0>{0}</0>、訪れた街は{1}か所"
 msgid "How far it may reach past each edge"
 msgstr "各辺からはみ出せる距離"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:237
+#: src/components/results/ResultsApp/ResultsApp.tsx:243
 msgid "https://start.gg/tournament/.../event/..."
 msgstr "https://start.gg/tournament/.../event/..."
 
@@ -2052,6 +2088,10 @@ msgstr "変数を挿入…"
 #: src/components/studio/Inspector/LayoutCards.tsx:86
 msgid "Inside"
 msgstr "入れ先"
+
+#: src/utils/predict/predictTour.ts:33
+msgid "Invite others"
+msgstr "ほかの人を招待"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:145
 msgid "It replaces what is in the studio now. Changes you have not saved are lost."
@@ -2262,7 +2302,7 @@ msgstr "キャラ読み込み中"
 msgid "Loading Configs..."
 msgstr "読み込み中..."
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:82
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:105
 msgid "Loading results"
 msgstr "リザルト読み込み中"
 
@@ -2270,10 +2310,10 @@ msgstr "リザルト読み込み中"
 msgid "Loading sets"
 msgstr "試合を読み込み中"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:121
-#: src/components/predict/PredictApp/PredictApp.tsx:166
-#: src/components/results/ResultsApp/ResultsApp.tsx:243
-#: src/components/results/ResultsApp/ResultsApp.tsx:306
+#: src/components/predict/PredictApp/PredictApp.tsx:127
+#: src/components/predict/PredictApp/PredictApp.tsx:175
+#: src/components/results/ResultsApp/ResultsApp.tsx:249
+#: src/components/results/ResultsApp/ResultsApp.tsx:316
 msgid "Loading tournament"
 msgstr "大会読み込み中"
 
@@ -2356,11 +2396,11 @@ msgstr "長い名前"
 msgid "Look"
 msgstr "デザイン"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:61
+#: src/components/results/ResultsApp/ResultsApp.tsx:62
 msgid "Looking for the game 5 last stock..."
 msgstr "5戦目ラストストックの名場面を探しています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:52
+#: src/components/results/ResultsApp/ResultsApp.tsx:53
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr "「test」で登録した人を探しています..."
 
@@ -2985,8 +3025,8 @@ msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼�
 msgid "Paste a tournament URL"
 msgstr "大会URLを貼り付け"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:150
-#: src/components/results/ResultsApp/ResultsApp.tsx:281
+#: src/components/predict/PredictApp/PredictApp.tsx:156
+#: src/components/results/ResultsApp/ResultsApp.tsx:290
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:252
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:197
 msgid "Paste URL"
@@ -3032,6 +3072,7 @@ msgstr "パーツを選んで編集するか、リストから追加してくだ
 
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
 #: src/consts/toolLanding.ts:40
+#: src/utils/results/resultsTour.ts:22
 msgid "Pick a player"
 msgstr "選手を選択"
 
@@ -3039,13 +3080,17 @@ msgstr "選手を選択"
 msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
 msgstr "上の列から選手を選んで、名前の修正、キャラとカラーの選択、スポンサーや国の追加ができます。"
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:103
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:126
 msgid "Pick a player to see their results."
 msgstr "選手を選ぶとリザルトが出ます。"
 
 #: src/components/shared/UrlHint/UrlHint.tsx:32
 msgid "Pick an event"
 msgstr "イベントを選ぶ"
+
+#: src/utils/tierlist/tierListTour.ts:31
+msgid "Pick the game, the layout, how characters are drawn, the colors and the label font."
+msgstr "ゲーム、レイアウト、キャラクターの表示方法、色、ラベルのフォントを選べます。"
 
 #: src/consts/toolLanding.ts:51
 msgid "Pick the sets and a template"
@@ -3258,7 +3303,7 @@ msgid "Prediction size"
 msgstr "予想人数"
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
-#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
+#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:63
 #: src/consts/home.ts:49
 #: src/consts/toolLanding.ts:25
 msgid "Predictions"
@@ -3277,8 +3322,8 @@ msgstr "所属"
 msgid "Prefix, player {number}"
 msgstr "所属、プレイヤー{number}"
 
-#: src/components/predict/PredictApp/PredictApp.tsx:175
-#: src/components/results/ResultsApp/ResultsApp.tsx:315
+#: src/components/predict/PredictApp/PredictApp.tsx:184
+#: src/components/results/ResultsApp/ResultsApp.tsx:325
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
@@ -3327,6 +3372,10 @@ msgstr "円形"
 msgid "Rank"
 msgstr "順位"
 
+#: src/utils/tierlist/tierListTour.ts:14
+msgid "Rank a game's characters by dragging them into tiers. This tour takes less than a minute."
+msgstr "キャラクターをドラッグしてランク付けします。このツアーは1分もかかりません。"
+
 #: src/consts/top8/textLabels.ts:27
 msgid "Rank Header"
 msgstr "順位の見出し"
@@ -3339,7 +3388,7 @@ msgstr "始まる前に順位を予想"
 #~ msgid "Ranker"
 #~ msgstr "リザルト作成"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:50
+#: src/components/results/ResultsApp/ResultsApp.tsx:51
 msgid "Reading the bracket upside down..."
 msgstr "トーナメント表を逆さまに読んでいます..."
 
@@ -3400,7 +3449,7 @@ msgstr "レッド"
 msgid "Redo"
 msgstr "やり直す"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:266
+#: src/components/results/ResultsApp/ResultsApp.tsx:275
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:221
 msgid "Refresh results"
 msgstr "結果を更新"
@@ -3541,7 +3590,7 @@ msgstr "リセット中…"
 msgid "Resolution"
 msgstr "解像度"
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:62
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:83
 msgid "Results"
 msgstr "リザルト"
 
@@ -3549,7 +3598,7 @@ msgstr "リザルト"
 msgid "Results by round"
 msgstr "ラウンド別の結果"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:56
+#: src/components/results/ResultsApp/ResultsApp.tsx:57
 msgid "Rewatching every set at 2x speed..."
 msgstr "全セットを2倍速で見返しています..."
 
@@ -3628,6 +3677,7 @@ msgstr "ゴシック体"
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:407
 #: src/utils/thumbnail/thumbnailTour.ts:92
+#: src/utils/tierlist/tierListTour.ts:35
 msgid "Save"
 msgstr "保存"
 
@@ -3854,8 +3904,8 @@ msgstr "図形"
 msgid "Share"
 msgstr "シェア"
 
-#: src/components/predict/InviteShareButton/InviteShareButton.tsx:37
-#: src/components/predict/InviteShareButton/InviteShareButton.tsx:45
+#: src/components/predict/InviteShareButton/InviteShareButton.tsx:38
+#: src/components/predict/InviteShareButton/InviteShareButton.tsx:46
 msgid "Share invite"
 msgstr "招待リンクをコピー"
 
@@ -4447,6 +4497,18 @@ msgstr "テキスト"
 msgid "That's you. On average <0><1/></0> of the bracket finishes behind you."
 msgstr "これがあなた。平均して参加者の<0><1/></0>があなたより下の順位です。"
 
+#: src/utils/results/resultsTour.ts:34
+msgid "The button beside the tournament loads its latest results again, for an event still being played."
+msgstr "大会名の横のボタンで最新の結果を読み込み直せます。進行中の大会で便利です。"
+
+#: src/utils/tierlist/tierListTour.ts:18
+msgid "The characters"
+msgstr "キャラクター"
+
+#: src/utils/predict/predictTour.ts:22
+msgid "The entrants"
+msgstr "参加者"
+
 #: src/utils/thumbnail/thumbnailTour.ts:51
 msgid "The event's sets"
 msgstr "イベントの試合一覧"
@@ -4467,6 +4529,10 @@ msgstr "このゲームの画像作成にはまだ対応していません。"
 msgid "The image draws your run as a line through the bracket"
 msgstr "画像では勝ち上がりをトーナメント表上の線で描きます"
 
+#: src/utils/tierlist/tierListTour.ts:30
+msgid "The look"
+msgstr "デザイン"
+
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:75
 msgid "The next placements didn't load."
 msgstr "続きの順位を読み込めませんでした。"
@@ -4474,6 +4540,10 @@ msgstr "続きの順位を読み込めませんでした。"
 #: src/components/studio/Inspector/LayoutCards.tsx:413
 msgid "The player's"
 msgstr "プレイヤー"
+
+#: src/utils/results/resultsTour.ts:29
+msgid "The player's placement, record and sets in the order they were played. Generate Graphic turns it into an image to download or copy."
+msgstr "選手の順位、戦績、試合が対戦順に並びます。「画像を作成」で、ダウンロードやコピーができる画像になります。"
 
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:237
 msgid "The sponsor takes its name's outline and size."
@@ -4495,9 +4565,17 @@ msgstr "スタジオは今のところ広い画面が必要です。パソコン
 msgid "The teammate's"
 msgstr "チームメイト"
 
+#: src/utils/results/resultsTour.ts:33
+msgid "The tournament"
+msgstr "大会"
+
 #: src/utils/thumbnail/thumbnailTour.ts:74
 msgid "The two players: names, sponsors, characters and costumes, and the round they played."
 msgstr "2人のプレイヤーの名前、スポンサー、キャラクター、カラー、そしてラウンドを入力します。"
+
+#: src/utils/results/resultsTour.ts:28
+msgid "Their run"
+msgstr "選手の戦績"
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:43
 #: src/consts/top8/colorLabels.ts:72
@@ -4949,6 +5027,10 @@ msgstr "データを切り替え"
 msgid "Turn on Move text to drag the names, the round and the event name where you want them. Grid shows lines to place things by."
 msgstr "「テキストを移動」をオンにすると、名前・ラウンド・イベント名を好きな位置にドラッグできます。「グリッド」は配置の目安になる線を表示します。"
 
+#: src/utils/results/resultsTour.ts:17
+msgid "Turn one player's run at a tournament into an image: placement, record and every set."
+msgstr "選手1人の大会での戦いを、順位・戦績・全試合の入った画像にします。"
+
 #: src/utils/top8/rankerTour.ts:37
 msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
 msgstr "大会の結果から、投稿できるTOP8画像を作れます。このツアーは1分もかかりません。"
@@ -5128,6 +5210,10 @@ msgstr "壁"
 msgid "Watch"
 msgstr "配信"
 
+#: src/utils/predict/predictTour.ts:16
+msgid "Welcome to Predictions"
+msgstr "順位予想へようこそ"
+
 #: src/utils/top8/rankerTour.ts:36
 msgid "Welcome to the Ranker"
 msgstr "リザルト作成へようこそ"
@@ -5135,6 +5221,14 @@ msgstr "リザルト作成へようこそ"
 #: src/utils/thumbnail/thumbnailTour.ts:37
 msgid "Welcome to the Thumbnail Maker"
 msgstr "サムネイルメーカーへようこそ"
+
+#: src/utils/tierlist/tierListTour.ts:13
+msgid "Welcome to the Tier List Maker"
+msgstr "キャラランク作成へようこそ"
+
+#: src/utils/results/resultsTour.ts:16
+msgid "Welcome to the Tournament Recap"
+msgstr "大会振り返りへようこそ"
 
 #: src/components/studio/Inspector/ElementInspector.tsx:362
 msgid "When it is too long"
@@ -5313,6 +5407,10 @@ msgstr "メインキャラ"
 msgid "Your player card"
 msgstr "マイプレイヤーカード"
 
+#: src/utils/predict/predictTour.ts:28
+msgid "Your predictions"
+msgstr "あなたの予想"
+
 #: src/components/home/Scoreboard/Scoreboard.tsx:94
 msgid "Your profile"
 msgstr "マイページ"
@@ -5336,6 +5434,10 @@ msgstr "全試合をまとめて振り返り"
 #: src/utils/thumbnail/thumbnailTour.ts:62
 msgid "Your thumbnail"
 msgstr "サムネイル"
+
+#: src/utils/tierlist/tierListTour.ts:25
+msgid "Your tiers"
+msgstr "ランク"
 
 #: src/components/user/UserPage/UserPage.tsx:66
 msgid "Your tournaments, in one place"

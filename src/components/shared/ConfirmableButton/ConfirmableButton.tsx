@@ -38,6 +38,8 @@ type Props = {
   className?: string;
   /** Optional aria-label override (defaults to the label as text). */
   ariaLabel?: string;
+  /** Marks the button for a walkthrough to point at (`data-tour`). */
+  tourTarget?: string;
 };
 
 /**
@@ -62,6 +64,7 @@ export const ConfirmableButton = ({
   disabled,
   className,
   ariaLabel,
+  tourTarget,
 }: Props) => {
   const [status, setStatus] = useState<Status>("idle");
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -111,6 +114,7 @@ export const ConfirmableButton = ({
       onClick={handleClick}
       disabled={disabled}
       aria-label={ariaLabel}
+      data-tour={tourTarget}
       className={cn(className, {
         [styles.confirmed]: status === "confirmed",
         [styles.failed]: status === "failed",

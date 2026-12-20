@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import cn from "classnames";
 import { Trans } from "@lingui/react/macro";
 import { type MessageDescriptor } from "@lingui/core";
@@ -8,7 +8,11 @@ import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { EntrantPicker } from "@/components/results/EntrantPicker/EntrantPicker";
 import { PlayerSummary } from "@/components/results/PlayerSummary/PlayerSummary";
 import { SetList } from "@/components/results/SetList/SetList";
+import { PREF_KEYS } from "@/consts/prefKeys";
+import { RESULTS_TOUR_TARGET } from "@/consts/results/tour";
+import { useFirstVisitTour } from "@/hooks/useFirstVisitTour";
 import { useResultsStore } from "@/store/resultsStore";
+import { startResultsTour } from "@/utils/results/resultsTour";
 import type { PlayerTournamentResults } from "@/types/results/PlayerTournamentResults";
 
 import styles from "./ResultsWorkspace.module.scss";
@@ -22,6 +26,9 @@ type Props = {
   playerResults: PlayerTournamentResults | null;
   fallbacksReady: boolean;
   playerTaglines: MessageDescriptor[];
+  // The tournament was here before the page opened (restored from storage):
+  // someone who has used the tool before, and is not shown its tour.
+  returning: boolean;
 };
 
 export const ResultsWorkspace = ({
@@ -31,8 +38,22 @@ export const ResultsWorkspace = ({
   playerResults,
   fallbacksReady,
   playerTaglines,
+  returning,
 }: Props) => {
   const [activeTab, setActiveTab] = useState<MobileTab>("entrants");
+  // The walkthrough opens the pane a step is about, and puts back the one
+  // that was open.
+  const tabRef = useRef(activeTab);
+  tabRef.current = activeTab;
+  useFirstVisitTour(
+    PREF_KEYS.RESULTS_TOUR_SEEN,
+    (trigger) =>
+      void startResultsTour(trigger, {
+        get: () => tabRef.current,
+        set: setActiveTab,
+      }),
+    { returning },
+  );
   const selectedEntrantId = useResultsStore((s) => s.selectedEntrantId);
 
   useEffect(() => {
@@ -64,6 +85,7 @@ export const ResultsWorkspace = ({
       </div>
 
       <div
+        data-tour={RESULTS_TOUR_TARGET.PICKER}
         className={cn(styles.panel, styles.pickerPanel, {
           [styles.hiddenMobile]: activeTab !== "entrants",
         })}
@@ -71,6 +93,7 @@ export const ResultsWorkspace = ({
         <EntrantPicker onSelect={(entrant) => onSelectEntrant(entrant.id)} />
       </div>
       <div
+        data-tour={RESULTS_TOUR_TARGET.RUN}
         className={cn(styles.panel, styles.resultsPanel, {
           [styles.hiddenMobile]: activeTab !== "results",
         })}

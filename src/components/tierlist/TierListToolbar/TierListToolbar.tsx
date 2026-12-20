@@ -1,3 +1,4 @@
+import { TIER_TOUR_TARGET } from "@/consts/tierlist/tour";
 import { useState } from "react";
 import {
   FaArrowRotateLeft,
@@ -60,7 +61,11 @@ export const TierListToolbar = ({ exportRef }: Props) => {
       </div>
       <TierDesignBar className={styles.designBar} />
       <div className={cn(styles.group, styles.export)}>
-        <Button className={styles.button} onClick={() => setExportOpen(true)}>
+        <Button
+          className={styles.button}
+          data-tour={TIER_TOUR_TARGET.SAVE}
+          onClick={() => setExportOpen(true)}
+        >
           <FaDownload size={14} /> <Trans>Save Image</Trans>
         </Button>
       </div>

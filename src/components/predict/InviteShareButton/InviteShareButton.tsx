@@ -5,6 +5,7 @@ import { FaLink } from "react-icons/fa6";
 
 import { ConfirmableButton } from "@/components/shared/ConfirmableButton/ConfirmableButton";
 import { detectPlatformAndSlug } from "@/consts/platforms";
+import { PREDICT_TOUR_TARGET } from "@/consts/predict/tour";
 import { usePredictionStore } from "@/store/predictionStore";
 import { encodeInvite } from "@/utils/predict/inviteCode";
 
@@ -43,6 +44,7 @@ export const InviteShareButton = ({ className }: Props) => {
         </span>
       }
       ariaLabel={_(msg`Share invite`)}
+      tourTarget={PREDICT_TOUR_TARGET.INVITE}
       onAction={handleCopy}
     />
   );

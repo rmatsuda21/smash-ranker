@@ -1,3 +1,4 @@
+import { TIER_TOUR_TARGET } from "@/consts/tierlist/tour";
 import { SortableContext, rectSortingStrategy } from "@dnd-kit/sortable";
 import { useDroppable } from "@dnd-kit/core";
 import { Trans } from "@lingui/react/macro";
@@ -26,7 +27,10 @@ export const CharacterPool = ({
   const { setNodeRef, isOver } = useDroppable({ id: "pool" });
 
   return (
-    <div className={cn(styles.poolWrapper, className)}>
+    <div
+      className={cn(styles.poolWrapper, className)}
+      data-tour={TIER_TOUR_TARGET.POOL}
+    >
       <div className={styles.header}>
         <h4 className={styles.title}>
           <Trans>Unranked</Trans>

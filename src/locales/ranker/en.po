@@ -388,7 +388,7 @@ msgstr ""
 msgid "Asking start.gg for your tournaments"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:47
+#: src/components/results/ResultsApp/ResultsApp.tsx:48
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:373
 msgid "Asking very nicely..."
 msgstr ""
@@ -597,6 +597,10 @@ msgstr ""
 msgid "Call the bracket before it's played: rank who you think places where, and share your picks."
 msgstr ""
 
+#: src/utils/predict/predictTour.ts:17
+msgid "Call the results before the tournament is played, and share your picks as an image."
+msgstr ""
+
 #: src/components/predict/PredictionPreview/PredictionPreview.tsx:63
 msgid "Calling it for the record..."
 msgstr ""
@@ -787,11 +791,11 @@ msgstr ""
 msgid "Check your connection, then reload the page."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:59
+#: src/components/results/ResultsApp/ResultsApp.tsx:60
 msgid "Checking if the seed was fair..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:49
+#: src/components/results/ResultsApp/ResultsApp.tsx:50
 msgid "Checking who actually made it past pools..."
 msgstr ""
 
@@ -805,6 +809,10 @@ msgstr ""
 
 #: src/utils/top8/rankerTour.ts:59
 msgid "Choose a layout. Your players and tournament carry over, so try as many as you like."
+msgstr ""
+
+#: src/utils/predict/predictTour.ts:29
+msgid "Choose how many places to call and drag players into order. Auto-fill completes the list by seed, and Generate Graphic makes the image."
 msgstr ""
 
 #: src/components/top8/AssetSelector/AssetSelector.tsx:87
@@ -976,7 +984,7 @@ msgid "Copied"
 msgstr ""
 
 #: src/components/predict/ExportBar/ExportBar.tsx:100
-#: src/components/predict/InviteShareButton/InviteShareButton.tsx:42
+#: src/components/predict/InviteShareButton/InviteShareButton.tsx:43
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:120
 #: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:85
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:210
@@ -994,6 +1002,10 @@ msgstr ""
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:242
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:214
 msgid "Copy"
+msgstr ""
+
+#: src/utils/predict/predictTour.ts:34
+msgid "Copy a link that opens this tournament for someone else to predict."
 msgstr ""
 
 #: src/components/predict/ExportBar/ExportBar.tsx:101
@@ -1098,11 +1110,11 @@ msgstr ""
 msgid "Counting the contenders..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:51
+#: src/components/results/ResultsApp/ResultsApp.tsx:52
 msgid "Counting the DQs so you don't have to..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:57
+#: src/components/results/ResultsApp/ResultsApp.tsx:58
 msgid "Counting the stocks. All of them..."
 msgstr ""
 
@@ -1193,7 +1205,7 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:60
+#: src/components/results/ResultsApp/ResultsApp.tsx:61
 msgid "Deciding which loss was \"actually close\"..."
 msgstr ""
 
@@ -1371,6 +1383,10 @@ msgstr ""
 msgid "Download or copy the finished image. With an event loaded you can save every ticked set at once."
 msgstr ""
 
+#: src/utils/tierlist/tierListTour.ts:36
+msgid "Download or copy the finished list as an image."
+msgstr ""
+
 #: src/utils/top8/rankerTour.ts:70
 msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
 msgstr ""
@@ -1398,6 +1414,10 @@ msgstr ""
 
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:64
 msgid "Drag a text, a character or the logo to move it. It snaps into line; hold Alt to place it freely. The arrow keys nudge the text you clicked last."
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:26
+msgid "Drag characters between tiers and along a row to order them. Each tier's name and color can be changed, and tiers added or removed."
 msgstr ""
 
 #: src/consts/toolLanding.ts:29
@@ -1513,8 +1533,8 @@ msgid "Entrant"
 msgstr ""
 
 #: src/components/predict/EntrantPoolPanel/EntrantPoolPanel.tsx:44
-#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:35
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:53
+#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:55
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:74
 #: src/components/studio/PartsList/AddMenu.tsx:63
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:165
 #: src/consts/top8/textLabels.ts:19
@@ -1588,6 +1608,22 @@ msgstr ""
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:46
 msgid "Every tool in one place"
+msgstr ""
+
+#: src/utils/predict/predictTour.ts:23
+msgid "Everyone entered, in seed order. Search for a player, and pick one to add them to your predictions."
+msgstr ""
+
+#: src/utils/results/resultsTour.ts:23
+msgid "Everyone who entered. Search for a name and pick the player whose run you want."
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:21
+msgid "Everyone who is not ranked yet. Drag a character into a tier, and right-click one to change its costume."
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:20
+msgid "Everyone who is not ranked yet. Drag a character into a tier."
 msgstr ""
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:111
@@ -1676,7 +1712,7 @@ msgstr ""
 msgid "Favorites"
 msgstr ""
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:94
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:117
 msgid "Fetching opponent data..."
 msgstr ""
 
@@ -1688,7 +1724,7 @@ msgstr ""
 msgid "Fighters Header"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:58
+#: src/components/results/ResultsApp/ResultsApp.tsx:59
 msgid "Figuring out who got sent to losers..."
 msgstr ""
 
@@ -1726,7 +1762,7 @@ msgstr ""
 msgid "Find it under Saved in the Ranker's templates."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:48
+#: src/components/results/ResultsApp/ResultsApp.tsx:49
 msgid "Finding everyone who showed up..."
 msgstr ""
 
@@ -1837,7 +1873,7 @@ msgid "Gamer Tag, player {number}"
 msgstr ""
 
 #: src/components/predict/ActionBar/ActionBar.tsx:40
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:96
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:119
 msgid "Generate Graphic"
 msgstr ""
 
@@ -1992,7 +2028,7 @@ msgstr ""
 msgid "How far it may reach past each edge"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:237
+#: src/components/results/ResultsApp/ResultsApp.tsx:243
 msgid "https://start.gg/tournament/.../event/..."
 msgstr ""
 
@@ -2051,6 +2087,10 @@ msgstr ""
 
 #: src/components/studio/Inspector/LayoutCards.tsx:86
 msgid "Inside"
+msgstr ""
+
+#: src/utils/predict/predictTour.ts:33
+msgid "Invite others"
 msgstr ""
 
 #: src/components/studio/StudioApp/StudioApp.tsx:145
@@ -2262,7 +2302,7 @@ msgstr ""
 msgid "Loading Configs..."
 msgstr ""
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:82
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:105
 msgid "Loading results"
 msgstr ""
 
@@ -2270,10 +2310,10 @@ msgstr ""
 msgid "Loading sets"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:121
-#: src/components/predict/PredictApp/PredictApp.tsx:166
-#: src/components/results/ResultsApp/ResultsApp.tsx:243
-#: src/components/results/ResultsApp/ResultsApp.tsx:306
+#: src/components/predict/PredictApp/PredictApp.tsx:127
+#: src/components/predict/PredictApp/PredictApp.tsx:175
+#: src/components/results/ResultsApp/ResultsApp.tsx:249
+#: src/components/results/ResultsApp/ResultsApp.tsx:316
 msgid "Loading tournament"
 msgstr ""
 
@@ -2356,11 +2396,11 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:61
+#: src/components/results/ResultsApp/ResultsApp.tsx:62
 msgid "Looking for the game 5 last stock..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:52
+#: src/components/results/ResultsApp/ResultsApp.tsx:53
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr ""
 
@@ -2985,8 +3025,8 @@ msgstr ""
 msgid "Paste a tournament URL"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:150
-#: src/components/results/ResultsApp/ResultsApp.tsx:281
+#: src/components/predict/PredictApp/PredictApp.tsx:156
+#: src/components/results/ResultsApp/ResultsApp.tsx:290
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:252
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:197
 msgid "Paste URL"
@@ -3032,6 +3072,7 @@ msgstr ""
 
 #: src/components/results/EntrantPicker/EntrantPicker.tsx:39
 #: src/consts/toolLanding.ts:40
+#: src/utils/results/resultsTour.ts:22
 msgid "Pick a player"
 msgstr ""
 
@@ -3039,12 +3080,16 @@ msgstr ""
 msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
 msgstr ""
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:103
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:126
 msgid "Pick a player to see their results."
 msgstr ""
 
 #: src/components/shared/UrlHint/UrlHint.tsx:32
 msgid "Pick an event"
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:31
+msgid "Pick the game, the layout, how characters are drawn, the colors and the label font."
 msgstr ""
 
 #: src/consts/toolLanding.ts:51
@@ -3258,7 +3303,7 @@ msgid "Prediction size"
 msgstr ""
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
-#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:43
+#: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:63
 #: src/consts/home.ts:49
 #: src/consts/toolLanding.ts:25
 msgid "Predictions"
@@ -3277,8 +3322,8 @@ msgstr ""
 msgid "Prefix, player {number}"
 msgstr ""
 
-#: src/components/predict/PredictApp/PredictApp.tsx:175
-#: src/components/results/ResultsApp/ResultsApp.tsx:315
+#: src/components/predict/PredictApp/PredictApp.tsx:184
+#: src/components/results/ResultsApp/ResultsApp.tsx:325
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
@@ -3327,6 +3372,10 @@ msgstr ""
 msgid "Rank"
 msgstr ""
 
+#: src/utils/tierlist/tierListTour.ts:14
+msgid "Rank a game's characters by dragging them into tiers. This tour takes less than a minute."
+msgstr ""
+
 #: src/consts/top8/textLabels.ts:27
 msgid "Rank Header"
 msgstr ""
@@ -3339,7 +3388,7 @@ msgstr ""
 #~ msgid "Ranker"
 #~ msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:50
+#: src/components/results/ResultsApp/ResultsApp.tsx:51
 msgid "Reading the bracket upside down..."
 msgstr ""
 
@@ -3400,7 +3449,7 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:266
+#: src/components/results/ResultsApp/ResultsApp.tsx:275
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:221
 msgid "Refresh results"
 msgstr ""
@@ -3541,7 +3590,7 @@ msgstr ""
 msgid "Resolution"
 msgstr ""
 
-#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:62
+#: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:83
 msgid "Results"
 msgstr ""
 
@@ -3549,7 +3598,7 @@ msgstr ""
 msgid "Results by round"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:56
+#: src/components/results/ResultsApp/ResultsApp.tsx:57
 msgid "Rewatching every set at 2x speed..."
 msgstr ""
 
@@ -3628,6 +3677,7 @@ msgstr ""
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:407
 #: src/utils/thumbnail/thumbnailTour.ts:92
+#: src/utils/tierlist/tierListTour.ts:35
 msgid "Save"
 msgstr ""
 
@@ -3854,8 +3904,8 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
-#: src/components/predict/InviteShareButton/InviteShareButton.tsx:37
-#: src/components/predict/InviteShareButton/InviteShareButton.tsx:45
+#: src/components/predict/InviteShareButton/InviteShareButton.tsx:38
+#: src/components/predict/InviteShareButton/InviteShareButton.tsx:46
 msgid "Share invite"
 msgstr ""
 
@@ -4447,6 +4497,18 @@ msgstr ""
 msgid "That's you. On average <0><1/></0> of the bracket finishes behind you."
 msgstr ""
 
+#: src/utils/results/resultsTour.ts:34
+msgid "The button beside the tournament loads its latest results again, for an event still being played."
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:18
+msgid "The characters"
+msgstr ""
+
+#: src/utils/predict/predictTour.ts:22
+msgid "The entrants"
+msgstr ""
+
 #: src/utils/thumbnail/thumbnailTour.ts:51
 msgid "The event's sets"
 msgstr ""
@@ -4467,12 +4529,20 @@ msgstr ""
 msgid "The image draws your run as a line through the bracket"
 msgstr ""
 
+#: src/utils/tierlist/tierListTour.ts:30
+msgid "The look"
+msgstr ""
+
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:75
 msgid "The next placements didn't load."
 msgstr ""
 
 #: src/components/studio/Inspector/LayoutCards.tsx:413
 msgid "The player's"
+msgstr ""
+
+#: src/utils/results/resultsTour.ts:29
+msgid "The player's placement, record and sets in the order they were played. Generate Graphic turns it into an image to download or copy."
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:237
@@ -4495,8 +4565,16 @@ msgstr ""
 msgid "The teammate's"
 msgstr ""
 
+#: src/utils/results/resultsTour.ts:33
+msgid "The tournament"
+msgstr ""
+
 #: src/utils/thumbnail/thumbnailTour.ts:74
 msgid "The two players: names, sponsors, characters and costumes, and the round they played."
+msgstr ""
+
+#: src/utils/results/resultsTour.ts:28
+msgid "Their run"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/ThemePicker.tsx:43
@@ -4949,6 +5027,10 @@ msgstr ""
 msgid "Turn on Move text to drag the names, the round and the event name where you want them. Grid shows lines to place things by."
 msgstr ""
 
+#: src/utils/results/resultsTour.ts:17
+msgid "Turn one player's run at a tournament into an image: placement, record and every set."
+msgstr ""
+
 #: src/utils/top8/rankerTour.ts:37
 msgid "Turn tournament results into a Top 8 graphic you can post. This tour takes less than a minute."
 msgstr ""
@@ -5128,12 +5210,24 @@ msgstr ""
 msgid "Watch"
 msgstr ""
 
+#: src/utils/predict/predictTour.ts:16
+msgid "Welcome to Predictions"
+msgstr ""
+
 #: src/utils/top8/rankerTour.ts:36
 msgid "Welcome to the Ranker"
 msgstr ""
 
 #: src/utils/thumbnail/thumbnailTour.ts:37
 msgid "Welcome to the Thumbnail Maker"
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:13
+msgid "Welcome to the Tier List Maker"
+msgstr ""
+
+#: src/utils/results/resultsTour.ts:16
+msgid "Welcome to the Tournament Recap"
 msgstr ""
 
 #: src/components/studio/Inspector/ElementInspector.tsx:362
@@ -5313,6 +5407,10 @@ msgstr ""
 msgid "Your player card"
 msgstr ""
 
+#: src/utils/predict/predictTour.ts:28
+msgid "Your predictions"
+msgstr ""
+
 #: src/components/home/Scoreboard/Scoreboard.tsx:94
 msgid "Your profile"
 msgstr ""
@@ -5335,6 +5433,10 @@ msgstr ""
 
 #: src/utils/thumbnail/thumbnailTour.ts:62
 msgid "Your thumbnail"
+msgstr ""
+
+#: src/utils/tierlist/tierListTour.ts:25
+msgid "Your tiers"
 msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:66

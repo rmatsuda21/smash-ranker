@@ -1,3 +1,7 @@
+import { PREF_KEYS } from "@/consts/prefKeys";
+import { useFirstVisitTour } from "@/hooks/useFirstVisitTour";
+import { startTierListTour } from "@/utils/tierlist/tierListTour";
+import { TIER_TOUR_TARGET } from "@/consts/tierlist/tour";
 import {
   useCallback,
   useEffect,
@@ -72,6 +76,18 @@ export const TierListApp = () => {
   const { _ } = useLingui();
   const dispatch = useTierListStore((s) => s.dispatch);
   const tiers = useTierListStore((s) => s.tiers);
+  // A first visit gets the walkthrough; a list already under way (restored
+  // from storage) is someone who has been here before.
+  const [returning] = useState(() =>
+    useTierListStore
+      .getState()
+      .tiers.some((tier) => tier.characterIds.length > 0),
+  );
+  useFirstVisitTour(
+    PREF_KEYS.TIER_LIST_TOUR_SEEN,
+    (trigger) => void startTierListTour(trigger),
+    { returning },
+  );
   const pool = useTierListStore((s) => s.pool);
   const characters = useTierListStore((s) => s.characters);
   const imageMode = useTierListStore((s) => s.imageMode);
@@ -410,6 +426,7 @@ export const TierListApp = () => {
             >
               <div
                 ref={exportRef}
+                data-tour={TIER_TOUR_TARGET.LIST}
                 className={cn(
                   styles.tierList,
                   layout === "fancy" && styles.fancySpacing,

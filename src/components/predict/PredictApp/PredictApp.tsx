@@ -57,6 +57,12 @@ export const PredictApp = () => {
     void fetchEntrants(url);
   };
 
+  // A tournament restored from storage: this is not a first visit.
+  const [returning] = useState(() => {
+    const { entrantPool, predictions } = usePredictionStore.getState();
+    return entrantPool.length > 0 || predictions.length > 0;
+  });
+
   const [previewOpen, setPreviewOpen] = useState(false);
   const previewCacheRef = useRef<PredictionPreviewCache | null>(null);
 
@@ -158,7 +164,10 @@ export const PredictApp = () => {
         className={cn(styles.workspace, fetching && styles.workspaceFetching)}
         aria-busy={fetching}
       >
-        <PredictionWorkspace onGenerate={() => setPreviewOpen(true)} />
+        <PredictionWorkspace
+          onGenerate={() => setPreviewOpen(true)}
+          returning={returning}
+        />
 
         {fetching && (
           <FetchingState

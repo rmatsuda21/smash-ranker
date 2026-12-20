@@ -13,11 +13,11 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/tierlist/CharacterPool/CharacterPool.tsx:67
+#: src/components/tierlist/CharacterPool/CharacterPool.tsx:71
 msgid "← swipe to scroll →"
 msgstr ""
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:445
+#: src/components/tierlist/TierListApp/TierListApp.tsx:462
 msgid "Add Tier"
 msgstr ""
 
@@ -34,7 +34,7 @@ msgstr ""
 #~ msgid "Bold"
 #~ msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:237
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:241
 msgid "Center"
 msgstr ""
 
@@ -58,7 +58,7 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:259
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:263
 msgid "Color Palette"
 msgstr ""
 
@@ -86,11 +86,11 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: src/components/tierlist/CharacterPool/CharacterPool.tsx:36
+#: src/components/tierlist/CharacterPool/CharacterPool.tsx:40
 msgid "Drag into a tier · Right-click to change costume"
 msgstr ""
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:458
+#: src/components/tierlist/TierListApp/TierListApp.tsx:475
 msgid "Drag to resize · Double-click to reset"
 msgstr ""
 
@@ -102,11 +102,11 @@ msgstr ""
 msgid "Enter title"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:73
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:78
 msgid "Every character goes back to the unranked roster. Your tiers stay as they are."
 msgstr ""
 
-#: src/components/tierlist/CharacterPool/CharacterPool.tsx:59
+#: src/components/tierlist/CharacterPool/CharacterPool.tsx:63
 msgid "Every character is ranked. Drag one back here."
 msgstr ""
 
@@ -122,23 +122,23 @@ msgstr ""
 msgid "Failed to generate image"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:173
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:177
 msgid "Fancy"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:357
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:361
 msgid "Font Family"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:381
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:385
 msgid "Font Size"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:366
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:370
 msgid "Font Weight"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:130
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:134
 msgid "Game"
 msgstr ""
 
@@ -146,19 +146,19 @@ msgstr ""
 msgid "Generating preview..."
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:183
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:187
 msgid "Image Style"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:285
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:289
 msgid "Label Font"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:143
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:147
 msgid "Layout"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:226
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:230
 msgid "Left"
 msgstr ""
 
@@ -166,7 +166,7 @@ msgstr ""
 #~ msgid "Light"
 #~ msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:200
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:204
 msgid "Main Art"
 msgstr ""
 
@@ -206,11 +206,11 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:248
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:252
 msgid "Right"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:64
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:69
 msgid "Save Image"
 msgstr ""
 
@@ -218,19 +218,19 @@ msgstr ""
 #~ msgid "Semi-Bold"
 #~ msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:156
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:160
 msgid "Side"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:58
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:59
 msgid "Start over"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:81
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:86
 msgid "Start over?"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:199
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:203
 msgid "Stock"
 msgstr ""
 
@@ -242,7 +242,7 @@ msgstr ""
 msgid "Tier list preview"
 msgstr ""
 
-#: src/components/tierlist/TierListApp/TierListApp.tsx:454
+#: src/components/tierlist/TierListApp/TierListApp.tsx:471
 msgid "Tier list width"
 msgstr ""
 
@@ -250,27 +250,27 @@ msgstr ""
 msgid "Tier settings"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:83
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:88
 msgid "Tiers, the title, the palette and every character placement go back to the defaults."
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:211
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:215
 msgid "Title Alignment"
 msgstr ""
 
-#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:164
+#: src/components/tierlist/TierDesignBar/TierDesignBar.tsx:168
 msgid "Top"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:51
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:52
 msgid "Unrank all"
 msgstr ""
 
-#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:71
+#: src/components/tierlist/TierListToolbar/TierListToolbar.tsx:76
 msgid "Unrank all characters?"
 msgstr ""
 
-#: src/components/tierlist/CharacterPool/CharacterPool.tsx:32
+#: src/components/tierlist/CharacterPool/CharacterPool.tsx:36
 msgid "Unranked"
 msgstr ""
 

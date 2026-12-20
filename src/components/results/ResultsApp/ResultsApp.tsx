@@ -8,6 +8,7 @@ import { type MessageDescriptor } from "@lingui/core";
 import { Modal } from "@/components/shared/Modal/Modal";
 import { TournamentUrlInput } from "@/components/shared/TournamentUrlInput/TournamentUrlInput";
 import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
+import { RESULTS_TOUR_TARGET } from "@/consts/results/tour";
 import { TOOL_LANDINGS } from "@/consts/toolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { RefreshButton } from "@/components/shared/RefreshButton/RefreshButton";
@@ -81,6 +82,11 @@ export const ResultsApp = () => {
   const videogameId = useResultsStore((s) => s.videogameId);
   const fallbackCharacters = useResultsStore((s) => s.fallbackCharacters);
   const { _, i18n } = useLingui();
+
+  // A tournament restored from storage: this is not a first visit.
+  const [returning] = useState(
+    () => useResultsStore.getState().entrantPool.length > 0,
+  );
 
   const [previewOpen, setPreviewOpen] = useState(false);
   const previewCacheRef = useRef<ResultsPreviewCache | null>(null);
@@ -252,7 +258,10 @@ export const ResultsApp = () => {
   return (
     <div className={styles.root}>
       <header className={styles.header}>
-        <div className={styles.tournamentSlot}>
+        <div
+          className={styles.tournamentSlot}
+          data-tour={RESULTS_TOUR_TARGET.TOURNAMENT}
+        >
           <TournamentIdentity
             className={styles.tournamentInfo}
             href={tournamentUrl}
@@ -292,6 +301,7 @@ export const ResultsApp = () => {
         aria-busy={fetchingPool}
       >
         <ResultsWorkspace
+          returning={returning}
           onSelectEntrant={handleSelect}
           onGenerate={handleGenerate}
           fetchingResults={fetchingResults}

@@ -1,3 +1,4 @@
+import { TIER_TOUR_TARGET } from "@/consts/tierlist/tour";
 import { useRef, useState } from "react";
 import {
   FaAlignCenter,
@@ -124,7 +125,10 @@ export const TierDesignBar = ({ className }: Props) => {
     setOpenMenu((current) => (current === menu ? null : menu));
 
   return (
-    <div className={cn(styles.bar, className)}>
+    <div
+      className={cn(styles.bar, className)}
+      data-tour={TIER_TOUR_TARGET.DESIGN}
+    >
       <div className={styles.group}>
         <span className={styles.label}>
           <Trans>Game</Trans>
