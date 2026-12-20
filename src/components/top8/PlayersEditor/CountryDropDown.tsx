@@ -1,22 +1,15 @@
 import { useMemo } from "react";
-import * as countryList from "country-list";
-import startCase from "lodash/startCase";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 
 import { DropDownSelect } from "@/components/shared/DropDownSelect/DropDownSelect";
+import { getCountries, getCountryFlagSrc } from "@/utils/countries";
 
 type Props = {
   selectedCountry: string;
   onCountryChange: (country: string) => void;
   disabled?: boolean;
 };
-
-const formatCountryName = (name: string): string =>
-  name
-    .replace(/\s*\([^)]*\)/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 
 export const CountryDropDown = ({
   selectedCountry,
@@ -25,14 +18,12 @@ export const CountryDropDown = ({
 }: Props) => {
   const { _ } = useLingui();
   const options = useMemo(() => {
-    const countryOptions = Object.entries(countryList.getNameList()).map(
-      ([name, code]) => ({
-        id: code,
-        value: code,
-        display: startCase(formatCountryName(name)),
-        imageSrc: `/assets/flags/${code.toLowerCase()}.svg`,
-      }),
-    );
+    const countryOptions = getCountries().map(({ code, name }) => ({
+      id: code,
+      value: code,
+      display: name,
+      imageSrc: getCountryFlagSrc(code),
+    }));
 
     return [
       { id: "none", value: "", display: _(msg`None`) },

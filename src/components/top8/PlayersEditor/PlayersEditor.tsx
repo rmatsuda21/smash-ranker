@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HiOutlineUserRemove } from "react-icons/hi";
 import { FaChevronDown, FaPlus, FaUser } from "react-icons/fa6";
+import { LuTable } from "react-icons/lu";
+import { logEvent } from "@/utils/observability/log";
 import cn from "classnames";
 import debounce from "lodash/debounce";
 import { msg } from "@lingui/core/macro";
@@ -39,6 +41,8 @@ import { createBlankPlayer } from "@/utils/top8/samplePlayers";
 import { useConfirmation } from "@/hooks/useConfirmation";
 import { usePlayerCount } from "@/hooks/top8/usePlayerCount";
 import { PlayerCountControl } from "@/components/top8/PlayersEditor/PlayerCountControl";
+import { useEditorStore } from "@/store/editorStore";
+import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 
 import styles from "./PlayersEditor.module.scss";
 
@@ -54,6 +58,8 @@ export const PlayersEditor = ({ className }: Props) => {
   );
   const dispatch = usePlayerStore((state) => state.dispatch);
   const playerCount = usePlayerCount();
+  const hasTable = useFeatureFlag("players-table-enabled");
+  const editorDispatch = useEditorStore((state) => state.dispatch);
   const isTeamDesign = useCanvasStore((state) => state.design.doubles);
   const basePlayer = useCanvasStore((state) => state.design.basePlayer);
   const slots = useCanvasStore((state) => state.design.players);
@@ -223,6 +229,18 @@ export const PlayersEditor = ({ className }: Props) => {
 
   return (
     <EditorPanel className={className}>
+      {hasTable && (
+        <Button
+          variant="outline"
+          fullWidth
+          onClick={() => {
+            editorDispatch({ type: "SET_PLAYERS_TABLE_OPEN", payload: true });
+            logEvent("players_table_open", { surface: "ranker" });
+          }}
+        >
+          <LuTable aria-hidden="true" /> <Trans>Edit all players</Trans>
+        </Button>
+      )}
       {playerCount.adjustable && (
         <PlayerCountControl
           count={playerCount.count}

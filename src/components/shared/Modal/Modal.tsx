@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import cn from "classnames";
 
 import { registerModal } from "@/utils/modalStack";
 
@@ -12,6 +13,8 @@ type Props = {
   "aria-labelledby"?: string;
   /** Accessible name when there is no visible heading. */
   "aria-label"?: string;
+  /** Added to the dialog's visible box, to size it for what it holds. */
+  contentClassName?: string;
 };
 
 // `closedby="any"` adds click-outside dismissal natively. Not yet in Safari,
@@ -36,6 +39,7 @@ const isOnBackdrop = (e: PointerEvent, dialog: HTMLDialogElement) => {
 const ModalDialog = ({
   children,
   onClose,
+  contentClassName,
   ...labelProps
 }: React.PropsWithChildren<Omit<Props, "isOpen">>) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -89,7 +93,7 @@ const ModalDialog = ({
       {...labelProps}
       {...({ closedby: "any" } as object)}
     >
-      <div className={styles.content}>{children}</div>
+      <div className={cn(styles.content, contentClassName)}>{children}</div>
     </dialog>
   );
 };

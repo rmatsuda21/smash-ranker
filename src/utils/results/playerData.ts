@@ -14,7 +14,7 @@ type LocalPlayerChar = {
   role: string;
 };
 
-type LocalPlayer = {
+export type LocalPlayer = {
   pid: number;
   tag: string;
   pfx: string;

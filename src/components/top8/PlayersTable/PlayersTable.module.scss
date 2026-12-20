@@ -1,0 +1,402 @@
+@use "@/_theme" as *;
+
+// One roomy line per player, every field a box.
+.table {
+  --row-h: 48px;
+  --cols: 44px 120px minmax(0, 1fr) minmax(0, 1.1fr) 84px 60px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  min-width: 0;
+  font-size: var(--font-size-md);
+
+  // The table lays itself out by its own width, not the screen's.
+  container: players / inline-size;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: stretch;
+  column-gap: var(--space-2);
+  min-height: var(--row-h);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+
+  &.rowActive {
+    background-color: var(--bg-raised);
+  }
+}
+
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 28px;
+  padding-block: 0;
+  background-color: var(--bg-surface);
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+
+  .cell {
+    padding-inline: var(--space-2);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+// A field's box: the plain input, or the wrapper of a field with icons.
+.row:not(.head) .cell:not(.lead, .moves) {
+  > .input,
+  > .combo {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+  }
+
+  > .combo .input {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  > .input:focus,
+  > .combo:focus-within {
+    border-color: var(--accent-9);
+  }
+}
+
+.lead {
+  justify-content: center;
+  color: var(--fg-3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// A team's other players sit under its first, marked by a line.
+.rowMember .cell:nth-child(1) {
+  box-shadow: inset -2px 0 0 var(--border-strong);
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-2);
+
+  color: var(--fg-1);
+  font: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  outline: none;
+
+  &::placeholder {
+    color: var(--fg-4);
+  }
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+
+  &:focus {
+    border-color: var(--accent-9);
+    background-color: var(--bg-input);
+  }
+}
+
+.prefix {
+  color: var(--accent-11);
+}
+
+.tag {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.combo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+
+  .input {
+    padding-inline: var(--space-1);
+  }
+
+  // The field is what is left of the cell after the icons.
+  &:not(:has(> .chip, > .flag)) .input {
+    padding-inline: var(--space-2);
+  }
+}
+
+// Many characters go onto a second line and the row grows with them.
+.characters {
+  flex-wrap: wrap;
+  align-content: center;
+
+  // The field asks for room only while it is typed in, so a row grows a
+  // line for it only when its icons have left none.
+  .input {
+    flex: 1 0 8px;
+    height: auto;
+    min-height: 26px;
+    align-self: stretch;
+
+    &:focus {
+      flex-basis: 64px;
+    }
+  }
+}
+
+.chip {
+  flex: none;
+  display: flex;
+  padding: 1px;
+  cursor: pointer;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  &:first-child {
+    margin-left: var(--space-1);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--accent-9);
+    outline: none;
+  }
+}
+
+.flag {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+
+  img {
+    width: 18px;
+    height: 13px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+}
+
+.options {
+  position: fixed;
+  z-index: var(--z-popover);
+  margin: 0;
+  padding: var(--space-1);
+  max-height: 232px;
+  overflow-y: auto;
+  list-style: none;
+
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+
+  [data-theme="light"] & {
+    box-shadow: var(--shadow-float);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-2);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+
+  img {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  &.optionActive {
+    background-color: var(--gray-4);
+  }
+}
+
+.optionLead {
+  color: var(--accent-11);
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.optionDetail {
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+}
+
+.placement {
+  width: 100%;
+  padding: var(--space-1);
+  text-align: center;
+  color: var(--fg-2);
+  font-size: var(--font-size-lg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+
+  &[data-place="1"] {
+    color: var(--medal-gold);
+  }
+
+  &[data-place="2"] {
+    color: var(--medal-silver);
+  }
+
+  &[data-place="3"] {
+    color: var(--medal-bronze);
+  }
+}
+
+.moves {
+  justify-content: center;
+  gap: 2px;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--fg-2);
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+
+    svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--fg-1);
+      border-color: var(--fg-3);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.hints {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  color: var(--fg-3);
+  font-size: var(--font-size-xs);
+
+  kbd {
+    padding: 1px 5px;
+    font: inherit;
+    color: var(--fg-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+  }
+}
+
+// iOS zooms the page into a field whose text is under 16px.
+@media (pointer: coarse) {
+  .input {
+    font-size: 16px;
+  }
+}
+
+// A narrow table (a phone): a line of six fields would leave each a few
+// letters wide, so a player is a card of two lines, every field named by
+// its placeholder. Moving a player is left to wider screens.
+@container players (max-width: 560px) {
+  .head,
+  .moves,
+  .hints {
+    display: none;
+  }
+
+  .grid {
+    gap: var(--space-2);
+  }
+
+  .row {
+    grid-template-columns: 40px minmax(0, 0.8fr) minmax(0, 1.2fr) 92px;
+    grid-template-areas:
+      "lead prefix gamerTag gamerTag"
+      "lead characters characters country";
+    gap: var(--space-2);
+    padding: var(--space-2);
+    background-color: var(--bg-raised);
+
+    &.rowActive {
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+  }
+
+  .cell {
+    min-height: 44px;
+
+    @each $area in lead, prefix, gamerTag, characters, country {
+      &[data-area="#{$area}"] {
+        grid-area: $area;
+      }
+    }
+  }
+
+  .input {
+    font-size: 16px;
+  }
+}

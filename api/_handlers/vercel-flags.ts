@@ -39,6 +39,9 @@ const DESCRIPTIONS = {
   "studio-enabled": {
     description: "Enables the Top 8 template studio at /studio",
   },
+  "players-table-enabled": {
+    description: "Enables the table view of the ranker's Players tab",
+  },
 };
 
 // VERCEL_PROJECT_ID is one of the system environment variables Vercel sets on

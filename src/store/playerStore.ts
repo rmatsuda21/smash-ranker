@@ -31,6 +31,10 @@ interface PlayerState {
 type PlayerAction =
   | { type: "SET_PLAYERS"; payload: PlayerInfo[] }
   | { type: "UPDATE_PLAYER"; payload: { index: number; player: PlayerInfo } }
+  // The user's edit to several players at once (the table's reorder and
+  // bulk actions): one undo step. `SET_PLAYERS` is for changes that are not
+  // the user's.
+  | { type: "UPDATE_PLAYERS"; payload: PlayerInfo[] }
   | { type: "SET_RENDER_STYLE"; payload: RenderStyleId }
   | { type: "SET_SELECTED_PLAYER_INDEX"; payload: number }
   | { type: "CLEAR_SELECTED_PLAYER" }
@@ -94,6 +98,8 @@ const playerReducer = (
 ): Partial<PlayerState> => {
   switch (action.type) {
     case "SET_PLAYERS":
+      return { players: applyRenderStyle(action.payload, state.renderStyle) };
+    case "UPDATE_PLAYERS":
       return { players: applyRenderStyle(action.payload, state.renderStyle) };
     case "UPDATE_PLAYER":
       return {
@@ -201,6 +207,23 @@ export const usePlayerStore = create<PlayerStore>()(
                 redoData,
               });
             }
+          } else if (action.type === "UPDATE_PLAYERS") {
+            const players = next.players ?? state.players;
+            if (isEqual(players, state.players)) return;
+            const undoData: PlayerStep = {
+              players: state.players,
+              renderStyle: state.renderStyle,
+            };
+            const redoData: PlayerStep = {
+              players,
+              renderStyle: state.renderStyle,
+            };
+            history.record({
+              scope: "player",
+              type: action.type,
+              undoData,
+              redoData,
+            });
           } else if (action.type === "SET_RENDER_STYLE") {
             if (action.payload === state.renderStyle) return;
             const undoData: PlayerStep = {

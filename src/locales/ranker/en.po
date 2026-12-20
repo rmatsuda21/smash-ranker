@@ -35,7 +35,7 @@ msgid "(https://tonamel.com/competition/[slug])"
 msgstr ""
 
 #. placeholder {0}: tournament.numAttendees
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:194
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:199
 msgid "{0, plural, one {# attendee} other {# attendees}}"
 msgstr ""
 
@@ -92,7 +92,7 @@ msgstr ""
 msgid "{fontFamily} comes in one weight. To change the weight, pick another font in the Design tab."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:239
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:244
 msgid "{hiddenCount} more"
 msgstr ""
 
@@ -102,6 +102,10 @@ msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
 msgid "{name} variants"
+msgstr ""
+
+#: src/components/top8/PlayersTable/CharacterCell.tsx:111
+msgid "{name}: change costume or remove"
 msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:365
@@ -241,8 +245,8 @@ msgstr ""
 
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:98
 #: src/components/top8/PlayersEditor/PlayerCountControl.tsx:99
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:241
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:242
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:259
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:260
 #: src/components/top8/PlayersEditor/TeamRoster.tsx:266
 msgid "Add player"
 msgstr ""
@@ -346,6 +350,10 @@ msgstr ""
 msgid "Animation preview"
 msgstr ""
 
+#: src/components/top8/PlayersTable/PlayersTable.tsx:143
+msgid "another character"
+msgstr ""
+
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
 msgid "Any current player and tournament data will be overwritten."
 msgstr ""
@@ -394,7 +402,7 @@ msgstr ""
 msgid "Auto-fill by seed"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:382
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:400
 msgid "Avatar"
 msgstr ""
 
@@ -406,7 +414,7 @@ msgstr ""
 msgid "Back to editing"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:355
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:360
 #: src/pages/notFound.tsx:18
 #: src/pages/oauthCallback.tsx:132
 msgid "Back to home"
@@ -528,7 +536,7 @@ msgstr ""
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:42
 #: src/components/tournament/BracketTab/BracketTab.tsx:503
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:49
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:50
 msgid "Bracket"
 msgstr ""
 
@@ -743,6 +751,10 @@ msgstr ""
 msgid "Character tier lists"
 msgstr ""
 
+#: src/components/top8/PlayersTable/PlayersTable.tsx:90
+msgid "Characters"
+msgstr ""
+
 #: src/components/studio/Inspector/LayoutCards.tsx:313
 msgid "Characters per column"
 msgstr ""
@@ -759,7 +771,11 @@ msgstr ""
 msgid "Characters to a row, then the space between them. 0 fits as many as there is room for."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:341
+#: src/components/top8/PlayersTable/CharacterCell.tsx:98
+msgid "Characters, player {number}"
+msgstr ""
+
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:346
 msgid "Check your connection and try again."
 msgstr ""
 
@@ -807,11 +823,11 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:419
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:437
 msgid "Clear Player"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:212
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:218
 msgid "Clear Player?"
 msgstr ""
 
@@ -951,7 +967,7 @@ msgstr ""
 msgid "Contrast"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:101
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:106
 msgid "Copied"
 msgstr ""
 
@@ -987,7 +1003,7 @@ msgstr ""
 msgid "Copy image"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:101
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:106
 msgid "Copy link"
 msgstr ""
 
@@ -1008,7 +1024,7 @@ msgstr ""
 msgid "Couldn't load the template. Try again."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:334
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:339
 msgid "Couldn't load the tournament"
 msgstr ""
 
@@ -1080,7 +1096,9 @@ msgid "Counting the stocks. All of them..."
 msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:38
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:356
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:374
+#: src/components/top8/PlayersTable/PlayerRow.tsx:164
+#: src/components/top8/PlayersTable/PlayersTable.tsx:91
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:228
 msgid "Country"
 msgstr ""
@@ -1092,6 +1110,10 @@ msgstr ""
 
 #: src/consts/top8/textLabels.ts:15
 msgid "Country Header"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:165
+msgid "Country, player {number}"
 msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:17
@@ -1116,7 +1138,7 @@ msgstr "Custom"
 msgid "Custom color"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:390
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:408
 msgid "Custom Flag"
 msgstr ""
 
@@ -1124,7 +1146,7 @@ msgstr ""
 msgid "Custom Fonts"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:372
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:390
 msgid "Custom images"
 msgstr ""
 
@@ -1280,7 +1302,8 @@ msgid "Don't show again"
 msgstr ""
 
 #: src/components/shared/FontPicker/FontPickerPanel.tsx:239
-#: src/components/top8/Ranker/Ranker.tsx:122
+#: src/components/top8/PlayersTable/PlayersTableModal.tsx:29
+#: src/components/top8/Ranker/Ranker.tsx:131
 #: src/utils/tour/runTour.ts:123
 msgid "Done"
 msgstr ""
@@ -1431,6 +1454,10 @@ msgstr ""
 msgid "Edit {label}"
 msgstr ""
 
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:241
+msgid "Edit all players"
+msgstr ""
+
 #: src/components/top8/TextEditor/TextEditor.tsx:179
 #~ msgid "Edit the text content displayed in your graphic."
 #~ msgstr ""
@@ -1453,11 +1480,11 @@ msgstr ""
 msgid "End"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/LanguagePicker.tsx:21
+#: src/components/top8/SettingsPanel/LanguagePicker.tsx:17
 msgid "English"
 msgstr ""
 
-#: src/components/top8/Ranker/Ranker.tsx:133
+#: src/components/top8/Ranker/Ranker.tsx:142
 msgid "Enlarge preview"
 msgstr ""
 
@@ -1692,7 +1719,7 @@ msgstr ""
 msgid "Finding everyone who showed up..."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:56
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:57
 msgid "Finished"
 msgstr ""
 
@@ -1788,9 +1815,14 @@ msgstr ""
 msgid "Game"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:299
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:300
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:317
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:318
+#: src/components/top8/PlayersTable/PlayerRow.tsx:135
 msgid "Gamer Tag"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:136
+msgid "Gamer Tag, player {number}"
 msgstr ""
 
 #: src/components/predict/ActionBar/ActionBar.tsx:40
@@ -1994,7 +2026,7 @@ msgstr ""
 msgid "Include {0} vs {1}"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:50
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:51
 msgid "Info"
 msgstr ""
 
@@ -2019,7 +2051,7 @@ msgid "Its own color"
 msgstr ""
 
 #: src/components/shared/FontPicker/FontPickerPanel.tsx:250
-#: src/components/top8/SettingsPanel/LanguagePicker.tsx:22
+#: src/components/top8/SettingsPanel/LanguagePicker.tsx:18
 msgid "Japanese"
 msgstr ""
 
@@ -2069,7 +2101,7 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
-#: src/components/top8/SettingsPanel/LanguagePicker.tsx:41
+#: src/components/top8/SettingsPanel/LanguagePicker.tsx:35
 msgid "Language"
 msgstr ""
 
@@ -2158,7 +2190,7 @@ msgstr ""
 msgid "live"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:55
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:56
 msgid "Live"
 msgstr ""
 
@@ -2467,6 +2499,18 @@ msgstr ""
 msgid "Move it by 10"
 msgstr ""
 
+#: src/components/top8/PlayersTable/PlayersTable.tsx:146
+msgid "move player"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:228
+msgid "Move player {number} down"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:219
+msgid "Move player {number} up"
+msgstr ""
+
 #: src/components/thumbnail/ArrangeBar/ArrangeBar.tsx:45
 msgid "Move text"
 msgstr ""
@@ -2540,6 +2584,14 @@ msgstr ""
 
 #: src/utils/tour/runTour.ts:121
 msgid "Next"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayersTable.tsx:134
+msgid "next cell"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayersTable.tsx:137
+msgid "next player"
 msgstr ""
 
 #: src/components/home/Scoreboard/Scoreboard.tsx:193
@@ -2623,7 +2675,7 @@ msgstr ""
 msgid "No text content defined in this design."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:336
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:341
 msgid "No tournament here"
 msgstr ""
 
@@ -2644,7 +2696,7 @@ msgid "none"
 msgstr ""
 
 #: src/components/top8/CharacterEditor/CharacterSelect/CharacterSelect.tsx:43
-#: src/components/top8/PlayersEditor/CountryDropDown.tsx:38
+#: src/components/top8/PlayersEditor/CountryDropDown.tsx:29
 msgid "None"
 msgstr ""
 
@@ -2715,7 +2767,7 @@ msgid "One-click graphics for every tournament"
 msgstr ""
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:50
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:167
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:172
 #: src/components/user/ProfileParts/ProfileParts.tsx:274
 #: src/hooks/user/useEventMeta.ts:19
 msgid "Online"
@@ -2826,7 +2878,7 @@ msgstr ""
 msgid "over your last {0} sets"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:47
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:48
 msgid "Overview"
 msgstr ""
 
@@ -2984,6 +3036,10 @@ msgstr ""
 msgid "Pixel Ratio"
 msgstr ""
 
+#: src/components/top8/PlayersTable/PlayersTable.tsx:104
+msgid "Place"
+msgstr ""
+
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:133
 msgid "Place a card for every player on the canvas."
 msgstr ""
@@ -2993,8 +3049,8 @@ msgid "Place a card for every player on the canvas. Drag a slot to move it and p
 msgstr ""
 
 #: src/components/studio/PartsList/AddMenu.tsx:34
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:324
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:325
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:342
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:343
 #: src/components/top8/TextEditor/TextEditor.tsx:40
 msgid "Placement"
 msgstr ""
@@ -3103,6 +3159,8 @@ msgstr ""
 #~ msgid "Player Text Colors"
 #~ msgstr ""
 
+#: src/components/top8/PlayersTable/PlayersTable.tsx:101
+#: src/components/top8/PlayersTable/PlayersTableModal.tsx:26
 #: src/components/top8/SidePanel/SidePanelNav.tsx:20
 #: src/utils/top8/rankerTour.ts:52
 msgid "Players"
@@ -3174,11 +3232,17 @@ msgstr ""
 msgid "Predictions"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:311
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:312
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:329
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:330
+#: src/components/top8/PlayersTable/PlayerRow.tsx:112
+#: src/components/top8/PlayersTable/PlayersTable.tsx:88
 #: src/components/top8/TextEditor/TextEditor.tsx:39
 #: src/consts/top8/colorLabels.ts:55
 msgid "Prefix"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayerRow.tsx:113
+msgid "Prefix, player {number}"
 msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:161
@@ -3351,6 +3415,10 @@ msgstr ""
 msgid "Remove {name} from recent tournaments"
 msgstr ""
 
+#: src/components/top8/PlayersTable/CharacterCell.tsx:156
+msgid "Remove character"
+msgstr ""
+
 #: src/components/top8/DesignEditor/GradientEditor/GradientEditor.tsx:232
 msgid "Remove color"
 msgstr ""
@@ -3364,7 +3432,7 @@ msgstr ""
 msgid "Remove from team"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:410
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:428
 msgid "Remove from Team"
 msgstr ""
 
@@ -3507,6 +3575,10 @@ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:58
 msgid "Rules"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayersTable.tsx:140
+msgid "same column"
 msgstr ""
 
 #: src/components/shared/FontPicker/FontPickerPanel.tsx:185
@@ -3663,7 +3735,7 @@ msgstr ""
 msgid "Select Character"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/CountryDropDown.tsx:53
+#: src/components/top8/PlayersEditor/CountryDropDown.tsx:44
 msgid "Select Country"
 msgstr ""
 
@@ -3814,7 +3886,7 @@ msgstr ""
 msgid "Showing {0}. Show all years"
 msgstr ""
 
-#: src/components/top8/Ranker/Ranker.tsx:132
+#: src/components/top8/Ranker/Ranker.tsx:141
 msgid "Shrink preview"
 msgstr ""
 
@@ -3975,7 +4047,7 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:48
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:49
 #: src/consts/top8/templateCatalog.ts:138
 msgid "Standings"
 msgstr ""
@@ -4124,6 +4196,10 @@ msgstr ""
 
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:445
 msgid "Switching templates will replace what you've typed. Continue?"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayersTable.tsx:89
+msgid "Tag"
 msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:373
@@ -4391,7 +4467,7 @@ msgstr ""
 msgid "There are no tournaments on your start.gg account yet. Enter one and it shows up here, ready to turn into a graphic."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:343
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:348
 msgid "There is no tournament with this id. It may have been deleted or made private."
 msgstr ""
 
@@ -4505,7 +4581,7 @@ msgstr ""
 msgid "This will permanently delete all saved templates, custom fonts, uploaded assets, and design settings. The page will reload."
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:213
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:219
 msgid "This will reset all player data for this slot."
 msgstr ""
 
@@ -4807,7 +4883,7 @@ msgid "Trophy spotlight"
 msgstr ""
 
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:88
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:351
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:356
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:191
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
@@ -4844,12 +4920,20 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
+#: src/components/top8/PlayersTable/CharacterCell.tsx:97
+msgid "Type a character"
+msgstr ""
+
 #: src/components/studio/StudioApp/StudioApp.tsx:68
 msgid "Typical"
 msgstr ""
 
 #: src/consts/games.ts:24
 msgid "Ultimate"
+msgstr ""
+
+#: src/components/top8/PlayersTable/PlayersTable.tsx:149
+msgid "undo"
 msgstr ""
 
 #: src/components/studio/StudioApp/ShortcutsButton.tsx:25
@@ -4876,7 +4960,7 @@ msgstr ""
 msgid "Up next · call the bracket"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:54
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:55
 #: src/components/user/EventRow/EventRow.tsx:29
 #: src/components/user/ProfileParts/ProfileParts.tsx:165
 msgid "Upcoming"
@@ -5108,7 +5192,7 @@ msgstr ""
 msgid "X"
 msgstr ""
 
-#: src/components/top8/PlayersEditor/PlayersEditor.tsx:350
+#: src/components/top8/PlayersEditor/PlayersEditor.tsx:368
 msgid "X Handle"
 msgstr ""
 

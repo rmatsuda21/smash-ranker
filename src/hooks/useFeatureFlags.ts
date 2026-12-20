@@ -1,11 +1,13 @@
 import { createContext, useContext } from "react";
 
-export type FeatureFlagKey = "recap-enabled" | "studio-enabled";
+export type FeatureFlagKey =
+  "recap-enabled" | "studio-enabled" | "players-table-enabled";
 export type FeatureFlags = Record<FeatureFlagKey, boolean>;
 
 export const DEFAULT_FLAGS: FeatureFlags = {
   "recap-enabled": import.meta.env.DEV,
   "studio-enabled": import.meta.env.DEV,
+  "players-table-enabled": import.meta.env.DEV,
 };
 
 export const FlagsContext = createContext<FeatureFlags>(DEFAULT_FLAGS);

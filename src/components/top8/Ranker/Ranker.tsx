@@ -7,6 +7,7 @@ import { useLingui } from "@lingui/react";
 
 import { preloadCharacterImages } from "@/utils/top8/preloadCharacterImages";
 import { isMobile } from "@/utils/isMobile";
+import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 import { getDeviceRenderProfile } from "@/utils/top8/renderProfile";
 import { useEditorStore } from "@/store/editorStore";
 import { useTournamentStore } from "@/store/tournamentStore";
@@ -34,6 +35,11 @@ const AnimationPreview = lazy(() =>
     (module) => ({ default: module.AnimationPreview }),
   ),
 );
+const PlayersTableModal = lazy(() =>
+  import("@/components/top8/PlayersTable/PlayersTableModal").then((module) => ({
+    default: module.PlayersTableModal,
+  })),
+);
 const MobileCanvas = lazy(() =>
   import("@/components/top8/Canvas/MobileCanvas/MobileCanvas").then(
     (module) => ({
@@ -45,9 +51,12 @@ const MobileCanvas = lazy(() =>
 export const Ranker = () => {
   const { _ } = useLingui();
   const isCanvasExpanded = useEditorStore((s) => s.isCanvasExpanded);
+  const mobile = isMobile();
+  const hasPlayersTable = useFeatureFlag("players-table-enabled");
+  const isPlayersTableOpen =
+    useEditorStore((s) => s.isPlayersTableOpen) && hasPlayersTable;
   const dispatch = useEditorStore((s) => s.dispatch);
   // Layout (narrow screen) and canvas capability are separate questions.
-  const mobile = isMobile();
   const { interactive } = getDeviceRenderProfile();
 
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -142,6 +151,11 @@ export const Ranker = () => {
             ))}
         </div>
       </div>
+      {isPlayersTableOpen && (
+        <Suspense fallback={null}>
+          <PlayersTableModal />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -70,6 +70,8 @@ export type EventName =
   | "recap_finish"
   // Editor engagement
   | "panel_switch"
+  // The table of every player was opened from the Players tab
+  | "players_table_open"
   // Walkthrough for new users
   | "tour_start"
   | "tour_finish"

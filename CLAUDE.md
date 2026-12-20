@@ -318,6 +318,17 @@ The TextEditor panel (`src/components/top8/TextEditor/`) allows users to edit te
 - **Lazy loaded** via `React.lazy` in `SidePanel.tsx` under `EditorTab.TEXTS`.
 - **Data flow** — `design.textPalette` → TextEditor → RichTextInput → `UPDATE_TEXT_CONTENT` → canvasStore → `resolveText()` → `replacePlaceholders()` → Konva Text nodes.
 
+### Players table
+
+The Players tab's other way to edit: "Edit all players" opens every player as a table that is typed through, in a dialog over the editor (`PlayersTableModal`, lazy, mounted by `Ranker` while `isPlayersTableOpen` on `editorStore` is set). **Gated by the `players-table-enabled` feature flag.** A side panel layout and one docked under the graphic were built beside it and dropped for the dialog. The table lays itself out by its own width (a container query, no `isMobile()`): under 560px a player is a card of two lines (prefix and tag, then characters and country), with no header, hints or move buttons. On a phone the dialog is the whole screen (`contentClassName` on the shared `Modal`).
+
+- **Table** — `PlayersTable` (`src/components/top8/PlayersTable/`). Rows are `getTableRows` (`src/utils/top8/playersTable/rows.ts`): a line per player of a team. Edits go through `usePlayersTable` (`UPDATE_PLAYER` with `patchMember`, read from the store's current players), so the form's history merging applies; a reorder is `UPDATE_PLAYERS`, one undo step, and moves players between slots while the placements stay where they are (`movePlayer`).
+- **Keys** — Tab across, Enter and the arrows down and up a column (cells find each other by `data-row` / `data-col`, `cellFocus.ts`), Alt with an arrow moves the player. Focusing a line selects its slot.
+- **Undo and redo** — Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z and Ctrl+Y anywhere in the table are the ranker's history (`handleKeyDown` in `PlayersTable`), since the page's shortcuts are off in a field and under a dialog and a field's native undo cannot bring back a removed character. Only text still being searched in a character or country field (`isSearch` on `ComboCell`) is left to the field. The cells' pending text is written first, inside `flushSync`: **without it the write and the undo are batched, the store ends as it began, no cell renders and the field keeps the undone text.**
+- **Cells** — `TextCell` and `ComboCell` keep a draft (`useCellDraft`): the store echoing back what the cell wrote does not replace it, a change from outside (undo) does. `ComboCell`'s list is a `position: fixed` element of its own, not the shared `Popover`, whose light dismiss fights a field that keeps the focus. It opens only once something is typed.
+- **Characters** — typed by name (`searchCharacters`): Enter takes the best match, a comma takes it and stays, Backspace in the empty field removes the last; an icon opens the costume picker.
+- **Known players** — a tag suggests players from the better-gg dataset (`useKnownPlayers`, Ultimate only, fetched on the first focus of a tag), filling prefix, country and characters. **Only the arrows with Enter, or a click, accept one, never Tab**: a local player with a famous tag must not be overwritten by moving on.
+
 ### Walkthrough
 
 A first visit to `/ranker` plays a seven-step tour (welcome, URL field, preview, the Players, Templates and Design tabs, export), drawn by **driver.js**. The gear tab's "Replay Tour" starts it again.

@@ -8,6 +8,8 @@ interface EditorState {
   isSidePanelOpen: boolean;
   isCanvasExpanded: boolean;
   previewCacheVersion: number;
+  // The players table's layout while it is shown; null for the form alone.
+  isPlayersTableOpen: boolean;
 }
 
 type EditorAction =
@@ -15,7 +17,8 @@ type EditorAction =
   | { type: "SET_IS_SIDE_PANEL_OPEN"; payload: boolean }
   | { type: "CLOSE_SIDE_PANEL" }
   | { type: "TOGGLE_CANVAS_EXPANDED" }
-  | { type: "INVALIDATE_PREVIEW_CACHE" };
+  | { type: "INVALIDATE_PREVIEW_CACHE" }
+  | { type: "SET_PLAYERS_TABLE_OPEN"; payload: boolean };
 
 const editorReducer = (
   state: EditorState,
@@ -41,6 +44,8 @@ const editorReducer = (
       return { isCanvasExpanded: !state.isCanvasExpanded };
     case "INVALIDATE_PREVIEW_CACHE":
       return { previewCacheVersion: state.previewCacheVersion + 1 };
+    case "SET_PLAYERS_TABLE_OPEN":
+      return { isPlayersTableOpen: action.payload };
     default:
       return state;
   }
@@ -51,6 +56,7 @@ const initialState: EditorState = {
   isSidePanelOpen: true,
   isCanvasExpanded: false,
   previewCacheVersion: 0,
+  isPlayersTableOpen: false,
 };
 
 interface EditorStore extends EditorState {
