@@ -13,6 +13,7 @@ import { StockConfetti } from "./StockConfetti/StockConfetti";
 import { useDateBasedEgg } from "@/hooks/useDateBasedEgg";
 import { useDbNotices } from "@/hooks/useDbNotices";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { LoginBrowserNotice } from "@/components/shared/LoginBrowserNotice/LoginBrowserNotice";
 import { UserAvatar } from "@/components/user/UserAvatar/UserAvatar";
 import { useAuthUser } from "@/store/authStore";
 
@@ -158,6 +159,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <NavDeck isOpen={isNavOpen} onClose={closeNav} actionsRef={actionsRef} />
       <main>{children}</main>
       <SettingsModal isOpen={isSettingsOpen} onClose={closeSettings} />
+      <LoginBrowserNotice />
       <StockConfetti
         flightId={confettiFlight}
         onComplete={handleConfettiComplete}

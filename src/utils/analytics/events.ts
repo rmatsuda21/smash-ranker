@@ -54,6 +54,9 @@ export type EventName =
   | "user_login"
   | "user_login_fail"
   | "user_logout"
+  // A login started in an app's built-in browser, held back for a notice.
+  | "login_notice_show"
+  | "login_notice_pick"
   // Profile (/me)
   | "profile_view"
   | "profile_game_switch"

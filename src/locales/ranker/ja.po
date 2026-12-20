@@ -974,6 +974,7 @@ msgstr "コピー完了"
 #: src/components/predict/ExportBar/ExportBar.tsx:100
 #: src/components/predict/InviteShareButton/InviteShareButton.tsx:42
 #: src/components/results/ResultsExportBar/ResultsExportBar.tsx:120
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:85
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:210
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:230
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:243
@@ -1003,6 +1004,8 @@ msgstr "コピー失敗"
 msgid "Copy image"
 msgstr "画像をコピー"
 
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:84
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:87
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:106
 msgid "Copy link"
 msgstr "リンクをコピー"
@@ -1015,6 +1018,10 @@ msgstr "角の丸み"
 #: src/components/studio/Inspector/EffectCards.tsx:99
 msgid "Corners"
 msgstr "角"
+
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:86
+msgid "Couldn't copy"
+msgstr "コピーできませんでした"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:193
 msgid "Couldn't delete the template. Try again."
@@ -2178,6 +2185,10 @@ msgstr "線形"
 msgid "Lines"
 msgstr "ライン"
 
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:67
+msgid "Link to this page"
+msgstr "このページのリンク"
+
 #: src/components/tournament/InfoTab/InfoTab.tsx:87
 msgid "Links"
 msgstr "リンク"
@@ -2283,6 +2294,14 @@ msgstr "予想を確定中..."
 #: src/components/home/Scoreboard/Scoreboard.tsx:211
 msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
 msgstr "ログインすると、戦績、最新の結果から画像作成へのリンク、次の大会の順位予想がここに表示されます。"
+
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:40
+msgid "Log in from your browser"
+msgstr "ブラウザからログイン"
+
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:102
+msgid "Log in here anyway"
+msgstr "このままログイン"
 
 #: src/pages/oauthCallback.tsx:97
 msgid "Log in once more to finish"
@@ -2788,6 +2807,10 @@ msgstr "開く"
 msgid "Open a template"
 msgstr "テンプレートを開く"
 
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:78
+msgid "Open in browser"
+msgstr "ブラウザで開く"
+
 #: src/components/tournament/InfoTab/InfoTab.tsx:56
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:515
 msgid "Open in Maps"
@@ -2809,6 +2832,10 @@ msgstr "start.ggで開く"
 #: src/components/top8/SocialPostComposer/SocialPostComposer.tsx:364
 msgid "Open template editor"
 msgstr "テンプレエディタを開く"
+
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:58
+msgid "Open this page in your default browser and log in there: use the app's menu, or copy the link."
+msgstr "このページを普段お使いのブラウザで開いてログインしてください。アプリのメニューから開くか、リンクをコピーできます。"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:143
 msgid "Open this template?"
@@ -3966,7 +3993,7 @@ msgstr "縮小する最小サイズ"
 msgid "Smash Ball"
 msgstr "スマッシュボール"
 
-#: src/components/Layout/Layout.tsx:129
+#: src/components/Layout/Layout.tsx:130
 #: src/components/shared/SiteFooter/SiteFooter.tsx:22
 #: src/hooks/useDocumentTitle.ts:65
 msgid "Smash Ranker"
@@ -4555,6 +4582,14 @@ msgstr "これは大会のリンクで、イベントのリンクではありま
 #: src/pages/oauthCallback.tsx:104
 msgid "This login was started in another browser or app, or it has expired. Log in again from here to stay logged in on this browser."
 msgstr "別のブラウザやアプリで始めたログインか、有効期限が切れたログインです。ここからもう一度ログインすると、このブラウザでログインした状態になります。"
+
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:44
+msgid "This page is open inside {app}. start.gg often finishes a login in your phone's default browser, so a login started here may not stick."
+msgstr "このページは{app}のアプリ内ブラウザで開かれています。start.ggのログインはスマホの既定のブラウザに戻ることが多く、ここで始めたログインは完了しないことがあります。"
+
+#: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:50
+msgid "This page is open inside another app. start.gg often finishes a login in your phone's default browser, so a login started here may not stick."
+msgstr "このページは別のアプリ内のブラウザで開かれています。start.ggのログインはスマホの既定のブラウザに戻ることが多く、ここで始めたログインは完了しないことがあります。"
 
 #: src/components/top8/DesignEditor/AnimationCard/AnimationCard.tsx:18
 msgid "This template moves. Preview it to adjust the speed and loop, then export it as a video or GIF."
@@ -5225,7 +5260,7 @@ msgstr "あなた"
 msgid "You've shared a bracket with <0><1/></0> entrants"
 msgstr "これまでに<0><1/></0>人と同じ大会に出場"
 
-#: src/hooks/useStartLogin.ts:21
+#: src/hooks/useStartLogin.ts:34
 msgid "Your browser is blocking this site's storage, which logging in needs. Allow cookies and site data for this site, then try again."
 msgstr "ブラウザがこのサイトのデータ保存をブロックしているため、ログインできません。このサイトの Cookie とサイトデータを許可してから、もう一度お試しください。"
 
