@@ -27,6 +27,8 @@ import { ThumbnailExportModal } from "@/components/thumbnail/ThumbnailExportModa
 import { ThumbnailPreview } from "@/components/thumbnail/ThumbnailPreview/ThumbnailPreview";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useLoadThumbnailEvent } from "@/hooks/thumbnail/useLoadThumbnailEvent";
+import { useToolEvents } from "@/hooks/user/useToolEvents";
+import { logToolLinkClick } from "@/utils/analytics/toolLinkClick";
 import { useThumbnailAssets } from "@/hooks/thumbnail/useThumbnailAssets";
 import { useThumbnailTour } from "@/hooks/thumbnail/useThumbnailTour";
 import {
@@ -74,6 +76,8 @@ export const ThumbnailApp = () => {
 
   const { loadEvent, loadMore, fetching, fetchingMore, error } =
     useLoadThumbnailEvent();
+  // The user's own tournaments lead the URL field's list.
+  const { events: ownEvents } = useToolEvents("past");
 
   const logoSrc = look.logo ?? (event?.iconUrl || null);
   const scene = useMemo<ThumbnailScene>(
@@ -232,7 +236,11 @@ export const ThumbnailApp = () => {
         )}
         <TournamentUrlInput
           className={styles.urlInput}
-          onLoad={loadEvent}
+          onLoad={(url, own) => {
+            if (own) logToolLinkClick("thumbnail", "url_menu");
+            void loadEvent(url);
+          }}
+          ownEvents={ownEvents}
           isFetching={fetching}
           inputId="thumbnail-event-url"
           variant="pill"

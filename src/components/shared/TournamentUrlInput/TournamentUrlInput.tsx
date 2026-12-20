@@ -26,6 +26,8 @@ type Props = {
   // The logged-in user's own events, offered above the recent tournaments
   // (`useToolEvents`). Pill variant only.
   ownEvents?: readonly UserEvent[];
+  // Whether those were played or are still to come (the list's heading).
+  ownKind?: "past" | "upcoming";
   isFetching: boolean;
   inputId: string;
   // The tool the field belongs to, for analytics.
@@ -45,6 +47,7 @@ type Props = {
 export const TournamentUrlInput = ({
   onLoad,
   ownEvents,
+  ownKind,
   isFetching,
   inputId,
   surface,
@@ -80,6 +83,7 @@ export const TournamentUrlInput = ({
       onLoad(picked);
     },
     ownEvents,
+    ownKind,
     onPickOwn: (event) => {
       const picked = toolLinkUrl(event.slug);
       setUrl(picked);

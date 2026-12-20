@@ -85,7 +85,11 @@ export const RecentTournamentMenu = ({ menu }: Props) => {
     >
       <div className={styles.title}>
         {ownCount > 0 ? (
-          <Trans>Your latest tournaments</Trans>
+          menu.ownKind === "upcoming" ? (
+            <Trans>Your upcoming tournaments</Trans>
+          ) : (
+            <Trans>Your latest tournaments</Trans>
+          )
         ) : (
           <Trans>Recent tournaments</Trans>
         )}

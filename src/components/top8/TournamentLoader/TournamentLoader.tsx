@@ -27,6 +27,8 @@ import {
   type Platform,
 } from "@/consts/platforms";
 import { useRecentTournamentMenu } from "@/hooks/useRecentTournamentMenu";
+import { useToolEvents } from "@/hooks/user/useToolEvents";
+import { logToolLinkClick } from "@/utils/analytics/toolLinkClick";
 import {
   clearToolLink,
   readToolLink,
@@ -163,11 +165,23 @@ export const TournamentLoader = ({ className }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The user's own tournaments lead the list under the field.
+  const { events: ownEvents } = useToolEvents("past");
   const recent = useRecentTournamentMenu({
     url,
     isValid,
     isFetching,
     surface: "ranker",
+    ownEvents,
+    onPickOwn: (event) => {
+      const picked = toolLinkUrl(event.slug);
+      const target = detectPlatformAndSlug(picked);
+      if (!target) return;
+      logToolLinkClick("ranker", "url_menu");
+      setUrl(picked);
+      inputRef.current?.blur();
+      confirmLoad(target);
+    },
     onPick: (item) => {
       setUrl(slugToUrl(item.platform, item.slug));
       // Dismiss the on-screen keyboard so the confirmation is visible.

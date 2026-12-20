@@ -1,6 +1,7 @@
 import { logEvent } from "@/utils/observability/log";
 
-export type ToolLinkTool = "ranker" | "recap" | "predict" | "tournament";
+export type ToolLinkTool =
+  "ranker" | "recap" | "predict" | "thumbnail" | "tournament";
 export type ToolLinkSource =
   | "home"
   | "profile"

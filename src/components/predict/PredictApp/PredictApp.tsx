@@ -12,6 +12,9 @@ import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
 import { usePredictionStore } from "@/store/predictionStore";
 import { useFetchPredictionEntrants } from "@/hooks/predict/useFetchPredictionEntrants";
+import { useToolEvents } from "@/hooks/user/useToolEvents";
+import type { UserEvent } from "@/types/user/UserEvent";
+import { logToolLinkClick } from "@/utils/analytics/toolLinkClick";
 import { TOOL_LANDINGS } from "@/consts/toolLanding";
 import { detectPlatformAndSlug, slugToUrl } from "@/consts/platforms";
 import { decodeInvite } from "@/utils/predict/inviteCode";
@@ -46,6 +49,13 @@ export const PredictApp = () => {
   const error = usePredictionStore((s) => s.error);
   const fetching = usePredictionStore((s) => s.fetching);
   const { fetchEntrants } = useFetchPredictionEntrants();
+
+  // The user's tournaments still to come lead the URL field's list.
+  const { events: ownEvents } = useToolEvents("upcoming");
+  const loadFromField = (url: string, event?: UserEvent) => {
+    if (event) logToolLinkClick("predict", "url_menu");
+    void fetchEntrants(url);
+  };
 
   const [previewOpen, setPreviewOpen] = useState(false);
   const previewCacheRef = useRef<PredictionPreviewCache | null>(null);
@@ -96,7 +106,9 @@ export const PredictApp = () => {
           onLoad={(url) => fetchEntrants(url)}
         >
           <TournamentUrlInput
-            onLoad={fetchEntrants}
+            onLoad={loadFromField}
+            ownEvents={ownEvents}
+            ownKind="upcoming"
             isFetching={fetching}
             inputId="predict-tournament-url"
             variant="pill"
@@ -128,7 +140,9 @@ export const PredictApp = () => {
         />
         <TournamentUrlInput
           className={styles.urlInput}
-          onLoad={fetchEntrants}
+          onLoad={loadFromField}
+          ownEvents={ownEvents}
+          ownKind="upcoming"
           isFetching={fetching}
           inputId="predict-tournament-url"
           variant="pill"

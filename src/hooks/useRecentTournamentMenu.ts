@@ -34,6 +34,9 @@ type Options = {
   // ones, and what picking one does. Both or neither.
   ownEvents?: readonly UserEvent[];
   onPickOwn?: (event: UserEvent) => void;
+  // Whether those are events they played or ones still to come, for the
+  // list's heading.
+  ownKind?: "past" | "upcoming";
 };
 
 const matchesOwn = (event: UserEvent, text: string) =>
@@ -60,6 +63,7 @@ export const useRecentTournamentMenu = ({
   onPick,
   ownEvents,
   onPickOwn,
+  ownKind = "past",
 }: Options) => {
   const all = useRecentTournamentsStore((state) => state.items);
   const listId = useId();
@@ -140,6 +144,7 @@ export const useRecentTournamentMenu = ({
   return {
     open,
     disabled: isFetching,
+    ownKind,
     items,
     activeIndex: active,
     listId,
