@@ -9,6 +9,10 @@ import { isLoginRequired } from "@/utils/auth/loginGate";
 
 import styles from "./LoginGate.module.scss";
 
+// Read when the login is clicked, not while rendering: the gate is also
+// rendered with no browser, for the pages built to HTML.
+const currentAddress = () => window.location.pathname + window.location.search;
+
 // Wraps a route. While the site needs a login, someone who is not logged in
 // gets the login in the page's place, and the page itself is never loaded.
 // They come back to the same address, query included, so a tool link still
@@ -30,12 +34,7 @@ export const LoginGate = ({
   const user = useAuthUser();
   if (user || !isLoginRequired()) return children;
 
-  const login = (
-    <LoginPrompt
-      returnTo={window.location.pathname + window.location.search}
-      source="gate"
-    />
-  );
+  const login = <LoginPrompt returnTo={currentAddress} source="gate" />;
 
   if (tool) {
     return (

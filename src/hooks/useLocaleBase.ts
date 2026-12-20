@@ -16,8 +16,8 @@ import {
 // It also keeps the loaded language on the address's: going back to a page
 // in the other language, or returning from a login that started on one,
 // changes the address without anyone picking a language.
-export const useLocaleBase = (): string => {
-  const [pathname] = useBrowserLocation();
+export const useLocaleBase = (ssrPath?: string): string => {
+  const [pathname] = useBrowserLocation({ ssrPath });
   const { i18n } = useLingui();
   const locale = pathLocale(pathname);
   const neutral = isLocaleNeutral(pathname);

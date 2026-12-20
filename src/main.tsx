@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { inject } from "@vercel/analytics";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -11,6 +11,8 @@ import "@/index.css";
 import { registerServiceWorker } from "@/utils/waitForServiceWorker";
 import { loadCatalog } from "@/i18n";
 import { startLocale } from "@/utils/locale/localeChoice";
+import { stripLocale } from "@/utils/locale/localePath";
+import { canTakeOver } from "@/utils/prerender/takeOver";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { getPref } from "@/utils/prefs";
 import { applyTheme } from "@/utils/theme";
@@ -24,7 +26,7 @@ import {
   isAnalyticsLoading,
   loadAnalytics,
 } from "@/utils/observability/analytics";
-import { logError } from "@/utils/observability/log";
+import { logError, logWarning } from "@/utils/observability/log";
 import { isChunkLoadError, reloadForStaleChunk } from "@/utils/staleChunk";
 import { startEarlyFlagsRequest } from "@/utils/flags/flagsRequest";
 import { tolerateTranslatedDom } from "@/utils/translatedDom";
@@ -121,6 +123,8 @@ const showStartupFailure = () => {
   try {
     // The address says which language the page is in (`/ja/...`); a visitor
     // at one in another language than theirs is moved first.
+    // The language the HTML was written in, before the app sets its own.
+    const pageLanguage = document.documentElement.lang;
     const locale = startLocale();
     try {
       await loadCatalog(locale);
@@ -133,17 +137,40 @@ const showStartupFailure = () => {
     await registerServiceWorker();
 
     inject();
-    createRoot(document.getElementById("root")!, {
-      onUncaughtError: reactErrorHandler,
-      onCaughtError: reactErrorHandler,
-      onRecoverableError: reactErrorHandler,
-    }).render(
+    const root = document.getElementById("root")!;
+    const app = (
       <StrictMode>
         <I18nProvider i18n={i18n}>
           <App />
         </I18nProvider>
-      </StrictMode>,
+      </StrictMode>
     );
+    const options = {
+      onUncaughtError: reactErrorHandler,
+      onCaughtError: reactErrorHandler,
+      onRecoverableError: reactErrorHandler,
+    };
+    // A page that was rendered to HTML at build time arrives with its
+    // content in `#root`. For the visitor it was rendered for, the app takes
+    // those elements over as they are, so nothing on screen is drawn again.
+    // For anyone else it renders from nothing, and its first frame replaces
+    // the HTML.
+    if (canTakeOver(root, locale, pageLanguage)) {
+      hydrateRoot(root, app, {
+        ...options,
+        // The HTML was not what the app renders, and React drew the page
+        // again from nothing. Worth knowing: it shows as a flicker.
+        onRecoverableError: (error) => {
+          logWarning("prerendered page did not match", {
+            area: "prerender",
+            path: stripLocale(window.location.pathname),
+            error: error instanceof Error ? error.message : String(error),
+          });
+        },
+      });
+    } else {
+      createRoot(root, options).render(app);
+    }
 
     loadAnalytics();
 

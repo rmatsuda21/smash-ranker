@@ -6,6 +6,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["dev"],
       "port": 5173
+    },
+    {
+      "name": "built",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["scripts/serve-built.ts"],
+      "port": 4173
     }
   ]
 }

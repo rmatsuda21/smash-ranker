@@ -14,13 +14,18 @@
 //   vercel.json (`/((?!api/|@)[^.]+) -> /`) and is served as a static file.
 //   The middleware matcher only includes the listed page routes, so the
 //   inner fetch to /index.html doesn't recurse through this middleware.
+//   The same goes for the pages rendered at build time
+//   (/prerender/<locale>/<page>.html).
 
 import {
   isLocale,
   LOCALE_COOKIE,
   localeRedirect,
+  pathLocale,
   preferredLocale,
+  stripLocale,
 } from "./src/utils/locale/localePath.js";
+import { isPrerendered, prerenderedFile } from "./src/utils/prerender/pages.js";
 import { getRouteMeta, renderHeadTags } from "./src/utils/seo/routeMeta.js";
 
 // Every page with tags of its own, at both of its addresses. The list has to
@@ -73,6 +78,7 @@ const savedLocale = (cookies: string | null) => {
 };
 
 const OG_BLOCK_REGEX = /<!-- og:start -->[\s\S]*?<!-- og:end -->/;
+const HTML_LANG_REGEX = /<html lang="[^"]*"/;
 
 export default async function middleware(request: Request): Promise<Response> {
   const url = new URL(request.url);
@@ -94,16 +100,33 @@ export default async function middleware(request: Request): Promise<Response> {
     });
   }
 
-  let html: string;
+  // A page that was rendered to HTML at build time is served as that file:
+  // the shell with the page's content already in it. Every other page, and
+  // such a page whose file is missing, is the empty shell.
+  const page = stripLocale(url.pathname);
+  const prerendered = isPrerendered(page)
+    ? prerenderedFile(page, pathLocale(url.pathname))
+    : null;
+
+  let html: string | null = null;
   try {
-    const shell = await fetch(`${url.origin}/index.html`, {
-      signal: AbortSignal.timeout(SHELL_TIMEOUT_MS),
-    });
-    if (!shell.ok) {
-      warn("shell_status", { status: shell.status });
-      return fetch(request);
+    if (prerendered) {
+      const file = await fetch(`${url.origin}${prerendered}`, {
+        signal: AbortSignal.timeout(SHELL_TIMEOUT_MS),
+      });
+      if (file.ok) html = await file.text();
+      else warn("prerender_status", { status: file.status, file: prerendered });
     }
-    html = await shell.text();
+    if (html === null) {
+      const shell = await fetch(`${url.origin}/index.html`, {
+        signal: AbortSignal.timeout(SHELL_TIMEOUT_MS),
+      });
+      if (!shell.ok) {
+        warn("shell_status", { status: shell.status });
+        return fetch(request);
+      }
+      html = await shell.text();
+    }
   } catch (err) {
     warn("shell_fetch", { error: errorName(err) });
     return fetch(request);
@@ -122,7 +145,10 @@ export default async function middleware(request: Request): Promise<Response> {
 
   const headTags = renderHeadTags(result.meta);
   const replacement = `<!-- og:start -->\n    ${headTags}\n    <!-- og:end -->`;
-  const modified = html.replace(OG_BLOCK_REGEX, replacement);
+  const modified = html
+    .replace(OG_BLOCK_REGEX, replacement)
+    // The shell is written in English; a Japanese address says so.
+    .replace(HTML_LANG_REGEX, `<html lang="${result.meta.locale}"`);
 
   return new Response(modified, {
     status: 200,

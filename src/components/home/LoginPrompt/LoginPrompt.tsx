@@ -13,7 +13,8 @@ export const LoginPrompt = ({
   returnTo = "/",
   source = "prompt",
 }: {
-  returnTo?: string;
+  // Where the login comes back to, or a function that says so at the click.
+  returnTo?: string | (() => string);
   source?: "prompt" | "gate";
 }) => {
   const startLogin = useStartLogin();
@@ -25,7 +26,7 @@ export const LoginPrompt = ({
       className={styles.prompt}
       onClick={() => {
         logEvent("user_login_start", { source });
-        startLogin(returnTo);
+        startLogin(typeof returnTo === "function" ? returnTo() : returnTo);
       }}
     >
       <span className={styles.mark}>

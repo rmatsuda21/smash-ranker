@@ -1,0 +1,22 @@
+#!/bin/sh
+# Stops a commit that breaks the prerendered pages (see "Prerendered pages"
+# in CLAUDE.md). Runs only when the commit touches something they are built
+# from, and takes a few seconds. `git commit --no-verify` skips it.
+#
+# Turned on by `bun install` (the `prepare` script sets core.hooksPath).
+
+if ! git diff --cached --name-only --diff-filter=ACMRD |
+  grep -qE '^(src/|scripts/prerender\.ts$|vite\.config\.ts$|vite-plugins/|package\.json$|bun\.lock$|index\.html$)'; then
+  exit 0
+fi
+
+if ! command -v bun >/dev/null 2>&1; then
+  echo "pre-commit: bun not found, prerender check skipped" >&2
+  exit 0
+fi
+
+if ! output=$(bun scripts/prerender.ts --check 2>&1); then
+  echo "$output" >&2
+  echo "pre-commit: the prerendered pages no longer render. Fix the error above, or commit with --no-verify." >&2
+  exit 1
+fi

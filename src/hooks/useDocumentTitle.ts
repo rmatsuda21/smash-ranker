@@ -50,8 +50,8 @@ const pageName = (
 };
 
 // Keeps the page's title on the current page, in the current language. The
-// edge middleware writes an English one into the HTML for crawlers; this
-// takes over once the app runs.
+// edge middleware writes one into the HTML for crawlers, in the language of
+// the address; this takes over once the app runs.
 //
 // It also keeps the not-found page out of search results: every address
 // answers 200 with the app, so a missing page says so with a `noindex` tag
