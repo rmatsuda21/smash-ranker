@@ -59,12 +59,11 @@
 .hint {
   display: none;
   margin: 0;
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  text-align: center;
 
   @include wide {
     display: block;
   }
-
-  color: var(--fg-3);
-  font-size: var(--font-size-sm);
-  text-align: center;
 }

@@ -98,6 +98,15 @@ export default defineConfig(({ isSsrBuild }) => {
       // "hidden" emits source maps but strips the //# sourceMappingURL comment
       // so they aren't served to end users — Sentry still uploads & uses them.
       sourcemap: shouldUploadSentry ? ("hidden" as const) : false,
+      // Two chunks are over Vite's 500 kB: the entry, and the recap globe's
+      // detailed coastline (757 kB of map data, fetched only by someone who
+      // zooms in, which cannot be split). Warn again past this.
+      chunkSizeWarningLimit: 800,
+      rolldownOptions: {
+        // Rolldown's note that plugins took most of the build time. Here that
+        // is the Sentry upload, which is a network wait and not ours to cut.
+        checks: { bundlerTimings: false },
+      },
     },
     plugins: [
       react({

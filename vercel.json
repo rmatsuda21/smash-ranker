@@ -68,7 +68,6 @@
     }
   ],
   "devCommand": "bunx --bun vite --host --port $PORT",
-  "bunVersion": "1.x",
   "functions": {
     "api/image.ts": {
       "memory": 1024,

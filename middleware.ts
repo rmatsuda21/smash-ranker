@@ -31,6 +31,8 @@ import { getRouteMeta, renderHeadTags } from "./src/utils/seo/routeMeta.js";
 // Every page with tags of its own, at both of its addresses. The list has to
 // be written out: Vercel reads it without running the file.
 export const config = {
+  // Vercel's "edge" runtime, the default for middleware, is deprecated.
+  runtime: "nodejs",
   matcher: [
     "/",
     "/ranker",
