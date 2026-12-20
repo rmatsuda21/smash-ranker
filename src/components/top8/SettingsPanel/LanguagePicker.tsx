@@ -1,20 +1,16 @@
-import { useState } from "react";
 import { FaGlobe, FaCheck } from "react-icons/fa6";
 import cn from "classnames";
 import { msg } from "@lingui/core/macro";
 import { MessageDescriptor } from "@lingui/core";
 import { useLingui } from "@lingui/react";
 
-import { loadCatalog } from "@/i18n";
-import { PREF_KEYS } from "@/consts/prefKeys";
-import { getPref, setPref } from "@/utils/prefs";
+import { switchLocale } from "@/utils/locale/localeChoice";
+import type { Locale } from "@/utils/locale/localePath";
 
 import styles from "./SettingsPanel.module.scss";
 
-type Language = "en" | "ja";
-
 const LANGUAGES: {
-  value: Language;
+  value: Locale;
   label: MessageDescriptor;
   nativeLabel: string;
 }[] = [
@@ -23,15 +19,13 @@ const LANGUAGES: {
 ];
 
 export const LanguagePicker = () => {
-  const { _ } = useLingui();
-  const [currentLanguage, setCurrentLanguage] = useState<Language>(
-    () => (getPref(PREF_KEYS.LANGUAGE) as Language) || "en",
-  );
+  const { _, i18n } = useLingui();
+  // The language on screen, which is the address's.
+  const currentLanguage = i18n.locale;
 
-  const handleLanguageChange = async (language: Language) => {
-    setCurrentLanguage(language);
-    setPref(PREF_KEYS.LANGUAGE, language);
-    await loadCatalog(language);
+  // Moves to the same page in the other language (`/ja/...`), in place.
+  const handleLanguageChange = (language: Locale) => {
+    void switchLocale(language);
   };
 
   return (

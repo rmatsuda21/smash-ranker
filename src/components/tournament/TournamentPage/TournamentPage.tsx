@@ -39,6 +39,7 @@ import {
 } from "@/utils/tournament/format";
 
 import styles from "./TournamentPage.module.scss";
+import { DEFAULT_LOCALE, withLocale } from "@/utils/locale/localePath";
 
 const TABS = ["overview", "standings", "bracket", "info"] as const;
 export type TournamentTab = (typeof TABS)[number];
@@ -88,7 +89,11 @@ const CopyLinkButton = () => {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      // Without the language: whoever opens the link gets their own.
+      const { origin, pathname, search } = window.location;
+      await navigator.clipboard.writeText(
+        origin + withLocale(pathname, DEFAULT_LOCALE) + search,
+      );
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {

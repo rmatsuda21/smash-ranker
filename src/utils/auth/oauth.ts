@@ -1,4 +1,5 @@
 import { requestIdOf } from "@/utils/observability/requestId";
+import { pathLocale, withLocale } from "@/utils/locale/localePath";
 
 // start.gg OAuth, browser side.
 // Docs: https://developer.start.gg/docs/oauth/oauth-overview
@@ -152,7 +153,12 @@ export const startLogin = (returnTo: string = window.location.pathname) => {
   if (!CLIENT_ID)
     throw new LoginError("start.gg login is not configured", "not_configured");
 
-  const returnPath = safeReturnPath(returnTo);
+  // Back to the page in the language the login started in: the callback's
+  // own address has none (`/oauth/callback` is what start.gg knows).
+  const returnPath = withLocale(
+    safeReturnPath(returnTo),
+    pathLocale(window.location.pathname),
+  );
   const pending: PendingLogin = {
     state: createState(returnPath),
     returnTo: returnPath,

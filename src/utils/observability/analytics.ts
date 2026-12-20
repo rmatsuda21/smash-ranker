@@ -3,6 +3,7 @@
 // Whatever is logged before then is kept with the time and address it
 // happened at, and sent when the SDK is in.
 import { resolveApp } from "@/utils/analytics/app";
+import { pathLocale } from "@/utils/locale/localePath";
 import type {
   EventName,
   EventProps,
@@ -67,6 +68,11 @@ const setUp = (posthog: PostHog) => {
       scrubAddresses(event.$set_once);
       // Here rather than in `capture`, so the SDK's own events have it too.
       event.properties.app = resolveApp(event.event, event.properties);
+      // The language of the page the event happened on (`/ja/...` or not),
+      // so Japanese visits can be told apart without reading paths.
+      event.properties.page_locale = pathLocale(
+        String(event.properties.$pathname ?? ""),
+      );
       return event;
     },
   });

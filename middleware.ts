@@ -4,14 +4,27 @@
 // previews. Real users get the same modified HTML; the SPA bootstraps as
 // normal from the unchanged body.
 //
+// It also sends a visitor to their language's address (`/ja/...` or not)
+// before any HTML goes out: by the language they picked (the `locale` cookie
+// the app sets), or on a visit with no cookie, by their browser's language.
+// A crawler sends neither, so it always gets the address's own language.
+//
 // Path resolution:
 //   /index.html contains a dot, so it bypasses the catch-all rewrite in
 //   vercel.json (`/((?!api/|@)[^.]+) -> /`) and is served as a static file.
 //   The middleware matcher only includes the listed page routes, so the
 //   inner fetch to /index.html doesn't recurse through this middleware.
 
+import {
+  isLocale,
+  LOCALE_COOKIE,
+  localeRedirect,
+  preferredLocale,
+} from "./src/utils/locale/localePath.js";
 import { getRouteMeta, renderHeadTags } from "./src/utils/seo/routeMeta.js";
 
+// Every page with tags of its own, at both of its addresses. The list has to
+// be written out: Vercel reads it without running the file.
 export const config = {
   matcher: [
     "/",
@@ -25,6 +38,17 @@ export const config = {
     "/recap",
     "/tos",
     "/tournament/:id",
+    "/ja",
+    "/ja/ranker",
+    "/ja/tier",
+    "/ja/predict",
+    "/ja/thumbnail",
+    "/ja/results",
+    "/ja/studio",
+    "/ja/me",
+    "/ja/recap",
+    "/ja/tos",
+    "/ja/tournament/:id",
   ],
 };
 
@@ -38,10 +62,37 @@ const warn = (stage: string, data: Record<string, unknown>) => {
 const errorName = (err: unknown) =>
   err instanceof Error ? err.name : "unknown";
 
+// The language the visitor picked in the app, from the cookie it set.
+const savedLocale = (cookies: string | null) => {
+  const value = cookies
+    ?.split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${LOCALE_COOKIE}=`))
+    ?.slice(LOCALE_COOKIE.length + 1);
+  return isLocale(value) ? value : null;
+};
+
 const OG_BLOCK_REGEX = /<!-- og:start -->[\s\S]*?<!-- og:end -->/;
 
 export default async function middleware(request: Request): Promise<Response> {
   const url = new URL(request.url);
+
+  const target = localeRedirect(
+    url.pathname,
+    savedLocale(request.headers.get("cookie")),
+    preferredLocale(request.headers.get("accept-language")),
+  );
+  if (target) {
+    // Temporary and never cached: it depends on who is asking.
+    return new Response(null, {
+      status: 307,
+      headers: {
+        location: target + url.search,
+        "cache-control": "private, no-store",
+        vary: "Cookie, Accept-Language",
+      },
+    });
+  }
 
   let html: string;
   try {

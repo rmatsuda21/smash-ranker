@@ -1,3 +1,4 @@
+import { stripLocale } from "../locale/localePath.js";
 import { decodeInvite } from "../predict/inviteCode.js";
 
 export type RouteMeta = {
@@ -280,7 +281,9 @@ export type RouteMetaResult = {
 };
 
 export const getRouteMeta = async (url: URL): Promise<RouteMetaResult> => {
-  const pathname = url.pathname;
+  // A Japanese address (`/ja/ranker`) gets its English page's tags for now,
+  // canonical link included, so the two are not indexed as duplicates.
+  const pathname = stripLocale(url.pathname);
   let lookupFailed = false;
 
   if (pathname === "/predict") {

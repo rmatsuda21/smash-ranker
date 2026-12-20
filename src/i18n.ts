@@ -3,6 +3,8 @@ import { i18n } from "@lingui/core";
 export async function loadCatalog(locale: string) {
   const { messages } = await import(`./locales/${locale}.ts`);
   i18n.loadAndActivate({ locale, messages });
+  // For screen readers, the browser's translate offer and search engines.
+  if (typeof document !== "undefined") document.documentElement.lang = locale;
 }
 
 // The recap's strings are a catalog of their own (lingui/recap.config.ts),

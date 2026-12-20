@@ -1,6 +1,8 @@
 // Which part of the site an event belongs to: the `app` property every event
 // carries, so one filter or breakdown covers a tool in PostHog.
 
+import { stripLocale } from "@/utils/locale/localePath";
+
 const APP_BY_SEGMENT: Record<string, string> = {
   "": "home",
   ranker: "ranker",
@@ -46,6 +48,8 @@ export const resolveApp = (
   }
   const owner = APP_BY_PREFIX.find(([prefix]) => event.startsWith(prefix));
   if (owner) return owner[1];
-  const segment = String(props.$pathname ?? "").split("/")[1] ?? "";
+  // `/ja/ranker` is the ranker: the language is not part of which tool it is.
+  const segment =
+    stripLocale(String(props.$pathname ?? "")).split("/")[1] ?? "";
   return APP_BY_SEGMENT[segment] ?? "other";
 };

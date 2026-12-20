@@ -10,6 +10,7 @@ import "@/index.css";
 
 import { registerServiceWorker } from "@/utils/waitForServiceWorker";
 import { loadCatalog } from "@/i18n";
+import { startLocale } from "@/utils/locale/localeChoice";
 import { PREF_KEYS } from "@/consts/prefKeys";
 import { getPref } from "@/utils/prefs";
 import { applyTheme } from "@/utils/theme";
@@ -118,18 +119,14 @@ const showStartupFailure = () => {
 
 (async () => {
   try {
-    const supportedLanguages = ["en", "ja"];
-    const browserLanguage = navigator.language.split("-")[0];
-    const defaultLanguage = supportedLanguages.includes(browserLanguage)
-      ? browserLanguage
-      : "en";
-    const savedLanguage = getPref(PREF_KEYS.LANGUAGE) || defaultLanguage;
+    // The address says which language the page is in (`/ja/...`); a visitor
+    // at one in another language than theirs is moved first.
+    const locale = startLocale();
     try {
-      await loadCatalog(savedLanguage);
+      await loadCatalog(locale);
     } catch (error) {
-      // A saved language the app no longer ships, or a catalog that failed
-      // to load: English is better than no app.
-      if (savedLanguage === "en") throw error;
+      // A catalog that failed to load: English is better than no app.
+      if (locale === "en") throw error;
       await loadCatalog("en");
     }
 
