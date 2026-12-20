@@ -10,6 +10,7 @@ import { TournamentUrlInput } from "@/components/shared/TournamentUrlInput/Tourn
 import { ToolLanding } from "@/components/shared/ToolLanding/ToolLanding";
 import { TOOL_LANDINGS } from "@/consts/toolLanding";
 import { FetchingState } from "@/components/shared/FetchingState/FetchingState";
+import { RefreshButton } from "@/components/shared/RefreshButton/RefreshButton";
 import { TournamentIdentity } from "@/components/shared/TournamentIdentity/TournamentIdentity";
 import { useResultsStore } from "@/store/resultsStore";
 import { useFetchResultsEntrantPool } from "@/hooks/results/useFetchResultsEntrantPool";
@@ -29,6 +30,7 @@ import {
   hasFallbackEntry,
 } from "@/utils/results/fallbackCharacters";
 import { logEvent } from "@/utils/observability/log";
+import { forgetLoads } from "@/utils/startgg/loadCache";
 import {
   clearToolLink,
   readToolLink,
@@ -185,6 +187,15 @@ export const ResultsApp = () => {
     });
   };
 
+  // The event again from its platform, on the player whose run is open.
+  const refresh = () => {
+    logEvent("tournament_refresh", { surface: "results" });
+    forgetLoads();
+    void fetchEntrants(tournamentUrl, {
+      selectEntrantId: selectedEntrantId ?? undefined,
+    });
+  };
+
   const formattedDate = useMemo(() => {
     if (!tournamentDate) return "";
     const date = new Date(tournamentDate);
@@ -241,14 +252,23 @@ export const ResultsApp = () => {
   return (
     <div className={styles.root}>
       <header className={styles.header}>
-        <TournamentIdentity
-          className={styles.tournamentInfo}
-          href={tournamentUrl}
-          tournamentId={tournamentId}
-          iconUrl={tournamentIconUrl}
-          name={tournamentName}
-          meta={tournamentMeta}
-        />
+        <div className={styles.tournamentSlot}>
+          <TournamentIdentity
+            className={styles.tournamentInfo}
+            href={tournamentUrl}
+            tournamentId={tournamentId}
+            iconUrl={tournamentIconUrl}
+            name={tournamentName}
+            meta={tournamentMeta}
+          />
+          {tournamentUrl && (
+            <RefreshButton
+              label={_(msg`Refresh results`)}
+              busy={fetchingPool || fetchingResults}
+              onRefresh={refresh}
+            />
+          )}
+        </div>
         <TournamentUrlInput
           className={styles.urlInput}
           onLoad={loadFromField}

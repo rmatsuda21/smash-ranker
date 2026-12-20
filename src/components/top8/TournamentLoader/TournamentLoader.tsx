@@ -19,6 +19,7 @@ import { useStartggWaiting } from "@/hooks/useStartggWaiting";
 import type { ToastHandle } from "@/components/Toast";
 import { useToast } from "@/components/Toast/useToast";
 import { UrlHint } from "@/components/shared/UrlHint/UrlHint";
+import { RefreshButton } from "@/components/shared/RefreshButton/RefreshButton";
 import { RecentTournamentMenu } from "@/components/shared/RecentTournamentMenu/RecentTournamentMenu";
 import {
   detectPlatformAndSlug,
@@ -33,6 +34,7 @@ import {
   tournamentLink,
 } from "@/utils/user/toolLinks";
 import { logEvent } from "@/utils/observability/log";
+import { forgetLoads } from "@/utils/startgg/loadCache";
 import { TOUR_TARGET } from "@/consts/top8/tour";
 
 import styles from "./TournamentLoader.module.scss";
@@ -105,6 +107,11 @@ export const TournamentLoader = ({ className }: Props) => {
   const { fetchHivee } = useFetchHivee();
 
   const detected = useMemo(() => detectPlatformAndSlug(url), [url]);
+  // What this field loaded last, while the page is open: the refresh button
+  // shows for as long as the field still holds it.
+  const [loadedSlug, setLoadedSlug] = useState<string | null>(null);
+  const canRefresh =
+    detected !== null && loadedSlug === `${detected.platform}:${detected.slug}`;
   const isValid = detected !== null;
   const hasInput = url.trim().length > 0;
 
@@ -113,6 +120,7 @@ export const TournamentLoader = ({ className }: Props) => {
   const loadTournament = (picked?: { platform: Platform; slug: string }) => {
     const target = picked ?? detected;
     if (!target) return;
+    setLoadedSlug(`${target.platform}:${target.slug}`);
 
     playerDispatch({ type: "CLEAR_SELECTED_PLAYER" });
     tournamentDispatch({ type: "CLEAR_SELECTED_ELEMENT" });
@@ -267,6 +275,19 @@ export const TournamentLoader = ({ className }: Props) => {
           <UrlHint url={url} />
         )}
       </div>
+      {canRefresh && (
+        <RefreshButton
+          className={styles.refresh}
+          label={_(msg`Reload with the latest results`)}
+          busy={isFetching}
+          onRefresh={() => {
+            logEvent("tournament_refresh", { surface: "ranker" });
+            // Asked again from the platform, not read from the last load.
+            forgetLoads();
+            confirmLoad();
+          }}
+        />
+      )}
       {startggId && (
         <Link
           className={styles.pageLink}

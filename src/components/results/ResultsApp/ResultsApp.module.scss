@@ -65,10 +65,23 @@
     &:has(.urlInput:focus-within) {
       grid-template-columns: minmax(0, 1fr);
 
-      .tournamentInfo {
+      .tournamentSlot {
         display: none;
       }
     }
+  }
+}
+
+// The tournament with its refresh button, as one cell of the bar.
+.tournamentSlot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+
+  .tournamentInfo {
+    flex: 0 1 auto;
+    min-width: 0;
   }
 }
 

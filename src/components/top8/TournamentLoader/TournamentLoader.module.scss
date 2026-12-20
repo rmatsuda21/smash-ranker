@@ -32,6 +32,13 @@
   }
 }
 
+// On a phone the toolbar has no room for it.
+.tournamentLoader .refresh {
+  @include mobile {
+    display: none;
+  }
+}
+
 // One composite control: icon, URL input, help, and the Load action.
 .field {
   flex: 1;

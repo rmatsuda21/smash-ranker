@@ -194,6 +194,16 @@
     color: var(--fg-3);
   }
 
+  // An icon alone: as wide as it is tall.
+  &.iconAction {
+    width: 40px;
+    padding: 0;
+
+    svg {
+      font-size: 1em;
+    }
+  }
+
   &:hover {
     border-color: var(--brand-outline);
   }

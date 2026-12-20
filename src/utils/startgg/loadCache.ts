@@ -36,6 +36,10 @@ export const noteLoaded = (
   loads.set(key, { at: Date.now(), finished });
 };
 
+// A refresh the user asked for: the next load of anything goes to start.gg,
+// however lately it was loaded.
+export const forgetLoads = () => loads.clear();
+
 // The client, with `policy` on every query that does not name its own.
 export const withRequestPolicy = (
   client: Client,

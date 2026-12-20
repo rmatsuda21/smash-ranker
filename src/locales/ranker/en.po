@@ -18,24 +18,24 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:241
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:250
 msgid "(https://challonge.com/[tournament])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:245
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:254
 msgid "(https://hivee.jp/events/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:239
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:248
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:243
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:252
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr ""
 
 #. placeholder {0}: tournament.numAttendees
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:199
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:208
 msgid "{0, plural, one {# attendee} other {# attendees}}"
 msgstr ""
 
@@ -92,7 +92,7 @@ msgstr ""
 msgid "{fontFamily} comes in one weight. To change the weight, pick another font in the Design tab."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:244
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:264
 msgid "{hiddenCount} more"
 msgstr ""
 
@@ -354,7 +354,7 @@ msgstr ""
 msgid "another character"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:151
 msgid "Any current player and tournament data will be overwritten."
 msgstr ""
 
@@ -384,7 +384,7 @@ msgstr ""
 msgid "Asking start.gg for your tournaments"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:45
+#: src/components/results/ResultsApp/ResultsApp.tsx:47
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:365
 msgid "Asking very nicely..."
 msgstr ""
@@ -414,7 +414,7 @@ msgstr ""
 msgid "Back to editing"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:360
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:380
 #: src/pages/notFound.tsx:18
 #: src/pages/oauthCallback.tsx:132
 msgid "Back to home"
@@ -536,7 +536,7 @@ msgstr ""
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:42
 #: src/components/tournament/BracketTab/BracketTab.tsx:503
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:50
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:52
 msgid "Bracket"
 msgstr ""
 
@@ -775,7 +775,7 @@ msgstr ""
 msgid "Characters, player {number}"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:346
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:366
 msgid "Check your connection and try again."
 msgstr ""
 
@@ -783,11 +783,11 @@ msgstr ""
 msgid "Check your connection, then reload the page."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:57
+#: src/components/results/ResultsApp/ResultsApp.tsx:59
 msgid "Checking if the seed was fair..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:47
+#: src/components/results/ResultsApp/ResultsApp.tsx:49
 msgid "Checking who actually made it past pools..."
 msgstr ""
 
@@ -967,7 +967,7 @@ msgstr ""
 msgid "Contrast"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:106
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:108
 msgid "Copied"
 msgstr ""
 
@@ -1006,7 +1006,7 @@ msgstr ""
 
 #: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:84
 #: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:87
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:106
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:108
 msgid "Copy link"
 msgstr ""
 
@@ -1031,7 +1031,7 @@ msgstr ""
 msgid "Couldn't load the template. Try again."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:339
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:359
 msgid "Couldn't load the tournament"
 msgstr ""
 
@@ -1094,11 +1094,11 @@ msgstr ""
 msgid "Counting the contenders..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:49
+#: src/components/results/ResultsApp/ResultsApp.tsx:51
 msgid "Counting the DQs so you don't have to..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:55
+#: src/components/results/ResultsApp/ResultsApp.tsx:57
 msgid "Counting the stocks. All of them..."
 msgstr ""
 
@@ -1189,7 +1189,7 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:58
+#: src/components/results/ResultsApp/ResultsApp.tsx:60
 msgid "Deciding which loss was \"actually close\"..."
 msgstr ""
 
@@ -1500,7 +1500,7 @@ msgstr ""
 msgid "Enter {0}..."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:235
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:244
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr ""
 
@@ -1684,7 +1684,7 @@ msgstr ""
 msgid "Fighters Header"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:56
+#: src/components/results/ResultsApp/ResultsApp.tsx:58
 msgid "Figuring out who got sent to losers..."
 msgstr ""
 
@@ -1722,11 +1722,11 @@ msgstr ""
 msgid "Find it under Saved in the Ranker's templates."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:46
+#: src/components/results/ResultsApp/ResultsApp.tsx:48
 msgid "Finding everyone who showed up..."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:57
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:59
 msgid "Finished"
 msgstr ""
 
@@ -1988,7 +1988,7 @@ msgstr ""
 msgid "How far it may reach past each edge"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:226
+#: src/components/results/ResultsApp/ResultsApp.tsx:237
 msgid "https://start.gg/tournament/.../event/..."
 msgstr ""
 
@@ -2033,7 +2033,7 @@ msgstr ""
 msgid "Include {0} vs {1}"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:51
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:53
 msgid "Info"
 msgstr ""
 
@@ -2201,13 +2201,13 @@ msgstr ""
 msgid "live"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:56
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:58
 msgid "Live"
 msgstr ""
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:142
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:168
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:271
 msgid "Load"
 msgstr ""
 
@@ -2237,7 +2237,7 @@ msgstr ""
 msgid "Load Template?"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:140
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:149
 msgid "Load Tournament?"
 msgstr ""
 
@@ -2267,8 +2267,8 @@ msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:109
 #: src/components/predict/PredictApp/PredictApp.tsx:152
-#: src/components/results/ResultsApp/ResultsApp.tsx:232
-#: src/components/results/ResultsApp/ResultsApp.tsx:286
+#: src/components/results/ResultsApp/ResultsApp.tsx:243
+#: src/components/results/ResultsApp/ResultsApp.tsx:306
 msgid "Loading tournament"
 msgstr ""
 
@@ -2351,11 +2351,11 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:59
+#: src/components/results/ResultsApp/ResultsApp.tsx:61
 msgid "Looking for the game 5 last stock..."
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:50
+#: src/components/results/ResultsApp/ResultsApp.tsx:52
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr ""
 
@@ -2694,7 +2694,7 @@ msgstr ""
 msgid "No text content defined in this design."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:341
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:361
 msgid "No tournament here"
 msgstr ""
 
@@ -2786,7 +2786,7 @@ msgid "One-click graphics for every tournament"
 msgstr ""
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:50
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:172
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:181
 #: src/components/user/ProfileParts/ProfileParts.tsx:274
 #: src/hooks/user/useEventMeta.ts:19
 msgid "Online"
@@ -2905,7 +2905,7 @@ msgstr ""
 msgid "over your last {0} sets"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:48
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:50
 msgid "Overview"
 msgstr ""
 
@@ -2976,14 +2976,14 @@ msgstr ""
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
 msgid "Paste a tournament URL"
 msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:136
-#: src/components/results/ResultsApp/ResultsApp.tsx:261
+#: src/components/results/ResultsApp/ResultsApp.tsx:281
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:244
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
 msgid "Paste URL"
 msgstr ""
 
@@ -3273,7 +3273,7 @@ msgid "Prefix, player {number}"
 msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:161
-#: src/components/results/ResultsApp/ResultsApp.tsx:295
+#: src/components/results/ResultsApp/ResultsApp.tsx:315
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
@@ -3334,7 +3334,7 @@ msgstr ""
 #~ msgid "Ranker"
 #~ msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:48
+#: src/components/results/ResultsApp/ResultsApp.tsx:50
 msgid "Reading the bracket upside down..."
 msgstr ""
 
@@ -3395,6 +3395,11 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
+#: src/components/results/ResultsApp/ResultsApp.tsx:266
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:221
+msgid "Refresh results"
+msgstr ""
+
 #: src/components/top8/SettingsPanel/ThumbnailRegenButton.tsx:34
 msgid "Regenerate all template preview thumbnails."
 msgstr ""
@@ -3418,6 +3423,10 @@ msgstr ""
 
 #: src/components/ErrorBoundary.tsx:113
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
+msgstr ""
+
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:282
+msgid "Reload with the latest results"
 msgstr ""
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:45
@@ -3535,7 +3544,7 @@ msgstr ""
 msgid "Results by round"
 msgstr ""
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:54
+#: src/components/results/ResultsApp/ResultsApp.tsx:56
 msgid "Rewatching every set at 2x speed..."
 msgstr ""
 
@@ -3883,7 +3892,7 @@ msgstr ""
 msgid "Show all fonts"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:240
 msgid "Show help"
 msgstr ""
 
@@ -4074,7 +4083,7 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:49
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:51
 #: src/consts/top8/templateCatalog.ts:138
 msgid "Standings"
 msgstr ""
@@ -4494,7 +4503,7 @@ msgstr ""
 msgid "There are no tournaments on your start.gg account yet. Enter one and it shows up here, ready to turn into a graphic."
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:348
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:368
 msgid "There is no tournament with this id. It may have been deleted or made private."
 msgstr ""
 
@@ -4827,7 +4836,7 @@ msgstr ""
 msgid "Tournament Info"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:93
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:95
 msgid "Tournament loaded"
 msgstr ""
 
@@ -4858,8 +4867,8 @@ msgstr ""
 msgid "Tournament not found"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:274
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:275
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:296
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:297
 msgid "Tournament page"
 msgstr ""
 
@@ -4896,7 +4905,7 @@ msgstr ""
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:120
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:158
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:212
 #: src/consts/top8/placeholders.ts:48
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -4918,7 +4927,7 @@ msgid "Trophy spotlight"
 msgstr ""
 
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:88
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:356
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:376
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:191
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
@@ -4995,7 +5004,7 @@ msgstr ""
 msgid "Up next · call the bracket"
 msgstr ""
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:55
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:57
 #: src/components/user/EventRow/EventRow.tsx:29
 #: src/components/user/ProfileParts/ProfileParts.tsx:165
 msgid "Upcoming"
@@ -5097,7 +5106,7 @@ msgid "W"
 msgstr ""
 
 #: src/components/shared/FetchingState/FetchingState.tsx:56
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:76
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:78
 msgid "Waiting on start.gg's request limit, up to a minute"
 msgstr ""
 

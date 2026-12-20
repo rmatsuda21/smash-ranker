@@ -15,6 +15,7 @@ import "@fontsource/big-shoulders-display/latin-800";
 import "@fontsource/big-shoulders-display/latin-900";
 
 import { Button } from "@/components/shared/Button/Button";
+import { RefreshButton } from "@/components/shared/RefreshButton/RefreshButton";
 import { Spinner } from "@/components/shared/Spinner/Spinner";
 import {
   BracketTab,
@@ -26,12 +27,13 @@ import { StandingsTab } from "@/components/tournament/StandingsTab/StandingsTab"
 import { useEventOverview } from "@/hooks/tournament/useEventOverview";
 import { useTournament } from "@/hooks/tournament/useTournament";
 import { useTournamentAddress } from "@/hooks/tournament/useTournamentAddress";
-import type { LoadStatus } from "@/hooks/useCachedLoad";
+import { refreshCachedLoads, type LoadStatus } from "@/hooks/useCachedLoad";
 import type {
   TournamentDetails,
   TournamentStatus,
 } from "@/types/tournament/Tournament";
 import { logEvent } from "@/utils/observability/log";
+import { forgetHiveeLoads } from "@/utils/tournament/fetchHivee";
 import { isTournamentSlug } from "@/utils/tournament/fetchTournament";
 import {
   formatTournamentDates,
@@ -108,7 +110,14 @@ const CopyLinkButton = () => {
   );
 };
 
-const Loaded = ({ tournament }: { tournament: TournamentDetails }) => {
+const Loaded = ({
+  tournament,
+  refreshing,
+}: {
+  tournament: TournamentDetails;
+  // The tournament itself is being loaded again.
+  refreshing: boolean;
+}) => {
   const { _, i18n } = useLingui();
   const search = useSearch();
   const [, navigate] = useLocation();
@@ -206,6 +215,17 @@ const Loaded = ({ tournament }: { tournament: TournamentDetails }) => {
             </p>
           </div>
           <div className={styles.actions}>
+            <RefreshButton
+              bare
+              className={cn(styles.action, styles.iconAction)}
+              label={_(msg`Refresh results`)}
+              busy={refreshing || overview.refreshing}
+              onRefresh={() => {
+                logEvent("tournament_refresh", { surface: "tournament" });
+                forgetHiveeLoads();
+                refreshCachedLoads();
+              }}
+            />
             <CopyLinkButton />
             <a
               className={styles.action}
@@ -395,10 +415,20 @@ const SlugRedirect = ({ slug }: { slug: string }) => {
 };
 
 const ById = ({ id }: { id: string }) => {
-  const { data: tournament, status, message, retry } = useTournament(id);
+  const {
+    data: tournament,
+    status,
+    message,
+    retry,
+    refreshing,
+  } = useTournament(id);
   return tournament ? (
     // Keyed so "more events" and scroll start fresh on another tournament.
-    <Loaded key={tournament.id} tournament={tournament} />
+    <Loaded
+      key={tournament.id}
+      tournament={tournament}
+      refreshing={refreshing}
+    />
   ) : (
     <PageState status={status} message={message} retry={retry} />
   );

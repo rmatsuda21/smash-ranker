@@ -18,24 +18,24 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr "「{0}」はこのブラウザで読み込めるフォントファイルではありません。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:241
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:250
 msgid "(https://challonge.com/[tournament])"
 msgstr "(https://challonge.com/[大会名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:245
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:254
 msgid "(https://hivee.jp/events/[event])"
 msgstr "(https://hivee.jp/events/[イベント])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:239
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:248
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr "(https://start.gg/tournament/[大会名]/event/[イベント名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:243
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:252
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr "(https://tonamel.com/competition/[スラッグ])"
 
 #. placeholder {0}: tournament.numAttendees
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:199
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:208
 msgid "{0, plural, one {# attendee} other {# attendees}}"
 msgstr "{0, plural, other {参加#人}}"
 
@@ -92,7 +92,7 @@ msgstr "{0}件選択中"
 msgid "{fontFamily} comes in one weight. To change the weight, pick another font in the Design tab."
 msgstr "「{fontFamily}」の太さは1種類だけです。太さを変えるには「デザイン」タブで別のフォントを選んでください。"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:244
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:264
 msgid "{hiddenCount} more"
 msgstr "ほか{hiddenCount}件"
 
@@ -354,7 +354,7 @@ msgstr "アニメーションのプレビュー"
 msgid "another character"
 msgstr "キャラを追加"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:142
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:151
 msgid "Any current player and tournament data will be overwritten."
 msgstr "今の選手と大会のデータは上書きされます。"
 
@@ -384,7 +384,7 @@ msgstr "イラスト"
 msgid "Asking start.gg for your tournaments"
 msgstr "start.ggに大会を問い合わせています"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:45
+#: src/components/results/ResultsApp/ResultsApp.tsx:47
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:365
 msgid "Asking very nicely..."
 msgstr "丁寧にお願いしています..."
@@ -414,7 +414,7 @@ msgstr "戻る"
 msgid "Back to editing"
 msgstr "編集に戻る"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:360
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:380
 #: src/pages/notFound.tsx:18
 #: src/pages/oauthCallback.tsx:132
 msgid "Back to home"
@@ -536,7 +536,7 @@ msgstr "ボックスの色"
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:42
 #: src/components/tournament/BracketTab/BracketTab.tsx:503
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:50
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:52
 msgid "Bracket"
 msgstr "トーナメント表"
 
@@ -775,7 +775,7 @@ msgstr "1行あたりの数と、キャラクター同士の間隔。0にする�
 msgid "Characters, player {number}"
 msgstr "キャラクター、プレイヤー{number}"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:346
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:366
 msgid "Check your connection and try again."
 msgstr "接続を確認して、もう一度お試しください。"
 
@@ -783,11 +783,11 @@ msgstr "接続を確認して、もう一度お試しください。"
 msgid "Check your connection, then reload the page."
 msgstr "接続を確認して、ページを再読み込みしてください。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:57
+#: src/components/results/ResultsApp/ResultsApp.tsx:59
 msgid "Checking if the seed was fair..."
 msgstr "シードが妥当だったか確認中..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:47
+#: src/components/results/ResultsApp/ResultsApp.tsx:49
 msgid "Checking who actually made it past pools..."
 msgstr "予選を本当に抜けた人を確認中..."
 
@@ -967,7 +967,7 @@ msgstr "等高線"
 msgid "Contrast"
 msgstr "コントラスト"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:106
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:108
 msgid "Copied"
 msgstr "コピー完了"
 
@@ -1006,7 +1006,7 @@ msgstr "画像をコピー"
 
 #: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:84
 #: src/components/shared/LoginBrowserNotice/LoginBrowserNotice.tsx:87
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:106
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:108
 msgid "Copy link"
 msgstr "リンクをコピー"
 
@@ -1031,7 +1031,7 @@ msgstr "テンプレートを削除できませんでした。もう一度お試
 msgid "Couldn't load the template. Try again."
 msgstr "テンプレートを読み込めませんでした。もう一度お試しください。"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:339
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:359
 msgid "Couldn't load the tournament"
 msgstr "大会を取得できませんでした"
 
@@ -1094,11 +1094,11 @@ msgstr "人数"
 msgid "Counting the contenders..."
 msgstr "優勝候補を数えています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:49
+#: src/components/results/ResultsApp/ResultsApp.tsx:51
 msgid "Counting the DQs so you don't have to..."
 msgstr "代わりにDQの数を数えています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:55
+#: src/components/results/ResultsApp/ResultsApp.tsx:57
 msgid "Counting the stocks. All of them..."
 msgstr "ストックを数えています。全部です..."
 
@@ -1189,7 +1189,7 @@ msgstr "開催日"
 msgid "Dates"
 msgstr "日程"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:58
+#: src/components/results/ResultsApp/ResultsApp.tsx:60
 msgid "Deciding which loss was \"actually close\"..."
 msgstr "どの負けが「実は惜しかった」か判定中..."
 
@@ -1500,7 +1500,7 @@ msgstr "プレビューを拡大"
 msgid "Enter {0}..."
 msgstr "{0}を入力..."
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:235
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:244
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr "start.gg、Challonge、Tonamel、Hiveeの大会URLを入力してください"
 
@@ -1684,7 +1684,7 @@ msgstr "最少人数"
 msgid "Fighters Header"
 msgstr "キャラの見出し"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:56
+#: src/components/results/ResultsApp/ResultsApp.tsx:58
 msgid "Figuring out who got sent to losers..."
 msgstr "誰が敗者側に落とされたか調べています..."
 
@@ -1722,11 +1722,11 @@ msgstr "start.ggで大会を探す"
 msgid "Find it under Saved in the Ranker's templates."
 msgstr "Rankerのテンプレートの「保存済み」にあります。"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:46
+#: src/components/results/ResultsApp/ResultsApp.tsx:48
 msgid "Finding everyone who showed up..."
 msgstr "会場に来た人を全員探しています..."
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:57
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:59
 msgid "Finished"
 msgstr "終了"
 
@@ -1988,7 +1988,7 @@ msgstr "ホームは<0>{0}</0>、訪れた街は{1}か所"
 msgid "How far it may reach past each edge"
 msgstr "各辺からはみ出せる距離"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:226
+#: src/components/results/ResultsApp/ResultsApp.tsx:237
 msgid "https://start.gg/tournament/.../event/..."
 msgstr "https://start.gg/tournament/.../event/..."
 
@@ -2033,7 +2033,7 @@ msgstr "使用中"
 msgid "Include {0} vs {1}"
 msgstr "{0} vs {1} を含める"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:51
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:53
 msgid "Info"
 msgstr "大会情報"
 
@@ -2201,13 +2201,13 @@ msgstr "点灯ネオン管"
 msgid "live"
 msgstr "ライブ"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:56
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:58
 msgid "Live"
 msgstr "開催中"
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:142
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:168
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:262
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:271
 msgid "Load"
 msgstr "取得"
 
@@ -2237,7 +2237,7 @@ msgstr "テンプレを読み込む: {0}"
 msgid "Load Template?"
 msgstr "テンプレを読み込みますか？"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:140
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:149
 msgid "Load Tournament?"
 msgstr "大会を読み込みますか？"
 
@@ -2267,8 +2267,8 @@ msgstr "試合を読み込み中"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:109
 #: src/components/predict/PredictApp/PredictApp.tsx:152
-#: src/components/results/ResultsApp/ResultsApp.tsx:232
-#: src/components/results/ResultsApp/ResultsApp.tsx:286
+#: src/components/results/ResultsApp/ResultsApp.tsx:243
+#: src/components/results/ResultsApp/ResultsApp.tsx:306
 msgid "Loading tournament"
 msgstr "大会読み込み中"
 
@@ -2351,11 +2351,11 @@ msgstr "長い名前"
 msgid "Look"
 msgstr "デザイン"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:59
+#: src/components/results/ResultsApp/ResultsApp.tsx:61
 msgid "Looking for the game 5 last stock..."
 msgstr "5戦目ラストストックの名場面を探しています..."
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:50
+#: src/components/results/ResultsApp/ResultsApp.tsx:52
 msgid "Looking for the guy who entered as \"test\"..."
 msgstr "「test」で登録した人を探しています..."
 
@@ -2694,7 +2694,7 @@ msgstr "スポンサーなし・1キャラ"
 msgid "No text content defined in this design."
 msgstr "このデザインには編集できるテキストがありません。"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:341
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:361
 msgid "No tournament here"
 msgstr "大会が見つかりませんでした"
 
@@ -2786,7 +2786,7 @@ msgid "One-click graphics for every tournament"
 msgstr "どの大会もワンクリックで画像に"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:50
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:172
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:181
 #: src/components/user/ProfileParts/ProfileParts.tsx:274
 #: src/hooks/user/useEventMeta.ts:19
 msgid "Online"
@@ -2905,7 +2905,7 @@ msgstr "出力: {videoWidth} × {videoHeight} px"
 msgid "over your last {0} sets"
 msgstr "直近{0}試合"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:48
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:50
 msgid "Overview"
 msgstr "概要"
 
@@ -2976,14 +2976,14 @@ msgstr "start.gg または Hivee のイベントリンクを貼り付けると�
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼り付けると、選手、使用キャラ、大会情報が自動で入ります。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
 msgid "Paste a tournament URL"
 msgstr "大会URLを貼り付け"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:136
-#: src/components/results/ResultsApp/ResultsApp.tsx:261
+#: src/components/results/ResultsApp/ResultsApp.tsx:281
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:244
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:175
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
 msgid "Paste URL"
 msgstr "大会URL"
 
@@ -3273,7 +3273,7 @@ msgid "Prefix, player {number}"
 msgstr "所属、プレイヤー{number}"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:161
-#: src/components/results/ResultsApp/ResultsApp.tsx:295
+#: src/components/results/ResultsApp/ResultsApp.tsx:315
 #: src/components/thumbnail/ThumbnailExportModal/ThumbnailExportModal.tsx:245
 #: src/components/top8/CanvasDownloader/ExportPreviewModal/ExportPreviewModal.tsx:205
 msgid "Preview"
@@ -3334,7 +3334,7 @@ msgstr "始まる前に順位を予想"
 #~ msgid "Ranker"
 #~ msgstr "リザルト作成"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:48
+#: src/components/results/ResultsApp/ResultsApp.tsx:50
 msgid "Reading the bracket upside down..."
 msgstr "トーナメント表を逆さまに読んでいます..."
 
@@ -3395,6 +3395,11 @@ msgstr "レッド"
 msgid "Redo"
 msgstr "やり直す"
 
+#: src/components/results/ResultsApp/ResultsApp.tsx:266
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:221
+msgid "Refresh results"
+msgstr "結果を更新"
+
 #: src/components/top8/SettingsPanel/ThumbnailRegenButton.tsx:34
 msgid "Regenerate all template preview thumbnails."
 msgstr "テンプレのプレビュー画像をすべて再生成します。"
@@ -3419,6 +3424,10 @@ msgstr "ページを再読み込み"
 #: src/components/ErrorBoundary.tsx:113
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
 msgstr "ページを再読み込みしてもう一度お試しください。繰り返し起こる場合は、この端末のアプリデータをリセットすると直ることがあります。"
+
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:282
+msgid "Reload with the latest results"
+msgstr "最新の結果で読み込み直す"
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:45
 msgid "remembered"
@@ -3535,7 +3544,7 @@ msgstr "リザルト"
 msgid "Results by round"
 msgstr "ラウンド別の結果"
 
-#: src/components/results/ResultsApp/ResultsApp.tsx:54
+#: src/components/results/ResultsApp/ResultsApp.tsx:56
 msgid "Rewatching every set at 2x speed..."
 msgstr "全セットを2倍速で見返しています..."
 
@@ -3883,7 +3892,7 @@ msgstr "{name}を表示"
 msgid "Show all fonts"
 msgstr "すべてのフォントを表示"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:231
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:240
 msgid "Show help"
 msgstr "ヘルプを表示"
 
@@ -4074,7 +4083,7 @@ msgstr "スタック"
 msgid "Standard"
 msgstr "標準"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:49
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:51
 #: src/consts/top8/templateCatalog.ts:138
 msgid "Standings"
 msgstr "順位表"
@@ -4494,7 +4503,7 @@ msgstr "テーマ"
 msgid "There are no tournaments on your start.gg account yet. Enter one and it shows up here, ready to turn into a graphic."
 msgstr "start.ggにまだ大会の記録がありません。出場するとここに出てきて、すぐ画像にできます。"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:348
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:368
 msgid "There is no tournament with this id. It may have been deleted or made private."
 msgstr "このIDの大会は見つかりません。削除されたか、非公開になっているかもしれません。"
 
@@ -4827,7 +4836,7 @@ msgstr "スマブラ大会の画像作成ツール"
 msgid "Tournament Info"
 msgstr "大会情報"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:93
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:95
 msgid "Tournament loaded"
 msgstr "大会を読み込みました"
 
@@ -4858,8 +4867,8 @@ msgstr "大会名"
 msgid "Tournament not found"
 msgstr "大会が見つかりませんでした"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:274
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:275
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:296
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:297
 msgid "Tournament page"
 msgstr "大会ページ"
 
@@ -4896,7 +4905,7 @@ msgstr "大会テキスト"
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:120
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:158
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:203
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:212
 #: src/consts/top8/placeholders.ts:48
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -4918,7 +4927,7 @@ msgid "Trophy spotlight"
 msgstr "優勝者スポットライト"
 
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:88
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:356
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:376
 #: src/components/tournament/TournamentParts/TournamentParts.tsx:28
 #: src/components/user/PlayerCardModal/PlayerCardModal.tsx:191
 #: src/components/user/ProfileParts/ProfileParts.tsx:107
@@ -4995,7 +5004,7 @@ msgstr "縦位置"
 msgid "Up next · call the bracket"
 msgstr "次の大会 · 順位を予想"
 
-#: src/components/tournament/TournamentPage/TournamentPage.tsx:55
+#: src/components/tournament/TournamentPage/TournamentPage.tsx:57
 #: src/components/user/EventRow/EventRow.tsx:29
 #: src/components/user/ProfileParts/ProfileParts.tsx:165
 msgid "Upcoming"
@@ -5097,7 +5106,7 @@ msgid "W"
 msgstr "W"
 
 #: src/components/shared/FetchingState/FetchingState.tsx:56
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:76
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:78
 msgid "Waiting on start.gg's request limit, up to a minute"
 msgstr "start.ggのリクエスト制限のため待機中です（最大1分）"
 

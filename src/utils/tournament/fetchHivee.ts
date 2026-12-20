@@ -77,6 +77,12 @@ const isUsable = (kept: Kept<unknown>, eventId: string | undefined) =>
   (eventId !== undefined && endedEvents.has(eventId)) ||
   Date.now() - kept.at <= LIVE_MAX_AGE_MS;
 
+// A refresh the user asked for: every event and its standings are read again.
+export const forgetHiveeLoads = () => {
+  events.clear();
+  standings.clear();
+};
+
 const loadEvent = (eventId: string): Promise<Loaded> => {
   const cached = events.get(eventId);
   if (cached && isUsable(cached, eventId)) return cached.load;

@@ -62,6 +62,8 @@ export type EventName =
   | "profile_game_switch"
   // Tournament page
   | "tournament_page_view"
+  // The refresh button: what is loaded is loaded again from its platform.
+  | "tournament_refresh"
   | "tournament_page_fail"
   | "tournament_tab_switch"
   // Links from the home page, the profile and the tournament page into a tool
