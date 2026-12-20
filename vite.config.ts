@@ -101,7 +101,10 @@ export default defineConfig(({ isSsrBuild }) => {
     },
     plugins: [
       react({
-        plugins: [["@lingui/swc-plugin", {}]],
+        // The catalogs are compiled by Lingui 5, whose message ids use the
+        // standard Base64 alphabet; this plugin's own default is Lingui 6's
+        // URL-safe one, which leaves every id with "+" or "/" untranslated.
+        plugins: [["@lingui/swc-plugin", { useLinguiV5IdGeneration: true }]],
       }),
       lingui(),
       zustandEnvRead(),
