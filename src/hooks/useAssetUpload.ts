@@ -6,7 +6,16 @@ import { DBAsset } from "@/types/Repository";
 import { logEvent, logWarning } from "@/utils/observability/log";
 import { isQuotaError } from "@/utils/safeStorage";
 
-const MAX_ASSET_BYTES = 2 * 1024 * 1024;
+const MB = 1024 * 1024;
+const MAX_ASSET_MB = 2;
+// Formats that can hold an animation (a GIF as a player's image, played in
+// the animated export) are far bigger than a still: two megabytes is a few
+// seconds of a small GIF.
+const MAX_ANIMATED_ASSET_MB = 10;
+const ANIMATED_TYPES = new Set(["image/gif", "image/webp", "image/apng"]);
+
+const maxMegabytes = (file: File): number =>
+  ANIMATED_TYPES.has(file.type) ? MAX_ANIMATED_ASSET_MB : MAX_ASSET_MB;
 
 type UploadAsset = (asset: Omit<DBAsset, "id" | "src">) => Promise<string>;
 
@@ -22,9 +31,15 @@ export const useAssetUpload = (uploadAsset: UploadAsset) => {
     for (const file of files ?? []) {
       if (!file.type.startsWith("image/")) continue;
 
-      if (file.size > MAX_ASSET_BYTES) {
-        showToast(_(msg`${file.name} is too large! (Max 2MB)`), {
+      const limit = maxMegabytes(file);
+      if (file.size > limit * MB) {
+        showToast(_(msg`${file.name} is too large! (Max ${limit}MB)`), {
           variant: "error",
+        });
+        logEvent("custom_asset_upload_fail", {
+          failure_kind: "too_large",
+          mime_type: file.type || "unknown",
+          size_kb: Math.round(file.size / 1024),
         });
         continue;
       }

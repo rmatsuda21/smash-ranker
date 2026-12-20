@@ -93,7 +93,8 @@ export type EventName =
   | "template_delete"
   | "custom_font_upload"
   | "custom_font_upload_fail"
-  | "custom_asset_upload";
+  | "custom_asset_upload"
+  | "custom_asset_upload_fail";
 
 export type EventProps = Record<string, string | number | boolean | null>;
 

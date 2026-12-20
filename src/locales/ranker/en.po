@@ -73,9 +73,13 @@ msgid "{0} assets"
 msgstr ""
 
 #. placeholder {0}: file.name
-#: src/hooks/useAssetUpload.ts:26
-msgid "{0} is too large! (Max 2MB)"
+#: src/hooks/useAssetUpload.ts:36
+msgid "{0} is too large! (Max {limit}MB)"
 msgstr ""
+
+#: src/hooks/useAssetUpload.ts:26
+#~ msgid "{0} is too large! (Max 2MB)"
+#~ msgstr ""
 
 #. placeholder {0}: included.length
 #. placeholder {1}: visible.length
@@ -1093,7 +1097,7 @@ msgid "Couldn't save \"{fontFamily}\". Try again."
 msgstr ""
 
 #. placeholder {0}: file.name
-#: src/hooks/useAssetUpload.ts:51
+#: src/hooks/useAssetUpload.ts:66
 msgid "Couldn't save {0}. Try again."
 msgstr ""
 
@@ -1447,8 +1451,12 @@ msgid "Drift"
 msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:53
-msgid "Drop images here, or upload them. Up to 2MB each."
+msgid "Drop images here, or upload them. Up to 2MB each, 10MB for a GIF or WebP."
 msgstr ""
+
+#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:53
+#~ msgid "Drop images here, or upload them. Up to 2MB each."
+#~ msgstr ""
 
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:353
 msgid "Drop images to upload"
@@ -2062,7 +2070,7 @@ msgstr ""
 msgid "In its row or column"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:127
+#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:130
 #: src/components/top8/TemplateEditor/TemplatePreview/TemplatePreview.tsx:105
 msgid "In use"
 msgstr ""
@@ -3802,7 +3810,7 @@ msgid "Seeded {0}: finished on seed"
 msgstr ""
 
 #. placeholder {0}: asset.fileName
-#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:115
+#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:118
 msgid "Select {0}"
 msgstr ""
 
@@ -4236,7 +4244,7 @@ msgid "Stock icons"
 msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:276
-#: src/hooks/useAssetUpload.ts:49
+#: src/hooks/useAssetUpload.ts:64
 #: src/hooks/useCustomFonts.ts:106
 msgid "Storage for Smash Ranker is full in this browser. Remove some saved images, fonts or templates and try again."
 msgstr ""
@@ -5105,7 +5113,7 @@ msgstr ""
 msgid "Updated {when}"
 msgstr ""
 
-#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:57
+#: src/components/top8/AssetManager/AssetsModal/AssetGrid/AssetGrid.tsx:60
 #: src/components/top8/AssetManager/AssetsModal/AssetsModal.tsx:279
 msgid "Upload"
 msgstr "Upload"
