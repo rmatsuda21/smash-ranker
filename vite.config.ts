@@ -120,6 +120,17 @@ export default defineConfig(({ isSsrBuild }) => {
           project: process.env.SENTRY_PROJECT,
           authToken: process.env.SENTRY_AUTH_TOKEN,
           telemetry: false,
+          // The Sentry CLI prints a line per uploaded file, and under Bun,
+          // where the build's output is a non-blocking pipe, that print can
+          // fail ("Resource temporarily unavailable"), which crashes the CLI
+          // after the upload is done and reads as a failed upload. Silent, it
+          // prints nothing; a real failure is still reported, by the handler.
+          silent: true,
+          errorHandler: (error) => {
+            console.error(
+              `[sentry] source map upload failed: ${error.message}`,
+            );
+          },
           release: {
             name: process.env.VERCEL_GIT_COMMIT_SHA,
           },
