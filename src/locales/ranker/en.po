@@ -63,7 +63,7 @@ msgstr ""
 #. placeholder {1}: upset.winner.seed
 #. placeholder {2}: upset.loser.name
 #. placeholder {3}: upset.loser.seed
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:167
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:173
 msgid "{0} <0>({1})</0> beat {2} <1>({3})</1>"
 msgstr ""
 
@@ -108,7 +108,7 @@ msgstr ""
 msgid "{name}: change costume or remove"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:365
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:371
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:42
 msgid "{wins}–{losses}"
 msgstr ""
@@ -211,6 +211,10 @@ msgstr ""
 msgid "A slot is one player's place in the graphic: slot 1 is the winner."
 msgstr ""
 
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:492
+msgid "A thumbnail for each of its sets"
+msgstr ""
+
 #: src/consts/toolLanding.ts:48
 msgid "A video thumbnail for every set of an event: both players, their characters and the round, filled in for you."
 msgstr ""
@@ -272,7 +276,7 @@ msgstr ""
 msgid "Add what goes around the cards: the background, the tournament's name, date and logo."
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:154
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:160
 msgid "Against the top {UPSET_SEED_COUNT} seeds"
 msgstr ""
 
@@ -302,7 +306,7 @@ msgid "All"
 msgstr ""
 
 #. placeholder {0}: event.numEntrants
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:287
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:293
 msgid "All {0} placements"
 msgstr ""
 
@@ -358,7 +362,7 @@ msgstr ""
 msgid "Any current player and tournament data will be overwritten."
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:465
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:471
 msgid "Any entrant's run as an image"
 msgstr ""
 
@@ -465,8 +469,8 @@ msgstr ""
 msgid "Best run: <0>{0} of {1}</0> at {2}"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:131
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:151
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:137
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:157
 msgid "Biggest upsets"
 msgstr ""
 
@@ -1035,7 +1039,7 @@ msgstr ""
 msgid "Couldn't load the tournament"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:242
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:248
 msgid "Couldn't load this event"
 msgstr ""
 
@@ -2396,11 +2400,11 @@ msgstr ""
 msgid "Make every part as wide as the column"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:391
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:397
 msgid "Make my recap"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:400
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:406
 msgid "Make something"
 msgstr ""
 
@@ -2671,7 +2675,7 @@ msgstr ""
 msgid "No results found"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:246
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:252
 msgid "No results yet"
 msgstr ""
 
@@ -2724,7 +2728,7 @@ msgstr ""
 msgid "Not logged in"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:244
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:250
 msgid "Not started yet"
 msgstr ""
 
@@ -2741,7 +2745,7 @@ msgid "Nothing: on its own"
 msgstr ""
 
 #. placeholder {0}: event.numEntrants
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:358
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:364
 msgid "of {0}"
 msgstr ""
 
@@ -2813,7 +2817,7 @@ msgid "Open in browser"
 msgstr ""
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:56
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:515
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:541
 msgid "Open in Maps"
 msgstr ""
 
@@ -3091,7 +3095,7 @@ msgstr ""
 msgid "Placement Stroke"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:253
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:259
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr ""
 
@@ -3166,7 +3170,7 @@ msgstr ""
 msgid "Player Prefix"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:462
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:468
 msgid "Player recap"
 msgstr ""
 
@@ -3245,7 +3249,7 @@ msgstr ""
 msgid "Predict"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:423
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:429
 msgid "Prediction"
 msgstr ""
 
@@ -3327,7 +3331,7 @@ msgstr ""
 msgid "Rank Header"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:426
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:432
 msgid "Rank the entrants before it starts"
 msgstr ""
 
@@ -3712,7 +3716,7 @@ msgstr ""
 msgid "Secondary Text"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:329
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:335
 msgid "See the bracket"
 msgstr ""
 
@@ -3720,14 +3724,14 @@ msgstr ""
 msgid "seed"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:378
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:384
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:45
 msgid "Seed"
 msgstr ""
 
 #. placeholder {0}: entry.seed
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:103
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:311
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:109
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:317
 msgid "Seed {0}"
 msgstr ""
 
@@ -3812,7 +3816,7 @@ msgstr ""
 
 #: src/components/results/SetList/SetList.tsx:72
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:175
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:370
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:376
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:59
 msgid "Sets"
 msgstr ""
@@ -3906,7 +3910,7 @@ msgstr ""
 msgid "Show more ({0} of {total})"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:196
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:202
 msgid "Show more upsets"
 msgstr ""
 
@@ -4451,11 +4455,11 @@ msgstr ""
 msgid "The field"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:406
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:412
 msgid "The graphic tools don't cover {gameName} yet."
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:408
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:414
 msgid "The graphic tools don't cover this game yet."
 msgstr ""
 
@@ -4475,7 +4479,7 @@ msgstr ""
 msgid "The sponsor takes its name's outline and size."
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:446
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:452
 msgid "The standings in a template"
 msgstr ""
 
@@ -4712,8 +4716,8 @@ msgstr ""
 #: src/components/predict/PredictionCountSelector/PredictionCountSelector.tsx:26
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:34
 #: src/components/thumbnail/SetList/SetList.tsx:74
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:235
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:279
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:241
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:285
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:58
 #: src/components/user/ProfileStats/ProfileStats.tsx:294
 #: src/utils/social/builtInTemplates.ts:32
@@ -4722,7 +4726,7 @@ msgstr ""
 
 #: src/components/home/HomeParts/HomeParts.tsx:90
 #: src/components/home/HomeParts/HomeParts.tsx:91
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:443
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:449
 #: src/components/user/ProfileParts/ProfileParts.tsx:229
 #: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
@@ -4740,7 +4744,7 @@ msgstr ""
 #~ msgid "Top 8 graphics"
 #~ msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:281
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:287
 msgid "Top 8 so far"
 msgstr ""
 
@@ -5066,7 +5070,7 @@ msgstr ""
 msgid "Using the tournament's icon."
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:511
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:537
 msgid "Venue"
 msgstr ""
 
@@ -5082,6 +5086,7 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:489
 #: src/consts/home.ts:44
 msgid "Video thumbnails"
 msgstr ""
@@ -5119,7 +5124,7 @@ msgstr ""
 msgid "Wall"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:479
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:505
 msgid "Watch"
 msgstr ""
 
@@ -5320,7 +5325,7 @@ msgstr ""
 msgid "Your rival"
 msgstr ""
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:348
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:354
 msgid "Your run"
 msgstr ""
 

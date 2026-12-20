@@ -7,6 +7,7 @@ import {
   FaArrowRight,
   FaArrowUpRightFromSquare,
   FaClipboardList,
+  FaImage,
   FaListOl,
   FaTrophy,
 } from "react-icons/fa6";
@@ -34,7 +35,12 @@ import { UPSET_SEED_COUNT } from "@/utils/tournament/fetchEvent";
 import { mapsLink } from "@/utils/tournament/format";
 import { formatOrdinal } from "@/utils/user/ordinal";
 import { logToolLinkClick } from "@/utils/analytics/toolLinkClick";
-import { predictLink, rankerLink, recapLink } from "@/utils/user/toolLinks";
+import {
+  predictLink,
+  rankerLink,
+  recapLink,
+  thumbnailLink,
+} from "@/utils/user/toolLinks";
 
 import styles from "./OverviewTab.module.scss";
 
@@ -469,6 +475,26 @@ export const OverviewTab = ({
                       </Link>
                     </li>
                   )}
+                  <li>
+                    <Link
+                      className={styles.tool}
+                      href={thumbnailLink(event.slug)}
+                      onClick={() =>
+                        logToolLinkClick("thumbnail", "tournament")
+                      }
+                    >
+                      <FaImage aria-hidden="true" />
+                      <span>
+                        <strong>
+                          <Trans>Video thumbnails</Trans>
+                        </strong>
+                        <small>
+                          <Trans>A thumbnail for each of its sets</Trans>
+                        </small>
+                      </span>
+                      <FaArrowRight aria-hidden="true" />
+                    </Link>
+                  </li>
                 </>
               )}
             </ul>

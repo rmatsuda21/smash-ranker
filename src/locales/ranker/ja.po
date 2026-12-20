@@ -63,7 +63,7 @@ msgstr "{0, plural, other {#枚を保存}}"
 #. placeholder {1}: upset.winner.seed
 #. placeholder {2}: upset.loser.name
 #. placeholder {3}: upset.loser.seed
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:167
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:173
 msgid "{0} <0>({1})</0> beat {2} <1>({3})</1>"
 msgstr "{0} <0>({1})</0> が {2} <1>({3})</1> に勝利"
 
@@ -108,7 +108,7 @@ msgstr "{name}のバリエーション"
 msgid "{name}: change costume or remove"
 msgstr "{name}：カラー変更または削除"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:365
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:371
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:42
 msgid "{wins}–{losses}"
 msgstr "{wins}勝{losses}敗"
@@ -211,6 +211,10 @@ msgstr "途切れずにループする短い動画です。"
 msgid "A slot is one player's place in the graphic: slot 1 is the winner."
 msgstr "スロットはグラフィック内の1人分の枠です。スロット1が優勝者です。"
 
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:492
+msgid "A thumbnail for each of its sets"
+msgstr "各試合のサムネイルを作成"
+
 #: src/consts/toolLanding.ts:48
 msgid "A video thumbnail for every set of an event: both players, their characters and the round, filled in for you."
 msgstr "大会の各試合の動画サムネイルを作成。両プレイヤー、キャラクター、ラウンド名が自動で入ります。"
@@ -272,7 +276,7 @@ msgstr "お気に入りに追加: {0}"
 msgid "Add what goes around the cards: the background, the tournament's name, date and logo."
 msgstr "カードのまわりに置くものを追加します。背景、大会名、日付、ロゴなど。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:154
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:160
 msgid "Against the top {UPSET_SEED_COUNT} seeds"
 msgstr "上位{UPSET_SEED_COUNT}シードが相手の試合"
 
@@ -302,7 +306,7 @@ msgid "All"
 msgstr "すべて"
 
 #. placeholder {0}: event.numEntrants
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:287
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:293
 msgid "All {0} placements"
 msgstr "全{0}人の順位"
 
@@ -358,7 +362,7 @@ msgstr "キャラを追加"
 msgid "Any current player and tournament data will be overwritten."
 msgstr "今の選手と大会のデータは上書きされます。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:465
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:471
 msgid "Any entrant's run as an image"
 msgstr "選手の勝ち上がりを1枚の画像に"
 
@@ -465,8 +469,8 @@ msgstr "バー"
 msgid "Best run: <0>{0} of {1}</0> at {2}"
 msgstr "最高成績：{2}で<0>{1}人中{0}</0>"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:131
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:151
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:137
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:157
 msgid "Biggest upsets"
 msgstr "大きなアップセット"
 
@@ -1035,7 +1039,7 @@ msgstr "テンプレートを読み込めませんでした。もう一度お試
 msgid "Couldn't load the tournament"
 msgstr "大会を取得できませんでした"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:242
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:248
 msgid "Couldn't load this event"
 msgstr "イベントを取得できませんでした"
 
@@ -2396,11 +2400,11 @@ msgstr "すべてのパーツを行の高さに合わせる"
 msgid "Make every part as wide as the column"
 msgstr "すべてのパーツを列の幅に合わせる"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:391
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:397
 msgid "Make my recap"
 msgstr "自分の戦績を作る"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:400
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:406
 msgid "Make something"
 msgstr "画像を作る"
 
@@ -2671,7 +2675,7 @@ msgstr "プレビューを表示できません"
 msgid "No results found"
 msgstr "見つかりませんでした"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:246
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:252
 msgid "No results yet"
 msgstr "リザルトはまだありません"
 
@@ -2724,7 +2728,7 @@ msgstr "なし"
 msgid "Not logged in"
 msgstr "未ログイン"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:244
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:250
 msgid "Not started yet"
 msgstr "まだ始まっていません"
 
@@ -2741,7 +2745,7 @@ msgid "Nothing: on its own"
 msgstr "なし(単独)"
 
 #. placeholder {0}: event.numEntrants
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:358
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:364
 msgid "of {0}"
 msgstr "{0}人中"
 
@@ -2813,7 +2817,7 @@ msgid "Open in browser"
 msgstr "ブラウザで開く"
 
 #: src/components/tournament/InfoTab/InfoTab.tsx:56
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:515
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:541
 msgid "Open in Maps"
 msgstr "マップで開く"
 
@@ -3091,7 +3095,7 @@ msgstr "順位の影"
 msgid "Placement Stroke"
 msgstr "順位の縁取り"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:253
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:259
 msgid "Placements, the top 8 bracket and upsets show up here once sets are reported."
 msgstr "試合結果が入ると、順位・TOP8のトーナメント表・アップセットがここに出ます。"
 
@@ -3166,7 +3170,7 @@ msgstr "順位の接尾辞（st, nd, rd, th）"
 msgid "Player Prefix"
 msgstr "選手所属"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:462
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:468
 msgid "Player recap"
 msgstr "選手の戦績"
 
@@ -3245,7 +3249,7 @@ msgstr "ポスター"
 msgid "Predict"
 msgstr "予想する"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:423
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:429
 msgid "Prediction"
 msgstr "順位予想"
 
@@ -3327,7 +3331,7 @@ msgstr "順位"
 msgid "Rank Header"
 msgstr "順位の見出し"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:426
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:432
 msgid "Rank the entrants before it starts"
 msgstr "始まる前に順位を予想"
 
@@ -3712,7 +3716,7 @@ msgstr "サブ"
 msgid "Secondary Text"
 msgstr "サブテキスト"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:329
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:335
 msgid "See the bracket"
 msgstr "トーナメント表を見る"
 
@@ -3720,14 +3724,14 @@ msgstr "トーナメント表を見る"
 msgid "seed"
 msgstr "シード"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:378
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:384
 #: src/components/tournament/StandingsTab/StandingsTab.tsx:45
 msgid "Seed"
 msgstr "シード"
 
 #. placeholder {0}: entry.seed
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:103
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:311
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:109
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:317
 msgid "Seed {0}"
 msgstr "シード{0}"
 
@@ -3812,7 +3816,7 @@ msgstr "指定は{wanted}ですが、このフォントで一番近い{shownName
 
 #: src/components/results/SetList/SetList.tsx:72
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:175
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:370
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:376
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:59
 msgid "Sets"
 msgstr "試合"
@@ -3906,7 +3910,7 @@ msgstr "もっと見る"
 msgid "Show more ({0} of {total})"
 msgstr "もっと見る（{total}人中{0}人）"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:196
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:202
 msgid "Show more upsets"
 msgstr "アップセットをもっと見る"
 
@@ -4451,11 +4455,11 @@ msgstr "イベントの試合一覧"
 msgid "The field"
 msgstr "参加者の中で"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:406
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:412
 msgid "The graphic tools don't cover {gameName} yet."
 msgstr "{gameName}の画像作成にはまだ対応していません。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:408
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:414
 msgid "The graphic tools don't cover this game yet."
 msgstr "このゲームの画像作成にはまだ対応していません。"
 
@@ -4475,7 +4479,7 @@ msgstr "プレイヤー"
 msgid "The sponsor takes its name's outline and size."
 msgstr "スポンサーの縁取りとサイズは名前と同じになります。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:446
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:452
 msgid "The standings in a template"
 msgstr "リザルトをテンプレに"
 
@@ -4712,8 +4716,8 @@ msgstr "TOP3"
 #: src/components/predict/PredictionCountSelector/PredictionCountSelector.tsx:26
 #: src/components/thumbnail/MatchForm/MatchForm.tsx:34
 #: src/components/thumbnail/SetList/SetList.tsx:74
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:235
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:279
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:241
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:285
 #: src/components/user/PlayerCardLauncher/PlayerCardLauncher.tsx:58
 #: src/components/user/ProfileStats/ProfileStats.tsx:294
 #: src/utils/social/builtInTemplates.ts:32
@@ -4722,7 +4726,7 @@ msgstr "TOP8"
 
 #: src/components/home/HomeParts/HomeParts.tsx:90
 #: src/components/home/HomeParts/HomeParts.tsx:91
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:443
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:449
 #: src/components/user/ProfileParts/ProfileParts.tsx:229
 #: src/components/user/ProfileParts/ProfileParts.tsx:230
 msgid "Top 8 graphic"
@@ -4740,7 +4744,7 @@ msgstr "TOP8リザルト画像作成"
 #~ msgid "Top 8 graphics"
 #~ msgstr "TOP8画像"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:281
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:287
 msgid "Top 8 so far"
 msgstr "現時点のトップ8"
 
@@ -5066,7 +5070,7 @@ msgstr "この画像を使う"
 msgid "Using the tournament's icon."
 msgstr "大会アイコンを使用中です。"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:511
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:537
 msgid "Venue"
 msgstr "会場"
 
@@ -5082,6 +5086,7 @@ msgstr "VS"
 msgid "Video"
 msgstr "動画"
 
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:489
 #: src/consts/home.ts:44
 msgid "Video thumbnails"
 msgstr "動画サムネ"
@@ -5119,7 +5124,7 @@ msgstr "リザルト作成の使い方をもう一度確認できます。"
 msgid "Wall"
 msgstr "壁"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:479
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:505
 msgid "Watch"
 msgstr "配信"
 
@@ -5320,7 +5325,7 @@ msgstr "戦績、入賞歴、連続参加"
 msgid "Your rival"
 msgstr "ライバル"
 
-#: src/components/tournament/OverviewTab/OverviewTab.tsx:348
+#: src/components/tournament/OverviewTab/OverviewTab.tsx:354
 msgid "Your run"
 msgstr "自分の戦績"
 
