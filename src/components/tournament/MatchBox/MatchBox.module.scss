@@ -101,3 +101,29 @@ $display: "Big Shoulders Display", var(--font-sans);
     font-size: 0.8em;
   }
 }
+
+// Still to be decided: the same box, drawn as an outline.
+.upcoming {
+  border-style: dashed;
+  background: transparent;
+
+  .side {
+    color: var(--fg-2);
+  }
+
+  .score {
+    background: transparent;
+    color: var(--fg-3);
+  }
+}
+
+// Being played now: a tag under the box, where a finished set has its VOD.
+.live {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 2px;
+  color: var(--brand-hover);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}

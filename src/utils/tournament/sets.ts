@@ -1,4 +1,9 @@
-import type { EventSet, SetSide, Upset } from "@/types/tournament/Tournament";
+import type {
+  EventSet,
+  SetSide,
+  UpcomingSet,
+  Upset,
+} from "@/types/tournament/Tournament";
 import { computeUpsetFactor } from "@/utils/results/upsetFactor";
 import { isKnownCharacter } from "@/utils/top8/characterCatalog";
 
@@ -8,6 +13,8 @@ export type RawSet = {
   round?: number | null;
   lPlacement?: number | null;
   winnerId?: number | null;
+  // start.gg's number: 1 waiting, 2 being played, 3 finished.
+  state?: number | null;
   displayScore?: string | null;
   completedAt?: number | null;
   vodUrl?: string | null;
@@ -99,6 +106,28 @@ export const toEventSet = (raw: RawSet): EventSet | null => {
     phaseId: raw.phaseGroup?.phase?.id ? String(raw.phaseGroup.phase.id) : null,
     groupId: raw.phaseGroup?.id ? String(raw.phaseGroup.id) : null,
     phaseName: raw.phaseGroup?.phase?.name || null,
+  };
+};
+
+// A set still to be decided between two known entrants, or null for
+// anything else (finished, a bye, a slot still waiting for its player).
+export const toUpcomingSet = (raw: RawSet): UpcomingSet | null => {
+  const [a, b] = raw.slots ?? [];
+  if (!raw.id || raw.winnerId || !a?.entrant?.id || !b?.entrant?.id) {
+    return null;
+  }
+  const side = (entrant: NonNullable<typeof a.entrant>): SetSide => ({
+    entrantId: String(entrant.id),
+    name: entrant.name || "",
+    seed: entrant.initialSeedNum ?? null,
+    score: null,
+  });
+  return {
+    id: String(raw.id),
+    roundName: raw.fullRoundText || "",
+    round: raw.round ?? null,
+    sides: [side(a.entrant), side(b.entrant)],
+    live: raw.state === 2,
   };
 };
 

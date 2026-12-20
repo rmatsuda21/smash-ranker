@@ -18,19 +18,19 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr "「{0}」はこのブラウザで読み込めるフォントファイルではありません。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:250
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:249
 msgid "(https://challonge.com/[tournament])"
 msgstr "(https://challonge.com/[大会名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:254
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:253
 msgid "(https://hivee.jp/events/[event])"
 msgstr "(https://hivee.jp/events/[イベント])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:248
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:247
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr "(https://start.gg/tournament/[大会名]/event/[イベント名])"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:252
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:251
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr "(https://tonamel.com/competition/[スラッグ])"
 
@@ -354,7 +354,7 @@ msgstr "アニメーションのプレビュー"
 msgid "another character"
 msgstr "キャラを追加"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:151
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:150
 msgid "Any current player and tournament data will be overwritten."
 msgstr "今の選手と大会のデータは上書きされます。"
 
@@ -535,7 +535,7 @@ msgid "Box color"
 msgstr "ボックスの色"
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:42
-#: src/components/tournament/BracketTab/BracketTab.tsx:503
+#: src/components/tournament/BracketTab/BracketTab.tsx:528
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:52
 msgid "Bracket"
 msgstr "トーナメント表"
@@ -698,7 +698,7 @@ msgstr "優勝ラベル"
 msgid "Champion Note"
 msgstr "優勝者メモ"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:621
+#: src/components/tournament/BracketTab/BracketTab.tsx:646
 msgid "Champion: {champion}"
 msgstr "優勝: {champion}"
 
@@ -1325,7 +1325,7 @@ msgstr "ドット"
 msgid "Dotted"
 msgstr "ドット"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:367
+#: src/components/tournament/BracketTab/BracketTab.tsx:382
 msgid "Double elimination"
 msgstr "ダブルエリミネーション"
 
@@ -1500,7 +1500,7 @@ msgstr "プレビューを拡大"
 msgid "Enter {0}..."
 msgstr "{0}を入力..."
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:244
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:243
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr "start.gg、Challonge、Tonamel、Hiveeの大会URLを入力してください"
 
@@ -2201,13 +2201,14 @@ msgstr "点灯ネオン管"
 msgid "live"
 msgstr "ライブ"
 
+#: src/components/tournament/MatchBox/MatchBox.tsx:115
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:58
 msgid "Live"
 msgstr "開催中"
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:142
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:168
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:271
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:270
 msgid "Load"
 msgstr "取得"
 
@@ -2237,7 +2238,7 @@ msgstr "テンプレを読み込む: {0}"
 msgid "Load Template?"
 msgstr "テンプレを読み込みますか？"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:149
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:148
 msgid "Load Tournament?"
 msgstr "大会を読み込みますか？"
 
@@ -2363,7 +2364,7 @@ msgstr "「test」で登録した人を探しています..."
 msgid "Loop length"
 msgstr "ループの長さ"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:67
+#: src/components/tournament/BracketTab/BracketTab.tsx:70
 msgid "Losers bracket"
 msgstr "ルーザーズ側"
 
@@ -2674,7 +2675,7 @@ msgstr "見つかりませんでした"
 msgid "No results yet"
 msgstr "リザルトはまだありません"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:645
+#: src/components/tournament/BracketTab/BracketTab.tsx:670
 msgid "No sets have been played in this bracket yet."
 msgstr "このトーナメント表の試合はまだ行われていません。"
 
@@ -2976,14 +2977,14 @@ msgstr "start.gg または Hivee のイベントリンクを貼り付けると�
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼り付けると、選手、使用キャラ、大会情報が自動で入ります。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:183
 msgid "Paste a tournament URL"
 msgstr "大会URLを貼り付け"
 
 #: src/components/predict/PredictApp/PredictApp.tsx:136
 #: src/components/results/ResultsApp/ResultsApp.tsx:281
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:244
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:183
 msgid "Paste URL"
 msgstr "大会URL"
 
@@ -3012,8 +3013,8 @@ msgstr "パターン"
 msgid "Pause"
 msgstr "一時停止"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:565
-#: src/components/tournament/BracketTab/BracketTab.tsx:581
+#: src/components/tournament/BracketTab/BracketTab.tsx:590
+#: src/components/tournament/BracketTab/BracketTab.tsx:606
 msgid "Phase"
 msgstr "フェーズ"
 
@@ -3209,7 +3210,7 @@ msgstr "品質が効くのはJPEGとWebPだけ。PNGは劣化しません。"
 msgid "Polishing trophies..."
 msgstr "トロフィーを磨いています..."
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:604
+#: src/components/tournament/BracketTab/BracketTab.tsx:629
 msgid "Pool"
 msgstr "プール"
 
@@ -3425,7 +3426,7 @@ msgstr "ページを再読み込み"
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
 msgstr "ページを再読み込みしてもう一度お試しください。繰り返し起こる場合は、この端末のアプリデータをリセットすると直ることがあります。"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:282
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:281
 msgid "Reload with the latest results"
 msgstr "最新の結果で読み込み直す"
 
@@ -3592,7 +3593,7 @@ msgstr "回転"
 msgid "Round"
 msgstr "ラウンド"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:368
+#: src/components/tournament/BracketTab/BracketTab.tsx:383
 msgid "Round robin"
 msgstr "総当たり"
 
@@ -3892,7 +3893,7 @@ msgstr "{name}を表示"
 msgid "Show all fonts"
 msgstr "すべてのフォントを表示"
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:240
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:239
 msgid "Show help"
 msgstr "ヘルプを表示"
 
@@ -3938,7 +3939,7 @@ msgstr "横に並べる"
 msgid "Signal"
 msgstr "シグナル"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:366
+#: src/components/tournament/BracketTab/BracketTab.tsx:381
 msgid "Single elimination"
 msgstr "シングルエリミネーション"
 
@@ -4218,7 +4219,7 @@ msgstr "カラーを入れ替え"
 msgid "Swap sides"
 msgstr "左右を入れ替え"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:369
+#: src/components/tournament/BracketTab/BracketTab.tsx:384
 msgid "Swiss"
 msgstr "スイスドロー"
 
@@ -4552,7 +4553,7 @@ msgstr "読み込めませんでした。"
 msgid "This event has no bracket to load."
 msgstr "このイベントには読み込めるトーナメントがありません。"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:543
+#: src/components/tournament/BracketTab/BracketTab.tsx:568
 msgid "This event has no bracket yet."
 msgstr "このイベントのトーナメント表はまだありません。"
 
@@ -4867,8 +4868,8 @@ msgstr "大会名"
 msgid "Tournament not found"
 msgstr "大会が見つかりませんでした"
 
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:295
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:296
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:297
 msgid "Tournament page"
 msgstr "大会ページ"
 
@@ -4905,7 +4906,7 @@ msgstr "大会テキスト"
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:120
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:158
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:212
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:211
 #: src/consts/top8/placeholders.ts:48
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -5089,7 +5090,7 @@ msgstr "動画サムネ"
 msgid "Video title"
 msgstr "動画タイトル"
 
-#: src/components/tournament/MatchBox/MatchBox.tsx:71
+#: src/components/tournament/MatchBox/MatchBox.tsx:75
 msgid "VOD"
 msgstr "VOD"
 
@@ -5214,7 +5215,7 @@ msgstr "{placement}位の選手名"
 msgid "Winners"
 msgstr "上位選手"
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:66
+#: src/components/tournament/BracketTab/BracketTab.tsx:69
 msgid "Winners bracket"
 msgstr "ウィナーズ側"
 

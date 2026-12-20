@@ -18,19 +18,19 @@ msgstr ""
 msgid "\"{0}\" isn't a font file this browser can read."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:250
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:249
 msgid "(https://challonge.com/[tournament])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:254
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:253
 msgid "(https://hivee.jp/events/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:248
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:247
 msgid "(https://start.gg/tournament/[name]/event/[event])"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:252
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:251
 msgid "(https://tonamel.com/competition/[slug])"
 msgstr ""
 
@@ -354,7 +354,7 @@ msgstr ""
 msgid "another character"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:151
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:150
 msgid "Any current player and tournament data will be overwritten."
 msgstr ""
 
@@ -535,7 +535,7 @@ msgid "Box color"
 msgstr ""
 
 #: src/components/results/SetListDisplaySettings/SetListDisplaySettings.tsx:42
-#: src/components/tournament/BracketTab/BracketTab.tsx:503
+#: src/components/tournament/BracketTab/BracketTab.tsx:528
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:52
 msgid "Bracket"
 msgstr ""
@@ -698,7 +698,7 @@ msgstr ""
 msgid "Champion Note"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:621
+#: src/components/tournament/BracketTab/BracketTab.tsx:646
 msgid "Champion: {champion}"
 msgstr ""
 
@@ -1325,7 +1325,7 @@ msgstr ""
 msgid "Dotted"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:367
+#: src/components/tournament/BracketTab/BracketTab.tsx:382
 msgid "Double elimination"
 msgstr ""
 
@@ -1500,7 +1500,7 @@ msgstr ""
 msgid "Enter {0}..."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:244
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:243
 msgid "Enter a start.gg, Challonge, Tonamel, or Hivee event URL"
 msgstr ""
 
@@ -2201,13 +2201,14 @@ msgstr ""
 msgid "live"
 msgstr ""
 
+#: src/components/tournament/MatchBox/MatchBox.tsx:115
 #: src/components/tournament/TournamentPage/TournamentPage.tsx:58
 msgid "Live"
 msgstr ""
 
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:142
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:168
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:271
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:270
 msgid "Load"
 msgstr ""
 
@@ -2237,7 +2238,7 @@ msgstr ""
 msgid "Load Template?"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:149
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:148
 msgid "Load Tournament?"
 msgstr ""
 
@@ -2363,7 +2364,7 @@ msgstr ""
 msgid "Loop length"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:67
+#: src/components/tournament/BracketTab/BracketTab.tsx:70
 msgid "Losers bracket"
 msgstr ""
 
@@ -2674,7 +2675,7 @@ msgstr ""
 msgid "No results yet"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:645
+#: src/components/tournament/BracketTab/BracketTab.tsx:670
 msgid "No sets have been played in this bracket yet."
 msgstr ""
 
@@ -2976,14 +2977,14 @@ msgstr ""
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:183
 msgid "Paste a tournament URL"
 msgstr ""
 
 #: src/components/predict/PredictApp/PredictApp.tsx:136
 #: src/components/results/ResultsApp/ResultsApp.tsx:281
 #: src/components/thumbnail/ThumbnailApp/ThumbnailApp.tsx:244
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:184
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:183
 msgid "Paste URL"
 msgstr ""
 
@@ -3012,8 +3013,8 @@ msgstr ""
 msgid "Pause"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:565
-#: src/components/tournament/BracketTab/BracketTab.tsx:581
+#: src/components/tournament/BracketTab/BracketTab.tsx:590
+#: src/components/tournament/BracketTab/BracketTab.tsx:606
 msgid "Phase"
 msgstr ""
 
@@ -3209,7 +3210,7 @@ msgstr ""
 msgid "Polishing trophies..."
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:604
+#: src/components/tournament/BracketTab/BracketTab.tsx:629
 msgid "Pool"
 msgstr ""
 
@@ -3425,7 +3426,7 @@ msgstr ""
 msgid "Reload the page to try again. If it keeps happening, resetting the app's data on this device usually fixes it."
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:282
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:281
 msgid "Reload with the latest results"
 msgstr ""
 
@@ -3592,7 +3593,7 @@ msgstr ""
 msgid "Round"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:368
+#: src/components/tournament/BracketTab/BracketTab.tsx:383
 msgid "Round robin"
 msgstr ""
 
@@ -3892,7 +3893,7 @@ msgstr ""
 msgid "Show all fonts"
 msgstr ""
 
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:240
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:239
 msgid "Show help"
 msgstr ""
 
@@ -3938,7 +3939,7 @@ msgstr ""
 msgid "Signal"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:366
+#: src/components/tournament/BracketTab/BracketTab.tsx:381
 msgid "Single elimination"
 msgstr ""
 
@@ -4218,7 +4219,7 @@ msgstr ""
 msgid "Swap sides"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:369
+#: src/components/tournament/BracketTab/BracketTab.tsx:384
 msgid "Swiss"
 msgstr ""
 
@@ -4552,7 +4553,7 @@ msgstr ""
 msgid "This event has no bracket to load."
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:543
+#: src/components/tournament/BracketTab/BracketTab.tsx:568
 msgid "This event has no bracket yet."
 msgstr ""
 
@@ -4867,8 +4868,8 @@ msgstr ""
 msgid "Tournament not found"
 msgstr ""
 
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:295
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:296
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:297
 msgid "Tournament page"
 msgstr ""
 
@@ -4905,7 +4906,7 @@ msgstr ""
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:120
 #: src/components/shared/TournamentUrlInput/TournamentUrlInput.tsx:158
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:180
-#: src/components/top8/TournamentLoader/TournamentLoader.tsx:212
+#: src/components/top8/TournamentLoader/TournamentLoader.tsx:211
 #: src/consts/top8/placeholders.ts:48
 #: src/utils/social/templateTokens.ts:15
 #: src/utils/social/templateTokens.ts:47
@@ -5089,7 +5090,7 @@ msgstr ""
 msgid "Video title"
 msgstr ""
 
-#: src/components/tournament/MatchBox/MatchBox.tsx:71
+#: src/components/tournament/MatchBox/MatchBox.tsx:75
 msgid "VOD"
 msgstr ""
 
@@ -5214,7 +5215,7 @@ msgstr ""
 msgid "Winners"
 msgstr ""
 
-#: src/components/tournament/BracketTab/BracketTab.tsx:66
+#: src/components/tournament/BracketTab/BracketTab.tsx:69
 msgid "Winners bracket"
 msgstr ""
 

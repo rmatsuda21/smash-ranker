@@ -3,7 +3,11 @@ import { Trans } from "@lingui/react/macro";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 import { CharacterIcons } from "@/components/tournament/TournamentParts/TournamentParts";
-import type { EventSet, TournamentEvent } from "@/types/tournament/Tournament";
+import type {
+  EventSet,
+  TournamentEvent,
+  UpcomingSet,
+} from "@/types/tournament/Tournament";
 
 import styles from "./MatchBox.module.scss";
 
@@ -71,6 +75,45 @@ export const MatchBox = ({
           <Trans>VOD</Trans>
           <FaArrowUpRightFromSquare aria-hidden="true" />
         </a>
+      )}
+    </article>
+  );
+};
+
+// A set still to be decided, in the same box: both players, no scores, the
+// whole of it quieter than a finished one. One being played says so.
+export const UpcomingMatchBox = ({
+  set,
+  event,
+  characters,
+  className,
+  style,
+}: Omit<Props, "set"> & { set: UpcomingSet }) => {
+  const seedDigits = Math.max(String(event.numEntrants).length, 2);
+
+  return (
+    <article
+      className={cn(styles.match, styles.upcoming, className)}
+      style={{ ...style, "--seed-digits": seedDigits } as React.CSSProperties}
+    >
+      {set.sides.map((player) => (
+        <div key={player.entrantId} className={styles.side}>
+          <span className={styles.seed}>{player.seed ?? ""}</span>
+          <CharacterIcons
+            characters={characters[player.entrantId]}
+            event={event}
+            size={16}
+          />
+          <span className={styles.name}>{player.name}</span>
+          <span className={styles.score} aria-hidden="true">
+            –
+          </span>
+        </div>
+      ))}
+      {set.live && (
+        <span className={styles.live}>
+          <Trans>Live</Trans>
+        </span>
       )}
     </article>
   );

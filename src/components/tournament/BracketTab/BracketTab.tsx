@@ -7,7 +7,10 @@ import { useLingui } from "@lingui/react";
 import { FaTrophy } from "react-icons/fa6";
 
 import { DropDownSelect } from "@/components/shared/DropDownSelect/DropDownSelect";
-import { MatchBox } from "@/components/tournament/MatchBox/MatchBox";
+import {
+  MatchBox,
+  UpcomingMatchBox,
+} from "@/components/tournament/MatchBox/MatchBox";
 import { RoundRobin } from "@/components/tournament/RoundRobin/RoundRobin";
 import { LoadFailed } from "@/components/tournament/TournamentParts/TournamentParts";
 import { useEventPhases } from "@/hooks/tournament/useEventPhases";
@@ -251,31 +254,43 @@ const Lane = ({
   onPillFollow: (event: React.MouseEvent) => void;
 }) => {
   const { _ } = useLingui();
-  const sets = new Map(lane.nodes.map((node) => [node.set.id, node.set]));
+  const byId = new Map(lane.nodes.map((node) => [node.id, node]));
   return (
     <LaneFrame
       label={_(LANE_LABELS[lane.id])}
       heads={lane.columns}
       rows={lane.rows}
-      nodes={lane.nodes.map(({ set, column, row, feeders }) => ({
-        id: set.id,
+      nodes={lane.nodes.map(({ id, column, row, feeders }) => ({
+        id,
         column,
         row,
         feeders,
-        pills: pills.get(set.id),
+        pills: pills.get(id),
       }))}
       pillHref={pillHref}
       onPillFollow={onPillFollow}
-      renderMatch={(node, style) => (
-        <MatchBox
-          key={node.id}
-          className={styles.placed}
-          style={style}
-          set={sets.get(node.id)!}
-          event={event}
-          characters={characters}
-        />
-      )}
+      renderMatch={(node, style) => {
+        const { set, upcoming } = byId.get(node.id)!;
+        return set ? (
+          <MatchBox
+            key={node.id}
+            className={styles.placed}
+            style={style}
+            set={set}
+            event={event}
+            characters={characters}
+          />
+        ) : (
+          <UpcomingMatchBox
+            key={node.id}
+            className={styles.placed}
+            style={style}
+            set={upcoming!}
+            event={event}
+            characters={characters}
+          />
+        );
+      }}
     />
   );
 };
@@ -461,7 +476,13 @@ export const BracketTab = ({
   const pools = usePools(event, groupIds);
   const isElimination = ELIMINATION.includes(phase?.bracketType ?? "");
   const lanes = useMemo(
-    () => (isElimination ? layoutBracket(pools.data?.[0]?.sets ?? []) : []),
+    () =>
+      isElimination
+        ? layoutBracket(
+            pools.data?.[0]?.sets ?? [],
+            pools.data?.[0]?.upcoming ?? [],
+          )
+        : [],
     [isElimination, pools.data],
   );
   // Where players came from and go on to, beside the matches.
@@ -494,7 +515,11 @@ export const BracketTab = ({
         : []
       : (pools.data[0]?.standings ?? []);
   const setCount = (pools.data ?? []).reduce(
-    (count, pool) => count + pool.sets.length,
+    (count, pool) =>
+      count +
+      pool.sets.length +
+      // Sets to come are drawn in a bracket only.
+      (isElimination ? (pool.upcoming?.length ?? 0) : 0),
     0,
   );
 

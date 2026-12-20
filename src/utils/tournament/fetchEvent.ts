@@ -15,6 +15,7 @@ import type {
   PoolStanding,
   ProgressionSeed,
   EventSet,
+  UpcomingSet,
   StandingEntry,
   StandingsPage,
   Upset,
@@ -25,6 +26,7 @@ import {
   countCharacters,
   findUpsets,
   toEventSet,
+  toUpcomingSet,
 } from "@/utils/tournament/sets";
 import { finalPlacement } from "@/utils/startgg/placement";
 import { startggLoadError } from "@/utils/startgg/describeError";
@@ -570,6 +572,7 @@ const PoolSetsQueryDoc = graphql(`
           round
           lPlacement
           winnerId
+          state
           displayScore
           completedAt
           vodUrl
@@ -794,6 +797,9 @@ export const fetchPool = async (groupId: string): Promise<Pool> => {
     sets: rawSets
       .map(toEventSet)
       .filter((set): set is EventSet => set !== null),
+    upcoming: rawSets
+      .map(toUpcomingSet)
+      .filter((set): set is UpcomingSet => set !== null),
     standings: standings.flatMap((standing): PoolStanding[] =>
       standing?.placement && standing.entrant?.id
         ? [

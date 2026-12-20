@@ -102,6 +102,17 @@ export type EventSet = {
 
 export type Upset = EventSet & { upsetFactor: number };
 
+// A set with both players known and no result yet: waiting, or being played.
+export type UpcomingSet = {
+  id: string;
+  roundName: string;
+  round: number | null;
+  // In the order of the set's slots.
+  sides: [SetSide, SetSide];
+  // start.gg has it as being played now.
+  live: boolean;
+};
+
 export type UserRun = {
   entrantId: string;
   placement: number | null;
@@ -176,6 +187,8 @@ export type PoolProgression = {
 // them, the pool's own placements.
 export type Pool = {
   sets: EventSet[];
+  // Sets of the pool still to be decided. start.gg only.
+  upcoming?: UpcomingSet[];
   standings: PoolStanding[];
   // start.gg only.
   progression?: PoolProgression;
