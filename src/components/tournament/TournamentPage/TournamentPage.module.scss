@@ -57,7 +57,9 @@
   margin-top: -44px;
 
   @include mobile {
-    margin-top: -32px;
+    // Leaves enough of the icon under the banner for the buttons to sit
+    // beside it.
+    margin-top: -24px;
     gap: var(--space-3);
   }
 }
@@ -156,6 +158,32 @@
   .status {
     margin-right: var(--space-1);
   }
+
+  // The line wraps on a phone. Each dot sits in a gutter left of its text,
+  // and the gutter at the start of a line is clipped, so no line starts with
+  // a dot.
+  @include mobile {
+    --gutter: 20px;
+
+    column-gap: 0;
+    margin-left: calc(var(--gutter) * -1);
+    clip-path: inset(0 0 0 var(--gutter));
+
+    span {
+      margin-left: var(--gutter);
+    }
+
+    span + span::before {
+      width: var(--gutter);
+      margin: 0 0 0 calc(var(--gutter) * -1);
+      display: inline-block;
+      text-align: center;
+    }
+
+    .status {
+      margin-right: calc(var(--space-2) * -1);
+    }
+  }
 }
 
 .actions {
@@ -165,6 +193,7 @@
 
   @include mobile {
     margin-left: auto;
+    padding-bottom: 0;
   }
 }
 
@@ -189,6 +218,11 @@
     border-color var(--duration-base) var(--ease-standard),
     background-color var(--duration-base) var(--ease-standard);
 
+  // Three of them fit beside the icon down to a 320px screen.
+  @include mobile {
+    padding: 0 var(--space-3);
+  }
+
   svg {
     font-size: 0.85em;
     color: var(--fg-3);
@@ -204,6 +238,19 @@
     }
   }
 
+  // On a phone the icon says it, so that the buttons fit beside the
+  // tournament's icon and the name comes right under it.
+  &.copyAction {
+    @include mobile {
+      width: 40px;
+      padding: 0;
+
+      svg {
+        font-size: 1em;
+      }
+    }
+  }
+
   &:hover {
     border-color: var(--brand-outline);
   }
@@ -211,6 +258,17 @@
   &:focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
+  }
+}
+
+// Still read out by a screen reader where only the icon shows.
+.copyLabel {
+  @include mobile {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

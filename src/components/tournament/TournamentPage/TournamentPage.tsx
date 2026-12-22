@@ -103,9 +103,15 @@ const CopyLinkButton = () => {
     }
   };
   return (
-    <button type="button" className={styles.action} onClick={copy}>
+    <button
+      type="button"
+      className={cn(styles.action, styles.copyAction)}
+      onClick={copy}
+    >
       {copied ? <FaCheck aria-hidden="true" /> : <FaLink aria-hidden="true" />}
-      {copied ? <Trans>Copied</Trans> : <Trans>Copy link</Trans>}
+      <span className={styles.copyLabel}>
+        {copied ? <Trans>Copied</Trans> : <Trans>Copy link</Trans>}
+      </span>
     </button>
   );
 };
