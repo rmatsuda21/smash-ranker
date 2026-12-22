@@ -62,11 +62,11 @@ type Page = PageText & {
 
 const STATIC_ROUTES: Record<string, Page> = {
   "/": {
-    title: "Smash Ranker — Tournament graphics for Super Smash Bros.",
+    title: "Smash Ranker — Top 8 graphics and tournament tools for Smash Bros.",
     description:
       "Free online tools for Super Smash Bros. Ultimate, Melee and Rivals 2 tournaments: Top 8 graphics, tier lists, predictions, player recaps and video thumbnails, filled in from start.gg.",
     ja: {
-      title: "スマッシュランカー — スマブラ大会の画像作成ツール",
+      title: "スマッシュランカー — スマブラ大会のTOP8画像・大会ツール",
       description:
         "スマブラSP・スマブラDX・Rivals 2の大会向け無料ツール。TOP8リザルト画像、キャラランク、順位予想、大会振り返り、動画サムネをstart.ggのデータから作成できます。",
     },
@@ -76,7 +76,7 @@ const STATIC_ROUTES: Record<string, Page> = {
   },
   "/ranker": {
     title:
-      "Top 8 Graphic Maker for Smash Ultimate, Melee & Rivals 2 | Smash Ranker",
+      "Smash Bros. Top 8 Graphic Maker for Ultimate, Melee & Rivals 2 | Smash Ranker",
     tabTitle: "Top 8 Graphic Maker | Smash Ranker",
     description:
       "Free Top 8 graphic generator for Smash Ultimate, Melee and Rivals 2 tournaments. Paste a start.gg, Challonge or Tonamel link, pick a template and download your results graphic in seconds. No signup.",

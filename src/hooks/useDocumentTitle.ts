@@ -34,7 +34,7 @@ const PAGE_NAMES: Record<string, PageName | null> = {
   "/tos": { name: msg`Terms of Service` },
 };
 
-const TAGLINE = msg`Tournament graphics for Super Smash Bros.`;
+const TAGLINE = msg`Top 8 graphics and tournament tools for Smash Bros.`;
 const NOT_FOUND = msg`Page not found`;
 
 const pageName = (

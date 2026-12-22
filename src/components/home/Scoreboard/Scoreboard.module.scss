@@ -72,6 +72,10 @@
   // Two copies end to end: sliding by one of them loops unseen.
   > span {
     animation: tick 60s linear infinite;
+
+    &::before {
+      content: attr(data-text);
+    }
   }
 }
 

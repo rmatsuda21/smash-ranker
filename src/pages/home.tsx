@@ -111,6 +111,7 @@ export const Home = () => {
                       <FaArrowRight aria-hidden="true" />
                     </span>
                   </span>
+                  <span className={styles.about}>{i18n._(item.about)}</span>
                 </span>
               </Link>
             );

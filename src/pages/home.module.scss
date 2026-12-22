@@ -223,7 +223,19 @@
   }
 }
 
-// The open panel's button, when it opens the tool on a tournament.
+// What the tool does, under its name: two lines at most on a desktop, so
+// the page still fits the window.
+.about {
+  display: -webkit-box;
+  margin: calc(-1 * var(--space-2)) var(--space-5) var(--space-4);
+  overflow: hidden;
+  color: var(--fg-3);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .footer {
   width: 100%;
 }
@@ -317,6 +329,11 @@
 
   .footCaption {
     font-size: var(--font-size-sm);
+  }
+
+  .about {
+    display: block;
+    margin: 0 var(--space-4) var(--space-4);
   }
 
   .open {

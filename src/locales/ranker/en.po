@@ -108,6 +108,10 @@ msgstr ""
 msgid "{name} font weight"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:178
+#~ msgid "{name} Top 8 graphic template"
+#~ msgstr ""
+
 #: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
 msgid "{name} variants"
 msgstr ""
@@ -195,6 +199,10 @@ msgstr ""
 
 #: src/components/shared/SiteFooter/SiteFooter.tsx:52
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
+msgstr ""
+
+#: src/components/home/Scoreboard/Scoreboard.tsx:69
+msgid "A free Top 8 graphic generator and tournament tools for Super Smash Bros. Ultimate, Melee and Rivals 2."
 msgstr ""
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:315
@@ -562,7 +570,7 @@ msgstr ""
 msgid "Bracket"
 msgstr ""
 
-#: src/consts/home.ts:50
+#: src/consts/home.ts:59
 msgid "Bracket predictions"
 msgstr ""
 
@@ -627,6 +635,10 @@ msgstr ""
 #: src/components/studio/Inspector/GradientField.tsx:145
 msgid "Can be changed in the Ranker"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:91
+#~ msgid "Can I make a Top 8 graphic without a bracket link?"
+#~ msgstr ""
 
 #: src/components/shared/ConfirmationModal/ConfirmationModal.tsx:76
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:180
@@ -773,7 +785,7 @@ msgstr ""
 msgid "Character size"
 msgstr ""
 
-#: src/consts/home.ts:32
+#: src/consts/home.ts:38
 msgid "Character tier lists"
 msgstr ""
 
@@ -1338,6 +1350,14 @@ msgstr ""
 msgid "Divider"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:87
+#~ msgid "Do I need a start.gg account?"
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:103
+#~ msgid "Does it work for doubles and crew battles?"
+#~ msgstr ""
+
 #: src/components/shared/ConfirmationModal/ConfirmationModal.tsx:70
 msgid "Don't show again"
 msgstr ""
@@ -1405,6 +1425,10 @@ msgstr ""
 msgid "Download or copy the finished list as an image."
 msgstr ""
 
+#: src/pages/top8Generator.tsx:36
+#~ msgid "Download the finished image or copy it to the clipboard, ready to post."
+#~ msgstr ""
+
 #: src/utils/top8/rankerTour.ts:70
 msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
 msgstr ""
@@ -1440,6 +1464,10 @@ msgstr ""
 
 #: src/consts/toolLanding.ts:29
 msgid "Drag entrants into your predicted order"
+msgstr ""
+
+#: src/consts/home.ts:39
+msgid "Drag every Smash Ultimate, Melee or Rivals 2 character into your own tiers, choose a layout and colors, and save the tier list as an image."
 msgstr ""
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:195
@@ -1620,9 +1648,13 @@ msgstr ""
 msgid "Every change shows up here right away. The button in its corner enlarges the preview."
 msgstr ""
 
+#: src/pages/top8Generator.tsx:57
+#~ msgid "Every character of Super Smash Bros. Ultimate, Super Smash Bros. Melee and Rivals of Aether II, with their costumes."
+#~ msgstr ""
+
 #: src/components/home/Scoreboard/Scoreboard.tsx:68
-msgid "Every graphic your Smash tournament needs, from one bracket link."
-msgstr ""
+#~ msgid "Every graphic your Smash tournament needs, from one bracket link."
+#~ msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:293
 msgid "Every month you played. Pick a year to see it."
@@ -1631,6 +1663,10 @@ msgstr ""
 #: src/utils/thumbnail/thumbnailTour.ts:54
 msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
 msgstr ""
+
+#: src/pages/top8Generator.tsx:77
+#~ msgid "Every template and every export is free. Logging in is optional."
+#~ msgstr ""
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:47
 msgid "Every tool in one place"
@@ -1855,6 +1891,18 @@ msgstr ""
 msgid "Frame rate"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:76
+#~ msgid "Free, with no account"
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:142
+#~ msgid "Free. No signup. Ultimate, Melee and Rivals 2."
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:64
+#~ msgid "From a top 4 to a top 32"
+#~ msgstr ""
+
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:125
 msgid "From the logo"
 msgstr ""
@@ -2054,6 +2102,10 @@ msgstr ""
 msgid "How far it may reach past each edge"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:152
+#~ msgid "How to make a Top 8 graphic"
+#~ msgstr ""
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:243
 msgid "https://start.gg/tournament/.../event/..."
 msgstr ""
@@ -2119,9 +2171,17 @@ msgstr ""
 msgid "Invite others"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:83
+#~ msgid "Is the Top 8 generator free?"
+#~ msgstr ""
+
 #: src/components/studio/StudioApp/StudioApp.tsx:145
 msgid "It replaces what is in the studio now. Changes you have not saved are lost."
 msgstr ""
+
+#: src/pages/top8Generator.tsx:73
+#~ msgid "It runs in the browser on a computer or a phone, in English and Japanese."
+#~ msgstr ""
 
 #: src/components/studio/Inspector/ColorField.tsx:54
 msgid "Its own color"
@@ -2183,11 +2243,11 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:135
+#: src/components/home/Scoreboard/Scoreboard.tsx:137
 msgid "Lately"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:156
+#: src/components/home/Scoreboard/Scoreboard.tsx:158
 msgid "Latest result · make its graphics"
 msgstr ""
 
@@ -2344,7 +2404,7 @@ msgstr ""
 msgid "Loading tournament"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:176
+#: src/components/home/Scoreboard/Scoreboard.tsx:178
 msgid "Loading your tournaments…"
 msgstr ""
 
@@ -2363,7 +2423,7 @@ msgstr ""
 msgid "Locking in picks..."
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:211
+#: src/components/home/Scoreboard/Scoreboard.tsx:213
 msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
 msgstr ""
 
@@ -2465,6 +2525,10 @@ msgstr ""
 msgid "Make a Top 8 from any link"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:113
+#~ msgid "Make a Top 8 graphic"
+#~ msgstr ""
+
 #: src/components/studio/Inspector/LayoutCards.tsx:180
 msgid "Make every part as tall as the row"
 msgstr ""
@@ -2483,6 +2547,10 @@ msgstr ""
 
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:104
 msgid "Make your own Top 8 template"
+msgstr ""
+
+#: src/consts/home.ts:53
+msgid "Make YouTube thumbnails for tournament sets. A start.gg or Hivee link fills in the players, characters and round, and saves a whole event's thumbnails at once."
 msgstr ""
 
 #: src/components/studio/StudioApp/StudioApp.tsx:440
@@ -2579,6 +2647,14 @@ msgstr ""
 #: src/components/user/ProfileHead/ProfileHead.tsx:126
 msgid "More"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:32
+#~ msgid "More than a dozen templates, from clean standings to comic book panels, with colorways and layouts for doubles and crews. Change the colors, fonts, text and background to match your event."
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:228
+#~ msgid "More tools for your tournament"
+#~ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:44
 msgid "Mortar"
@@ -2699,7 +2775,7 @@ msgstr ""
 msgid "next player"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:193
+#: src/components/home/Scoreboard/Scoreboard.tsx:195
 msgid "Next tournament"
 msgstr ""
 
@@ -2788,13 +2864,17 @@ msgstr ""
 msgid "No tournaments match."
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:178
+#: src/components/home/Scoreboard/Scoreboard.tsx:180
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr ""
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:149
 msgid "no, token not accepted"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:88
+#~ msgid "No. The generator works without logging in. Logging in with start.gg only adds your own tournaments to pick from."
+#~ msgstr ""
 
 #: src/components/user/UserPage/UserPage.tsx:400
 msgid "none"
@@ -2805,7 +2885,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:112
+#: src/components/home/Scoreboard/Scoreboard.tsx:114
 msgid "Not logged in"
 msgstr ""
 
@@ -2820,6 +2900,10 @@ msgstr ""
 #: src/components/studio/PartsList/PartsList.tsx:114
 msgid "Nothing here yet."
 msgstr ""
+
+#: src/pages/top8Generator.tsx:72
+#~ msgid "Nothing to install"
+#~ msgstr ""
 
 #: src/components/studio/Inspector/LayoutCards.tsx:75
 msgid "Nothing: on its own"
@@ -3058,6 +3142,10 @@ msgstr ""
 msgid "Paste a start.gg or Hivee event link to list its sets, each with its players, characters and round filled in. You can also skip this and type a match in yourself."
 msgstr ""
 
+#: src/consts/home.ts:32
+msgid "Paste a start.gg, Challonge, Tonamel or Hivee bracket link and get a Super Smash Bros. Top 8 graphic. Pick a template, edit the players and characters, and save the results image."
+msgstr ""
+
 #: src/utils/top8/rankerTour.ts:42
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr ""
@@ -3072,6 +3160,10 @@ msgstr ""
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:197
 msgid "Paste URL"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:27
+#~ msgid "Paste your tournament link"
+#~ msgstr ""
 
 #: src/consts/top8/templateCatalog.ts:264
 msgid "Pastel"
@@ -3117,6 +3209,10 @@ msgstr ""
 msgid "Pick a player"
 msgstr ""
 
+#: src/consts/home.ts:46
+msgid "Pick a player from a start.gg or Hivee event and get their whole tournament run as one image: placement, record, and every set with characters and scores."
+msgstr ""
+
 #: src/utils/top8/rankerTour.ts:53
 msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
 msgstr ""
@@ -3124,6 +3220,10 @@ msgstr ""
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:126
 msgid "Pick a player to see their results."
 msgstr ""
+
+#: src/pages/top8Generator.tsx:31
+#~ msgid "Pick a template"
+#~ msgstr ""
 
 #: src/components/shared/UrlHint/UrlHint.tsx:32
 msgid "Pick an event"
@@ -3193,8 +3293,8 @@ msgstr ""
 msgid "Play your {year} recap"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:81
-#: src/components/home/Scoreboard/Scoreboard.tsx:109
+#: src/components/home/Scoreboard/Scoreboard.tsx:83
+#: src/components/home/Scoreboard/Scoreboard.tsx:111
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
 msgstr ""
@@ -3292,6 +3392,10 @@ msgstr ""
 msgid "Players on this team"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:28
+#~ msgid "Players, placements and the event's name and date are filled in from start.gg, Challonge, Tonamel or Hivee. start.gg and Hivee bring the characters each player used too. No link? Type the players in yourself."
+#~ msgstr ""
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:257
 msgid "PNG is lossless, quality only applies to JPEG and WebP."
 msgstr ""
@@ -3335,6 +3439,10 @@ msgstr ""
 msgid "Predict"
 msgstr ""
 
+#: src/consts/home.ts:60
+msgid "Predict a tournament's final placements before it starts. Load the entrants from a bracket link, drag them into order and share your predictions as an image."
+msgstr ""
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:429
 msgid "Prediction"
 msgstr ""
@@ -3345,7 +3453,7 @@ msgstr ""
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:63
-#: src/consts/home.ts:49
+#: src/consts/home.ts:58
 #: src/consts/toolLanding.ts:25
 msgid "Predictions"
 msgstr ""
@@ -3376,7 +3484,7 @@ msgstr ""
 msgid "Preview animation"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:193
+#: src/components/home/Scoreboard/Scoreboard.tsx:195
 msgid "Previous tournament"
 msgstr ""
 
@@ -3384,7 +3492,7 @@ msgstr ""
 msgid "Primary"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:97
+#: src/components/home/Scoreboard/Scoreboard.tsx:99
 #: src/hooks/useDocumentTitle.ts:33
 msgid "Profile"
 msgstr ""
@@ -3404,6 +3512,10 @@ msgstr ""
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:238
 msgid "Quality"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:207
+#~ msgid "Questions"
+#~ msgstr ""
 
 #: src/components/studio/Inspector/GradientField.tsx:107
 msgid "Radial"
@@ -3442,6 +3554,10 @@ msgstr ""
 msgid "Reading your tournaments: {0} of {total}"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:221
+#~ msgid "Ready when your bracket is"
+#~ msgstr ""
+
 #: src/hooks/useDocumentTitle.ts:26
 #~ msgid "Recap"
 #~ msgstr ""
@@ -3468,6 +3584,10 @@ msgstr ""
 #: src/components/shared/ToolLanding/ToolLanding.tsx:248
 msgid "Recently loaded"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:69
+#~ msgid "Recolor any template, pick from over 2,000 fonts or upload your own, and add your own images."
+#~ msgstr ""
 
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:56
 msgid "Record"
@@ -3730,6 +3850,10 @@ msgstr ""
 #: src/utils/tierlist/tierListTour.ts:35
 msgid "Save"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:35
+#~ msgid "Save and share"
+#~ msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
 msgid "Save Design"
@@ -4051,6 +4175,10 @@ msgstr ""
 msgid "Singles"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:60
+#~ msgid "Singles, doubles and crews"
+#~ msgstr ""
+
 #: src/components/studio/Inspector/EffectCards.tsx:264
 msgid "Sits at"
 msgstr ""
@@ -4106,6 +4234,14 @@ msgstr ""
 #: src/consts/top8/colorLabels.ts:64
 msgid "Smash Ball"
 msgstr ""
+
+#: src/hooks/useDocumentTitle.ts:27
+#~ msgid "Smash Bros. Top 8 Generator"
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:131
+#~ msgid "Smash Bros. Top 8 Graphic Generator"
+#~ msgstr ""
 
 #: src/components/Layout/Layout.tsx:130
 #: src/components/shared/SiteFooter/SiteFooter.tsx:22
@@ -4263,6 +4399,10 @@ msgstr ""
 msgid "start.gg returned an error. Try again."
 msgstr ""
 
+#: src/pages/top8Generator.tsx:100
+#~ msgid "start.gg, Challonge, Tonamel and Hivee. Paste the event's link and the results are filled in."
+#~ msgstr ""
+
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:220
 msgid "State"
 msgstr ""
@@ -4310,6 +4450,10 @@ msgstr ""
 #: src/components/shared/FontPicker/FontPickerPanel.tsx:86
 msgid "Suggested"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:96
+#~ msgid "Super Smash Bros. Ultimate, Super Smash Bros. Melee and Rivals of Aether II."
+#~ msgstr ""
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:56
 msgid "Support"
@@ -4500,6 +4644,10 @@ msgstr ""
 msgid "Templates"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:61
+#~ msgid "Templates made for teams of two, and standings that list a whole crew under its name."
+#~ msgstr ""
+
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:180
 msgid "Templates you save here or in the Ranker show up in this list."
 msgstr ""
@@ -4603,6 +4751,10 @@ msgstr ""
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:237
 msgid "The sponsor takes its name's outline and size."
 msgstr ""
+
+#: src/pages/top8Generator.tsx:65
+#~ msgid "The Standings and Minimal templates grow and shrink with the number of players you want to show."
+#~ msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:452
 msgid "The standings in a template"
@@ -4779,7 +4931,7 @@ msgstr ""
 msgid "Thumbnail"
 msgstr ""
 
-#: src/consts/home.ts:43
+#: src/consts/home.ts:51
 #: src/consts/toolLanding.ts:47
 #: src/hooks/useDocumentTitle.ts:31
 msgid "Thumbnail Maker"
@@ -4807,7 +4959,7 @@ msgstr ""
 #~ msgid "Tier List"
 #~ msgstr ""
 
-#: src/consts/home.ts:31
+#: src/consts/home.ts:37
 #: src/hooks/useDocumentTitle.ts:27
 msgid "Tier List Maker"
 msgstr ""
@@ -4857,6 +5009,10 @@ msgstr ""
 msgid "Top 8"
 msgstr ""
 
+#: src/components/shared/SiteFooter/SiteFooter.tsx:33
+#~ msgid "Top 8 generator"
+#~ msgstr ""
+
 #: src/components/home/HomeParts/HomeParts.tsx:90
 #: src/components/home/HomeParts/HomeParts.tsx:91
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:449
@@ -4865,7 +5021,7 @@ msgstr ""
 msgid "Top 8 graphic"
 msgstr ""
 
-#: src/consts/home.ts:26
+#: src/consts/home.ts:31
 msgid "Top 8 graphic generator"
 msgstr ""
 
@@ -4877,9 +5033,17 @@ msgstr ""
 #~ msgid "Top 8 graphics"
 #~ msgstr ""
 
+#: src/hooks/useDocumentTitle.ts:37
+msgid "Top 8 graphics and tournament tools for Smash Bros."
+msgstr ""
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:287
 msgid "Top 8 so far"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:169
+#~ msgid "Top 8 templates"
+#~ msgstr ""
 
 #: src/consts/top8/colorLabels.ts:74
 msgid "Top Bar"
@@ -4967,8 +5131,8 @@ msgid "Tournament Full Address"
 msgstr ""
 
 #: src/hooks/useDocumentTitle.ts:37
-msgid "Tournament graphics for Super Smash Bros."
-msgstr ""
+#~ msgid "Tournament graphics for Super Smash Bros."
+#~ msgstr ""
 
 #: src/consts/top8/textLabels.ts:39
 msgid "Tournament Info"
@@ -5014,11 +5178,11 @@ msgstr ""
 msgid "Tournament Predictions"
 msgstr ""
 
-#: src/consts/home.ts:25
+#: src/consts/home.ts:30
 msgid "Tournament Ranker"
 msgstr ""
 
-#: src/consts/home.ts:37
+#: src/consts/home.ts:44
 #: src/consts/toolLanding.ts:36
 #: src/hooks/useDocumentTitle.ts:29
 msgid "Tournament Recap"
@@ -5050,7 +5214,7 @@ msgstr ""
 msgid "Tournament URL"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:125
+#: src/components/home/Scoreboard/Scoreboard.tsx:127
 #: src/components/user/UserPage/UserPage.tsx:244
 #: src/components/user/UserPage/UserPage.tsx:421
 msgid "Tournaments"
@@ -5077,6 +5241,10 @@ msgstr ""
 #: src/components/studio/StudioApp/StudioApp.tsx:365
 msgid "Try it with"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:134
+#~ msgid "Turn a finished bracket into a Top 8 graphic in seconds. Paste a start.gg, Challonge, Tonamel or Hivee link, pick a template and save the image."
+#~ msgstr ""
 
 #: src/utils/thumbnail/thumbnailTour.ts:68
 msgid "Turn on Move text to drag the names, the round and the event name where you want them. Grid shows lines to place things by."
@@ -5118,6 +5286,10 @@ msgstr ""
 msgid "Ultimate"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:56
+#~ msgid "Ultimate, Melee and Rivals 2"
+#~ msgstr ""
+
 #: src/components/top8/PlayersTable/PlayersTable.tsx:219
 msgid "undo"
 msgstr ""
@@ -5142,7 +5314,7 @@ msgstr ""
 msgid "Up and down"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:166
+#: src/components/home/Scoreboard/Scoreboard.tsx:168
 msgid "Up next · call the bracket"
 msgstr ""
 
@@ -5224,7 +5396,7 @@ msgid "Video"
 msgstr ""
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:489
-#: src/consts/home.ts:44
+#: src/consts/home.ts:52
 msgid "Video thumbnails"
 msgstr ""
 
@@ -5285,6 +5457,10 @@ msgstr ""
 msgid "Welcome to the Tournament Recap"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:193
+#~ msgid "What it can do"
+#~ msgstr ""
+
 #: src/components/studio/Inspector/ElementInspector.tsx:362
 msgid "When it is too long"
 msgstr ""
@@ -5324,6 +5500,14 @@ msgstr ""
 #: src/components/studio/Inspector/DocumentInspector.tsx:208
 msgid "Where cards overlap, earlier slots go on top"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:99
+#~ msgid "Which bracket sites can it load?"
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:95
+#~ msgid "Which games does it support?"
+#~ msgstr ""
 
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:108
 msgid "White"
@@ -5416,6 +5600,18 @@ msgstr ""
 msgid "yes"
 msgstr ""
 
+#: src/pages/top8Generator.tsx:104
+#~ msgid "Yes. Doubles and crew events load with every player of a team, and there are templates made for them."
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:84
+#~ msgid "Yes. Every template and every export is free, and you do not need an account."
+#~ msgstr ""
+
+#: src/pages/top8Generator.tsx:92
+#~ msgid "Yes. Open the generator and type in the names, pick the characters and set the placements by hand."
+#~ msgstr ""
+
 #: src/components/user/ProfileStats/ProfileStats.tsx:374
 msgid "You"
 msgstr ""
@@ -5431,6 +5627,10 @@ msgstr ""
 #: src/components/user/ProfileHead/ProfileHead.tsx:42
 msgid "Your career on a foil card, ready to share"
 msgstr ""
+
+#: src/pages/top8Generator.tsx:68
+#~ msgid "Your colors, fonts and logo"
+#~ msgstr ""
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
 msgid "Your current design will be overwritten!"
@@ -5466,7 +5666,7 @@ msgstr ""
 msgid "Your predictions"
 msgstr ""
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:94
+#: src/components/home/Scoreboard/Scoreboard.tsx:96
 #: src/components/Layout/NavDeck/NavAccount.tsx:85
 msgid "Your profile"
 msgstr ""
@@ -5483,7 +5683,7 @@ msgstr ""
 msgid "Your run"
 msgstr ""
 
-#: src/consts/home.ts:38
+#: src/consts/home.ts:45
 msgid "Your run, set by set"
 msgstr ""
 

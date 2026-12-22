@@ -108,6 +108,10 @@ msgstr "ほか{hiddenCount}件"
 msgid "{name} font weight"
 msgstr "{name}の太さ"
 
+#: src/pages/top8Generator.tsx:178
+#~ msgid "{name} Top 8 graphic template"
+#~ msgstr "{name}のTOP8リザルト画像テンプレート"
+
 #: src/components/top8/TemplateEditor/TemplateFamilyCard.tsx:76
 msgid "{name} variants"
 msgstr "{name}のバリエーション"
@@ -196,6 +200,10 @@ msgstr "組み込みテンプレートはコピーとして開きます。保存
 #: src/components/shared/SiteFooter/SiteFooter.tsx:52
 msgid "A fan-made site, not affiliated with Nintendo or any tournament platform."
 msgstr "ファンが作った非公式サイトです。任天堂や各大会プラットフォームとは関係ありません。"
+
+#: src/components/home/Scoreboard/Scoreboard.tsx:69
+msgid "A free Top 8 graphic generator and tournament tools for Super Smash Bros. Ultimate, Melee and Rivals 2."
+msgstr "スマブラSP・スマブラDX・Rivals 2の大会向け、無料のTOP8リザルト画像作成ツールと大会ツール。"
 
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:315
 msgid "A GIF plays anywhere, but the file is large and has fewer colors."
@@ -562,7 +570,7 @@ msgstr "ボックスの色"
 msgid "Bracket"
 msgstr "トーナメント表"
 
-#: src/consts/home.ts:50
+#: src/consts/home.ts:59
 msgid "Bracket predictions"
 msgstr "順位予想"
 
@@ -627,6 +635,10 @@ msgstr "予想を記録に残しています..."
 #: src/components/studio/Inspector/GradientField.tsx:145
 msgid "Can be changed in the Ranker"
 msgstr "Rankerで変更できるようにする"
+
+#: src/pages/top8Generator.tsx:91
+#~ msgid "Can I make a Top 8 graphic without a bracket link?"
+#~ msgstr "大会のURLがなくてもTOP8画像を作れますか？"
 
 #: src/components/shared/ConfirmationModal/ConfirmationModal.tsx:76
 #: src/components/top8/TemplateEditor/CreateTemplateModal/CreateTemplateModal.tsx:180
@@ -773,7 +785,7 @@ msgstr "キャラの影"
 msgid "Character size"
 msgstr "キャラクターのサイズ"
 
-#: src/consts/home.ts:32
+#: src/consts/home.ts:38
 msgid "Character tier lists"
 msgstr "キャラランク表"
 
@@ -1338,6 +1350,14 @@ msgstr "表示オプション"
 msgid "Divider"
 msgstr "区切り線"
 
+#: src/pages/top8Generator.tsx:87
+#~ msgid "Do I need a start.gg account?"
+#~ msgstr "start.ggのアカウントは必要ですか？"
+
+#: src/pages/top8Generator.tsx:103
+#~ msgid "Does it work for doubles and crew battles?"
+#~ msgstr "ダブルスやクルーバトルにも使えますか？"
+
 #: src/components/shared/ConfirmationModal/ConfirmationModal.tsx:70
 msgid "Don't show again"
 msgstr "次回から表示しない"
@@ -1405,6 +1425,10 @@ msgstr "完成した画像をダウンロードまたはコピーできます。
 msgid "Download or copy the finished list as an image."
 msgstr "完成したキャラランクを画像としてダウンロードまたはコピーできます。"
 
+#: src/pages/top8Generator.tsx:36
+#~ msgid "Download the finished image or copy it to the clipboard, ready to post."
+#~ msgstr "完成した画像はダウンロード、またはクリップボードにコピーして、そのまま投稿できます。"
+
 #: src/utils/top8/rankerTour.ts:70
 msgid "Download the finished image or share it straight from here. The gear beside the tabs can replay this tour."
 msgstr "完成した画像のダウンロードやシェアはここから。このツアーはタブの横の歯車からもう一度見られます。"
@@ -1441,6 +1465,10 @@ msgstr "キャラクターをランク間や行の中でドラッグして並べ
 #: src/consts/toolLanding.ts:29
 msgid "Drag entrants into your predicted order"
 msgstr "参加者を予想順に並べる"
+
+#: src/consts/home.ts:39
+msgid "Drag every Smash Ultimate, Melee or Rivals 2 character into your own tiers, choose a layout and colors, and save the tier list as an image."
+msgstr "スマブラSP・DX・Rivals 2の全キャラをドラッグして自分だけのキャラランクを作成。レイアウトや色を選んで画像として保存できます。"
 
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:195
 msgid "Drag the logo on the thumbnail to move it."
@@ -1620,9 +1648,13 @@ msgstr "変更はすぐここに反映されます。キャラクターやロゴ
 msgid "Every change shows up here right away. The button in its corner enlarges the preview."
 msgstr "変更はすぐここに反映されます。隅のボタンでプレビューを大きくできます。"
 
+#: src/pages/top8Generator.tsx:57
+#~ msgid "Every character of Super Smash Bros. Ultimate, Super Smash Bros. Melee and Rivals of Aether II, with their costumes."
+#~ msgstr "スマブラSP、スマブラDX、Rivals of Aether IIの全キャラクターをカラー違いまで収録。"
+
 #: src/components/home/Scoreboard/Scoreboard.tsx:68
-msgid "Every graphic your Smash tournament needs, from one bracket link."
-msgstr "大会URLひとつで、スマブラ大会に必要な画像がぜんぶ作れる。"
+#~ msgid "Every graphic your Smash tournament needs, from one bracket link."
+#~ msgstr "大会URLひとつで、スマブラ大会に必要な画像がぜんぶ作れる。"
 
 #: src/components/user/UserPage/UserPage.tsx:293
 msgid "Every month you played. Pick a year to see it."
@@ -1631,6 +1663,10 @@ msgstr "大会に出たすべての月。年を選ぶとその年だけ表示し
 #: src/utils/thumbnail/thumbnailTour.ts:54
 msgid "Every set of the event, newest first. Pick one to fill in the match, and tick the ones you want to save all at once."
 msgstr "イベントの全試合が新しい順に並びます。試合を選ぶと内容が入力され、チェックを入れた試合はまとめて保存できます。"
+
+#: src/pages/top8Generator.tsx:77
+#~ msgid "Every template and every export is free. Logging in is optional."
+#~ msgstr "すべてのテンプレートと画像の保存が無料。ログインは任意です。"
 
 #: src/components/Layout/NavDeck/NavDeck.tsx:47
 msgid "Every tool in one place"
@@ -1855,6 +1891,18 @@ msgstr "フォーマット"
 msgid "Frame rate"
 msgstr "フレームレート"
 
+#: src/pages/top8Generator.tsx:76
+#~ msgid "Free, with no account"
+#~ msgstr "無料・登録不要"
+
+#: src/pages/top8Generator.tsx:142
+#~ msgid "Free. No signup. Ultimate, Melee and Rivals 2."
+#~ msgstr "無料・登録不要。スマブラSP・DX・Rivals 2対応。"
+
+#: src/pages/top8Generator.tsx:64
+#~ msgid "From a top 4 to a top 32"
+#~ msgstr "TOP4からTOP32まで"
+
 #: src/components/thumbnail/LookPanel/LookPanel.tsx:125
 msgid "From the logo"
 msgstr "ロゴから"
@@ -2054,6 +2102,10 @@ msgstr "ホームは<0>{0}</0>、訪れた街は{1}か所"
 msgid "How far it may reach past each edge"
 msgstr "各辺からはみ出せる距離"
 
+#: src/pages/top8Generator.tsx:152
+#~ msgid "How to make a Top 8 graphic"
+#~ msgstr "TOP8リザルト画像の作り方"
+
 #: src/components/results/ResultsApp/ResultsApp.tsx:243
 msgid "https://start.gg/tournament/.../event/..."
 msgstr "https://start.gg/tournament/.../event/..."
@@ -2119,9 +2171,17 @@ msgstr "入れ先"
 msgid "Invite others"
 msgstr "ほかの人を招待"
 
+#: src/pages/top8Generator.tsx:83
+#~ msgid "Is the Top 8 generator free?"
+#~ msgstr "無料で使えますか？"
+
 #: src/components/studio/StudioApp/StudioApp.tsx:145
 msgid "It replaces what is in the studio now. Changes you have not saved are lost."
 msgstr "スタジオの現在の内容が置き換えられます。保存していない変更は失われます。"
+
+#: src/pages/top8Generator.tsx:73
+#~ msgid "It runs in the browser on a computer or a phone, in English and Japanese."
+#~ msgstr "パソコンでもスマホでもブラウザだけで動きます。日本語と英語に対応。"
 
 #: src/components/studio/Inspector/ColorField.tsx:54
 msgid "Its own color"
@@ -2183,11 +2243,11 @@ msgstr "ラベル"
 msgid "Language"
 msgstr "言語"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:135
+#: src/components/home/Scoreboard/Scoreboard.tsx:137
 msgid "Lately"
 msgstr "最近の成績"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:156
+#: src/components/home/Scoreboard/Scoreboard.tsx:158
 msgid "Latest result · make its graphics"
 msgstr "最新の結果 · 画像を作る"
 
@@ -2344,7 +2404,7 @@ msgstr "試合を読み込み中"
 msgid "Loading tournament"
 msgstr "大会読み込み中"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:176
+#: src/components/home/Scoreboard/Scoreboard.tsx:178
 msgid "Loading your tournaments…"
 msgstr "大会を読み込み中…"
 
@@ -2363,7 +2423,7 @@ msgstr "開催地"
 msgid "Locking in picks..."
 msgstr "予想を確定中..."
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:211
+#: src/components/home/Scoreboard/Scoreboard.tsx:213
 msgid "Log in and this board fills in: your record, your latest result a click from its graphics, and your next bracket ready to predict."
 msgstr "ログインすると、戦績、最新の結果から画像作成へのリンク、次の大会の順位予想がここに表示されます。"
 
@@ -2465,6 +2525,10 @@ msgstr "対戦動画用の「プレイヤーA vs プレイヤーB」サムネイ
 msgid "Make a Top 8 from any link"
 msgstr "リンクからTOP8画像を作る"
 
+#: src/pages/top8Generator.tsx:113
+#~ msgid "Make a Top 8 graphic"
+#~ msgstr "TOP8画像を作る"
+
 #: src/components/studio/Inspector/LayoutCards.tsx:180
 msgid "Make every part as tall as the row"
 msgstr "すべてのパーツを行の高さに合わせる"
@@ -2484,6 +2548,10 @@ msgstr "画像を作る"
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:104
 msgid "Make your own Top 8 template"
 msgstr "自分だけのTop 8テンプレートを作る"
+
+#: src/consts/home.ts:53
+msgid "Make YouTube thumbnails for tournament sets. A start.gg or Hivee link fills in the players, characters and round, and saves a whole event's thumbnails at once."
+msgstr "大会の試合動画用YouTubeサムネイルを作成。start.ggやHiveeのURLからプレイヤー・キャラ・ラウンドを自動入力し、大会全体のサムネをまとめて保存できます。"
 
 #: src/components/studio/StudioApp/StudioApp.tsx:440
 msgid "Makes a copy of the shared card for this slot alone, to make the winner look different, for example."
@@ -2579,6 +2647,14 @@ msgstr "等幅"
 #: src/components/user/ProfileHead/ProfileHead.tsx:126
 msgid "More"
 msgstr "その他"
+
+#: src/pages/top8Generator.tsx:32
+#~ msgid "More than a dozen templates, from clean standings to comic book panels, with colorways and layouts for doubles and crews. Change the colors, fonts, text and background to match your event."
+#~ msgstr "シンプルな順位表からアメコミ風まで、10種類以上のテンプレート。カラーバリエーションや、ダブルス・クルー用のレイアウトもあります。色、フォント、テキスト、背景は大会に合わせて変更できます。"
+
+#: src/pages/top8Generator.tsx:228
+#~ msgid "More tools for your tournament"
+#~ msgstr "大会向けのほかのツール"
 
 #: src/consts/top8/colorLabels.ts:44
 msgid "Mortar"
@@ -2699,7 +2775,7 @@ msgstr "次のセル"
 msgid "next player"
 msgstr "次のプレイヤー"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:193
+#: src/components/home/Scoreboard/Scoreboard.tsx:195
 msgid "Next tournament"
 msgstr "次の大会"
 
@@ -2788,13 +2864,17 @@ msgstr "大会が見つかりませんでした"
 msgid "No tournaments match."
 msgstr "一致する大会がありません。"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:178
+#: src/components/home/Scoreboard/Scoreboard.tsx:180
 msgid "No tournaments on your start.gg account yet. Once you enter one it shows up here."
 msgstr "start.ggにまだ大会の記録がありません。出場するとここに出てきます。"
 
 #: src/components/top8/SettingsPanel/DeveloperSettings.tsx:149
 msgid "no, token not accepted"
 msgstr "いいえ（トークン無効）"
+
+#: src/pages/top8Generator.tsx:88
+#~ msgid "No. The generator works without logging in. Logging in with start.gg only adds your own tournaments to pick from."
+#~ msgstr "いいえ。ログインなしで使えます。start.ggでログインすると、自分が出た大会を一覧から選べるようになります。"
 
 #: src/components/user/UserPage/UserPage.tsx:400
 msgid "none"
@@ -2805,7 +2885,7 @@ msgstr "なし"
 msgid "None"
 msgstr "なし"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:112
+#: src/components/home/Scoreboard/Scoreboard.tsx:114
 msgid "Not logged in"
 msgstr "未ログイン"
 
@@ -2820,6 +2900,10 @@ msgstr "start.ggアカウントに出場予定の大会はありません。大�
 #: src/components/studio/PartsList/PartsList.tsx:114
 msgid "Nothing here yet."
 msgstr "まだ何もありません。"
+
+#: src/pages/top8Generator.tsx:72
+#~ msgid "Nothing to install"
+#~ msgstr "インストール不要"
 
 #: src/components/studio/Inspector/LayoutCards.tsx:75
 msgid "Nothing: on its own"
@@ -3058,6 +3142,10 @@ msgstr "start.gg または Hivee のイベントリンクを貼り付けると�
 msgid "Paste a start.gg or Hivee event link to list its sets, each with its players, characters and round filled in. You can also skip this and type a match in yourself."
 msgstr "start.gg または Hivee のイベントリンクを貼り付けると試合一覧が表示され、プレイヤー・キャラクター・ラウンドが自動で入力されます。リンクなしで手入力することもできます。"
 
+#: src/consts/home.ts:32
+msgid "Paste a start.gg, Challonge, Tonamel or Hivee bracket link and get a Super Smash Bros. Top 8 graphic. Pick a template, edit the players and characters, and save the results image."
+msgstr "start.gg・Challonge・Tonamel・Hiveeの大会URLを貼るだけで、スマブラのTOP8リザルト画像を作成。テンプレートを選び、プレイヤーやキャラを編集して画像を保存できます。"
+
 #: src/utils/top8/rankerTour.ts:42
 msgid "Paste a start.gg, Challonge, Tonamel or Hivee event link to fill in the players, their characters and the event details."
 msgstr "start.gg、Challonge、Tonamel、Hiveeのイベントのリンクを貼り付けると、選手、使用キャラ、大会情報が自動で入ります。"
@@ -3072,6 +3160,10 @@ msgstr "大会URLを貼り付け"
 #: src/components/top8/TournamentLoader/TournamentLoader.tsx:197
 msgid "Paste URL"
 msgstr "大会URL"
+
+#: src/pages/top8Generator.tsx:27
+#~ msgid "Paste your tournament link"
+#~ msgstr "大会のURLを貼る"
 
 #: src/consts/top8/templateCatalog.ts:264
 msgid "Pastel"
@@ -3117,6 +3209,10 @@ msgstr "パーツを選んで編集するか、リストから追加してくだ
 msgid "Pick a player"
 msgstr "選手を選択"
 
+#: src/consts/home.ts:46
+msgid "Pick a player from a start.gg or Hivee event and get their whole tournament run as one image: placement, record, and every set with characters and scores."
+msgstr "start.ggやHiveeの大会からプレイヤーを選ぶと、順位・勝敗・全試合のキャラとスコアを1枚の画像にまとめます。"
+
 #: src/utils/top8/rankerTour.ts:53
 msgid "Pick a player from the row at the top, then fix their name, choose characters and costumes, or add a sponsor and country."
 msgstr "上の列から選手を選んで、名前の修正、キャラとカラーの選択、スポンサーや国の追加ができます。"
@@ -3124,6 +3220,10 @@ msgstr "上の列から選手を選んで、名前の修正、キャラとカラ
 #: src/components/results/ResultsWorkspace/ResultsWorkspace.tsx:126
 msgid "Pick a player to see their results."
 msgstr "選手を選ぶとリザルトが出ます。"
+
+#: src/pages/top8Generator.tsx:31
+#~ msgid "Pick a template"
+#~ msgstr "テンプレートを選ぶ"
 
 #: src/components/shared/UrlHint/UrlHint.tsx:32
 msgid "Pick an event"
@@ -3193,8 +3293,8 @@ msgstr "再生"
 msgid "Play your {year} recap"
 msgstr "{year}年のまとめを再生"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:81
-#: src/components/home/Scoreboard/Scoreboard.tsx:109
+#: src/components/home/Scoreboard/Scoreboard.tsx:83
+#: src/components/home/Scoreboard/Scoreboard.tsx:111
 #: src/consts/top8/colorLabels.ts:53
 msgid "Player"
 msgstr "選手"
@@ -3292,6 +3392,10 @@ msgstr "チームのプレイヤー"
 msgid "Players on this team"
 msgstr "このチームのプレイヤー"
 
+#: src/pages/top8Generator.tsx:28
+#~ msgid "Players, placements and the event's name and date are filled in from start.gg, Challonge, Tonamel or Hivee. start.gg and Hivee bring the characters each player used too. No link? Type the players in yourself."
+#~ msgstr "start.gg、Challonge、Tonamel、Hiveeから、プレイヤー、順位、大会名、開催日を自動で入力。start.ggとHiveeなら使用キャラクターも反映されます。URLがなくても手入力で作成できます。"
+
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:257
 msgid "PNG is lossless, quality only applies to JPEG and WebP."
 msgstr "品質が効くのはJPEGとWebPだけ。PNGは劣化しません。"
@@ -3335,6 +3439,10 @@ msgstr "ポスター"
 msgid "Predict"
 msgstr "予想する"
 
+#: src/consts/home.ts:60
+msgid "Predict a tournament's final placements before it starts. Load the entrants from a bracket link, drag them into order and share your predictions as an image."
+msgstr "大会が始まる前に最終順位を予想。大会URLから参加者を読み込み、ドラッグで並べて、予想を画像でシェアできます。"
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:429
 msgid "Prediction"
 msgstr "順位予想"
@@ -3345,7 +3453,7 @@ msgstr "予想人数"
 
 #: src/components/predict/PredictionListPanel/PredictionListPanel.tsx:97
 #: src/components/predict/PredictionWorkspace/PredictionWorkspace.tsx:63
-#: src/consts/home.ts:49
+#: src/consts/home.ts:58
 #: src/consts/toolLanding.ts:25
 msgid "Predictions"
 msgstr "順位予想"
@@ -3376,7 +3484,7 @@ msgstr "プレビュー"
 msgid "Preview animation"
 msgstr "アニメーションをプレビュー"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:193
+#: src/components/home/Scoreboard/Scoreboard.tsx:195
 msgid "Previous tournament"
 msgstr "前の大会"
 
@@ -3384,7 +3492,7 @@ msgstr "前の大会"
 msgid "Primary"
 msgstr "メイン"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:97
+#: src/components/home/Scoreboard/Scoreboard.tsx:99
 #: src/hooks/useDocumentTitle.ts:33
 msgid "Profile"
 msgstr "マイページ"
@@ -3404,6 +3512,10 @@ msgstr "パーツ側の「入れ先」でここに入れます。入れたパー
 #: src/components/top8/CanvasDownloader/CanvasDownloader.tsx:238
 msgid "Quality"
 msgstr "品質"
+
+#: src/pages/top8Generator.tsx:207
+#~ msgid "Questions"
+#~ msgstr "よくある質問"
 
 #: src/components/studio/Inspector/GradientField.tsx:107
 msgid "Radial"
@@ -3442,6 +3554,10 @@ msgstr "占い中..."
 msgid "Reading your tournaments: {0} of {total}"
 msgstr "大会を読み込み中：{0} / {total}"
 
+#: src/pages/top8Generator.tsx:221
+#~ msgid "Ready when your bracket is"
+#~ msgstr "大会が終わったら、すぐに画像を"
+
 #: src/hooks/useDocumentTitle.ts:26
 #~ msgid "Recap"
 #~ msgstr "大会振り返り"
@@ -3468,6 +3584,10 @@ msgstr "最近読み込んだ大会"
 #: src/components/shared/ToolLanding/ToolLanding.tsx:248
 msgid "Recently loaded"
 msgstr "最近読み込んだ大会"
+
+#: src/pages/top8Generator.tsx:69
+#~ msgid "Recolor any template, pick from over 2,000 fonts or upload your own, and add your own images."
+#~ msgstr "テンプレートの色は自由に変更可能。2,000種類以上のフォントから選ぶか自分のフォントをアップロードでき、画像も追加できます。"
 
 #: src/components/tournament/RoundRobin/RoundRobin.tsx:56
 msgid "Record"
@@ -3730,6 +3850,10 @@ msgstr "ゴシック体"
 #: src/utils/tierlist/tierListTour.ts:35
 msgid "Save"
 msgstr "保存"
+
+#: src/pages/top8Generator.tsx:35
+#~ msgid "Save and share"
+#~ msgstr "保存して共有"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:364
 msgid "Save Design"
@@ -4051,6 +4175,10 @@ msgstr "シングルエリミネーション"
 msgid "Singles"
 msgstr "シングルス"
 
+#: src/pages/top8Generator.tsx:60
+#~ msgid "Singles, doubles and crews"
+#~ msgstr "シングルス・ダブルス・クルー"
+
 #: src/components/studio/Inspector/EffectCards.tsx:264
 msgid "Sits at"
 msgstr "配置"
@@ -4106,6 +4234,14 @@ msgstr "縮小する最小サイズ"
 #: src/consts/top8/colorLabels.ts:64
 msgid "Smash Ball"
 msgstr "スマッシュボール"
+
+#: src/hooks/useDocumentTitle.ts:27
+#~ msgid "Smash Bros. Top 8 Generator"
+#~ msgstr "スマブラ TOP8画像ジェネレーター"
+
+#: src/pages/top8Generator.tsx:131
+#~ msgid "Smash Bros. Top 8 Graphic Generator"
+#~ msgstr "スマブラのTOP8リザルト画像作成ツール"
 
 #: src/components/Layout/Layout.tsx:130
 #: src/components/shared/SiteFooter/SiteFooter.tsx:22
@@ -4263,6 +4399,10 @@ msgstr "リクエストが大きすぎるためstart.ggに拒否されました�
 msgid "start.gg returned an error. Try again."
 msgstr "start.ggがエラーを返しました。もう一度お試しください。"
 
+#: src/pages/top8Generator.tsx:100
+#~ msgid "start.gg, Challonge, Tonamel and Hivee. Paste the event's link and the results are filled in."
+#~ msgstr "start.gg、Challonge、Tonamel、Hiveeです。大会のURLを貼ると結果が自動で入力されます。"
+
 #: src/components/top8/TournamentConfig/TournamentEditor.tsx:220
 msgid "State"
 msgstr "州・都道府県"
@@ -4310,6 +4450,10 @@ msgstr "帯"
 #: src/components/shared/FontPicker/FontPickerPanel.tsx:86
 msgid "Suggested"
 msgstr "おすすめ"
+
+#: src/pages/top8Generator.tsx:96
+#~ msgid "Super Smash Bros. Ultimate, Super Smash Bros. Melee and Rivals of Aether II."
+#~ msgstr "スマブラSP、スマブラDX、Rivals of Aether IIです。"
 
 #: src/components/top8/InfoPanel/InfoPanel.tsx:56
 msgid "Support"
@@ -4500,6 +4644,10 @@ msgstr "テンプレの太さ"
 msgid "Templates"
 msgstr "テンプレ"
 
+#: src/pages/top8Generator.tsx:61
+#~ msgid "Templates made for teams of two, and standings that list a whole crew under its name."
+#~ msgstr "2人チーム用のテンプレートや、クルー名の下にメンバー全員を並べる順位表があります。"
+
 #: src/components/studio/OpenTemplateModal/OpenTemplateModal.tsx:180
 msgid "Templates you save here or in the Ranker show up in this list."
 msgstr "ここやRankerで保存したテンプレートがこのリストに表示されます。"
@@ -4603,6 +4751,10 @@ msgstr "選手の順位、戦績、試合が対戦順に並びます。「画像
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:237
 msgid "The sponsor takes its name's outline and size."
 msgstr "スポンサーの縁取りとサイズは名前と同じになります。"
+
+#: src/pages/top8Generator.tsx:65
+#~ msgid "The Standings and Minimal templates grow and shrink with the number of players you want to show."
+#~ msgstr "「順位表」と「ミニマル」のテンプレートは、表示する人数に合わせて伸び縮みします。"
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:452
 msgid "The standings in a template"
@@ -4779,7 +4931,7 @@ msgstr "このスロットの専用カードを破棄し、共通カードに戻
 msgid "Thumbnail"
 msgstr "サムネイル"
 
-#: src/consts/home.ts:43
+#: src/consts/home.ts:51
 #: src/consts/toolLanding.ts:47
 #: src/hooks/useDocumentTitle.ts:31
 msgid "Thumbnail Maker"
@@ -4807,7 +4959,7 @@ msgstr "試合の読み込みは現在start.ggとHiveeのみ対応していま�
 #~ msgid "Tier List"
 #~ msgstr "キャラランク作成"
 
-#: src/consts/home.ts:31
+#: src/consts/home.ts:37
 #: src/hooks/useDocumentTitle.ts:27
 msgid "Tier List Maker"
 msgstr "キャラランク作成"
@@ -4857,6 +5009,10 @@ msgstr "TOP3"
 msgid "Top 8"
 msgstr "TOP8"
 
+#: src/components/shared/SiteFooter/SiteFooter.tsx:33
+#~ msgid "Top 8 generator"
+#~ msgstr "TOP8画像ジェネレーター"
+
 #: src/components/home/HomeParts/HomeParts.tsx:90
 #: src/components/home/HomeParts/HomeParts.tsx:91
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:449
@@ -4865,7 +5021,7 @@ msgstr "TOP8"
 msgid "Top 8 graphic"
 msgstr "TOP8画像"
 
-#: src/consts/home.ts:26
+#: src/consts/home.ts:31
 msgid "Top 8 graphic generator"
 msgstr "TOP8画像"
 
@@ -4877,9 +5033,17 @@ msgstr "TOP8リザルト画像作成"
 #~ msgid "Top 8 graphics"
 #~ msgstr "TOP8画像"
 
+#: src/hooks/useDocumentTitle.ts:37
+msgid "Top 8 graphics and tournament tools for Smash Bros."
+msgstr "スマブラ大会のTOP8画像・大会ツール"
+
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:287
 msgid "Top 8 so far"
 msgstr "現時点のトップ8"
+
+#: src/pages/top8Generator.tsx:169
+#~ msgid "Top 8 templates"
+#~ msgstr "TOP8画像のテンプレート"
 
 #: src/consts/top8/colorLabels.ts:74
 msgid "Top Bar"
@@ -4967,8 +5131,8 @@ msgid "Tournament Full Address"
 msgstr "会場住所"
 
 #: src/hooks/useDocumentTitle.ts:37
-msgid "Tournament graphics for Super Smash Bros."
-msgstr "スマブラ大会の画像作成ツール"
+#~ msgid "Tournament graphics for Super Smash Bros."
+#~ msgstr "スマブラ大会の画像作成ツール"
 
 #: src/consts/top8/textLabels.ts:39
 msgid "Tournament Info"
@@ -5014,11 +5178,11 @@ msgstr "大会ページ"
 msgid "Tournament Predictions"
 msgstr "大会順位予想"
 
-#: src/consts/home.ts:25
+#: src/consts/home.ts:30
 msgid "Tournament Ranker"
 msgstr "リザルト作成"
 
-#: src/consts/home.ts:37
+#: src/consts/home.ts:44
 #: src/consts/toolLanding.ts:36
 #: src/hooks/useDocumentTitle.ts:29
 msgid "Tournament Recap"
@@ -5050,7 +5214,7 @@ msgstr "大会テキスト"
 msgid "Tournament URL"
 msgstr "大会URL"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:125
+#: src/components/home/Scoreboard/Scoreboard.tsx:127
 #: src/components/user/UserPage/UserPage.tsx:244
 #: src/components/user/UserPage/UserPage.tsx:421
 msgid "Tournaments"
@@ -5077,6 +5241,10 @@ msgstr "もう一度試す"
 #: src/components/studio/StudioApp/StudioApp.tsx:365
 msgid "Try it with"
 msgstr "データを切り替え"
+
+#: src/pages/top8Generator.tsx:134
+#~ msgid "Turn a finished bracket into a Top 8 graphic in seconds. Paste a start.gg, Challonge, Tonamel or Hivee link, pick a template and save the image."
+#~ msgstr "終わった大会の結果を、数秒でTOP8リザルト画像に。start.gg、Challonge、Tonamel、HiveeのURLを貼り、テンプレートを選んで画像を保存するだけ。"
 
 #: src/utils/thumbnail/thumbnailTour.ts:68
 msgid "Turn on Move text to drag the names, the round and the event name where you want them. Grid shows lines to place things by."
@@ -5118,6 +5286,10 @@ msgstr "標準"
 msgid "Ultimate"
 msgstr "SP"
 
+#: src/pages/top8Generator.tsx:56
+#~ msgid "Ultimate, Melee and Rivals 2"
+#~ msgstr "スマブラSP・DX・Rivals 2"
+
 #: src/components/top8/PlayersTable/PlayersTable.tsx:219
 msgid "undo"
 msgstr "元に戻す"
@@ -5142,7 +5314,7 @@ msgstr "無題のテンプレート"
 msgid "Up and down"
 msgstr "縦位置"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:166
+#: src/components/home/Scoreboard/Scoreboard.tsx:168
 msgid "Up next · call the bracket"
 msgstr "次の大会 · 順位を予想"
 
@@ -5224,7 +5396,7 @@ msgid "Video"
 msgstr "動画"
 
 #: src/components/tournament/OverviewTab/OverviewTab.tsx:489
-#: src/consts/home.ts:44
+#: src/consts/home.ts:52
 msgid "Video thumbnails"
 msgstr "動画サムネ"
 
@@ -5285,6 +5457,10 @@ msgstr "キャラランク作成へようこそ"
 msgid "Welcome to the Tournament Recap"
 msgstr "大会振り返りへようこそ"
 
+#: src/pages/top8Generator.tsx:193
+#~ msgid "What it can do"
+#~ msgstr "できること"
+
 #: src/components/studio/Inspector/ElementInspector.tsx:362
 msgid "When it is too long"
 msgstr "長すぎるとき"
@@ -5324,6 +5500,14 @@ msgstr "場所"
 #: src/components/studio/Inspector/DocumentInspector.tsx:208
 msgid "Where cards overlap, earlier slots go on top"
 msgstr "カードが重なるとき、順位が上のスロットを手前にする"
+
+#: src/pages/top8Generator.tsx:99
+#~ msgid "Which bracket sites can it load?"
+#~ msgstr "どの大会サイトに対応していますか？"
+
+#: src/pages/top8Generator.tsx:95
+#~ msgid "Which games does it support?"
+#~ msgstr "対応しているゲームは？"
 
 #: src/components/thumbnail/LookPanel/TextStyleFields.tsx:108
 msgid "White"
@@ -5416,6 +5600,18 @@ msgstr "年"
 msgid "yes"
 msgstr "はい"
 
+#: src/pages/top8Generator.tsx:104
+#~ msgid "Yes. Doubles and crew events load with every player of a team, and there are templates made for them."
+#~ msgstr "はい。ダブルスやクルーの大会はチームの全員が読み込まれ、専用のテンプレートもあります。"
+
+#: src/pages/top8Generator.tsx:84
+#~ msgid "Yes. Every template and every export is free, and you do not need an account."
+#~ msgstr "はい。すべてのテンプレートと画像の保存が無料で、アカウントも不要です。"
+
+#: src/pages/top8Generator.tsx:92
+#~ msgid "Yes. Open the generator and type in the names, pick the characters and set the placements by hand."
+#~ msgstr "はい。ジェネレーターを開いて、名前、キャラクター、順位を手入力するだけです。"
+
 #: src/components/user/ProfileStats/ProfileStats.tsx:374
 msgid "You"
 msgstr "あなた"
@@ -5431,6 +5627,10 @@ msgstr "ブラウザがこのサイトのデータ保存をブロックしてい
 #: src/components/user/ProfileHead/ProfileHead.tsx:42
 msgid "Your career on a foil card, ready to share"
 msgstr "あなたの戦績をホイルカードに。そのまま共有できます"
+
+#: src/pages/top8Generator.tsx:68
+#~ msgid "Your colors, fonts and logo"
+#~ msgstr "色・フォント・ロゴを自由に"
 
 #: src/components/top8/TemplateEditor/TemplateEditor.tsx:295
 msgid "Your current design will be overwritten!"
@@ -5466,7 +5666,7 @@ msgstr "マイプレイヤーカード"
 msgid "Your predictions"
 msgstr "あなたの予想"
 
-#: src/components/home/Scoreboard/Scoreboard.tsx:94
+#: src/components/home/Scoreboard/Scoreboard.tsx:96
 #: src/components/Layout/NavDeck/NavAccount.tsx:85
 msgid "Your profile"
 msgstr "マイページ"
@@ -5483,7 +5683,7 @@ msgstr "ライバル"
 msgid "Your run"
 msgstr "自分の戦績"
 
-#: src/consts/home.ts:38
+#: src/consts/home.ts:45
 msgid "Your run, set by set"
 msgstr "全試合をまとめて振り返り"
 

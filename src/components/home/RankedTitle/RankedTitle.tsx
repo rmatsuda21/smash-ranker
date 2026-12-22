@@ -98,12 +98,12 @@ export const RankedTitle = ({ className }: { className?: string }) => {
               "--i": i,
             } as React.CSSProperties
           }
+          // The placement is drawn by CSS from this, so the heading's own
+          // text is the plain word (what a search engine reads).
+          data-rank={formatOrdinal(i + 1, i18n.locale)}
           aria-hidden="true"
         >
           {char}
-          <span className={styles.rank}>
-            {formatOrdinal(i + 1, i18n.locale)}
-          </span>
         </span>
       ))}
     </button>

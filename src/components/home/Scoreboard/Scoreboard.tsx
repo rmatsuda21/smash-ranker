@@ -58,15 +58,17 @@ export const Scoreboard = ({ data }: { data: HomeData }) => {
     <header className={styles.band}>
       <div className={styles.mark}>
         <div className={styles.ticker} aria-hidden="true">
-          <span>{TICKER.repeat(2)}</span>
-          <span>{TICKER.repeat(2)}</span>
+          {/* Drawn by CSS: decoration, not text for the page to be read by. */}
+          <span data-text={TICKER.repeat(2)} />
+          <span data-text={TICKER.repeat(2)} />
         </div>
         <h1 className={styles.title}>
           Smash <RankedTitle />
         </h1>
         <p className={styles.tagline}>
           <Trans>
-            Every graphic your Smash tournament needs, from one bracket link.
+            A free Top 8 graphic generator and tournament tools for Super Smash
+            Bros. Ultimate, Melee and Rivals 2.
           </Trans>
         </p>
       </div>

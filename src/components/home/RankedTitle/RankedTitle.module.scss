@@ -52,7 +52,8 @@
 }
 
 // The letter's placement, under its feet while the word is being ranked.
-.rank {
+.letter::after {
+  content: attr(data-rank);
   position: absolute;
   top: 100%;
   left: 50%;
@@ -74,12 +75,12 @@
     color var(--duration-slow) var(--ease-standard);
 }
 
-.ranking .rank {
+.ranking .letter::after {
   translate: -50% 0;
   opacity: 1;
 }
 
-.ranking .placed .rank {
+.ranking .placed::after {
   background: var(--brand);
   color: #fff;
 }
