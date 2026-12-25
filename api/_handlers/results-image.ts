@@ -185,7 +185,7 @@ const ASSET_BASE_ENV = process.env.VITE_ASSET_BASE?.replace(/\/+$/, "");
 const CHARACTER_ASSET_BASE = `${
   ASSET_BASE_ENV?.startsWith("https://")
     ? ASSET_BASE_ENV
-    : "https://smashrankerassets.reo-matsuda-bfa.workers.dev"
+    : "https://assets.smshrnkr.dev"
 }/stock`;
 
 // satori v0.26 throws "Spread syntax requires ...iterable" when handed a WebP

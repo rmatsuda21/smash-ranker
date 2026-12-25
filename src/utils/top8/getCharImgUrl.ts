@@ -14,8 +14,7 @@ import {
 // address that asks for many is throttled; jsDelivr's mirror answers 403 for
 // some files because the repo is over its 50 MB limit.
 // `api/_handlers/results-image.ts` has the same address.
-export const DEFAULT_ASSET_BASE =
-  "https://smashrankerassets.reo-matsuda-bfa.workers.dev";
+export const DEFAULT_ASSET_BASE = "https://assets.smshrnkr.dev";
 
 // A host given without "https://" would be read as a path on this site
 // ("smash-ranker.app/<host>/stock/…"), so it is given one. An address with a
